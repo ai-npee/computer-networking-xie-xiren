@@ -1,0 +1,32 @@
+\begin{BookSection}{数据通信的基础知识}{sec_data_communication}
+\begin{BookSubsection}{数据通信系统的模型}{sub_communication_model}
+\begin{BookParagraph}
+下面我们通过一个最简单的例子来说明数据通信系统的模型。这个例子就是两台计算机经过普通电话机的连线，再经过公用电话网进行通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+如\bookfigref{fig_data_communication} 所示，一个数据通信系统可划分为三大部分，即\textbf{源系统}（或\textbf{发送端、发送方}）、\textbf{传输系统}（或\textbf{传输网络}）和\textbf{目的系统}（或\textbf{接收端、接收方}）。
+\end{BookParagraph}
+\begin{BookFigure}{数据通信系统的模型}{fig_data_communication}
+\input{figures/figure_data_communication}
+\end{BookFigure}
+\begin{BookParagraph}
+源系统一般包括以下两个部分：
+\begin{itemize}
+\item \textbf{源点}(source)\quad 源点设备产生要传输的数据，例如，从计算机的键盘输入汉字，计算机产生输出的数字比特流。源点又称为\textbf{源站}或\textbf{信源}。
+\item \textbf{发送器}\quad 通常源点生成的数字比特流要通过发送器编码后才能够在传输系统中进行传输。典型的发送器就是调制器。现在很多计算机使用内置的调制解调器（包含调制器和解调器），用户在计算机外面看不见调制解调器。
+\end{itemize}
+目的系统一般也包括以下两个部分：
+\begin{itemize}
+\item \textbf{接收器}\quad 接收传输系统传送过来的信号，并把它转换为能够被目的设备处理的信息。典型的接收器就是解调器，它把来自传输线路上的模拟信号进行解调，提取出在发送端置入的消息，还原出发送端产生的数字比特流。
+\item \textbf{终点}(destination)\quad 终点设备从接收器获取传送来的数字比特流，然后把信息输出（例如，把汉字在计算机屏幕上显示出来）。终点又称为\textbf{目的站}或\textbf{信宿}。
+\end{itemize}
+在源系统和目的系统之间的传输系统可以是简单的传输线，也可以是连接在源系统和目的系统之间的复杂网络系统。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_data_communication} 所示的数据通信系统，也可以说是计算机网络。这里我们使用数据通信系统这个名词，主要是为了从通信的角度来介绍数据通信系统中的一些要素，而有些数据通信系统的要素在计算机网络中可能就不去讨论它们了。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们先介绍一些常用术语。
+\end{BookParagraph}
+\begin{BookParagraph}
+通信的目的是传送\textbf{消息}(message)。话音、文字、图像、视频等都是消息。\textbf{数据}(data)是运送消息的实体。根据 RFC 4949 给出的定义，数据是使用特定方式表示的信息，通常是有%

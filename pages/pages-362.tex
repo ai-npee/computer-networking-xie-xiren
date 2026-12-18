@@ -1,0 +1,37 @@
+\begin{BookSafetyNote}
+上一页的截断操作示例末段未照录，下文接原书的防御性结论。
+\end{BookSafetyNote}
+\begin{BookParagraph}
+入侵者无法伪造关闭 TLS 的记录，因为虽然记录前面的三个字段都是明文，但每个记录的内容是加密的，并有 MAC 保证其完整性的。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 TLS 1.3 中使用了更加安全的\textbf{椭圆曲线密码} ECC (Elliptic Curve Cryptography)与 AES，使运算速度比旧的 1.2 版本有了很大的提高。TLS 1.3 还添加了 0-RTT 的功能。这就是说，如果客户之前连接过某服务器，TLS 1.3 通过储存先前会话的秘密信息，不需要经过 1-RTT 的握手过程，仅需 0-RTT 即可开始会话阶段，这样就更加提高了 TLS 的效率。当然，这样做必须要防止可能发生的重放攻击。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{应用层安全协议}{sec_security_app_pgp}
+\begin{BookParagraph}
+限于篇幅，我们在这一节仅讨论应用层中有关电子邮件的安全协议。
+\end{BookParagraph}
+\begin{BookParagraph}
+电子邮件在传送过程中可能要经过许多路由器，其中的任何一个路由器都有可能对转发的邮件进行阅读。从这个意义上讲，电子邮件是没有什么隐私可言的。
+\end{BookParagraph}
+\begin{BookParagraph}
+电子邮件这种网络应用也有其很特殊的地方，这就是发送电子邮件是个即时的行为。这种行为在本质上与我们前两节所讨论的不同。当我们使用 IPsec 或 SSL 时，我们假设双方在相互之间建立起一个会话并双向地交换数据。而在电子邮件中没有会话存在。当 A 向 B 发送一个电子邮件时，A 和 B 并不会为此而建立任何会话。而在此后的某个时间，如果 B 读取了该邮件，他有可能会、也有可能不会回复这个邮件。可见我们所讨论的是\textbf{单向报文的安全问题}。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果说电子邮件是即时的行为，那么发送方与接收方如何才能就用于电子邮件安全的加密算法达成一致意见呢？如果双方之间不存在会话，不存在协商加密/解密所使用的算法，那么接收方如何知道发送方选择了哪种算法呢？
+\end{BookParagraph}
+\begin{BookParagraph}
+要解决这个问题，电子邮件的安全协议就应当为每种加密操作定义相应的算法，以便用户在其系统中使用。A 必须要把使用的算法的名称（或标识）包含在电子邮件中。例如，A 可以选择用 AES 进行加密/解密，并选择用 SHA-1 作为报文摘要算法。当 A 向 B 发送电子邮件时，就在自己的邮件中包含与 AES 和 SHA-1 相对应的标识。B 在接收到该邮件后，首先要提取这些标识，然后就能知道在解密和报文摘要运算时应当分别使用哪种算法了。
+\end{BookParagraph}
+\begin{BookParagraph}
+加密算法在使用加密密钥时也存在同样的问题。如果没有协商过程，通信的双方如何在彼此之间知道所使用的密钥？目前的电子邮件安全协议要求使用对称密钥算法进行加密和解密，并且这一个一次性的密钥要跟随报文一起发送。发信人 A 可以生成一个密钥并把它与报文一起发送给 B。为了保护密钥不被外人截获，这个密钥需要用收信人 B 的公钥进行加密。总之，这个密钥本身也要被加密。
+\end{BookParagraph}
+\begin{BookParagraph}
+还有一个问题也需要考虑。很显然，要实现电子邮件的安全就必须使用某些公钥算法。例如，我们需要对密钥加密或者对邮件签名。为了对密钥进行加密，发信人 A 就需要收信人 B 的公钥，同样为了验证被签名的报文，收信人 B 也需要发信人 A 的公钥。因此，为了发送一个具有鉴别和保密的报文，就需要用到两个公钥。但是 A 如何才能确认 B 的公钥，B 又如何才能确认 A 的公钥呢？不同的电子邮件安全协议有不同的方法来验证密钥。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们介绍在应用层为电子邮件提供安全服务的协议 PGP。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{PGP} (Pretty Good Privacy)是 Zimmermann 于 1995 年开发的。它是一个完整的电子邮件安全软件包，包括加密、鉴别、电子签名和压缩等技术。PGP 并没有使用什么新的概念，

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=.0295cm,y=-.0295cm,font=\fontsize{8.4bp}{10.4bp}\selectfont,line width=.42pt,>=stealth]
+\input{figures/figure_switch_pc_shapes}
+\newcommand{\ethserver}[2]{%
+ \draw[fill=black!15] (#1,#2) rectangle (#1+15,#2+30);
+ \draw[fill=black!10] (#1,#2)--(#1+5,#2-5)--(#1+20,#2-5)--(#1+15,#2)--cycle;
+ \draw[fill=black!33] (#1+15,#2)--(#1+20,#2-5)--(#1+20,#2+25)--(#1+15,#2+30)--cycle;
+ \foreach \y in {4,10,19}{\draw[black!65] (#1+2,#2+\y)--(#1+8,#2+\y);}
+}
+\newcommand{\ethswbox}[3]{%
+ \draw[fill=white] (#1,#2) rectangle (#1+35,#2+34);
+ \draw[fill=black!9] (#1,#2)--(#1+6,#2-6)--(#1+41,#2-6)--(#1+35,#2)--cycle;
+ \draw[fill=black!18] (#1+35,#2)--(#1+41,#2-6)--(#1+41,#2+28)--(#1+35,#2+34)--cycle;
+ \node[align=center] at (#1+17.5,#2+18) {#3};
+}
+\draw[line width=1.15pt] (139,42)--(139,76)--(81,76)--(81,91)
+ (169,42)--(169,76)--(236,76)--(236,91)
+ (175,32)--(231,32) (175,15)--(200,15) (65,102)--(37,102) (250,102)--(285,102);
+\ethswbox{133}{6}{吉比特\\交换机}
+\ethswbox{65}{92}{} \ethswbox{220}{92}{}
+\ethserver{200}{1}\ethserver{231}{18}\ethserver{24}{87}\ethserver{285}{85}
+\node at (257,2) {中央服务器};
+\node at (159,107) {百兆比特或吉比特交换机};
+\foreach \x/\i in {81/0,236/1}{
+ \foreach \s in {-40,-14,14,40}{
+  \draw[line width=.55pt] (\x,126)--(\x+\s,154); \switchpc{\x+\s}{162}
+ }
+}
+\draw[line width=.55pt] (23,20)--(50,20);\draw[line width=1.4pt] (23,36)--(50,36);
+\node[anchor=west] at (55,20) {100 Mbit/s 链路};
+\node[anchor=west] at (55,36) {1 Gbit/s 链路};
+\end{tikzpicture}

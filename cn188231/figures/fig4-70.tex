@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10bp}\selectfont]
+\node[cnbox,rounded corners=2.5bp,minimum height=15bp,minimum width=138bp,line width=.87bp] (control) at (0,35){控制层面（网络操作系统）};
+\node[cnbox,rounded corners=2.5bp,minimum height=15bp,minimum width=138bp,line width=.87bp] (data) at (0,0){数据层面};
+\node at (-26,55){$\mathrm{AP}_1$};\node at (23,55){$\mathrm{AP}_2$};
+\draw[cnboth] (control.south)--node[right]{协议 OpenFlow}(data.north);
+\end{tikzpicture}

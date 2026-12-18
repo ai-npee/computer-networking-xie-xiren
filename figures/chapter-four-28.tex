@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=.48cm,font=\fontsize{7.75bp}{9.4bp}\selectfont]
+\draw[fill=black!8] (-2.75,2.31) rectangle (2.75,4.52);
+\draw (-2.75,3.94)--(2.75,3.94) (-2.75,3.40)--(2.75,3.40) (-1.37,3.94)--(-1.37,4.52) (0,3.94)--(0,4.52);
+\node at (-2.09,4.24) {类型};\node at (-.68,4.24) {代码};\node at (1.37,4.24) {检验和};
+\node at (0,3.66) {（这 4 个字节取决于 ICMP 报文的类型）};
+\node at (0,2.85) {ICMP 的数据部分（长度取决于类型）};
+\foreach \x/\l in {-2.74/{位 0},-1.37/8,0/16,2.75/31}\node at (\x,4.83) {\l};
+\node[align=center,anchor=east] (p) at (-3.1,4.19) {前 4 个字节\\是统一的格式};
+\draw[->] (p.east)--(-2.76,4.24);
+\fill[black!23] (-2.75,2.30)--(-1.50,1.13)--(1.5,1.13)--(2.75,2.30)--cycle;
+\node[draw,fill=white,minimum width=3.05cm,minimum height=.28cm] (msg) at (0,1.08) {ICMP 报文};
+\draw[fill=black!8] (-2.62,-.21) rectangle (1.53,.38);
+\draw (-1.53,-.21)--(-1.53,.38);
+\node at (-2.09,.08) {首 部};\node at (0,.08) {数 据 部 分};
+\draw[double,->] (0,.80)--(0,.30);
+\draw[double,->] (-2.62,.08)--(-3.04,.08);
+\draw[<->] (-2.62,-.57)--(1.53,-.57) node[midway,fill=white] {IP 数据报};
+\end{tikzpicture}

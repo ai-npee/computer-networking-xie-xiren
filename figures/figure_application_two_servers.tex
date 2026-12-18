@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.5bp}{11bp}\selectfont]
+\foreach \x/\host/\proc in {4/主机 A/客户 1,332/主机 B/客户 2}{
+ \begin{scope}[xshift={.022cm*\x}]
+ \node at (41,8) {\host};\draw (0,24) rectangle (82,190);\node at (41,38) {应用层};
+ \node[draw,ellipse,minimum width=14mm,minimum height=5.9mm] at (41,64) {\proc};
+ \foreach \y in {88,113,137,164}{\draw (0,\y)--(82,\y);}
+ \foreach \y/\t in {101/运输层,125/网络层,151/数据链路层,177/物理层}{\node at (41,\y) {\t};}
+ \end{scope}
+}
+\node at (198,8) {主机 C};\draw (145,24) rectangle (299,190);
+\node at (221,38) {应用层};
+\node[draw,align=center,ellipse,minimum width=12mm,inner sep=1.5pt] (serverone) at (184,64) {服务器\\1};
+\node[draw,align=center,ellipse,minimum width=12mm,inner sep=1.5pt] (servertwo) at (261,64) {服务器\\2};
+\foreach \y in {88,113,137,164}{\draw (145,\y)--(299,\y);}
+\foreach \y/\t in {101/运输层,125/网络层,151/数据链路层,177/物理层}{\node at (221,\y) {\t};}
+\draw[->,densely dashed] (86,64)--(serverone.west);
+\draw[<-,densely dashed] (servertwo.east)--(332,64);
+\draw[rounded corners=10pt,thick] (45,190)--(45,223)--(374,223)--(374,190);\draw[thick] (221,190)--(221,214);
+\node[draw,cloud,cloud puffs=12,cloud puff arc=116,minimum width=29mm,minimum height=14mm,fill=white] at (219,222) {互联网};
+\end{tikzpicture}

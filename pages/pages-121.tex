@@ -1,0 +1,13 @@
+\begin{BookFigure}{IP 网的概念}{fig_virtual_ip_view}
+\input{figures/figure_virtual_ip_view}
+\end{BookFigure}
+\begin{BookParagraph}
+当很多异构网络通过路由器互连起来时，如果所有的网络都使用相同的协议 IP，那么在网络层讨论问题就显得很方便。现在用一个例子来说明。
+\end{BookParagraph}
+\begin{BookParagraph}
+在\bookfigref{fig_ip_packet_delivery}所示的互联网中的源主机 \(\mathrm H_1\) 要把一个 IP 数据报发送给目的主机 \(\mathrm H_2\)。根据第 1 章中讲过的分组交换的存储转发概念，主机 \(\mathrm H_1\) 先要查找自己的转发表，看目的主机 \(\mathrm H_2\) 是否就在本网络上。如是，则不需要经过任何路由器而是\textbf{直接交付}，任务就完成了。如不是，则必须把 IP 数据报发送给某个路由器（图中的 \(\mathrm R_1\)）。\(\mathrm R_1\) 在查找了自己的转发表后，知道应当把数据报转发给 \(\mathrm R_2\) 进行\textbf{间接交付}。这样一直转发下去，最后路由器 \(\mathrm R_5\) 知道自己是和 \(\mathrm H_2\) 连接在同一个网络上，不需要再使用别的路由器转发了，于是就把数据报\textbf{直接交付}目的主机 \(\mathrm H_2\)。总之，分组从源节点 A 发送到目的节点 B，若中间必须经过一个或几个路由器（这表示 A 和 B 不在同一个网络上），则是间接交付。但若不需要经过路由器（这表示 A 和 B 在同一个网络上），则是直接交付。
+\end{BookParagraph}
+\begin{BookFigure}{分组在互联网中的传送}{fig_ip_packet_delivery}
+\input{figures/figure_ip_packet_delivery}
+\par{\fontsize{8.6bp}{11.6bp}\selectfont 图中的协议栈中的数字 1～5 分别表示物理层、数据链路层、网络层、运输层和应用层}
+\end{BookFigure}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.023cm,y=-.023cm,font=\fontsize{8.5bp}{11bp}\selectfont]
+\node at (32,12) {西边蓝军};
+\node at (215,12) {东边蓝军};
+\foreach \y/\dir/\msg in {37/l/明日正午向白军发起攻击,64/r/确认,91/l/对“确认”的确认,118/r/对（“确认”的确认）的确认}{
+ \if\dir l
+  \node[draw,minimum width=35mm,minimum height=4.7mm] (message) at (138,\y) {\msg};
+  \draw[->] (message.west)--++(-24,0);
+ \else
+  \node[draw,minimum width=35mm,minimum height=4.7mm] (message) at (105,\y) {\msg};
+  \draw[->] (message.east)--++(24,0);
+ \fi
+}
+\node at (119,143) {\(\vdots\)};
+\end{tikzpicture}

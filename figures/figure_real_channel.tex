@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.021cm,y=-.021cm,font=\fontsize{8.6bp}{11bp}\selectfont]
+\foreach \offset/\tag/\descr in {0/a/有失真但可识别,102/b/失真大，无法识别}{
+\begin{scope}[yshift={-.021cm*\offset}]
+\draw[thick] (2,59)--(15,59)--(15,20)--(35,20)--(35,59)--(55,59)--(55,20)--(75,20)--(75,59)--(92,59);
+\draw[thin,->] (1,65)--(117,65);
+\node at (55,80) {发送信号波形};
+\path[draw,fill=black!16] (117,55)--(342,55) arc[start angle=-90,end angle=90,x radius=8,y radius=11]--(117,77)--cycle;
+\draw[fill=white] (117,66) ellipse (7 and 11);
+\draw[thin,->] (101,66)--(120,66);
+\node[align=center] at (229,36) {实际的信道\\（带宽受限、有噪声、干扰和失真）};
+\node at (230,90) {(\tag)\descr};
+\draw[thin,->] (348,65)--(462,65);
+\node at (398,80) {接收信号波形};
+\draw[densely dashed] (358,58)--(366,58)--(366,20)--(387,20)--(387,58)--(407,58)--(407,20)--(428,20)--(428,58)--(446,58);
+\if\tag a
+\draw[thick] (356,59) .. controls (371,61) and (365,24) .. (377,23) .. controls (388,21) and (385,58) .. (396,59) .. controls (413,60) and (405,23) .. (420,22) .. controls (429,22) and (428,56) .. (445,59);
+\node[align=center,anchor=west] at (452,34) {有失真\\但可识别};
+\else
+\draw[thick] (356,60)--(362,55)--(365,59)--(369,51)--(372,55)--(377,49)--(381,56)--(389,52)--(393,58)--(402,55)--(406,60)--(411,51)--(417,49)--(422,56)--(428,52)--(432,59)--(437,57)--(445,61);
+\node[align=center,anchor=west] at (452,34) {失真大\\无法识别};
+\fi
+\end{scope}
+}
+\end{tikzpicture}

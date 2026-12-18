@@ -1,0 +1,45 @@
+% Physical 414, original printed 403.
+\begin{BookExercise}{ex:8-22}
+漏桶管制器的工作原理是怎样的？数据流的平均速率、峰值速率和突发长度各表示什么意思？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-23}
+采用漏桶机制可以控制达到某一数值的、进入网络的数据率的持续时间。设漏桶最多可容纳 $b$ 个权标(token)。当漏桶中的权标数小于 $b$ 个时，新的权标就以每秒 $r$ 个权标的恒定速率加入到漏桶中。设分组到达速率为 $N$ pkt/s（pkt 代表分组），试推导以此速率进入网络所能持续的时间 $T$。讨论一下为什么改变权标加入到漏桶中的速率就可以控制分组进入网络的速率。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-24}
+在\bookreftext{ex:8-23}{上题}中，设 $b=250$ token，$r=5000$ token/s，$N=25000$ pkt/s。试求分组用这样的速率进入网络能够持续多长时间。若 $N=2500$ pkt/s，重新计算本题。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-25}
+试推导公式\bookreftext{eq_qos_wfq_delay}{(8-2)}。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-26}
+假定\bookreftext{fig_qos_bucket_wfq}{图 8-23} 中分组流 1 的漏桶权标装入速率 $r_1<Rw_1/(\sum w_i)$，试证明：\bookreftext{eq_qos_wfq_delay}{(8-2)}式给出的 $d_{\max}$ 实际上是分组流 1 中任何分组在 WFQ 队列中所经受的最大时延。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-27}
+考虑 \bookreftext{sec_media_qos_scheduling}{8.4.2 节}讨论的管制分组流的平均速率和突发长度的漏桶管制器。现在我们限制其峰值速率 $p$ pkt/s。试说明怎样把一个漏桶管制器的输出流入到第二个漏桶管制器的输入，以便用这样串接的两个漏桶能够管制分组流的平均速率、峰值速率以及突发长度。第二个漏桶的大小和权标产生的速率应当是怎样的？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-28}
+综合服务 IntServ 由哪几个部分组成？有保证的服务和受控负载的服务有何区别？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-29}
+试述资源预留协议 RSVP 的工作原理。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-30}
+区分服务 DiffServ 与综合服务 IntServ 有何区别？区分服务的工作原理是怎样的？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-31}
+在区分服务 DiffServ 中的每跳行为 PHB 是什么意思？EF PHB 和 AF PHB 有何区别？它们各适用于什么样的通信量？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-32}
+假定一个发送端向 $2^n$ 个接收端发送多播数据流，而数据流的路径是一个完全的二叉树，在此二叉树的每一个节点上都有一个路由器。若使用 RSVP 协议进行资源预留，问总共要产生多少个资源预留报文 RESV（有的在接收端产生，也有的在网络中的路由器产生）？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-33}
+假定 IP 电话的发送方在讲话时，每秒钟产生 8000 字节的话音数据。每隔 20 毫秒把得到的数据块加上 RTP 首部和 UDP 首部后，交给 IP 层发送出去。假定 RTP 首部和 IP 首部都没有选项。试计算发送方在发送这种 IP 数据报时的数据率（kbit/s）。这个数据率比原始的话音数据率增加了百分之多少？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-34}
+如\bookfigref{fig:8-29}所示，发送方在 $t=1$ 发送话音分组 8 个（等时发送，时间间隔是一个时间单位）。第 1 个分组在 $t=8$ 到达接收方。后续的话音分组的到达时间如\bookfigref{fig:8-29}所示。
+\begin{ProofExerciseParts}
+\item 分组 2 到分组 8 的时延（从发送方到接收方）各为多少？
+\item 如果接收方在 $t=8$ 就开始播放，试问这 8 个分组中有哪几个未能按时到达赶上播放？
+\item 如果要所有的 8 个分组都能按时赶上播放，那么接收方应在什么时间开始播放？
+\end{ProofExerciseParts}
+\end{BookExercise}

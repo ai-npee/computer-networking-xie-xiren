@@ -1,0 +1,24 @@
+\begin{ProofAccessibleFigure}{习题 8-27 的图}{fig:a-13}{两个串联权标桶，分别以 r/s、p/s 注入权标，最多容纳 b 个与 1 个权标；分组依次等待并取权标。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.75bp}{9bp}\selectfont,line width=.5bp,>=Stealth]
+\foreach \xx/\leak/\maxno in {60/r/b,195/p/1}{
+\begin{scope}[shift={(\xx,0)}]
+\draw (-14,76)--(-14,43)--(14,43)--(14,76);
+\node[above,inner sep=1bp] at (-56,86){注入漏桶的速率 $=\leak/\mathrm{s}$};
+\fill[black!18] (-68,81) ellipse[x radius=12bp,y radius=2.1bp];
+\draw[->] (-54,82)--(-31,82) to[out=0,in=109] (-2,69);
+\draw[decorate,decoration={brace,mirror,amplitude=3.4bp}] (17,75)--(17,44) node[midway,right,align=left,inner sep=7.2bp]{漏桶中最多\\装入 $\maxno$ 个权标};
+\draw[->] (0,43)--(0,25);
+\node[draw,diamond,aspect=1.17,inner sep=.75bp,align=center] (pick) at (0,13){拿走\\权标};
+\ProofPacketBins{-67}{5}{4}{5.2}{14}
+\node[above,inner sep=1.2bp] at (-57,20){等待权标};
+\draw[->] (-46,13)--(pick.west);
+\end{scope}
+}
+\foreach \j in {47,53,59,65}{\fill[black!25] (60,\j) ellipse[x radius=11bp,y radius=2.15bp];}
+\fill[black!25] (195,47) ellipse[x radius=11bp,y radius=2.15bp];
+\draw[->] (-38,13)--(-8,13) node[midway,above,inner sep=1.2bp]{分组到达};
+\draw[->] (74,13)--(126,13);
+\draw[->] (210,13)--(265,13) node[midway,above,align=center,inner sep=1.1bp]{准许分组\\进入网络};
+\node[below,inner sep=1.3bp] at (50,-3){在任何时间间隔 $t$ 内准许进入网络的分组数 $=rt+b$};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.7bp}{11bp}\selectfont]
+\draw[->] (30,105)--(397,105) node[right]{时间};\draw[->] (30,105)--(30,0) node[left]{频率};
+\foreach \y in {7,22,38,54,70,86}{\draw (30,\y)--(343,\y);}
+\foreach \y/\t in {15/{频带 \(N\)},32/{\(\cdots\)},46/频带3,62/频带2,78/频带1}{\node at (187,\y) {\t};}
+\node at (209,120) {(a)};
+\draw[->] (30,276)--(397,276) node[right]{时间};\draw[->] (30,276)--(30,145) node[left]{频率};
+\draw (30,173)--(340,173) (30,251)--(340,251);
+\foreach \i/\l in {0/A,1/B,2/C,3/D,4/A,5/B,6/C,7/D,8/A,9/B,10/C,11/D,12/A,13/B}{
+ \pgfmathsetmacro\xx{30+21*\i}
+ \draw (\xx,173)--(\xx,251);
+ \node at (\xx+10,211) {\l};
+}
+\draw (324,173)--(324,251);
+\node at (349,211) {\(\cdots\)};
+\node at (176,142) {周期性出现};
+\foreach \j in {0,...,3}{
+ \pgfmathsetmacro\xx{30+84*\j}
+ \draw[->,thin] (175,153)--(\xx+10,173);
+}
+\foreach \x in {30,114,198}{
+ \node at (\x+42,263) {4 个时隙};
+ \draw[<->,thin] (\x,290)--node[fill=white,inner sep=1pt]{TDM 帧}(\x+84,290);
+}
+\node at (210,309) {(b)};
+\end{tikzpicture}

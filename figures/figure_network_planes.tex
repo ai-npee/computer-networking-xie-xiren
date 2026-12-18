@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.035cm,y=-.035cm,font=\fontsize{8.4bp}{10.5bp}\selectfont,line width=.42pt,>=stealth]
+\input{figures/figure_network_layer_symbols}
+\netplanegraph
+\draw[dashed,black!58] (-40,23)--(232,23);
+\node at (-16,16) {控制层面};\node at (-16,31) {数据层面};
+\node[align=center] at (23,12) {路由选择\\算法};\draw[->] (36,12)--(52,12);
+\node at (27,40) {转发表};\draw[->] (43,40)--(52,40);
+\foreach \x/\a/\b in {58/61/81,80/83/53,121/123/90,150/152/76,207/209/80}{
+ \draw[dashed,black!31] (\x-7,0) rectangle (\x+7,46);
+ \netrouter{\x}{3}
+ \draw[->,black!38] (\x,9)--(\x,20);
+ \netforwardtable{\x}{35}
+ \draw[->] (\x,44)--(\a,\b);
+}
+\end{tikzpicture}

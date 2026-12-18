@@ -1,0 +1,28 @@
+\begin{BookParagraph}
+虽然许多以太网交换机对收到的帧采用存储转发方式进行转发，但也有一些交换机采用\textbf{直通}(cut-through)的交换方式。直通交换不必把整个数据帧先缓存后再进行处理，而是在接收数据帧的同时就立即按数据帧的目的 MAC 地址决定该帧的转发端口，因而提高了帧的转发速度。如果在这种交换机的内部采用基于硬件的交叉矩阵，交换时延就非常小。直通交换的一个缺点是它不检查差错就直接将帧转发出去，因此有可能也将一些无效帧转发给其他的站。在某些情况下，仍需要采用基于软件的存储转发方式进行交换，例如当需要进行线路速率匹配、协议转换或差错检测时。现在有的厂商已生产出能支持两种交换方式的以太网交换机。以太网交换机的发展与建筑物结构化布线系统的普及应用密切相关。在结构化布线系统中，广泛地使用了以太网交换机。
+\end{BookParagraph}
+\begin{BookRunInHeading}{以太网交换机的自学习功能}{topic_switch_learning}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+我们用一个简单例子来说明以太网交换机是怎样进行自学习的。
+\end{BookParagraph}
+\begin{BookParagraph}
+假定在\bookfigref{fig_switch_forwarding_table}中的以太网交换机有 4 个端口，各连接一台计算机，其 MAC 地址分别是 A, B, C 和 D。交换表最重要的就是两个项目：目的 MAC 地址和转发端口。在一开始，以太网交换机里面的交换表是空的（如\bookfigref[a]{fig_switch_forwarding_table}所示）。
+\end{BookParagraph}
+\begin{BookFigure}{以太网交换机中的交换表}{fig_switch_forwarding_table}
+\input{figures/figure_switch_forwarding_table}
+\end{BookFigure}
+\begin{BookParagraph}
+假定 A 先向 B 发送一帧，从端口 1 进入到交换机。交换机收到帧后，先查找交换表。现在表中没有 B 的地址。于是，交换机把此帧的\textbf{源地址} A 和端口 1 写入交换表中，并向除端口 1 以外的所有端口广播这个帧（从端口 1 收到的帧显然不应再从端口 1 转发出去）。
+\end{BookParagraph}
+\begin{BookParagraph}
+广播发送可以保证让 B 收到这个帧，而 C 和 D 在收到帧后，因目的地址不匹配将丢弃此帧。这一过程也称为\textbf{过滤}。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于在交换表中写入了项目(A, 1)，因此以后不管从哪个端口收到帧，只要其\textbf{目的地址}是 A，就把收到的帧从端口 1 转发出去送交 A。这样做的依据是：既然 A 发送的帧是从端口 1 进入交换机的，那么从端口 1 转发出的帧肯定到达 A。
+\end{BookParagraph}
+\begin{BookParagraph}
+接下来假定 B 通过端口 3 向 A 发送一帧。交换机查找交换表，发现交换表中的 MAC 地址有 A，表明凡是发给 A 的帧（即目的地址为 A 的帧）都应从端口 1 转发。显然，现在应直接把收到的帧从端口 1 转发给 A，而没有必要再广播收到的帧。交换表这时用源地址 B 写入一个项目(B, 3)，表明今后如有发送给 B 的帧，应从端口 3 转发。
+\end{BookParagraph}
+\begin{BookParagraph}
+经过一段时间后，只要主机 C 和 D 也向其他主机发送帧，以太网交换机中的交换表就会把转发到 C 或 D 应当经过的端口号（2 或 4）写入交换表中。这样，交换表中的项目就逐渐增多了，以后再转发帧时就可以直接从交换表中找到转发的端口，而不必使用发送广播帧%

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[authdiagram]
+  \pic[scale=.54] at (-6.00,.65) {doccomputer};
+  \pic[scale=.54] at (6.00,.65) {doccomputer};
+  \node[left] at (-6.31,.65) {A};
+  \node[right] at (6.31,.65) {B};
+  \node[authengine] (D) at (-4.26,-.035) {\(D\) 运算};
+  \node[authengine] (E) at (4.26,-.035) {\(E\) 运算};
+  \BookAuthCloudOutline{0}{-.04}{互联网}
+  \draw[->] (-6.0,.37)--(-6.0,-.035)--(D.west);
+  \draw[->] (E.east)--(6.0,-.035)--(6.0,.37);
+  \node[below] at (-5.46,-.04) {明文 \(X\)};
+  \node[below] at (5.45,-.04) {明文 \(X\)};
+  \draw[->,semithick] (D.east)--(-2.05,-.04)
+    node[midway,above=2.7pt,align=center,font=\fontsize{7.10bp}{8.15bp}\selectfont,inner sep=.8pt] {密文\\\(D_{\mathrm{SK}_{\mathrm A}}(X)\)};
+  \draw[->,semithick] (2.05,-.04)--(E.west)
+    node[midway,above=2.7pt,align=center,font=\fontsize{7.10bp}{8.15bp}\selectfont,inner sep=.8pt] {密文\\\(D_{\mathrm{SK}_{\mathrm A}}(X)\)};
+  \pic at (-4.26,1.75) {booksecuritykey};
+  \pic at (4.26,1.75) {booksecuritykey};
+  \draw (-4.46,1.31) rectangle (-4.06,1.89);
+  \node[left,inner sep=2.7pt] at (-4.45,1.73) {A 的私钥 \(\mathrm{SK}_{\mathrm A}\)};
+  \node[left,inner sep=2.7pt] at (4.11,1.73) {A 的公钥 \(\mathrm{PK}_{\mathrm A}\)};
+  \draw[->] (-4.26,1.29)--(D.north) node[midway,right,inner sep=1.35pt] {签名};
+  \draw[->] (4.26,1.29)--(E.north) node[midway,right,inner sep=1.35pt] {核实签名};
+\end{tikzpicture}

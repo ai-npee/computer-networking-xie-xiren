@@ -1,0 +1,26 @@
+A 和 B 在 KDC 登记的身份。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_kdc_issue}
+KDC 用随机数产生“一次一密”的会话密钥 \(K_{\mathrm{AB}}\) 供 A 和 B 的这次会话使用，然后向 A 发送回答报文。这个回答报文用 A 的密钥 \(K_{\mathrm A}\) 加密。这个报文中包含这次会话使用的密钥 \(K_{\mathrm{AB}}\) 和请 A 转给 B 的一个\textbf{票据}(ticket)\booknote{目前在网络安全领域中 ticket 一词还没有标准译名，也有人译为“票”“执照”“票证”或“签条”。}，该票据包括 A 和 B 在 KDC 登记的身份，以及这次会话将要使用的密钥 \(K_{\mathrm{AB}}\)。票据用 B 的密钥 \(K_{\mathrm B}\) 加密，A 无法知道此票据的内容，因为 A 没有 B 的密钥 \(K_{\mathrm B}\)，当然 A 也不需要知道此票据的内容。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_kdc_forward}
+当 B 收到 A 转来的票据并使用自己的密钥 \(K_{\mathrm B}\) 解密后，就知道 A 要和他通信，同时也知道 KDC 为这次和 A 通信所分配的会话密钥 \(K_{\mathrm{AB}}\)。
+\end{BookKeyStep}
+\end{BookItems}
+\begin{BookParagraph}
+此后，A 和 B 就可使用会话密钥 \(K_{\mathrm{AB}}\) 进行这次通信了。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，在网络上传送密钥时，都是经过加密的。解密用的密钥都不在网上传送。
+\end{BookParagraph}
+\begin{BookParagraph}
+KDC 还可在报文中加入时间戳，以防止报文的截取者利用以前已记录下的报文进行重放攻击。会话密钥 \(K_{\mathrm{AB}}\) 是一次性的，因此机密性较高。而 KDC 分配给用户的密钥 \(K_{\mathrm A}\) 和 \(K_{\mathrm B}\)，都应定期更换，以减少攻击者破译密钥的机会。
+\end{BookParagraph}
+\begin{BookParagraph}
+目前最出名的对称密钥分配协议是 Kerberos V5\booknote{Kerberos 是希腊神话中具有三个头的狗，它为 Hades（哈得斯，主宰阴间的冥王）看门。} [RFC 4120, 4121，建议标准]，是美国麻省理工学院(MIT)开发的。Kerberos 既是鉴别协议，同时也是 KDC，它已经变得很普及。Kerberos 使用比 DES 更加安全的高级加密标准 AES 进行加密。下面用\bookfigref{fig_security_kerberos} 介绍 Kerberos V4 的大致工作过程（其原理和 V5 大体一样，但稍简单些）。
+\end{BookParagraph}
+\begin{BookFigure}{Kerberos 的工作原理}{fig_security_kerberos}
+\input{figures/figure_security_kerberos}
+\end{BookFigure}
+\begin{BookParagraph}
+Kerberos 使用两个服务器：\textbf{鉴别服务器} AS (Authentication Server)、\textbf{票据授予服务器} TGS

@@ -1,0 +1,20 @@
+% Source physical 228; printed 217.
+\cnStartFragmentPage{217}
+\begin{cnFigure}{UDP 的通信和端口号的关系}{fig:cn-udp-port-map}\input{cn188231/figures/fig5-4}\end{cnFigure}
+图\,\ref{fig:cn-udp-port-map} 的例子画出了多对一的通信（a→x, b→x）。如果改成 a→x, a→y，则是一对多的情况了。
+
+主机 \cnHost{1} 中的 3 个应用进程，把用户数据通过各自的端口传送到了运输层后，就共用一个网络层协议，把收到的 UDP 用户数据报组装成不同的 IP 数据报，发送到互联网。这就是 UDP 的\textbf{复用}功能。主机 \cnHost{2} 的网络层收到 3 个 IP 数据报后，提取出数据部分（即 UDP 用户数据报），然后根据其首部中的目的端口号，分别传送到相应的端口，以便上层的应用进程到端口读取数据。这就是 UDP 的\textbf{分用}功能。
+
+虽然某些实时应用需要使用没有拥塞控制的 UDP，但当很多的源主机同时都向网络发送高速率的实时视频流时，网络就有可能发生拥塞，结果大家都无法正常接收。因此，不使用拥塞控制功能的 UDP 有可能会引起网络产生严重的拥塞问题。
+
+还有一些使用 UDP 的实时应用，需要对 UDP 的不可靠的传输进行适当的改进，以减少数据的丢失。在这种情况下，应用进程本身可以在不影响应用的实时性的前提下，增加一些提高可靠性的措施，如采用前向纠错或重传已丢失的报文。
+\cnRestoreMasterLeading\end{BookSubsection}\begin{BookSubsection}{UDP 的首部格式}{sec:cn-udp-header}\cnApplyFragmentLeading
+用户数据报 UDP 有两个字段：数据字段和首部字段。首部字段很简单，只有 8 个字节（如图\,\ref{fig:cn-udp-header} 所示），由 4 个字段组成，\textbf{每个字段的长度都是 2 字节}。各字段意义如下：
+\begin{cnPoints}
+\cnPoint \makebox[62bp][l]{\textbf{源端口}}源端口号。在需要对方回信时选用。不需要时可用全 0。
+\cnPoint \makebox[62bp][l]{\textbf{目的端口}}目的端口号。这在终点交付报文时必须使用。
+\cnPoint \makebox[62bp][l]{\textbf{长度}}UDP 用户数据报的长度，其最小值是 8（仅有首部）。
+\cnPoint \makebox[62bp][l]{\textbf{检验和}}检测 UDP 用户数据报在传输中是否有错。有错就丢弃。
+\end{cnPoints}
+\begin{cnFigure}{UDP 用户数据报的首部和伪首部}{fig:cn-udp-header}\input{cn188231/figures/fig5-5}\end{cnFigure}
+\cnEndFragmentPage

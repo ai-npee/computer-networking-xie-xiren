@@ -1,0 +1,39 @@
+% Semantic chapter summary and editable recurring P2P diagram primitives.
+\newenvironment{BookConceptList}{%
+  \begin{list}{\(\bullet\)}{%
+    \setlength{\leftmargin}{3.42em}\setlength{\labelwidth}{1.5em}%
+    \setlength{\labelsep}{.75em}\setlength{\itemsep}{1.3bp}\setlength{\parsep}{0bp}%
+    \setlength{\topsep}{2.6bp}\setlength{\partopsep}{0bp}%
+  }%
+}{\end{list}}
+\newenvironment{BookConceptItem}{\item\ignorespaces}{\par}
+\tikzset{p2plaptop/.pic={
+  \path[draw,fill=black!56] (-.37,-.04)--(-.18,.66)--(.50,.66)--(.38,-.04)--cycle;
+  \path[draw,fill=black!7] (-.28,.04)--(-.14,.57)--(.40,.57)--(.32,.04)--cycle;
+  \path[draw,fill=black!27] (-.36,-.04)--(-.59,-.24)--(-.39,-.34)--(.33,-.34)--(.38,-.04)--cycle;
+  \draw[black!65] (-.27,-.11)--(.28,-.11);
+}}
+\newcommand{\BookChordBase}[1]{%
+  \draw[black!67] (0,0) circle[radius=2.18];
+  \foreach \n [evaluate=\n as \angle using {90-11.25*\n}] in {0,...,31}{%
+    \coordinate (#1pos\n) at (\angle:2.18);
+    \fill (#1pos\n) circle (1.02pt);
+    \node[inner sep=.35pt,font=\fontsize{5.35bp}{5.65bp}\selectfont] at (\angle:1.93) {\n};
+  }%
+}
+\newcommand{\BookChordNodes}[2]{%
+  \foreach \n [evaluate=\n as \angle using {90-11.25*\n}] in {#2}{%
+    \draw[fill=white] (#1pos\n) circle (2.15pt);
+    \node[inner sep=1pt,font=\fontsize{6.4bp}{7.0bp}\selectfont] at ({\angle}:2.61) {N\n};
+  }%
+}
+\newcommand{\BookChordKey}[4]{%
+  \node[draw,fill=white,inner sep=1.25pt,font=\fontsize{6.1bp}{6.6bp}\selectfont] (#1key#2) at #3 {K#2};
+  \draw[->,thin] (#1key#2)--(#1pos#4);%
+}
+\newcommand{\BookChordLegend}{%
+  \begin{tabular}{@{}l@{\ }l@{}}
+  图例：&\(\circ\) NID\\
+  &\(\square\) KID
+  \end{tabular}%
+}

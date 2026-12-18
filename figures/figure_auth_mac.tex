@@ -1,0 +1,42 @@
+\begin{tikzpicture}[authdiagram]
+  \pic[scale=.44] at (-7.57,2.08) {doccomputer};
+  \pic[scale=.44] at (3.69,2.06) {doccomputer};
+  \node[left,inner sep=1.5pt] at (-7.80,2.06) {A};
+  \node[left,inner sep=1.5pt] at (3.44,2.06) {B};
+  \node[authpacket] (Xa) at (-7.22,1.13) {报文 \(X\)};
+  \node[authconcat] (concat) at (-3.89,1.13) {\(+\)};
+  \node[above,left,inner sep=1.35pt] at (-4.05,1.51) {拼接};
+  \node[authdark,anchor=west] (Ma) at (-3.20,1.13) {MAC};
+  \node[authpacket,anchor=west] (Xae) at (Ma.east) {报文 \(X\)};
+  \node[above,align=center,inner sep=1.3pt] at (Ma.north) {固定长度的\\报文鉴别码};
+  \node[authcloud] (net) at (.87,1.13) {发送};
+  \node[above,inner sep=1pt] at (net.north) {互联网};
+  \node[authdark,anchor=west] (Mb) at (2.49,1.13) {MAC};
+  \node[authpacket,anchor=west] (Xb) at (Mb.east) {报文 \(X\)};
+  \node[authengine] (Ka) at (-6.63,-.09) {密钥 \(K\)};
+  \node[authengine] (Ha) at (-7.16,-1.29) {拼接后进行\\散列运算};
+  \node[authdark] (Mab) at (-3.89,-1.29) {MAC};
+  \node[below,align=center,inner sep=1.5pt] at (Mab.south) {固定长度的\\报文鉴别码};
+  \node[authengine] (Kb) at (6.17,1.78) {密钥 \(K\)};
+  \node[authengine] (Hb) at (6.06,-.02) {拼接后进行\\散列运算};
+  \node[authengine] (Ht) at (6.06,-1.33) {\(H(X+K)\)};
+  \node[authdark] (Mr) at (3.00,-1.33) {MAC};
+  \node[authcompare] (cmp) at (4.55,-1.33) {\(\stackrel{?}{=}\)};
+  \node[above,inner sep=1pt] at (cmp.north) {比较};
+  \node[authengine,inner xsep=2pt] (channel) at (.86,-.97) {不安全信道};
+  \draw[->,semithick] (Xa.east)--(concat.west);
+  \draw[->,semithick] (concat.east)--(Ma.west);
+  \draw[->,semithick] (Xae.east)--(net.west) (net.east)--(Mb.west);
+  \coordinate (packetref) at (0,.55);
+  \draw[<->] (Ma.west |- packetref)--(Xae.east |- packetref)
+    node[midway,fill=white,inner sep=.8pt] {扩展的报文};
+  \draw[->] (Xa.south)--(-7.22,-.91) (Ka.south)--(-6.63,-.91);
+  \draw[->] (Ha.east)--(Mab.west) node[midway,above=3.1pt,inner sep=.65pt] {\(H(X+K)\)};
+  \draw[->] (Mab.north)--(concat.south);
+  \draw[->] (Mb.south)--(Mr.north) node[midway,right,inner sep=1pt] {分离};
+  \draw[->] (Xb.east)--(5.60,1.13)--(5.60,.33);
+  \draw[->] (Kb.south)--(6.17,.33);
+  \draw[->] (Hb.south)--(Ht.north);
+  \draw[->] (Mr.east)--(cmp.west) (Ht.west)--(cmp.east);
+  \draw[->] (channel.north)--(net.south);
+\end{tikzpicture}

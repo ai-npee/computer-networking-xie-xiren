@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=1.065cm,y=.75cm,font=\fontsize{7.95bp}{9.8bp}\selectfont,line width=.44pt,>=stealth]
+  \tikzset{tcpclient/.pic={
+    \draw[fill=black!13] (-.24,-.16) rectangle (.24,-.09);
+    \draw[fill=black!20] (-.22,-.09)--(-.18,.02)--(.18,.02)--(.22,-.09)--cycle;
+    \draw[fill=white] (-.16,.02) rectangle (.16,.30);
+    \draw[line width=.23pt] (-.14,.06) rectangle (.14,.27);
+  }}
+  \pic at (0,7.64) {tcpclient}; \pic at (6.49,7.64) {tcpclient};
+  \node[above] at (0,8.12) {客户}; \node[above] at (6.49,8.12) {服务器};
+  \node[right] at (.25,7.76) {A}; \node[left] at (6.24,7.76) {B};
+  \draw[densely dashed] (-.75,7.23)--(7.16,7.23) (-.75,7.13)--(7.16,7.13);
+  \draw[gray] (.61,7.13)--(.61,.78) (7.08,7.13)--(7.08,1.43);
+  \draw[gray] (-.55,6.16)--(.61,6.16) (-.55,4.00)--(.61,4.00) (-.55,2.72)--(.61,2.72) (-.55,.82)--(.61,.82)
+    (5.91,5.06)--(7.08,5.06) (5.91,3.76)--(7.08,3.76) (5.91,1.48)--(7.08,1.48);
+  \node[align=center] at (0,6.62) {ESTAB-\\LISHED};
+  \node[align=center] at (6.48,6.25) {ESTAB-\\LISHED};
+  \node[align=center] at (0,5.18) {FIN-\\WAIT-1};
+  \node[align=center] at (0,3.36) {FIN-\\WAIT-2};
+  \node[align=center] at (6.48,4.31) {CLOSE-\\WAIT};
+  \node[align=center] at (6.48,2.51) {LAST-\\ACK};
+  \node[align=center] at (0,1.79) {TIME-\\WAIT};
+  \node[fill=black,text=white,minimum width=1.15cm,minimum height=.48cm] at (0,.40) {CLOSED};
+  \node[fill=black,text=white,minimum width=1.15cm,minimum height=.48cm] at (6.48,1.06) {CLOSED};
+  \draw[->] (-.24,7.64)--(-1.91,7.64)--(-1.91,6.16)--(-.61,6.16);
+  \node[right] at (-1.90,6.38) {主动关闭};
+  \draw[->] (6.73,7.64)--(8.64,7.64)--(8.64,3.76)--(7.08,3.76);
+  \node[left] at (8.61,4.00) {被动关闭};
+  \draw[->] (6.89,5.02)..controls(7.81,4.97)and(7.85,7.34)..(6.83,7.44);
+  \node[align=center] at (8.04,6.26) {通知\\应用\\进程};
+  \draw[->,semithick] (.61,6.16)--(5.91,5.06)
+    node[pos=.54,above,sloped,inner sep=1pt] {\(\mathrm{FIN}=1,\ \mathrm{seq}=u\)};
+  \draw[->,semithick] (5.91,5.06)--(.61,4.00)
+    node[pos=.54,above,sloped,inner sep=1.6pt] {\(\mathrm{ACK}=1,\ \mathrm{seq}=v,\ \mathrm{ack}=u+1\)};
+  \draw[->,semithick] (5.91,3.76)--(.61,2.72)
+    node[pos=.47,above,sloped,inner sep=.7pt,font=\fontsize{7.20bp}{9bp}\selectfont] {\(\mathrm{FIN}=1,\ \mathrm{ACK}=1,\ \mathrm{seq}=w,\ \mathrm{ack}=u+1\)};
+  \draw[->,semithick] (.61,2.72)--(5.91,1.48)
+    node[pos=.56,above,sloped,inner sep=.6pt,font=\fontsize{7.55bp}{9bp}\selectfont] {\(\mathrm{ACK}=1,\ \mathrm{seq}=u+1,\ \mathrm{ack}=w+1\)};
+  \path[draw,fill=white] (1.81,6.64)--(2.13,6.83)--(2.13,6.72)--(4.58,6.72)--(4.58,6.83)
+    --(4.90,6.64)--(4.58,6.45)--(4.58,6.56)--(2.13,6.56)--(2.13,6.45)--cycle;
+  \node[draw,double,fill=white,inner sep=1.7pt] at (3.36,6.64) {数据传送};
+  \begin{scope}[shift={(3.66,4.09)},rotate=10]
+    \path[draw,fill=white] (-1.46,0)--(-1.16,.17)--(-1.16,.07)--(.43,.07)--(.43,-.07)--(-1.16,-.07)--(-1.16,-.17)--cycle;
+    \node[draw,double,fill=white,inner sep=1.7pt,transform shape] at (0,0) {数据传送};
+  \end{scope}
+  \draw[->] (.61,2.72)--(-2.12,2.72)--(-2.12,.82)--(-.61,.82);
+  \node at (-1.30,2.40) {等待 2MSL};
+  \draw (-1.27,1.88) circle (.16cm) (-1.27,2.01)--(-1.27,1.88)--(-1.16,1.88);
+\end{tikzpicture}

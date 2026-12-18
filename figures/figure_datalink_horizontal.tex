@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.03cm,y=-.03cm,font=\fontsize{8.45bp}{10bp}\selectfont,line width=.4pt,>=stealth]
+\input{figures/figure_datalink_stack_shapes}
+\dlstack{0}{5}{\(\mathrm H_1\)} \dlstack{84}{3}{\(\mathrm R_1\)}
+\dlstack{168}{3}{\(\mathrm R_2\)} \dlstack{252}{3}{\(\mathrm R_3\)}
+\dlstack{336}{5}{\(\mathrm H_2\)}
+\dlconnect
+\foreach \a/\b in {17/67,101/151,185/235,269/319}{\draw[->,line width=2.05pt] (\a,-22.5)--(\b,-22.5);}
+\end{tikzpicture}

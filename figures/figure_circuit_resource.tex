@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.023cm,y=-.023cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\input{figures/figure_network_endpoint_symbols}
+\node at (217,3) {电信网};
+\draw[densely dotted] (218,48) ellipse (156 and 41);
+\coordinate (phoneA) at (18,49);\coordinate (phoneB) at (421,49);
+\draw (phoneA)--(phoneB);\pic at (phoneA) {booktelephone};\pic at (phoneB) {booktelephone};
+\node[above] at (18,40) {A};\node[above] at (421,40) {B};
+\foreach \x/\name in {121/C,181/D,249/E,313/F}{
+  \node[draw,fill=black!10,minimum size=5.4mm,inner sep=0pt] at (\x,49) {\name};
+  \node at (\x,29) {交换机};
+  \draw (\x-10,40)--(\x-3,34)--(\x+17,34)--(\x+17,53)--(\x+10,59) (\x+10,40)--(\x+17,34);
+}
+\draw[decorate,decoration={zigzag,amplitude=.65mm,segment length=1.4mm}] (33,42)--(68,42) (135,42)--(166,42) (194,42)--(232,42) (263,42)--(296,42) (363,42)--(405,42);
+\draw[->,thin] (68,42)--(96,42);
+\draw[<-,thin] (333,42)--(363,42);
+\node at (82,88) {用户线};\draw (82,81)--(77,50);
+\node at (370,88) {用户线};\draw (374,81)--(365,50);
+\node at (218,101) {中继线};\draw (199,95)--(149,50) (216,94)--(217,50) (237,94)--(276,50);
+\end{tikzpicture}

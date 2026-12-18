@@ -1,0 +1,25 @@
+\begin{BookFigure}{H.323 的协议体系结构}{fig_h323_layers}
+\input{figures/figure_h323_layers}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{音频编解码器}\quad H.323 要求至少要支持 G.711（64 kbit/s 的 PCM）。建议支持如 G.722（16 kbit/s 的 ADPCM），G.723.1（5.3/6.3 的 LPC），G.728（16 kbit/s 的低时延 CELP）和 G.729（8 kbit/s 的 CS-ACELP）等。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{视频编解码器}\quad H.323 要求必须支持 H.261 标准（\(176\times144\) 像素）。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{H.255.0 登记信令}，即\textbf{登记/接纳/状态} RAS (Registration/Admission/Status)。H.323 终端和网闸使用 RAS 来完成登记、接纳控制和带宽转换等功能。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{H.225.0 呼叫信令}\quad 用来在两个 H.323 端点之间建立连接。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{H.245 控制信令}\quad 用来交换端到端的控制报文，以便管理 H.323 端点的运行。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{T.120 数据传送协议}\quad 这是与呼叫相关联的数据交换协议。用户在参加音频/视频会议时，可以和其他与会用户共享屏幕上的白板。由于使用 TCP 协议，因此能够保证数据传送的正确（在传送音频/视频文件时使用的是 UDP，因此不能保证服务质量）。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{实时运输协议 RTP} 和\textbf{实时运输控制协议 RTCP}\quad 这两个协议前面已讨论。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+H.323 的出发点是以已有的电路交换电话网为基础，增加了 IP 电话的功能（即远距离传输采用 IP 网络）。H.323 的信令也沿用原有电话网的信令模式，因此与原有电话网的连接比较容易。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{会话发起协议 SIP}{sec_media_sip}
+\begin{BookParagraph}
+虽然 H.323 系列现在已被大部分生产 IP 电话的厂商采用，但由于 H.323 过于复杂（整个文档多达 736 页），不便于发展基于 IP 的新业务，因此 IETF 的 MMUSIC 工作组制定了另一套较为简单且实用的标准，即\textbf{会话发起协议 SIP} (Session Initiation Protocol) [RFC 3261—3264]，目前已成为互联网的建议标准。SIP 使用了 KISS 原则：即“保持简单、傻瓜” (Keep It Simple and Stupid)。
+\end{BookParagraph}
+\begin{BookParagraph}
+SIP 协议的出发点是以互联网为基础，而把 IP 电话视为互联网上的新应用。因此 SIP 协议只涉及 IP 电话所需的信令和有关服务质量的问题，而没有提供像 H.323 那样多的功能。SIP 没有强制使用特定的编解码器，也不强制使用 RTP 协议。然而，实际上大家还是选用 RTP 和 RTCP 作为配合使用的协议。
+\end{BookParagraph}
+\begin{BookParagraph}
+SIP 使用文本方式的客户-服务器协议。SIP 系统只有两种构件，即\textbf{用户代理}(user agent)和\textbf{网络服务器}(network server)。用户代理包括两个程序，即\textbf{用户代理客户} UAC (User Agent Client)和\textbf{用户代理服务器} UAS (User Agent Server)，前者用来发起呼叫，后者用来接受呼叫。网络服务器分为\textbf{代理服务器}(proxy server)和\textbf{重定向服务器}(redirect server)。代理服务器接受来自主叫用户的呼叫请求（实际上是来自用户代理客户的呼叫请求），并将其转发给被叫用户或下一跳代理服务器，然后下一跳代理服务器再把呼叫请求转发给被叫用户（实际上是转发给用户代理服务器）。重定向服务器不接受呼叫，它通过响应告诉客户下一跳代理服务器

@@ -1,0 +1,70 @@
+\begin{BookExercise}{ex_application_31}
+基于万维网的电子邮件系统有什么特点？在传送邮件时使用什么协议？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_32}
+DHCP 协议用在什么情况下？当一台计算机第一次运行引导程序时，其 ROM 中有没有该主机的 IP 地址、子网掩码或某个域名服务器的 IP 地址？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_33}
+什么是网络管理？为什么说网络管理是当今网络领域中的热门课题？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_34}
+解释下列术语：网络元素、被管对象、管理进程、代理进程和管理信息库。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_35}
+SNMP 使用 UDP 传送报文。为什么不使用 TCP？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_36}
+为什么 SNMP 的管理进程使用探询掌握全网状态属于正常情况，而代理进程用陷阱向管理进程报告属于较少发生的异常情况？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_37}
+SNMP 使用哪几种操作？SNMP 在 Get 报文中设置了请求标识符字段，为什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_38}
+什么是管理信息库 MIB？为什么要使用 MIB？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_39}
+什么是管理信息结构 SMI？它的作用是什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_40}
+用 ASN.1 基本编码规则对以下 4 个数组(SEQUENCE-OF)进行编码。假定每一个数字占用 4 个字节。
+
+2345, 1236, 122, 1236
+\end{BookExercise}
+\begin{BookExercise}{ex_application_41}
+SNMP 要发送一个 \mbox{GetRequest} 报文，以便向一个路由器获取 ICMP 的 \mbox{icmpInParmProbs} 的值。在 icmp 中变量 \mbox{icmpInParmProbs} 的标号是 5，它是一个计数器，用来统计收到的类型为参数问题的 ICMP 差错报告报文的数目。试给出这个 \mbox{GetRequest} 报文的编码。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_42}
+对象 tcp 的 OBJECT IDENTIFIER 是什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_43}
+在 ASN.1 中，IP 地址(IPAddress)的类别是应用类。若 IPAddress = 131.21.14.2，试求其 ASN.1 编码。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_44}
+什么是应用编程接口 API？它是应用程序和谁的接口？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_45}
+试举出常用的几种系统调用的名称，说明它们的用途。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_46}
+\bookfigref{fig_app_ex_layers} 表示了各应用协议在层次中的位置。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_application_46_part_1}
+简单讨论一下为什么有的应用层协议要使用 TCP 而有的却要使用 UDP？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_application_46_part_2}
+为什么 MIME 画在 SMTP 之上？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_application_46_part_3}
+为什么路由选择协议 RIP 放在应用层？
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\begin{BookFigure}{习题 \ref{ex_application_46} 的图}{fig_app_ex_layers}
+\input{figures/figure_app_ex_layers}
+\end{BookFigure}
+\end{BookExercise}
+\begin{BookExercise}{ex_application_47}
+现在流行的 P2P 文件共享应用程序都有哪些特点？存在哪些值得注意的问题？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_48}
+使用客户-服务器方式进行文件分发。一台服务器把一个长度为 \(F\) 的大文件分发给 \(N\) 个对等方。假设文件传输的瓶颈是各计算机（包括服务器）的上传速率 \(u\)。试计算文件分发到所有对等方的最短时间。
+\end{BookExercise}

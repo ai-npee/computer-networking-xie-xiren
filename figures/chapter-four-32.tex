@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=.56cm,font=\fontsize{7.75bp}{9.4bp}\selectfont]
+\draw[fill=white] (-4.33,2.10) rectangle (-2.91,3);
+\draw[fill=black!12] (-2.91,2.10) rectangle (3.68,3);
+\node at (-3.61,2.55) {基本首部};
+\node at (.34,2.55) {有\qquad 效\qquad 载\qquad 荷};
+\draw[<->] (-4.33,3.35)--(3.68,3.35) node[midway,fill=white] {IPv6 数据报};
+\draw (-4.33,3.10)--(-4.33,3.57) (3.68,3.10)--(3.68,3.57);
+\draw[very thick,-latex] (-4.33,2.56)--(-5.31,2.56);
+\node at (-5.04,2.99) {发送在前};
+\node at (-3.60,1.71) {40 字节};
+\draw[densely dotted] (-2.91,2.1)--(-2.91,1.31) (3.68,2.1)--(3.68,1.31);
+\draw[<->] (-2.91,1.71)--(3.68,1.71) node[midway,fill=white] {不超过 65535 字节};
+\draw (-2.91,.45) rectangle (3.68,1.37);
+\draw (-2.00,.45)--(-2.00,1.37) (-1.38,.45)--(-1.38,1.37) (-.38,.45)--(-.38,1.37);
+\node[align=center] at (-2.44,.92) {扩展\\首部 1};\node at (-1.70,.92) {\(\ldots\)};
+\node[align=center] at (-.88,.92) {扩展\\首部 \(N\)};
+\node at (1.70,.92) {数\qquad 据\qquad 部\qquad 分};
+\draw[<->] (-2.91,.12)--(-.38,.12) node[midway,fill=white]{选项};
+\end{tikzpicture}

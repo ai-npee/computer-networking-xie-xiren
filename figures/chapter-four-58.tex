@@ -1,0 +1,47 @@
+\input{figures/chapter-four-symbols}
+\tikzset{video server/.pic={
+ \draw[fill=black!17] (-.29,-.36)--(.17,-.36)--(.31,-.24)--(.31,.44)--(-.10,.53)--(-.29,.40)--cycle;
+ \draw[fill=black!8] (-.29,-.36) rectangle (.17,.40);
+ \draw[black!60] (-.29,.22)--(.16,.22) (-.29,.02)--(.16,.02);
+ \foreach \y in {-.22,-.15,-.08,.07,.14,.29,.34} \draw[black!55] (-.22,\y)--(.02,\y);
+}}
+\begin{tikzpicture}[x=.95cm,y=.63cm,font=\fontsize{7.25bp}{9.1bp}\selectfont]
+\foreach \cx/\n in {-3.05/1,3.05/2}{
+ \begin{scope}[shift={(\cx,0)}]
+ \pic at (0,4.62){video server};
+ \node[anchor=east] at (-.43,4.77) {视频服务器 M};
+ \draw (0,4.28)--(0,3.32);
+ \pic at (0,3.23){chapter four router};\node[above left] at (-.24,3.24) {\(\mathrm R_1\)};
+ \ifnum\n=1
+ \node[anchor=west] at (.43,4.57) {发送 90 次单播};
+ \node[anchor=east] at (-.053,3.89) {90 个};
+ \foreach \d in {.08,.22,.36,.50}\draw[->,double,black!72] (\d,3.98)--++(.20,-.53);
+ \else
+ \node[anchor=west] at (.43,4.57) {发送 1 次多播};
+ \draw[->,double] (.19,4.06)--(.19,3.49);\node[anchor=west] at (.29,3.84) {1 个};
+ \node[anchor=west] at (.35,3.27) {复制};
+ \draw[dashed,rounded corners=5pt,black!60] (-2.65,-.51) rectangle (2.66,.29);
+ \fi
+ \foreach \x/\r in {-1.86/2,0/3,1.86/4}{
+  \draw (0,3.20)--(\x,2.11)--(\x,1.12);
+  \pic at (\x,2.11){chapter four router};\node[anchor=east] at (\x-.35,2.15){\(\mathrm R_{\r}\)};
+  \pic at (\x,1.12){chapter four switch};
+  \draw (\x,1.10)--(\x-.48,.22) (\x,1.10)--(\x+.48,.22);
+  \pic at (\x-.55,.14){chapter four pc};\pic at (\x+.55,.14){chapter four pc};
+  \node at (\x,.20) {\(\cdots\)};
+  \ifnum\n=1
+   \node at ({\x*.50-.21},2.87) {30 个};
+   \foreach \d in {.04,.17,.30}{\draw[->,double,black!69] ({\x*.41+\d},2.90)--({\x*.64+\d},2.58); \draw[->,double,black!69] (\x+\d,1.95)--(\x+\d+.09,1.34);}
+   \node[anchor=east] at (\x-.09,1.66) {30 个};
+  \else
+   \draw[->,double,black!73] ({\x*.44+.12},2.82)--({\x*.65+.12},2.55);
+   \node at ({.60*\x+.33},2.78) {1 个};
+   \draw[->,double,black!73] (\x+.20,1.95)--(\x+.20,1.34);
+   \node[anchor=west] at (\x+.29,1.73) {1 个};\node[anchor=east] at (\x-.18,1.33) {多播};
+  \fi
+ }
+ \ifnum\n=1\node at (0,-.73) {共有 90 个主机接收视频节目};\node at (0,-1.25) {(a) 单播};
+ \else\node at (0,-.73) {多播组成员共有 90 个};\node at (0,-1.25) {(b) 多播};\fi
+ \end{scope}
+}
+\end{tikzpicture}

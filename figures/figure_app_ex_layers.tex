@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.81cm,y=.59cm,line width=.48pt,font=\fontsize{7.2bp}{8.1bp}\selectfont,
+  appproto/.style={draw,fill=white,minimum width=7.1mm,minimum height=4.5mm,inner xsep=1.32pt,inner ysep=.25pt}]
+  \draw[fill=black!6] (-7.05,.02) rectangle (7.20,1.60);
+  \node at (.10,.77) {IP};
+  \node[appproto] at (-5.03,1.24) {ICMP};
+  \node[appproto] at (-2.85,1.24) {IGMP};
+  \node[appproto] at (-1.49,.43) {ARP};
+  \node[appproto] at (1.82,.43) {RARP};
+  \node[appproto] at (4.34,1.23) {OSPF};
+  \draw[fill=black!4] (-7.05,1.93) rectangle (-.55,2.49);
+  \draw[fill=black!4] (-.42,1.93) rectangle (7.20,2.49);
+  \node at (-3.80,2.21) {TCP};
+  \node at (3.27,2.21) {UDP};
+  \draw (-3.80,1.93)--(-3.80,1.60) (3.27,1.93)--(3.27,1.60);
+  \foreach \x/\s [count=\i] in {-6.59/BGP,-5.47/FTP,-4.18/TELNET,-2.68/HTTP,-1.31/SMTP,
+    .03/SNMP,1.32/TFTP,2.44/DNS,3.50/RIP,4.85/BOOTP,6.35/DHCP}{
+      \node[appproto] (lay\i) at (\x,3.24) {\s};
+      \draw (lay\i.south)--(\x,2.49);
+  }
+  \node[appproto] (mime) at (-1.31,4.08) {MIME};
+  \draw (mime.south)--(lay5.north);
+\end{tikzpicture}

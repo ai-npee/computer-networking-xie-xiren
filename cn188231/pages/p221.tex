@@ -1,0 +1,30 @@
+% Source physical 232; printed 221.
+\cnStartFragmentPage{221}
+\begin{cnContinuation}
+以及网络技术的进步，\textbf{同一个名词 socket 却可表示多种不同的意思}。例如：
+\end{cnContinuation}
+\begin{cnPoints}
+\cnPoint 允许应用程序访问连网协议的\textbf{应用编程接口 API}（Application Programming Interface），即运输层和应用层之间的一种接口，称为 socket API，并简称为 socket。
+\cnPoint 在 socket API 中使用的一个\textbf{函数名}也叫作 socket。
+\cnPoint 调用 socket 函数的\textbf{端点}称为 socket，如“创建一个数据报 socket”。
+\cnPoint 调用 socket 函数时，其\textbf{返回值}称为 socket 描述符，可简称为 socket。
+\cnPoint 在操作系统内核中连网协议的 Berkeley 实现，称为 \textbf{socket 实现}。
+\end{cnPoints}
+上面的这些 socket 的意思都和本章所引用的 RFC 793 定义的 socket（指端口号拼接到 IP 地址）不同。请读者加以注意。
+\cnRestoreMasterLeading\end{BookSubsection}\end{BookSection}\begin{BookSection}{可靠传输的工作原理}{sec:cn-reliable-transmission}\cnApplyFragmentLeading
+我们知道，TCP 发送的报文段是交给 IP 层传送的。但 IP 层只能提供尽最大努力服务，也就是说，TCP 下面的网络所提供的是不可靠的传输。因此，TCP 必须采用适当的措施才能使得两个运输层之间的通信变得可靠。
+
+理想的传输条件有以下两个特点：
+\begin{cnPoints}
+\cnPoint 传输信道不产生差错。
+\cnPoint 不管发送方以多快的速度发送数据，接收方总是来得及处理收到的数据。
+\end{cnPoints}
+在这样的理想传输条件下，不需要采取任何措施就能够实现可靠传输。
+
+然而实际的网络都不具备以上两个理想条件。但我们可以使用一些可靠传输协议，当出现差错时让发送方重传出现差错的数据，同时在接收方来不及处理收到的数据时，及时告诉发送方适当降低发送数据的速率。这样一来，本来不可靠的传输信道就能够实现可靠传输了。下面从最简单的停止等待协议\footnote{注：在计算机网络发展初期，通信链路不太可靠，因此在链路层传送数据时都要采用可靠的通信协议。其中最简单的协议就是这种“\textbf{停止等待协议}”。在运输层并不使用这种协议，这里只是为了引出可靠传输的问题才从最简单的概念讲起。在运输层使用的可靠传输协议要复杂得多（见后面 5.6 节）。}讲起。
+\cnRestoreMasterLeading\begin{BookSubsection}{停止等待协议}{sec:cn-stop-and-wait}\cnApplyFragmentLeading
+全双工通信的双方既是发送方也是接收方。下面为了讨论问题的方便，我们仅考虑 A 发送数据而 B 接收数据并发送确认。因此 A 叫作\textbf{发送方}，而 B 叫作\textbf{接收方}。因为这里是讨论可靠传输的原理，因此把传送的数据单元都称为分组，而并不考虑数据是在哪一个层次上传送的\footnote{注：运输层传送的协议数据单元叫作报文段，网络层传送的协议数据单元叫作 IP 数据报。但在一般讨论问题时，都可把它们简称为分组。}。“停止等待”就是每发送完一个分组就停止发送，等待对方的确认。在收到确认后再发送下一个分组。
+\begin{cnMinor}{1.\ 无差错情况}
+停止等待协议可用图\,\ref{fig:cn-stop-and-wait} 来说明。图\,\ref{fig:cn-stop-and-wait}(a)是最简单的无差错情况。A 发送分组 \cnMsg{1}，发完就暂停发送，等待 B 的确认。B 收到了 \cnMsg{1} 就向 A 发送确认。A 在收到了对 \cnMsg{1} 的确认后，
+\end{cnMinor}
+\cnEndFragmentPage

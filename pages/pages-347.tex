@@ -1,0 +1,17 @@
+\begin{BookParagraph}
+在\bookfigref{fig_entity_nonce} 中，A 首先用明文发送其身份 A 和一个不重数 \(R_{\mathrm A}\) 给 B。接着，B 响应 A 的查询，用共享的密钥 \(K_{\mathrm{AB}}\) 对 \(R_{\mathrm A}\) 加密后发回给 A，同时也给出了自己的不重数 \(R_{\mathrm B}\)。最后，A 再响应 B 的查询，用共享的密钥 \(K_{\mathrm{AB}}\) 对 \(R_{\mathrm B}\) 加密后发回给 B。这里很重要的一点是 A 和 B 对不同的会话必须使用不同的不重数。由于不重数不能重复使用，所以 C 在进行重放攻击时无法重复使用所截获的不重数。
+\end{BookParagraph}
+\begin{BookParagraph}
+在使用公钥密码体制时，可以对不重数进行签名鉴别。例如在\bookfigref{fig_entity_nonce} 中，B 用其私钥对不重数 \(R_{\mathrm A}\) 进行签名后发回给 A。A 用 B 的公钥核实签名，如能得出自己原来发送的不重数 \(R_{\mathrm A}\)，就核实了和自己通信的对方的确是 B。同样，A 也用自己的私钥对不重数 \(R_{\mathrm B}\) 进行签名后发送给 B。B 用 A 的公钥核实签名，鉴别了 A 的身份。
+\end{BookParagraph}
+\begin{BookParagraph}
+公钥密码体制虽然不必在互相通信的用户之间秘密地分配共享密钥，但仍有受到攻击的可能。
+\end{BookParagraph}
+\begin{BookSafetyNote}
+原书此处的冒充示例和中间人逐报文操作流程未照录。需要鉴别的不仅是对端能否完成密码运算，也包括该公钥是否确实属于对端。未经认证的公钥可能被冒充；防御上应验证证书及身份绑定，或经独立可信渠道核对公钥。
+\end{BookSafetyNote}
+\begin{BookFigure}{中间人攻击（原图操作流程未照录）}{fig_entity_mitm_withheld}
+\begin{BookWithheldFigure}
+原图逐报文操作示意未保留。此图位仅标记原书的图号，不是攻击复现图。
+\end{BookWithheldFigure}
+\end{BookFigure}

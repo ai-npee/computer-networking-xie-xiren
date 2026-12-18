@@ -1,0 +1,20 @@
+% Physical 444; original printed 433.
+贵的无线频谱资源，UE 和 eNB 之间的空口链路会迅速释放，eNB 和 S-GW 之间的 GTP-U 隧道也会接着释放，从而使 UE 空口进入空闲状态。但是，S-GW 与 P-GW 之间的 GTP-U 隧道以及 UE 的 IP 地址都仍保持着。P-GW 认为该 IP 地址目前暂时归这个 UE 使用，并保留 UE 有关的信息。
+
+当 UE \textbf{处于空口空闲状态}时，有两种不同情况，即 UE 有 IP 分组发往互联网，或互联网有 IP 分组发往 UE。下面分别进行讨论（关于 UE 之间的打电话呼叫过程不在此讨论）。
+\begin{BookItems}
+\begin{BookRunInItem}{}假定 UE 要访问互联网中的百度网站 BD。\end{BookRunInItem}
+\end{BookItems}
+首先，UE 应向所在小区的基站 eNB 发送连接请求。当 eNB 收到连接请求后，就要建立空口链路和 eNB$\to$S-GW 之间的 GTP-U 隧道。请注意，S-GW$\to$P-GW 之间原有的 GTP-U 隧道仍存在着。然后 UE 就发送 IP 分组，从 IP 层先传送到下面的第 2 层（现在 L2 具有三个子层）。
+
+L2 的最上层是\textbf{分组数据汇聚协议 PDCP} (Packet Data Convergence Protocol)子层。PDCP 子层的主要作用是支持 IP 分组在无线链路更加有效的传输，包括对 IP 首部进行压缩/解压缩。当 UE 发送一连串的 IP 分组时，每个 IP 分组都有 20 字节的 IP 首部。这些首部中的大部分字段是重复的。若采用适当的压缩算法对首部进行压缩，就可在传输时节省大量的无线信道资源。基站 eNB 的 PDCP 子层收到已压缩首部的 IP 分组后，就进行解压缩。
+
+下一个子层是\textbf{无线链路控制 RLC} (Radio Link Control)子层。RLC 子层可提供三种不同可靠性等级的运行方式。例如，对于\textbf{确认方式 AM} (Acknowledged Mode)，在发送数据时，对 PDCP 子层传下来的 PDCP 协议数据单元进行分段或拼接，使其长度适合无线信道的传输。在接收数据时，则进行协议数据单元的重组，再上传到 PDCP 子层。RLC 子层还具有分组重新排序、重复数据检测以及使用差错检测协议 ARQ 进行数据重传的功能。
+
+L2 最下面的是\textbf{媒体接入控制 MAC} 子层，它在 RLC 子层的逻辑信道和下面物理层的传输信道之间，完成复用和分用的功能。在无线信道质量较差的环境下，MAC 子层采用\textbf{混合自动重传请求 HARQ} (Hybrid ARQ)协议，可以有效地减少重传次数\booknote{HARQ 在传统的 ARQ 协议的基础上，增加称为软合并(soft combining)的纠错技术。HARQ 把收到的差错帧不是丢弃而是缓存起来，并请求发送方进行重传。如仍有差错，则继续缓存和重传。HARQ 把每次缓存的帧合并起来进行解码，提高了成功解码的概率，因而减少了重传次数。}。此外，MAC 子层还按照 eNB 调度程序的安排，把无线资源动态分配给 UE，从而保证了服务质量 QoS。
+
+在发送时，物理层对 MAC 子层传送来的数据进行编码和调制，把比特插入到每一帧中适当的时隙中，发送出去。在接收时，物理层要进行解调和解码，把收到的比特上传给 MAC 子层。物理层还采用一种\textbf{自适应调制编码 AMC} (Adaptive Modulation and Coding)技术。基站 eNB 根据用户终端反馈的信道状况，动态地调整物理层采用的调制方式（QPSK 或 16QAM 或 64QAM）和编码速率。当无线信道质量较差时，物理信道的传输速率可能会远小于其峰值速率，以保证无线链路的传输质量。
+
+在\bookfigref{fig:9-21}中，UE 发送的 IP 分组\ProofStepNumber{❶}的目的地址是 BD 的 IP 地址，记为 IP$_{\rm D}$ = BD；IP 分组\ProofStepNumber{❶}的源地址是 UE 的 IP 地址，记为 IP$_{\rm S}$ = UE（后面也都用这样的简单记法）。
+
+当基站 eNB 的 PDCP 把收到的数据解封后，要用协议 GTP-U 进行封装，并把一个 \textbf{GTP 隧道端点标识符 TEID} (Tunnel Endpoint Identifier)写入到 GTP 首部中，如图中所示的 TEID$_1$。

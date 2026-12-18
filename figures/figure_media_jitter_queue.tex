@@ -1,0 +1,19 @@
+\begin{tikzpicture}[mediadraw,x=7.5mm,y=4.6mm]
+ \draw[->] (-7.15,0)--(-3.48,0) node[right,inner sep=1.2pt]{\(t\)};
+ \foreach \x in {-6.83,-6.05,-5.41,-4.25,-4.00}{\BookMediaPulse{\x}{.125}{.67}}
+ \node[align=center] at (-5.35,1.46) {到达的分组\\（非等时的）};
+ \node at (-5.30,-.48) {非恒定速率};
+ \draw (-2.36,-.11)--(1.31,-.11)--(1.31,.74)--(-2.36,.74);
+ \foreach \x in {-1.18,-.89,-.60,-.31,-.02,.27,.56,.85,1.14}{\draw (\x,-.11)--(\x,.74);}
+ \node at (-.11,1.15) {缓存（队列）};
+ \draw[<->] (-1.17,-.55)--(1.30,-.55) node[fill=white,midway,inner sep=.6pt]{\(T\)};
+ \draw[->] (2.91,0)--(7.15,0) node[right,inner sep=1.1pt]{\(t\)};
+ \foreach \x in {3.43,5.06,5.87,6.69}{\BookMediaPulse{\x}{.145}{.67}}
+ \draw[dashed,black!60](4.24,0)--(4.24,.67)--(4.38,.67)--(4.38,0);
+ \node[align=center] at (5.57,1.46) {经过缓存\\变成等时的};
+ \node[align=center] at (2.78,1.87) {有可能发生\\分组丢失};
+ \draw[->] (3.37,1.31)--(4.28,.70);
+ \node at (5.17,-.49) {恒定速率};
+ \foreach \x in {-3.11,1.77}{\draw[fill=white] (\x,.42)--({\x+.63},.42)--({\x+.63},.57)--({\x+.94},.31)
+   --({\x+.63},.07)--({\x+.63},.22)--(\x,.22)--cycle;}
+\end{tikzpicture}

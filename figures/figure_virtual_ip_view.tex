@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.030cm,y=-.030cm,font=\fontsize{8.4bp}{10.6bp}\selectfont,line width=.4pt,>=stealth]
+\input{figures/figure_network_layer_symbols}
+\tikzset{netcloud/.style={cloud,cloud puffs=10,draw,fill=white,cloud puff arc=115,aspect=1.27,inner sep=1.1pt}}
+\draw[densely dashed,black!60] (42,60) ellipse [x radius=28,y radius=25] (93,34) ellipse [x radius=29,y radius=20] (89,83) ellipse [x radius=31,y radius=23] (132,58) ellipse [x radius=30,y radius=24] (158,84) ellipse [x radius=27,y radius=21];
+\foreach \a/\b/\c/\d in {21/8/45/34,91/5/97/33,142/11/135/37,19/103/45/83,55/108/47/81,111/108/91/78,154/108/143/91,
+ 45/35/31/59,45/35/76/45,31/59/45/83,45/83/92/61,76/45/92/61,76/45/135/37,
+ 92/61/94/81,94/81/143/91,92/61/122/62,122/62/135/37,135/37/155/57,155/57/143/91,143/91/122/62}{
+ \draw (\a,\b)--(\c,\d);
+}
+\foreach \x/\y in {45/35,45/82,93/59,135/37,143/90}{\node[netcloud] at (\x,\y) {网络};}
+\foreach \x/\y in {31/59,76/45,94/81,122/62,155/57}{\netrouter{\x}{\y}}
+\foreach \x/\y in {21/8,91/5,142/11,19/103,55/108,111/108,154/108}{\nethost{\x}{\y}}
+\node at (57,9) {路由器};\draw[->] (58,15)--(72,40);
+\node at (89,133) {(a) 实际的互连网络};
+\foreach \x/\y/\a/\b in {205/12/242/52,274/9/274/42,329/16/303/48,206/103/226/80,245/108/242/81,288/113/285/91,330/104/309/78}{
+ \draw (\x,\y)--(\a,\b);\nethost{\x}{\y}
+}
+\node[netcloud,aspect=1.7,minimum height=25mm,minimum width=40mm,align=center] at (267,57) {虚拟的 IP 网\\（互联网）};
+\node at (269,133) {(b) 虚拟的 IP 网};
+\end{tikzpicture}

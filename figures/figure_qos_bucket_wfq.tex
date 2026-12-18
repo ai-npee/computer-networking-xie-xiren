@@ -1,0 +1,29 @@
+\begin{tikzpicture}[qosfig,x=7.3mm,y=4.95mm]
+ \draw (-6.55,-2.92) rectangle (6.75,3.36);
+ \node[below left,inner sep=2.4pt] at (6.74,3.33){路由器};
+ \draw (-5.88,-.53)--(-5.88,.54)--(-4.76,0)--cycle;
+ \node[above,inner sep=1.7pt] at (-5.27,.73){分类器};
+ \draw[qosflow] (-8.37,0)--(-5.88,0);
+ \node[above,align=center,inner sep=2pt] at (-7.40,.11){分组到达\\路由器};
+ \node[qosscheduler] (sched) at (5.87,0){调度};
+ \draw[qosflow] (sched.east)--(8.42,0);
+ \node[above,align=center,inner sep=2pt] at (7.63,.11){分组离开\\路由器};
+ \foreach \y/\id in {1.29/1,-1.62/n}{
+    \draw[qosflow] (-4.70,0)--(-3.00,\y);
+    \BookQOSQueue{-2.86}{\y}{1.40}{.37}{4}
+    \node[left,inner sep=1.5pt] at (-3.13,{\y+.08}){队列 \(\id\)};
+    \node[qosgate] (gate) at (-.12,\y){};
+    \draw[qosflow] (-1.46,\y)--(gate.west) (gate.east)--(1.20,\y);
+    \BookQOSQueue{1.20}{\y}{2.25}{.38}{8}
+    \pic at (-.12,{\y+1.03}){qosbucket};
+    \draw[qosflow] (-.12,{\y+.66})--(gate.north);
+    \draw[qosflow] (-.98,{\y+1.47}) .. controls (-.68,{\y+1.47}) and (-.12,{\y+1.58}) .. (-.12,{\y+1.27});
+    \node[above,inner sep=.5pt] at (-1.02,{\y+1.42}){\(r_{\id}\)};
+    \node[right,inner sep=.85pt] at (.23,{\y+1.02}){\(b_{\id}\)};
+    \draw (3.45,\y)--(sched.west);
+    \node[above,inner sep=.5pt] at (4.02,{\y*.77+.08}){\(w_{\id}\)};
+ }
+ \node at (-2.27,-.20){\(\vdots\)};
+ \node at (2.25,-.22){\(\vdots\)};
+ \draw[qosflow] (4.43,1.18) .. controls (4.31,-2.60) and (4.76,-1.62) .. (4.86,.64);
+\end{tikzpicture}

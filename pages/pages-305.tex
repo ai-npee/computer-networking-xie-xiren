@@ -1,0 +1,25 @@
+并等待其回答。收到 DHCP 服务器回答的提供报文后，DHCP 中继代理再把此提供报文发回给主机 A。需要注意的是，\bookfigref{fig_dhcp_relay} 只是个示意图。实际上，DHCP 报文只是 UDP 用户数据报的数据，它还要加上 UDP 首部、IP 数据报首部，以及以太网的 MAC 帧的首部和尾部后，才能在链路上传送。
+\end{BookParagraph}
+\begin{BookFigure}{DHCP 中继代理以单播方式转发发现报文}{fig_dhcp_relay}
+\input{figures/figure_dhcp_relay}
+\end{BookFigure}
+\begin{BookParagraph}
+DHCP 服务器分配给 DHCP 客户的 IP 地址是临时的，因此 DHCP 客户只能在一段有限的时间内使用这个分配到的 IP 地址。DHCP 协议称这段时间为\textbf{租用期}(lease period)，但并没有具体规定租用期应取为多长或至少为多长，这个数值应由 DHCP 服务器自己决定。例如，一个校园网的 DHCP 服务器可将租用期设为 1 小时。DHCP 服务器在给 DHCP 发送的提供报文的选项中给出租用期的数值。按照 RFC 2132 的规定，租用期用 4 字节的二进制数字表示，单位是秒。因此可供选择的租用期范围从 1 秒到 136 年。DHCP 客户也可在自己发送的报文中（例如，发现报文）提出对租用期的要求。
+\end{BookParagraph}
+\begin{BookParagraph}
+DHCP 的详细工作过程如\bookfigref{fig_dhcp_workflow} 所示。DHCP 客户使用的 UDP 端口是 68，而 DHCP 服务器使用的 UDP 端口是 67。这两个 UDP 端口都是熟知端口。
+\end{BookParagraph}
+\begin{BookFigure}{DHCP 协议的工作过程}{fig_dhcp_workflow}
+\input{figures/figure_dhcp_workflow}
+\end{BookFigure}
+\begin{BookParagraph}
+下面按照\bookfigref{fig_dhcp_workflow} 中的注释编号（\bookplotref{fig_dhcp_step_open} 至 \bookplotref{fig_dhcp_step_release}）进行简单的解释。
+\end{BookParagraph}
+\begin{BookCircleNote}{fig_dhcp_step_open}
+DHCP 服务器被动打开 UDP 端口 67，等待客户端发来的报文。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_dhcp_step_discover}
+DHCP 客户从 UDP 端口 68 发送 DHCP 发现报文。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_dhcp_step_offer}
+凡收到 DHCP 发现报文的 DHCP 服务器都发出 DHCP 提供报文，因此 DHCP 客户%

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.45bp}{11bp}\selectfont]
+\foreach \y/\layer/\role in {24/{n+1}/服务用户,130/n/服务提供者}{
+  \draw[dashed] (101,\y-17) rectangle (390,\y+17);
+  \node[draw,fill=white,inner sep=3.5pt] at (148,\y) {实体(\(\layer\))};
+  \node[draw,fill=white,inner sep=3.5pt] at (343,\y) {实体(\(\layer\))};
+  \draw[<->,dotted] (184,\y)--node[fill=white]{协议(\(\layer\))}(306,\y);
+  \node[anchor=east] (actor) at (77,\y) {\role};
+  \draw[->,dashed] (actor.east)--(101,\y);
+  \node[anchor=west] at (404,\y) {第 \(\layer\) 层};
+}
+\draw[dashed] (66,73)--(455,73);
+\foreach \x/\anchor in {148/west,343/east}{
+ \draw[<->] (\x,40)--(\x,112);\node[anchor=\anchor,fill=white,inner sep=1pt] at (\x,60) {交换服务原语};
+ \draw[fill=white] (\x-5,108) rectangle (\x+5,117);
+ \node[anchor=\anchor,inner sep=2pt] at (\x,104) {SAP};
+}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=.0247cm,y=-.0247cm,font=\fontsize{8.3bp}{10bp}\selectfont,line width=.38pt,>=stealth]
+\tikzset{box/.style={draw,minimum height=5.1mm,minimum width=9mm,inner sep=0pt,fill=white}, pktstar/.style={star,star points=5,fill=black,minimum size=6.2pt,inner sep=0pt}, pktsq/.style={diamond,aspect=1,fill=black,minimum size=6pt,inner sep=0pt},pktdot/.style={circle,fill=black,minimum size=6pt,inner sep=0pt}}
+\foreach \y/\d in {68/下行,216/上行}{
+ \draw (10,\y)--(415,\y) (204,\y)--(327,\y-47)--(415,\y-47) (204,\y)--(327,\y+52)--(415,\y+52);
+ \node[above] at (32,\y) {光纤干线};\node[box] at (94,\y) {OLT};\node at (94,\y-23) {头端};
+ \node[box] at (205,\y) {\(1\!:\!N\)};
+ \node[box] at (336,\y-47) {ONU};
+ \node[box] at (336,\y) {ONU};
+ \node[box] at (336,\y+52) {ONU};
+ \node at (336,\y+31) {\(\vdots\)};
+ \node at (203,\y-49) {\d};
+}
+\node at (205,45) {光分路器};\node at (336,0) {光网络单元};
+\draw[->] (180,27)--(220,27);\draw[<-] (180,190)--(220,190);
+\node[draw,rounded corners=2pt,anchor=west,inner sep=2.6pt] at (18,15) {发往特定 ONU 的数据};
+\draw (89,25)--(151,54)--(123,25);
+\node[draw,rounded corners=2pt,anchor=west,inner sep=2.6pt] at (18,162) {特定 ONU 发来的数据};
+\draw (89,172)--(151,200)--(123,172);
+\foreach \x/\y/\s in {125/59/pktstar,138/59/pktdot,151/59/pktsq,
+ 249/39/pktstar,262/32/pktdot,274/27/pktsq,251/60/pktstar,264/60/pktdot,277/60/pktsq,
+ 248/83/pktstar,261/88/pktdot,273/94/pktsq,382/12/pktstar,382/58/pktsq,382/111/pktdot,
+ 388/160/pktstar,388/207/pktsq,388/260/pktdot,280/174/pktstar,282/208/pktsq,282/244/pktdot,
+ 144/207/pktstar,157/207/pktsq,170/207/pktdot}{
+ \node[\s] at (\x,\y) {};
+}
+\foreach \xa/\ya/\xb/\yb in {164/59/178/59,290/27/301/22,290/60/304/60,290/100/301/106,396/12/409/12,396/58/409/58,396/111/409/111,378/160/365/160,376/207/363/207,376/260/363/260,267/178/253/184,269/208/254/208,266/237/252/230,133/207/117/207}{
+ \draw[->] (\xa,\ya)--(\xb,\yb);
+}
+\foreach \a/\b/\n in {25/118/局端,118/309/{光配线网(ODN)},315/408/用户端}{
+ \draw[decorate,decoration={brace,mirror,amplitude=3pt}] (\a,296)--(\b,296);
+ \node[anchor=north] at ({(\a+\b)/2},304) {\n};
+}
+\end{tikzpicture}

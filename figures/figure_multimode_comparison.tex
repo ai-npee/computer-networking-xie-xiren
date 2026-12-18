@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.6bp}{11bp}\selectfont]
+\foreach \ofs/\lbl in {0/a,106/b}{
+ \begin{scope}[yshift={-.022cm*\ofs}]
+ \foreach \x/\tag in {4/输入脉冲,468/输出脉冲}{\draw (\x,23) rectangle (\x+41,69);\node at (\x+20,12) {\tag};}
+ \draw[domain=0:40,samples=75,thick] plot (\x+4,{69-43*exp(-((\x-20)/6)^2)});
+ \draw (60,15)--(455,15) (60,80)--(455,80);\draw[dashed,black!50] (60,48)--(458,48);
+ \if\lbl a
+   \draw (60,33)--(455,33) (60,63)--(455,63);
+   \draw[thick,->] (60,46)--(100,33)--(196,63)--(302,33)--(415,63)--(455,49);
+   \draw[thick,->] (61,45)--(120,33)--(268,63)--(421,33)--(455,40);
+   \draw[domain=0:40,samples=75,thick] plot (\x+468,{56-21*exp(-((\x-20)/12)^2)});
+ \else
+   \draw[very thick,->] (60,48)--(459,48);
+   \draw[domain=0:40,samples=75,thick] plot (\x+468,{69-43*exp(-((\x-20)/6)^2)});
+ \fi
+ \node at (255,93) {(\lbl)};
+ \end{scope}
+}
+\end{tikzpicture}

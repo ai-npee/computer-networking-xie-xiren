@@ -1,0 +1,31 @@
+\begin{ProofVector}[x=1bp,y=1bp]{两个交叠的基本服务集构成同一扩展服务集；AP1、AP2经有线分配系统连接。左侧门户接往其他802.x局域网，右侧经网关接互联网。站A可经两个AP与站B通信，图中标出A的漫游路径及A1、A2。}
+\draw[densely dotted,rounded corners=20bp] (0,0) rectangle (326,98);
+\draw[densely dotted] (97,45) ellipse[x radius=91,y radius=39];
+\draw[densely dotted] (233,42) ellipse[x radius=89,y radius=39];
+\draw[line width=.7bp] (56,105)--(304,105);
+\draw[line width=.7bp] (106,105)--(106,76) (226,105)--(226,72);
+\draw[<-] (51,105)--(38,105);
+\node[anchor=east,align=center,inner sep=0pt] at (40,110) {至其他 802.x\\局域网};
+\node[draw,fill=white,inner sep=2.5pt] at (83,105) {门户};
+\node[above,inner sep=1pt] at (179,105) {分配系统 DS};
+\node[draw,cylinder,shape border rotate=90,fill=white,inner sep=1.5pt,minimum width=23bp,minimum height=10bp] at (272,105) {};
+\node[draw,cloud,cloud puffs=9,cloud puff arc=108,fill=white,inner sep=1.4pt,aspect=1.6] at (317,103) {互联网};
+\node[anchor=north west,align=left,inner sep=1pt] at (17,98) {扩展服务集 ESS\\名：ESSID};
+\ProofAP{leftap}{106,73}{AP$_1$}
+\ProofAP{rightap}{226,70}{AP$_2$}
+\node[draw,ellipse,align=center,inner sep=1bp] at (155,85) {MAC地址\\BSSID$_1$};
+\node[draw,ellipse,align=center,inner sep=1bp] at (278,85) {MAC地址\\BSSID$_2$};
+\ProofMobile{a}{24,44}{A}
+\ProofMobile{b}{293,32}{B}
+\ProofMobile{c}{106,15}{}
+\ProofMobile{d}{162,55}{}
+\ProofMobile{e}{190,59}{}
+\ProofMobile{f}{265,29}{}
+\foreach \p/\q in {a/leftap,c/leftap,d/leftap,e/rightap,b/rightap,f/rightap}{\draw[densely dotted,line width=.76bp] (\p)--(\q);}
+\draw[dashed,gray,-{Stealth[length=4.5bp]}] (a) to[bend right=13] (164,28) to[bend right=8] (235,34);
+\fill (164,28) circle[radius=2.3];\fill (235,34) circle[radius=2.3];
+\node[above,inner sep=1pt] at (164,28) {A$_1$};\node[right,inner sep=2pt] at (235,34) {A$_2$};
+\node[draw,fill=white,inner sep=1.3pt] at (132,8) {漫游};
+\node[align=center,inner sep=0pt] at (62,20) {基本服务集 BSS$_1$\\名：SSID$_1$};
+\node[align=center,inner sep=.2pt] at (220,12) {基本服务集 BSS$_2$\\名：SSID$_2$};
+\end{ProofVector}

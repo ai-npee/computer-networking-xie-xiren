@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=.93cm,y=.725cm,line width=.45pt,>=stealth,font=\fontsize{7.0bp}{7.7bp}\selectfont,
+  dhlabel/.style={draw,fill=white,inner sep=.5pt,minimum width=11mm,minimum height=4.1mm},
+  dhport/.style={dhlabel,minimum width=6.1mm},
+  dhmsg/.style={dhlabel,minimum width=30mm,minimum height=3.55mm}]
+  \newcommand{\DHclient}[1]{%
+    \node[dhlabel,anchor=east] (cli#1) at (-3.10,-#1) {客户};
+    \node[dhport,anchor=west] (clip#1) at (cli#1.east) {68};
+    \node[below,inner sep=.65pt] at (clip#1.south) {UDP};}
+  \newcommand{\DHserver}[1]{%
+    \node[dhlabel,anchor=west] (srv#1) at (3.00,-#1) {服务器};
+    \node[dhport,anchor=east] (srvp#1) at (srv#1.west) {67};
+    \node[below,inner sep=.65pt] at (srvp#1.south) {UDP};}
+  \DHserver{0}
+  \draw[<-] (.9,0)--(srvp0.west) node[pos=.38,above,inner sep=1pt] {被动打开};
+  \node[right,inner sep=1pt] at (srv0.east) {\BookPlotPoint{fig_dhcp_step_open}};
+  \foreach \i/\payload/\direction/\side/\key in
+  {1/DHCPDISCOVER/->/L/fig_dhcp_step_discover,
+   2/DHCPOFFER/<-/R/fig_dhcp_step_offer,
+   3/DHCPREQUEST/->/L/fig_dhcp_step_request,
+   4/DHCPACK/<-/R/fig_dhcp_step_ack,
+   5/DHCPREQUEST/->/L/fig_dhcp_step_renew,
+   6/DHCPACK/<-/R/fig_dhcp_step_confirm,
+   7/DHCPNACK/<-/R/fig_dhcp_step_reject,
+   9/DHCPRELEASE/->/L/fig_dhcp_step_release}{%
+    \DHclient{\i}\DHserver{\i}
+    \draw[\direction] (clip\i.east)--(srvp\i.west) node[midway,dhmsg] {\payload};
+    \if L\side
+      \node[left,inner sep=2pt] at (cli\i.west) {\BookPlotPoint{\key}};
+    \else
+      \node[right,inner sep=2pt] at (srv\i.east) {\BookPlotPoint{\key}};
+    \fi
+  }
+  \node at (0,-7.82) {\(\vdots\)};
+\end{tikzpicture}

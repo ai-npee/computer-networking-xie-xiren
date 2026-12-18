@@ -1,0 +1,23 @@
+定数据流的平均速率为每秒 50 个分组和平均速率为每分钟 3000 个分组，虽然这两个指标的平均值都一样，但其严格程度却不同。假定有一个数据流，有一秒钟通过了 1000 个分组，但一分钟平均下来仍不超过 3000 个，那么这个数据流的平均速率符合后面一个指标，但却远远不满足前面的指标。
+\end{BookRunInItem}
+\begin{BookFigure}{WFQ 与 FIFO 的比较}{fig_qos_wfq_fifo}
+\input{figures/figure_qos_wfq_fifo}
+\end{BookFigure}
+\begin{BookRunInItem}{}
+\textbf{峰值速率}\quad 峰值速率限制了数据流在非常短的时间间隔内的流量。数学上的“瞬时值”在实际网络中无法测定。因此这里所说的“非常短的时间间隔”需要指明时间间隔是多少。例如，限定数据流的平均速率为每分钟 3000 个分组，但同时限定其峰值速率不超过每秒 1000 个分组。峰值速率也同时受到链路带宽的限制。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{突发长度}\quad 网络也限制在非常短的时间间隔内连续注入到网络中的分组数。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+要在网络中对进入网络的分组流按以上三个指标进行管制，可使用非常著名的\textbf{漏桶管制器}(leaky bucket policer)（可简称为\textbf{漏桶}），其工作原理如\bookfigref{fig_qos_leaky_bucket} 所示。
+\end{BookParagraph}
+\begin{BookFigure}{漏桶管制器的工作原理}{fig_qos_leaky_bucket}
+\input{figures/figure_qos_leaky_bucket}
+\end{BookFigure}
+\begin{BookParagraph}
+漏桶是一种抽象的机制。在漏桶中可装入许多\textbf{权标}(token)，但最多装入 \(b\) 个权标。只要漏桶中的权标数小于 \(b\) 个，新的权标就以每秒 \(r\) 个权标的恒定速率加入到漏桶中。但若漏桶已装满了 \(b\) 个权标，则新的权标就不再装入，而漏桶的权标数达到最大值 \(b\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+漏桶管制分组流进入网络的过程如下：分组进入网络前，先要进入一个队列中等候漏

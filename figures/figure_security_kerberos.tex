@@ -1,0 +1,55 @@
+\begin{tikzpicture}[kdsequence,y=5.2mm]
+ \pic[scale=.62] at (-7.47,9.35) {doccomputer};
+ \node[left,inner sep=2pt] at (-7.80,9.47) {A};
+ \pic[scale=.73] at (7.45,9.34) {docserver};
+ \node[left,inner sep=2pt] at (7.00,9.77) {B};
+ \draw[kdbundle] (-.57,8.49) rectangle (2.46,10.63);
+ \pic[scale=.48] at (.28,9.12) {docserver};
+ \pic[scale=.61] at (1.63,9.16) {docserver};
+ \node at (.32,10.10) {AS}; \node at (1.69,10.17) {TGS};
+ \node[left,inner sep=3pt] at (-.57,10.30) {Kerberos};
+ \draw (-7.47,8.70)--(-7.47,.33) (.32,8.48)--(.32,6.81) (1.69,8.48)--(1.69,3.90) (7.45,8.75)--(7.45,.10);
+ \draw[->] (-7.47,8.22)--(.32,8.22) node[kdpkt,midway,minimum width=6mm] {A};
+ \draw[->] (.32,6.96)--(-7.47,6.96);
+ \draw[->] (-7.47,5.43)--(1.69,5.43);
+ \draw[->] (1.69,3.99)--(-7.47,3.99);
+ \draw[->] (-7.47,2.53)--(7.45,2.53);
+ \draw[->] (7.45,.91)--(-7.47,.91);
+ \foreach \x/\y/\num in {-7.17/8.47/1,-.14/7.22/2,-7.17/5.68/3,1.32/4.25/4,-7.19/2.80/5,6.98/1.19/6}{
+   \node[kdstep] at (\x,\y) {\num};
+ }
+ \draw[kdbundle] (-5.58,6.33) rectangle (-.93,7.62);
+ \node[below,inner sep=.7pt] at (-4.91,7.03) {\(K_{\mathrm S}\),};
+ \node[kdpkt,inner xsep=1.9pt] at (-2.00,6.68) {A, \(K_{\mathrm S}\)};
+ \pic[scale=.86] at (-5.58,7.52) {authlock};
+ \node[left,inner sep=2pt] at (-5.72,7.56) {\(K_{\mathrm A}\)};
+ \pic[scale=.82] at (-3.02,7.09) {authlock};
+ \node[left,inner sep=2pt] at (-3.18,7.11) {\(K_{\mathrm{TG}}\)};
+ \draw[kdbundle] (-6.13,4.81) rectangle (-.29,6.04);
+ \node[kdpkt,inner xsep=1.8pt] at (-4.51,5.06) {\(T\)};
+ \node at (-3.50,5.09) {, B,};
+ \node[kdpkt,inner xsep=1.9pt] at (-1.20,5.06) {A, \(K_{\mathrm S}\)};
+ \pic[scale=.85] at (-5.04,5.57) {authlock};
+ \node[left,inner sep=2pt] at (-5.18,5.69) {\(K_{\mathrm S}\)};
+ \pic[scale=.80] at (-2.31,5.60) {authlock};
+ \node[left,inner sep=2pt] at (-2.46,5.73) {\(K_{\mathrm{TG}}\)};
+ \draw[kdbundle] (-6.13,3.38) rectangle (.11,4.64);
+ \node[kdpkt,inner xsep=1.9pt] at (-3.79,3.66) {B, \(K_{\mathrm{AB}}\)};
+ \node[kdpkt,inner xsep=1.9pt] at (-.92,3.66) {A, \(K_{\mathrm{AB}}\)};
+ \pic[scale=.85] at (-5.03,4.20) {authlock};
+ \node[left,inner sep=2pt] at (-5.19,4.34) {\(K_{\mathrm S}\)};
+ \pic[scale=.82] at (-2.24,4.20) {authlock};
+ \node[left,inner sep=2pt] at (-2.39,4.33) {\(K_{\mathrm B}\)};
+ \draw[kdbundle] (-2.98,1.91) rectangle (2.91,3.17);
+ \node[kdpkt,inner xsep=1.6pt] at (-1.09,2.16) {\(T\)};
+ \node at (-.57,2.19) {,};
+ \node[kdpkt,inner xsep=2.0pt] at (1.81,2.16) {A, \(K_{\mathrm{AB}}\)};
+ \pic[scale=.84] at (-1.67,2.76) {authlock};
+ \node[left,inner sep=2pt] at (-1.82,2.89) {\(K_{\mathrm{AB}}\)};
+ \pic[scale=.82] at (.60,2.77) {authlock};
+ \node[left,inner sep=2pt] at (.45,2.89) {\(K_{\mathrm B}\)};
+ \draw[kdbundle] (-1.91,.27) rectangle (1.53,1.55);
+ \node[kdpkt,inner xsep=1.8pt] at (.69,.55) {\(T+1\)};
+ \pic[scale=.82] at (-.28,1.08) {authlock};
+ \node[left,inner sep=2pt] at (-.42,1.20) {\(K_{\mathrm{AB}}\)};
+\end{tikzpicture}

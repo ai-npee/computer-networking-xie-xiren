@@ -1,0 +1,17 @@
+\begin{BookFigure}{反向路径广播 RPB 和剪除}{fig_rpb_and_pruning}
+\bookinput{figures/chapter-four-62}
+\end{BookFigure}
+\begin{BookParagraph}
+为简单起见，在\bookfigref{fig_rpb_and_pruning}中的网络用路由器之间的链路来表示。我们假定各路由器之间的距离都是 1。路由器 \(\mathrm R_1\) 收到源点发来的多播数据报后，向 \(\mathrm R_2\) 和 \(\mathrm R_3\) 转发。\(\mathrm R_2\) 发现 \(\mathrm R_1\) 就在自己到源点的最短路径上，因此向 \(\mathrm R_3\) 和 \(\mathrm R_4\) 转发收到的数据报。\(\mathrm R_3\) 发现 \(\mathrm R_2\) 不在自己到源点的最短路径上，因此丢弃 \(\mathrm R_2\) 发来的数据报。其他路由器也这样转发。\(\mathrm R_7\) 到源点有两条最短路径：\(\mathrm R_7\to\mathrm R_4\to\mathrm R_2\to\mathrm R_1\to\)源点；\(\mathrm R_7\to\mathrm R_5\to\mathrm R_3\to\mathrm R_1\to\)源点。我们再假定 \(\mathrm R_4\) 的 IP 地址比 \(\mathrm R_5\) 的 IP 地址小，所以我们只使用前一条最短路径。因此 \(\mathrm R_7\) 只转发 \(\mathrm R_4\) 传过来的数据报，而丢弃 \(\mathrm R_5\) 传过来的数据报。最后就得出了用来转发多播数据报的多播转发树（图中用粗线表示），以后就按这个多播转发树来转发多播数据报。这样就避免了多播数据报兜圈子，同时每一个路由器也不会接收重复的多播数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果在多播转发树上的某个路由器发现它的下游树枝（即叶节点方向）已没有该多播组的成员，就应把它和下游的树枝一起\textbf{剪除}。例如，在\bookfigref{fig_rpb_and_pruning}中虚线椭圆表示剪除的部分。当某个树枝有新增加的组成员时，可以再接入到多播转发树上。
+\end{BookParagraph}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{隧道技术}(tunneling)。隧道技术适用于多播组的位置在地理上很分散的情况。例如在\bookfigref{fig_multicast_via_tunnel}中，网 \(\mathrm N_1\) 和网 \(\mathrm N_2\) 都支持多播。现在 \(\mathrm N_1\) 中的主机向 \(\mathrm N_2\) 中的一些主机进行多播。但路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\) 之间的网络并不支持多播，因而 \(\mathrm R_1\) 和 \(\mathrm R_2\) 不能按多播地址转发数据报。为此，路由器 \(\mathrm R_1\) 就对多播数据报进行再次封装，即再加上普通数据报首部，使之成为向单一目的站发送的\textbf{单播}(unicast)数据报，然后通过“\textbf{隧道}”(tunnel)从 \(\mathrm R_1\) 发送到 \(\mathrm R_2\)。
+\begin{BookFigure}{隧道技术在多播中的应用}{fig_multicast_via_tunnel}
+\bookinput{figures/chapter-four-63}
+\end{BookFigure}
+\begin{BookParagraph}
+单播数据报到达路由器 \(\mathrm R_2\) 后，再由路由器 \(\mathrm R_2\) 剥去其首部，使它又恢复成原来的多播数据报，继续向多个目的站转发。这一点和英吉利海峡隧道运送汽车的情况相似。英吉利海峡隧道不允许汽车在隧道中行驶。但是，可以把汽车放置在隧道中行驶的电气火车上来通过隧道。过了隧道后，汽车又可以继续在公路上行驶。这种使用隧道技术传送数据报又叫作 IP%

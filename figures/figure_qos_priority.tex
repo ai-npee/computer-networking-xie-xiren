@@ -1,0 +1,37 @@
+\begin{tikzpicture}[qosfig,x=7.2mm,y=4.7mm]
+ \draw (-4.20,.95) rectangle (4.90,4.80);
+ \node[below left,inner sep=2pt] at (4.88,4.76){路由器};
+ \draw ( -3.30,2.40)--(-3.30,3.22)--(-2.30,2.82)--cycle;
+ \node[above,inner sep=1.55pt] at (-2.88,3.41){分类器};
+ \draw[qosflow] (-6.60,2.82)--(-3.30,2.82);
+ \node[above,inner sep=2.1pt] at (-5.88,2.82){分组到达路由器};
+ \draw[qosflow] (-2.33,2.99)--(-.91,3.73);
+ \draw[qosflow] (-2.33,2.61)--(-.91,2.06);
+ \BookQOSQueue{-.91}{3.71}{2.65}{.40}{8}
+ \BookQOSQueue{-.91}{2.06}{2.65}{.40}{8}
+ \node[above,inner sep=1.6pt] at (.39,4.14){高优先级队列};
+ \node[below,inner sep=1.55pt] at (.39,1.64){低优先级队列};
+ \node[qosscheduler] (clock) at (3.62,2.80){调度};
+ \node[below,inner sep=1.8pt] at (3.62,2.16){（服务员）};
+ \draw (1.74,3.71)--(clock.north west) (1.74,2.06)--(clock.south west);
+ \draw[qosflow] (clock.east)--(6.63,2.80);
+ \node[above,inner sep=2.0pt] at (6.15,2.80){分组离开路由器};
+
+ \node[left,inner sep=1.6pt] at (-7.17,-.21){分组到达};
+ \node[left,inner sep=1.6pt] at (-7.17,-1.80){接受服务};
+ \node[left,inner sep=1.6pt] at (-7.17,-2.92){分组离开};
+ \draw[densely dashed,->] (-7.03,-1.12)--(8.48,-1.12) node[right,inner sep=1.2pt]{\(t\)};
+ \draw[densely dashed,->] (-7.03,-2.22)--(8.48,-2.22) node[right,inner sep=1.2pt]{\(t\)};
+ \draw[densely dashed] (-7.03,-1.12)--(-7.03,-2.22);
+ \foreach \x/\n/\pri/\bg in {-6.55/1/高/{black!14},-5.53/2/低/white,-4.52/3/高/{black!14},-.43/4/低/white,1.10/5/高/{black!14}}{
+  \BookQOSPacket{\x}{-.16}{\n}{\bg}
+  \node[above,inner sep=1.0pt] at (\x,.32){\pri};
+  \draw[qosflow] (\x,-.43)--(\x,-1.01);
+ }
+ \foreach \x/\n/\bg in {-5.58/1/{black!14},-2.65/3/{black!14},.26/2/white,3.20/5/{black!14},6.08/4/white}{
+  \BookQOSPacket{\x}{-1.80}{\n}{\bg}
+  \draw[densely dashed] ({\x+1.47},-1.12)--({\x+1.47},-2.22);
+  \draw[qosflow] ({\x+1.47},-2.22)--({\x+1.47},-2.77);
+  \BookQOSPacket{\x+1.47}{-3.15}{\n}{\bg}
+ }
+\end{tikzpicture}

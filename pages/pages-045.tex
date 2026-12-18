@@ -1,0 +1,34 @@
+\begin{BookItems}
+\begin{BookRunInItem}{item_common_encoding}
+\textbf{常用编码方式}\par
+常用编码方式如\bookfigref{fig_digital_encoding} 所示。
+\begin{BookFigure}{数字信号常用的编码方法}{fig_digital_encoding}
+\input{figures/figure_digital_encoding}
+\end{BookFigure}
+\begin{itemize}
+\item \textbf{不归零制}：正电平代表 1，负电平代表 0。
+\item \textbf{归零制}：正脉冲代表 1，负脉冲代表 0。
+\item \textbf{曼彻斯特编码}：位周期中心的向上跳变代表 0，位周期中心的向下跳变代表 1。但也可反过来定义。
+\item \textbf{差分曼彻斯特编码}：在每一位的中心始终都有跳变。位开始边界有跳变代表 0，而位开始边界没有跳变代表 1。
+\end{itemize}
+从信号波形中可以看出，曼彻斯特(Manchester)编码产生的信号频率比不归零制高。从自同步能力来看，不归零制不能从信号波形本身中提取信号时钟频率（这叫作没有自同步能力），而曼彻斯特编码具有自同步能力。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_basic_passband_modulation}
+\textbf{基本的带通调制方法}\par
+\bookfigref{fig_three_modulations} 给出了最基本的调制方法。
+\begin{BookFigure}{最基本的三种调制方法}{fig_three_modulations}
+\input{figures/figure_three_modulations}
+\end{BookFigure}
+\begin{itemize}
+\item \textbf{调幅(AM)}，即载波的振幅随基带数字信号而变化。例如，0 或 1 分别对应于无载波或有载波输出。
+\item \textbf{调频(FM)}，即载波的频率随基带数字信号而变化。例如，0 或 1 分别对应于频率 \(f_1\) 或 \(f_2\)。
+\item \textbf{调相(PM)}，即载波的初始相位随基带数字信号而变化。例如，0 或 1 分别对应于相位 0 度或 180 度。
+\end{itemize}
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为了达到更高的信息传输速率，必须采用技术上更为复杂的多元制的振幅相位混合调制方法。例如，\textbf{正交振幅调制 QAM} (Quadrature Amplitude Modulation)。
+\end{BookParagraph}
+\begin{BookParagraph}
+有了上述的一些基本概念之后，我们再讨论信道的极限容量。
+\end{BookParagraph}

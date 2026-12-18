@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.85cm,y=.70cm,>=stealth,font=\fontsize{8pt}{9pt}\selectfont,line width=.52pt]
+  \node[documentarycloud,inner xsep=25pt,inner ysep=26pt] (internet) at (0,0) {互联网};
+  \coordinate (p1) at (-3.21,2.62);
+  \coordinate (p2) at (-4.96,.56);
+  \coordinate (p3) at (-3.82,-2.40);
+  \coordinate (p4) at (1.68,-3.01);
+  \coordinate (p5) at (4.52,-2.08);
+  \coordinate (pn) at (3.94,2.52);
+  \foreach \a in {p1,p2,p3,p4,p5,pn}{\pic[scale=.65] at (\a) {p2plaptop};}
+  \pic[scale=.78] at (5.83,.30) {docserver};
+  \node[above] at (5.83,1.53) {文件 \(F\)};
+  \node[right] at (6.42,.29) {服务器};
+  \node at (.0,2.53) {\(\cdots\)};
+  \foreach \pa/\px/\py/\suffix in {p1/-1.08/1.35/1,p2/-2.12/.08/2,p3/-1.72/-.97/3,
+                                p4/.86/-1.50/4,p5/2.05/-.76/5,pn/1.25/1.24/N}{
+    \draw[->] ([yshift=1.7pt]\pa)--(\px,\py)
+      node[midway,above,sloped,inner sep=1.2pt] {\(u_{\suffix}\)};
+    \draw[<-] ([yshift=-2.15pt]\pa)--([yshift=-3.85pt]\px,\py)
+      node[midway,below,sloped,inner sep=1.2pt] {\(d_{\suffix}\)};
+  }
+  \draw[->] (5.37,.21)--(4.10,.21) node[midway,above,inner sep=1.3pt] {\(u_{\mathrm{s}}\)};
+\end{tikzpicture}

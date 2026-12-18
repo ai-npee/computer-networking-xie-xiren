@@ -1,0 +1,30 @@
+\begin{BookFigure}{跟踪被叫方的机制}{fig_sip_locator}
+\input{figures/figure_sip_locator}
+\end{BookFigure}
+\begin{BookParagraph}
+如果被叫没有在这个 SIP 登记器进行过登记，那么这个 SIP 登记器就发回重定向报文，指示 SIP 代理服务器向另一个 SIP 登记器重新进行 DNS 查询，直到找到被叫为止。\bookfigref{fig_sip_locator} 给出了这种情况下主叫方发出确认之前的呼叫过程。
+\end{BookParagraph}
+\begin{BookParagraph}
+SIP 还有一个配套协议是\textbf{会话描述协议} SDP (Session Description Protocol)。SDP 在电话会议的情况下特别重要，因为电话会议的参加者应当能够\textbf{动态地加入和退出}。SDP 详细地指明了媒体编码、协议的端口号以及多播地址。SDP 现在也是互联网建议标准[RFC 8866]。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于 SIP 问世较晚，因此它现在比 H.323 占有的市场份额要小。对今后作为 IETF 标准的 SIP 协议的进展情况应当引起我们的注意。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{改进“尽最大努力交付”的服务}{sec_media_qos}
+\begin{BookParagraph}
+使互联网更好地传送多媒体信息的另一种方法，是改变互联网平等对待所有分组的思想，使得对时延有较严格要求的实时音频/视频分组，能够从网络得到更好的\textbf{服务质量 QoS}。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们先介绍提供服务质量的一般方法。
+\end{BookParagraph}
+\begin{BookSubsection}{使互联网提供服务质量}{sec_media_qos_principles}
+\begin{BookParagraph}
+根据 ITU-T 在建议书 E.800 中给出的定义，\textbf{服务质量 QoS 是服务性能的总效果，此效果决定了一个用户对服务的满意程度}。因此在最简单的意义上，有服务质量的服务就是能够满足用户的应用需求的服务，或者说，可提供一致的、可预计的数据交付服务。
+\end{BookParagraph}
+\begin{BookParagraph}
+在涉及一些具体问题时，服务质量可用若干基本的性能指标来描述，包括可用性、差错率、响应时间、吞吐量、分组丢失率、连接建立时间、故障检测和改正时间等。服务提供者可向其用户保证某一种等级的服务质量。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们已多次强调过，互联网的网络本身只能提供“尽最大努力交付”的服务。而要传送多媒体信息，网络又必须具有一定的服务质量。下面通过\bookreftext{fig_media_qos_case}{图 8-18} 的例子说明应从哪些方面入手使互联网具有一定的服务质量[KURO17]。图中表示局域网上的两台主机 \(\mathrm H_1\) 和 \(\mathrm H_2\) 通

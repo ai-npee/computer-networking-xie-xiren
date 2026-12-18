@@ -1,0 +1,40 @@
+\begin{BookParagraph}
+制定互联网的正式标准要经过以下三个阶段：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_internet_draft}
+\textbf{互联网草案}(Internet Draft)——互联网草案的有效期只有六个月。在这个阶段还不能算是 RFC 文档。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_proposed_standard}
+\textbf{建议标准}(Proposed Standard)——从这个阶段开始就成为 RFC 文档。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_internet_standard}
+\textbf{互联网标准}(Internet Standard)——如果经过长期的检验，证明了某个建议标准可以成为互联网标准时，就给它分配一个标准编号，记为 STDxx，这里 STD 是“Standard”的英文缩写，而“xx”是标准的编号（有时也写成 4 位数编号，如 STD0005）。一个互联网标准可以和多个 RFC 文档关联。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+原先制定互联网标准的过程是：“建议标准”\(\rightarrow\)“草案标准”\(\rightarrow\)“互联网标准”。由于“草案标准”容易和成为 RFC 文档之前的“互联网草案”混淆，从 2011 年 10 月起取消了“草案标准”这个阶段[RFC 6410]。这样，现在制定互联网标准的过程简化为：“建议标准”\(\rightarrow\)“互联网标准”。在新的规定以前就已发布的草案标准，将按照以下原则进行处理：若已达到互联网标准，就升级为互联网标准；对目前尚不够互联网标准条件的，则仍称为发布时的旧名称“草案标准”。我们可以很方便地在网上查到有哪些 RFC 文档是互联网标准[W-RFCS]。截止到 2019 年 11 月，互联网标准的最大编号是 STD92。可见要成为互联网标准还是很不容易的。
+\end{BookParagraph}
+\begin{BookParagraph}
+除了建议标准和互联网标准这两种 RFC 文档，还有三种 RFC 文档，即历史的、实验的和提供信息的 RFC 文档。历史的 RFC 文档或者是被后来的规约所取代，或者是从未达到必要的成熟等级因而始终未变成为互联网标准。实验的 RFC 文档表示其工作处于正在实验的情况，而不能够在任何实用的互联网服务中进行实现。提供信息的 RFC 文档包括与互联网有关的一般的、历史的或指导的信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+RFC 文档的数量很大，为便于查找，最好利用索引文件“RFC INDEX”[W-RFCX]。这个索引文件一直在不断更新，它给出了迄今已发布的所有的 RFC 文档的标题、发表时间、类别，以及这个 RFC 文档更新了哪个老的 RFC 文档，或者被在它以后发表的哪个 RFC 文档更新了。这个文件按 RFC 编号的顺序是大编号在前而小编号在后，也就是把最新编号的 RFC 文档放在最前面，便于大家最先看到最新的 RFC 文档。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{互联网的组成}{sec_internet_components}
+\begin{BookParagraph}
+互联网的拓扑结构虽然非常复杂，并且在地理上覆盖了全球，但从其工作方式上看，可以划分为以下两大块：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_network_edge}
+\textbf{边缘部分}\quad 由所有连接在互联网上的主机组成。这部分是\textbf{用户直接使用的}，用来进行通信（传送数据、音频或视频）和资源共享。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_network_core}
+\textbf{核心部分}\quad 由大量网络和连接这些网络的路由器组成。这部分是\textbf{为边缘部分提供服务的}（提供连通性和交换）。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+\bookfigref{fig_network_components} 给出了这两部分的示意图。下面分别讨论这两部分的作用和工作方式。
+\end{BookParagraph}

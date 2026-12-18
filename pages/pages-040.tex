@@ -1,0 +1,44 @@
+中的比特数。（提示：媒体中的比特数实际上无法使用仪表测量。本题是假想我们能够看见媒体中正在传播的比特，能够给媒体中的比特拍个快照。媒体中的比特数取决于媒体的长度和数据率。）
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex19}
+长度为 100 字节的应用层数据交给运输层传送，需加上 20 字节的 TCP 首部。再交给网络层传送，需加上 20 字节的 IP 首部。最后交给数据链路层的以太网传送，加上首部和尾部共 18 字节。试求数据的传输效率。数据的传输效率是指发送的应用层数据除以所发送的总数据（即应用数据加上各种首部和尾部的额外开销）。\par
+若应用层数据长度为 1000 字节，数据的传输效率是多少？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex20}
+网络体系结构为什么要采用分层次的结构？试举出一些与分层体系结构的思想相似的日常生活的例子。
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex21}协议与服务有何区别？有何关系？\end{BookExercise}
+\begin{BookExercise}{ch1_ex22}网络协议的三个要素是什么？各有什么含义？\end{BookExercise}
+\begin{BookExercise}{ch1_ex23}为什么一个网络协议必须把各种不利的情况都考虑到？\end{BookExercise}
+\begin{BookExercise}{ch1_ex24}试述具有五层协议的网络体系结构的要点，包括各层的主要功能。\end{BookExercise}
+\begin{BookExercise}{ch1_ex25}试举出日常生活中有关“透明”这一名词的例子。\end{BookExercise}
+\begin{BookExercise}{ch1_ex26}
+试解释以下名词：协议栈、实体、对等层、协议数据单元、服务访问点、客户、服务器、客户-服务器方式。
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex27}试解释 everything over IP 和 IP over everything 的含义。\end{BookExercise}
+\begin{BookExercise}{ch1_ex28}
+假定要在网络上传送 1.5 MB 的文件。设分组长度为 1 KB，往返时间 RTT = 80 ms。传送数据之前还需要有建立 TCP 连接的时间，这时间是 \(2\times\text{RTT}=160\) ms。试计算在以下几种情况下接收方收完该文件的最后一个比特所需的时间。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ch1_e28a}
+数据发送速率为 10 Mbit/s，数据分组可以连续发送。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e28b}
+数据发送速率为 10 Mbit/s，但每发送完一个分组后要等待一个 RTT 时间才能再发送下一个分组。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e28c}
+数据发送速率极快，可以不考虑发送数据所需的时间。但规定在每一个 RTT 往返时间内只能发送 20 个分组。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e28d}
+数据发送速率极快，可以不考虑发送数据所需的时间。但在第一个 RTT 往返时间内只能发送一个分组，在第二个 RTT 内可发送两个分组，在第三个 RTT 内可发送四个分组（即 \(2^{3-1}=2^2=4\) 个分组）（这种发送方式见教材第 5 章 TCP 的拥塞控制部分）。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex29}
+有一个点对点链路，长度为 50 km。若数据在此链路上的传播速率为 \(2\times10^8\) m/s，试问链路的带宽应为多少才能使传播时延和发送 100 字节的分组的发送时延一样大？如果发送的是 512 字节长的分组，结果又应如何？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex30}
+有一个点对点链路，长度为 20000 km。数据的发送速率是 1 kbit/s，要发送的数据有 100 bit。数据在此链路上的传播速率为 \(2\times10^8\) m/s。假定我们可以看见在线路上传输的比特，试画出我们看到的线路上的比特（画两张图，一张是在 100 bit 刚刚发送完时，另一张是再经过 0.05 s 后）。
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex31}
+条件同上题，但数据的发送速率改为 1 Mbit/s。和上题的结果相比较，你可以得出什么结论？
+\end{BookExercise}

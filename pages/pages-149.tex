@@ -1,0 +1,23 @@
+路由器 \(\mathrm R_1\) 时，路由器 \(\mathrm R_1\) 先收下它，接着把 TTL 的值减 1。由于 TTL 等于零了，因此 \(\mathrm R_1\) 就把 \(\mathrm P_1\) 丢弃，并向源主机发送一个 ICMP \textbf{时间超过}差错报告报文。
+\end{BookParagraph}
+\begin{BookParagraph}
+源主机接着发送第二个数据报 \(\mathrm P_2\)，并把 TTL 设置为 2。\(\mathrm P_2\) 先到达路由器 \(\mathrm R_1\)，\(\mathrm R_1\) 收下后把 TTL 减 1 再转发给路由器 \(\mathrm R_2\)。\(\mathrm R_2\) 收到 \(\mathrm P_2\) 时 TTL 为 1，但减 1 后 TTL 变为零了。\(\mathrm R_2\) 就丢弃 \(\mathrm P_2\)，并向源主机发送一个 ICMP \textbf{时间超过}差错报告报文。这样一直继续下去。当最后一个数据报刚刚到达目的主机时，数据报的 TTL 是 1。主机不转发数据报，也不把 TTL 值减 1。但因 IP 数据报中封装的是无法交付的运输层的 UDP 用户数据报，因此目的主机要向源主机发送 ICMP \textbf{终点不可达}差错报告报文（见\bookreftext{sec_udp_header}{5.2.2 节}）。
+\end{BookParagraph}
+\begin{BookParagraph}
+这样，源主机达到了自己的目的，因为这些路由器和最后目的主机发来的 ICMP 报文正好给出了源主机想知道的路由信息——到达目的主机所经过的路由器的 IP 地址，以及到达其中的每一个路由器的往返时间。\bookfigref{fig_icmp_trace_output}是从南京的一个 PC 向新浪网的邮件服务器 mail.sina.com.cn 发出 tracert 命令后所获得的结果。图中每一行有三个时间出现，是因为对应于每一个 TTL 值，源主机要发送三次同样的 IP 数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们还应注意到，从原则上讲，IP 数据报经过的路由器越多，所花费的时间也会越长。但从\bookfigref{fig_icmp_trace_output}可看出，有时正好相反。这是因为互联网的拥塞程度随时都在变化，也很难预料到。因此，完全有这样的可能：经过更多的路由器反而花费更短的时间。
+\end{BookParagraph}
+\begin{BookFigure}{用 tracert 命令获得目的主机的路由信息}{fig_icmp_trace_output}
+\bookinput{figures/chapter-four-31}
+\end{BookFigure}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{IPv6}{sec_ipv6}
+\begin{BookParagraph}
+协议 IP 是互联网的核心协议。现在使用的协议 IP（即 IPv4）是在 20 世纪 70 年代末期设计的。互联网经过几十年的飞速发展，在 2011 年 2 月 3 日，IANA 开始停止向地区互联网注册机构 RIR 分配 IPv4 地址，因为 IPv4 地址已经全部耗尽了。不久，各地区互联网地址分配机构也相继宣布地址耗尽。我国在 2014 年至 2015 年也逐步停止了向新用户和应用分配 IPv4 地址，同时全面开始商用部署 IPv6。
+\end{BookParagraph}
+\begin{BookParagraph}
+解决 IP 地址耗尽的根本措施就是采用具有更大地址空间的新版本的 IP，即 IPv6。经过多年的研究和试验，2017 年 7 月终于发布了 IPv6 的正式标准[RFC 8200，STD86]。
+\end{BookParagraph}

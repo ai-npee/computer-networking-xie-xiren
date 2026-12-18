@@ -1,0 +1,33 @@
+\begin{BookRunInHeading}{IP 数据报首部的可变部分}{topic_ipv4_variable_header_fields}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+IP 数据报首部的可变部分就是一个选项字段。选项字段用来支持排错、测量以及安全等措施，内容很丰富。此字段的长度可变，从 1 字节到 40 字节不等，取决于所选择的项目。某些选项项目只需要 1 字节，它只包括 1 字节的选项代码。而有些选项需要多个字节，这些选项一个个拼接起来，中间不需要有分隔符，最后用全 0 的填充字段补齐为 4 字节的整数倍。
+\end{BookParagraph}
+\begin{BookParagraph}
+增加首部的可变部分是为了增加 IP 数据报的功能，但这同时也使得 IP 数据报的首部长度成为可变的。这就增加了每一个路由器处理数据报的开销。实际上这些选项很少被使用。很多路由器都不考虑 IP 首部的选项字段，因此新的 IP 版本 IPv6 就把 IP 数据报的首部长度做成固定的了。这里就不讨论这些选项的细节了。有兴趣的读者可参阅 RFC 791。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\Needspace{88bp}
+\begin{BookSection}{IP 层转发分组的过程}{sec_ip_packet_forwarding}
+\begin{BookSubsection}{基于终点的转发}{sec_ip_destination_forwarding}
+\begin{BookParagraph}
+我们在\bookfigref{fig_ip_packet_hops}中已经描述了分组在互联网中逐跳转发的概念。分组在互联网上传送和转发是基于分组首部中的目的地址的，因此这种转发方式称为\textbf{基于终点的转发}。
+\end{BookParagraph}
+\begin{BookParagraph}
+因此，分组每到达一个路由器，路由器就根据分组中的终点（目的地址）查找转发表，然后就得知下一跳应当到哪一个路由器。
+\end{BookParagraph}
+\begin{BookParagraph}
+但是，路由器中的转发表却不是按目的 IP 地址来直接查出下一跳路由器的。这是因为互联网中的主机数目实在太大了。如果用目的地址直接查找转发表，那么这种结构的转发表就会非常庞大，使得查找过程非常之慢。这样的转发表也就没有实用价值了。因此必须想办法压缩转发表的大小。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们知道，32 位的 IP 地址是由两级组成的。前一部分是前缀，表示网络，后一部分表示主机。所以可以把查找目的主机的方法变通一下，即不是直接查找目的主机，而是先查找目的网络（网络前缀），在找到了目的网络之后，就把分组在这个网络上直接交付目的主机。由于互联网上的网络数远远小于主机数，这样就可以大大压缩转发表的大小，加速分组在路由器中的转发。这就是基于终点的转发过程。
+\end{BookParagraph}
+\begin{BookParagraph}
+读者可能还会想到一个问题，就是分组首部中没有地方可以用来指明“下一跳路由器的 IP 地址”，那么待转发的分组又怎样能够找到下一跳路由器呢？
+\end{BookParagraph}
+\begin{BookParagraph}
+当路由器收到一个待转发的分组，在从转发表得出下一跳路由器的 IP 地址后，不是把这个地址填入分组首部，而是送交数据链路层的网络接口软件。网络接口软件负责把下一跳路由器的 IP 地址转换成 MAC 地址（必须使用 ARP），并将此 MAC 地址放在链路层的 MAC 帧的首部，然后利用这个 MAC 地址传送到下一跳路由器的链路层，再取出 MAC 帧的数据部分，交给网络层。由此可见，当发送一连串的分组时，上述的这种查找转发表、调用 ARP 解析出 MAC 地址、把 MAC 地址写入 MAC 帧的首部等过程，都是必须做的（当然都是由机器自动完成的）。
+\end{BookParagraph}
+\begin{BookParagraph}
+那么，能不能在转发表中不使用 IP 地址而直接使用 MAC 地址呢？不行。我们一定要弄清楚，使用抽象的 IP 地址，本来就是为了隐蔽各种底层网络的复杂性而便于分析和研究问题，这样就不可避免地要付出些代价，例如在选择路由时多了一些开销。但反过来，如果%

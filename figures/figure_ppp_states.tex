@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.034cm,y=-.034cm,font=\fontsize{8.45bp}{10.7bp}\selectfont,line width=.42pt,>=stealth]
+\tikzset{box/.style={draw,fill=white,minimum width=16.5mm,minimum height=5mm,inner sep=1.7pt},explain/.style={align=center,fill=black!7,minimum width=20mm,inner sep=2.7pt}}
+\foreach \name/\y/\txt in {dead/0/链路静止,est/45/链路建立,auth/90/鉴别,proto/135/网络层协议,opened/180/链路打开}
+ {\node[box] (\name) at (145,\y) {\txt};}
+\node[box] (term) at (15,90) {链路终止};
+\draw[->] (dead)--node[right] {物理层连接建立} (est);
+\draw[->] (est)--node[right] {LCP 配置协商} (auth);
+\draw[->] (auth)--node[right] {鉴别成功或无须鉴别} (proto);
+\draw[->] (proto)--node[right] {NCP 配置协商} (opened);
+\draw[->] (auth)--node[above] {鉴别失败} (term);
+\draw[->] (est.west)--(61,45)--node[left,align=center] {LCP 配置\\协商失败} (61,0)--(dead.west);
+\draw[->] (opened.west)--(15,180)--node[left,align=center] {链路故障或\\关闭请求} (term.south);
+\draw[->] (term.north)--node[left,align=center] {LCP 链路\\终止} (15,-4.7)--(116,-4.7);
+\foreach \i/\y/\txt in {none/0/设备之间无链路,phys/45/物理链路,lcp/90/LCP 链路,secure/135/已鉴别的 LCP 链路,ncp/180/{已鉴别的 LCP 链路\\和 NCP 链路}}{\node[explain] (\i) at (267,\y) {\txt};}
+\foreach \u/\v in {none/phys,phys/lcp,lcp/secure,secure/ncp}{\draw[->] (\u.south)--(\v.north);}
+\end{tikzpicture}

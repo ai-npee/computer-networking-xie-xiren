@@ -1,0 +1,33 @@
+\begin{BookSection}{使用广播信道的数据链路层}{sec_broadcast_datalink}
+\begin{BookParagraph}
+广播信道可以进行一对多的通信。下面要讨论的局域网使用的就是广播信道。局域网是在 20 世纪 70 年代末发展起来的。局域网技术在计算机网络中占有非常重要的地位。
+\end{BookParagraph}
+\begin{BookSubsection}{局域网的数据链路层}{sub_lan_datalink}
+\begin{BookParagraph}
+局域网最主要的特点是：\textbf{网络为一个单位所拥有，且地理范围和站点数目均有限}。在局域网刚刚出现时，局域网比广域网具有较高的数据率、较低的时延和较小的误码率。但随着光纤技术在广域网中普遍使用，现在广域网也具有很高的数据率和很低的误码率。
+\end{BookParagraph}
+\begin{BookParagraph}
+局域网具有如下的一些优点：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}具有广播功能，从一个站点可很方便地访问全网。局域网上的主机可共享连接在局域网上的各种硬件和软件资源。\end{BookRunInItem}
+\begin{BookRunInItem}{}便于系统的扩展和逐渐地演变，各设备的位置可灵活调整和改变。\end{BookRunInItem}
+\begin{BookRunInItem}{}提高了系统的可靠性(reliability)、可用性(availability)和生存性(survivability)。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+局域网可按网络拓扑进行分类。\bookfigref[a]{fig_lan_topologies}是\textbf{星形网}。由于\textbf{集线器}(hub)的出现和双绞线大量用于局域网中，星形以太网以及多级星形结构的以太网获得了非常广泛的应用。\bookfigref[b]{fig_lan_topologies}是\textbf{环形网}，\bookfigref[c]{fig_lan_topologies}为\textbf{总线网}，各站直接连在总线上。总线两端的匹配电阻吸收在总线上传播的电磁波信号的能量，避免在总线上产生有害的电磁波反射。总线网以传统以太网最为著名，但以太网后来又演变成了星形网。经过四十多年的发展，以太网的速率已大大提高。现在最常用的以太网的速率是 1 Gbit/s（家庭或中小企业）、10 Gbit/s（数据中心）和 100 Gbit/s（长距离传输），且其速率仍在继续提高。现在以太网已成为了局域网的同义词，因此本章从本节开始都是讨论以太网技术。
+\end{BookParagraph}
+\begin{BookFigure}{局域网的拓扑}{fig_lan_topologies}
+\input{figures/figure_lan_topologies}
+\end{BookFigure}
+\begin{BookParagraph}
+局域网可使用多种传输媒体。双绞线最便宜，原来只用于低速（1～2 Mbit/s）基带局域网。现在从 10 Mbit/s 至 10 Gbit/s 的局域网都可使用双绞线。双绞线已成为局域网中的主流传输媒体。当数据率更高时，往往需要使用光纤作为传输媒体。
+\end{BookParagraph}
+\begin{BookParagraph}
+必须指出，局域网工作的层次跨越了数据链路层和物理层。由于局域网技术中有关数据链路层的内容比较丰富，因此我们就把局域网的内容放在数据链路层这一章中讨论。但这并不表示局域网仅仅和数据链路层有关。
+\end{BookParagraph}
+\begin{BookParagraph}
+共享信道要着重考虑的一个问题就是如何使众多用户能够合理而方便地共享通信媒体资源。这在技术上有两种方法：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{静态划分信道}，如在第 2 章的 2.4 节中已经介绍过的频分复用、时分复用、波分复%

@@ -1,0 +1,20 @@
+服务器实际管辖的范围。区可能等于或小于域，但一定不能大于域。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_dns_zones}是区的不同划分方法的举例。假定 abc 公司有下属部门 x 和 y，部门 x 下面又分三个分部门 u, v 和 w，而 y 下面还有其下属部门 t。\bookfigref[a]{fig_dns_zones}表示 abc 公司只设一个区 abc.com。这时，区 abc.com 和域 abc.com 指的是同一件事。但\bookfigref[b]{fig_dns_zones}表示 abc 公司划分了两个区（大的公司可能要划分多个区）：abc.com 和 y.abc.com。这两个区都隶属于域 abc.com，都各设置了相应的权限域名服务器。不难看出，区是“域”的子集。
+\end{BookParagraph}
+\begin{BookFigure}{DNS 划分区的举例}{fig_dns_zones}
+\input{figures/figure_dns_zones}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref{fig_dns_server_tree}以\bookfigref[b]{fig_dns_zones}中公司 abc 划分的两个区为例，给出了 DNS 域名服务器树状结构图。这种 DNS 域名服务器树状结构图可以更准确地反映出 DNS 的分布式结构。在\bookfigref{fig_dns_server_tree}中的每一个域名服务器都能够进行部分域名到 IP 地址的解析。当某个 DNS 服务器不能进行域名到 IP 地址的转换时，它就设法找互联网上别的域名服务器进行解析。
+\end{BookParagraph}
+\begin{BookFigure}{树状结构的 DNS 域名服务器}{fig_dns_server_tree}
+\input{figures/figure_dns_server_tree}
+\end{BookFigure}
+\begin{BookParagraph}
+从\bookfigref{fig_dns_server_tree}可看出，互联网上的 DNS 域名服务器也是按照层次安排的。每一个域名服务器都只对域名体系中的一部分进行管辖。根据域名服务器所起的作用，可以把域名服务器划分为以下四种不同的类型：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_dns_root_server}
+\textbf{根域名服务器}(root name server)：根域名服务器是最高层次的域名服务器，也是最重要的域名服务器。所有的根域名服务器都知道所有的顶级域名服务器的域名和 IP 地址。根域名服务器是最重要的域名服务器，因为不管是哪一个本地域名服务器，若要对互联网上任何一个域名进行解析（即转换为 IP 地址），只要自己无法解析，就首先要求助于根域名服务%

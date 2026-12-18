@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.039cm,y=-.039cm,font=\fontsize{8.55bp}{10.75bp}\selectfont,line width=.42pt,>=stealth]
+\draw (48,0) rectangle (216,126);
+\foreach \y/\l/\r in {21/应用层/{各种应用层协议\\(HTTP, FTP, SMTP 等)},52/运输层/{TCP, UDP},115/网络接口层/与各种网络接口}{
+ \node at (24,\y) {\l};\node[align=center] at (132,\y) {\r};
+}
+\draw (2,0)--(216,0) (2,41)--(216,41) (2,61)--(216,61) (2,105)--(216,105) (2,126)--(216,126);
+\draw[<->] (23,63)--(23,103);
+\node[fill=white,align=center,inner sep=.6pt] at (23,83) {网络层\\（网际层）};
+\node[draw,inner sep=1.8pt] at (71,70) {ICMP};
+\node[draw,inner sep=1.8pt] at (110,70) {IGMP};
+\node[draw,inner sep=2.0pt] at (193,96) {ARP};
+\node at (137,85) {\textbf{IP}};
+\draw[dashed] (48,128) rectangle (216,153);
+\node at (132,141) {物理硬件};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.029cm,y=-.029cm,font=\fontsize{8.15bp}{10bp}\selectfont,line width=.46pt,>=stealth]
+\newcommand{\lanpc}[2]{%
+ \draw[fill=black!14] (#1-6,#2-10) rectangle (#1+6,#2);
+ \draw[fill=white] (#1-4.5,#2-8.5) rectangle (#1+4.5,#2-1.5);
+ \draw (#1,#2)--(#1,#2+2);\draw[fill=black!20] (#1-7,#2+2) rectangle (#1+7,#2+5);}
+\draw (38,53)--(38,16) (38,53)--(7,33) (38,53)--(72,32) (38,53)--(13,77) (38,53)--(58,86);
+\draw[fill=white,thick] (29,44) rectangle (47,62);
+\foreach \x/\y in {38/14,7/31,72/30,13/77,58/87}{\lanpc{\x}{\y}}
+\draw[->] (63,67)--(47,58);\node[anchor=west] at (63,67) {集线器};
+\node at (38,117) {(a) 星形网};
+\draw[thick] (163,50) circle (30);
+\draw[->] (186,44) arc[start angle=-15,end angle=120,radius=23];
+\foreach \x/\y/\xa/\ya in {143/28/131/15,184/28/198/13,143/73/131/84,184/73/198/85}{
+ \draw (\x,\y)--(\xa,\ya);\draw[fill=white] (\x-3,\y-3) rectangle (\x+3,\y+3);\lanpc{\xa}{\ya}
+}
+\node at (163,117) {(b) 环形网};
+\draw[very thick] (228,52)--(338,52);
+\fill (226,49) rectangle (231,55);\fill (336,49) rectangle (342,55);
+\foreach \x/\y in {250/38,292/38,270/76,316/76}{\draw (\x,52)--(\x,\y);\lanpc{\x}{\y}}
+\draw[->] (330,15)--(338,48);\node at (330,8) {匹配电阻};
+\node at (284,117) {(c) 总线网};
+\end{tikzpicture}

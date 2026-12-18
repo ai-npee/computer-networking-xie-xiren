@@ -1,0 +1,12 @@
+% Physical 439; original printed 428.
+\begin{BookFigure}{引入 GPRS 后的核心网由电路交换域和分组交换域组成}{fig:9-18}
+\input{master/late/figures/9-18}
+\end{BookFigure}
+\begin{BookRunInHeading}{3G 蜂窝移动通信系统}{topic:3g}\end{BookRunInHeading}
+1996 年国际电联无线电通信部门 ITU-R 把第三代(3G)蜂窝移动通信的正式标准名称定为 IMT-2000，希望全球能够制定出一个统一的标准（但实际上未能统一）。名称中的 2000 表示：这个系统工作在 2000 MHz 频段，支持的数据率可达 2000 kbit/s（固定站）和 384 kbit/s（移动站），并预期在 2000 年左右得到商用。下面介绍 IMT-2000 中最广泛使用的一种标准。
+
+1998 年全球在通信领域最有影响的 7 个组织，其中包括中国通信标准化协会 CCSA (China Communications Standards Association)，成立了\textbf{第三代移动通信合作伙伴计划 3GPP} (3rd Generation Partnership Project)\booknote{ITU 是联合国下属的各国政府之间的组织，按理说，ITU 制定的标准应具有相当的权威性。但毕竟 ITU 并非专业技术性很强的组织，而且标准制定经历的时间往往拖得很长，因此许多标准的具体制定，还要依靠一些非政府机构的组织来完成。例如，有关互联网的标准，主要由 IETF 来制定。3GPP 的名称并不表示其研究对象仅限于 3G 蜂窝移动通信系统。目前全世界最主要的数百家移动通信网络运营商、芯片制造商、学术界、研究机构和政府机构，都积极参与了 3GPP 各种标准的制定。实际上，现在的 3GPP 远远不是局限于 3G 标准的制定，而是进行从 4G 一直到 5G 系统标准的制定。}，以便制定从 2G GSM 平滑过渡到 3G 的端到端标准。3GPP 制定的 3G 标准名称是\textbf{通用移动通信系统 UMTS} (Universal Mobile Telecommunications System)，发布在 3GPP R99 中。R99 (Release 99)表示这是 3GPP 规范的 1999 年版本。但在 2000 年以后，版本的格式改变了，字母 R 后面的数字表示 3GPP 规范的版本顺序号。3GPP R99 版本对 UMTS 的要求是，下行和上行的数据率都要超过 384 kbit/s。
+
+3G UMTS 引入了无线接入网的概念（如\bookfigref{fig:9-19}所示），其全名是\textbf{通用移动通信系统陆地无线接入网 UTRAN} (UMTS Terrestrial Radio Access Network)，它由多个无线网络系统组成。每个无线网络系统有一个\textbf{无线网络控制器 RNC} (Radio Network Controller)和许多基站，但在 UMTS 中，基站的正式名称是\textbf{节点 B} (Node-B)，简写为 \textbf{NB}。UTRAN 中无线网络控制器 RNC 的作用和 GSM 网络中的基站控制器相似。RNC 一方面通过电路交换域的 MSC 连接到的蜂窝话音网络，另一方面通过分组交换域的 SGSN 和 GGSN 连接到分组交换的互联网。3G UMTS 把移动站称为\textbf{用户设备 UE} (User Equipment)。在用户设备 UE 和基站 NB 之间是无线链路，这点和 2G 的情况是相似的。
+
+3G 中的核心网由 GSM 系统中 GPRS 核心网进行平滑演进（软件升级和部分硬件升级）。在实际运营中还采用融合设备实现，例如，SGSN 和 GGSN 设备同时支持 2G/3G 功能。从%

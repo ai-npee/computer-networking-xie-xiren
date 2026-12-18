@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.023cm,y=-.023cm,font=\fontsize{8.7bp}{11bp}\selectfont]
+\foreach \y/\lbl in {29/A,62/B,95/C,128/D}{
+ \draw[->] (22,\y)--(174,\y) node[right]{\(t\)};
+ \node[anchor=east] at (20,\y-8) {\lbl};
+ \foreach \t in {26,60,94,128,162}{\draw (\t,\y)--(\t,\y-3);}
+}
+\foreach \x/\y/\v in {26/29/a,128/29/a,26/62/b,60/62/b,60/95/c,94/95/c,94/128/d}{
+ \draw[fill=black!9] (\x,\y) rectangle (\x+34,\y-16);\node at (\x+17,\y-8) {\v};
+}
+\draw[draw,fill=white] (226,15)--(287,79)--(226,146)--cycle;
+\node at (254,78) {集中器};\node at (253,1) {统计时分复用};
+\foreach \a/\b in {29/42,62/67,95/94,128/117}{\draw (184,\a)--(226,\b);}
+\draw[thick] (287,79)--(311,79);
+\draw[->] (323,75)--(463,75) node[right]{\(t\)};
+\foreach \i/\v in {0/a,1/b,2/b,3/c,4/c,5/d,6/a}{
+ \pgfmathsetmacro\x{329+17*\i}
+ \draw[fill=black!10] (\x+4,75) rectangle (\x+17,56);\draw (\x,75) rectangle (\x+4,56);\node at (\x+10.5,65) {\v};
+}
+\foreach \i in {0,1,2}{
+ \pgfmathsetmacro\x{329+34*\i}
+ \pgfmathtruncatemacro\n{\i+1}
+ \draw[<->,thin] (\x,85)--(\x+34,85);\node at (\x+17,96) {\#\n};
+ \draw (\x+17,102)--(383,126);
+}
+\node at (384,136) {3 个 STDM 帧};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+(Ticket-Granting Server)。Kerberos 只用于客户与服务器之间的鉴别，而不用于人对人的鉴别。在\bookfigref{fig_security_kerberos} 中，A 是请求服务的客户，而 B 是被请求的服务器。A 通过 Kerberos 向 B 请求服务。Kerberos 需要通过以下六个步骤鉴别的确是 A（而不是其他人冒充 A）向 B 请求服务后，才向 A 和 B 分配会话使用的密钥。下面简单解释各步骤。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookKeyStep}{key_krb_identity}
+A 用明文（包括登记的身份）向鉴别服务器 AS 表明自己的身份。AS 就是 KDC，它掌握各实体登记的身份和相应的口令。AS 对 A 的身份进行验证。只有验证结果正确，才允许 A 和票据授予服务器 TGS 进行联系。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_krb_ticket}
+鉴别服务器 AS 向 A 发送用 A 的对称密钥 \(K_{\mathrm A}\) 加密的报文，这个报文包含 A 和 TGS 通信的会话密钥 \(K_{\mathrm S}\) 以及 AS 要发送给 TGS 的票据（这个票据是用 TGS 的对称密钥 \(K_{\mathrm{TG}}\) 加密的）。A 并不保存密钥 \(K_{\mathrm A}\)，但当这个报文到达 A 时，A 就键入其口令。若口令正确，则该口令和适当的算法一起就能生成密钥 \(K_{\mathrm A}\)。这个口令随即被销毁。密钥 \(K_{\mathrm A}\) 用来对 AS 发送过来的报文进行解密。这样就提取出会话密钥 \(K_{\mathrm S}\)（这是 A 和 TGS 通信要使用的）以及要转发给 TGS 的票据（这是用密钥 \(K_{\mathrm{TG}}\) 加密的）。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_krb_request}
+A 向 TGS 发送三项内容：
+\begin{BookCertificateFields}
+\item 转发鉴别服务器 AS 发来的票据。
+\item 服务器 B 的名字。这表明 A 请求 B 的服务。请注意，现在 A 向 TGS 证明自己的身份并非通过键入口令（因为入侵者能够从网上截获明文口令），而是通过转发 AS 发出的票据（只有 A 才能提取出）。票据是加密的，入侵者伪造不了。
+\item 用 \(K_{\mathrm S}\) 加密的时间戳 \(T\)。它用来防止入侵者的重放攻击。
+\end{BookCertificateFields}
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_krb_issue}
+TGS 发送两个票据，每一个都包含 A 和 B 通信的会话密钥 \(K_{\mathrm{AB}}\)。给 A 的票据用 \(K_{\mathrm S}\) 加密；给 B 的票据用 B 的密钥 \(K_{\mathrm B}\) 加密。请注意，现在入侵者不能提取 \(K_{\mathrm{AB}}\)，因为不知道 \(K_{\mathrm S}\) 和 \(K_{\mathrm B}\)。入侵者也不能重放步骤 \bookkeystep{key_krb_request}，因为入侵者不能把时间戳更换为一个新的（因为不知道 \(K_{\mathrm S}\)）。
+\end{BookKeyStep}
+\begin{BookSafetyNote}
+原书此处关于重送报文时机的操作示例未照录。
+\end{BookSafetyNote}
+\begin{BookKeyStep}{key_krb_forward}
+A 向 B 转发 TGS 发来的票据，同时发送用 \(K_{\mathrm{AB}}\) 加密的时间戳 \(T\)。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_krb_confirm}
+B 把时间戳 \(T\) 加 1 来证实收到了票据。B 向 A 发送的报文用密钥 \(K_{\mathrm{AB}}\) 加密。
+\end{BookKeyStep}
+\end{BookItems}
+\begin{BookParagraph}
+以后，A 和 B 就使用 TGS 给出的会话密钥 \(K_{\mathrm{AB}}\) 进行通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+顺便指出，Kerberos 要求所有使用 Kerberos 的主机必须在时钟上进行“松散的”同步。所谓“松散的”同步是要求所有主机的时钟误差不能太大，例如，不能超过 5 分钟的数量级。这个要求是为了防止重放攻击。TGS 发出的票据都设置较短的有效期。超过有效期的票据就作废了。因此入侵者即使截获了某个票据，也不能长期保留用来进行以后的重放攻击。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{公钥的分配}{sec_security_public_distribution}
+\begin{BookParagraph}
+在公钥密码体制中，公钥的分配方法并不简单。本节就讨论这个问题。
+\end{BookParagraph}
+\begin{BookSafetyNote}
+原书此处的业务身份冒充操作示例未照录。仅核实签名是否匹配某个公钥，不代表该公钥确实属于所声称的主体。
+\end{BookSafetyNote}

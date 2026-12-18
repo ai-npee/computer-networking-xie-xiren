@@ -1,0 +1,42 @@
+由器中运行的路由选择\textbf{协议}(protocol)能够自动找到转发分组最合适的路径。这些将在第 4 章 4.5 节中详细讨论。
+\end{BookParagraph}
+\begin{BookParagraph}
+从以上所述可知，采用存储转发的分组交换，实质上是采用了在数据通信的过程中断续（或动态）分配传输带宽的策略（关于带宽的进一步讨论见后面的 \hyperref[sub_network_metrics]{\ref*{sub_network_metrics} 节}）。这对传送突发式的计算机数据非常合适，使得通信线路的利用率大大提高了。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了提高分组交换网的可靠性，互联网的核心部分常采用网状拓扑结构，使得当发生网络拥塞或少数节点、链路出现故障时，路由器可灵活地改变转发路由而不致引起通信的中断或全网的瘫痪。此外，通信网络的主干线路往往由一些高速链路构成，这样就可以较高的数据率迅速地传送计算机数据。
+\end{BookParagraph}
+\begin{BookParagraph}
+综上所述，分组交换的主要优点可归纳如\booktableref{tab_packet_benefits} 所示。
+\end{BookParagraph}
+\begin{BookTable}{分组交换的优点}{tab_packet_benefits}
+{\fontsize{8.5bp}{12bp}\selectfont
+\begin{tabular}{|p{.20\linewidth}|p{.71\linewidth}|}\hline
+\centering\bfseries 优点 & \centering\bfseries 所采用的手段 \tabularnewline\hline
+高效 & 在分组传输的过程中动态分配传输带宽，对通信链路逐段占用 \\ \hline
+灵活 & 为每一个分组独立地选择最合适的转发路由 \\ \hline
+迅速 & 以分组作为传送单位，不先建立连接就能向其他主机发送分组 \\ \hline
+可靠 & 保证可靠性的网络协议；分布式多路由的分组交换网，使网络有很好的生存性 \\ \hline
+\end{tabular}}
+\end{BookTable}
+\begin{BookParagraph}
+分组交换也带来一些新的问题。例如，分组在各路由器存储转发时需要排队，这就会造成一定的\textbf{时延}。因此，必须尽量设法减少这种时延。此外，由于分组交换不像电路交换那样通过建立连接来保证通信时所需的各种资源，因而无法确保通信时端到端所需的带宽。
+\end{BookParagraph}
+\begin{BookParagraph}
+分组交换带来的另一个问题是各分组必须携带的控制信息也造成了一定的\textbf{开销}(overhead)。整个分组交换网还需要专门的管理和控制机制。
+\end{BookParagraph}
+\begin{BookParagraph}
+应当指出，从本质上讲，这种断续分配传输带宽的存储转发原理并非是全新的概念。自古代就有的邮政通信，就其本质来说也属于存储转发方式。而在 20 世纪 40 年代，电报通信也采用了基于存储转发原理的\textbf{报文交换}(message switching)。在报文交换中心，一份份电报被接收下来，并穿成纸带。操作员以每份报文为单位，撕下纸带，根据报文的目的站地址，拿到相应的发报机转发出去。这种报文交换的时延较长，从几分钟到几小时不等。现在报文交换已不使用了。分组交换虽然也采用存储转发原理，但由于使用了计算机进行处理，因此分组的转发非常迅速。例如，ARPANET 建网初期的经验表明，在正常的网络负荷下，当时横跨美国东西海岸的端到端平均时延小于 0.1 秒。这样，分组交换虽然采用了某些古老的交换原理，但实际上已变成了一种崭新的交换技术。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_switching_comparison} 显示了电路交换、报文交换和分组交换的主要区别。图中的 A 和 D 分别是源点和终点，而 B 和 C 是在 A 和 D 之间的中间节点。图的最下方归纳了三种交换方式在数据传送阶段的主要特点：
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{电路交换}——整个报文的比特流连续地从源点直达终点，好像在一个管道中传送。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{报文交换}——整个报文先传送到相邻节点，全部存储下来后查找转发表，转发到下一个节点。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{分组交换}——单个分组（这只是整个报文的一部分）传送到相邻节点，存储下来后查找转发表，转发到下一个节点。
+\end{BookParagraph}

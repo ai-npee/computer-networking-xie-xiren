@@ -1,0 +1,26 @@
+% Source physical 226; printed 215.
+\cnStartFragmentPage{215}
+\begin{cnContinuation}号，这个数目对一个计算机来说是足够用的。\end{cnContinuation}
+由此可见，两个计算机中的进程要互相通信，不仅必须知道对方的 IP 地址（为了找到对方的计算机），而且要知道对方的端口号（为了找到对方计算机中的应用进程）。这和我们寄信的过程类似。当我们要给某人写信时，就必须在信封上写明他的通信地址（这是为了找到他的住所，相当于 IP 地址），并且还要写上收件人的姓名（这是因为在同一住所中可能有好几个人，这相当于端口号）。在信封上还应写明自己的地址和姓名。当收信人回信时，很容易在信封上找到发信人的地址和姓名。互联网上的计算机通信是采用客户-服务器方式。客户在发起通信请求时，必须先知道对方服务器的 IP 地址（用来找到目的主机）和端口号（用来找到目的进程）。因此运输层的端口号分为下面的两大类。
+\begin{cnPoints}
+\cnPoint \textbf{服务器端使用的端口号}\enspace 这里又分为两类，最重要的一类叫作\textbf{熟知端口号}（well-\allowbreak{}known port number）或\textbf{全球通用端口号}，数值为 0～1023。这些熟知端口号最初公布在文档中[RFC 1700, STD2]，但后来因为互联网发展太快，这种标准文档无法随时更新，因此在 RFC 3232 中就把 RFC 1700 列为陈旧的，而当前最新的熟知端口号可在网址 www.iana.org 上查到。IANA 把这些熟知端口号指派给了 TCP/IP 最重要的一些应用程序，让所有的用户都知道。当一种新的应用程序出现后，IANA 必须为它指派一个熟知端口，否则互联网上的其他应用进程就无法和它进行通信。和电话通信对比，熟知端口号相当于所有人都应知晓的重要电话号码，如报警电话 110，急救电话 120 等。表\,\ref{tab:cn-known-ports} 给出了一些常用的熟知端口号。
+\begin{cnSmallTable}{常用的熟知端口号}{tab:cn-known-ports}
+\setlength{\tabcolsep}{4.4bp}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+应用程序&FTP&TELNET&SMTP&DNS&TFTP&HTTP&SNMP&SNMP (trap)&HTTPS\\\hline
+熟知端口号&21&23&25&53&69&80&161&162&443\\\hline
+\end{tabular}
+\end{cnSmallTable}
+另一类叫作\textbf{登记端口号}，数值为 1024～49151。这类端口号是为没有熟知端口号的应用程序使用的。要使用这类端口号必须在 IANA 按照规定的手续登记，以防止重复。
+
+\cnPoint \textbf{客户端使用的端口号}\quad 数值为 49152～65535。由于这类端口号仅在客户进程运行时才动态选择，因此又叫作\textbf{短暂端口号}\footnote{注：短暂端口（ephemeral port）[STEV94, p.13]表示这种端口的存在时间是短期的。客户进程并不在意操作系统给它分配的是哪一个端口号，因为客户进程之所以必须有一个端口号（在本地主机中必须是唯一的），是为了让运输层的实体能够找到自己。这和熟知端口不同。服务器机器一接通电源，服务器程序就运行起来。为了让互联网上所有的客户程序都能找到服务器程序，服务器程序所使用的端口（即熟知端口）就必须是固定的，并且是众所周知的。}。这类端口号就是临时端口号，留给客户进程选择临时使用。当服务器进程收到客户进程的报文时，就知道了客户进程所使用的端口号，因而可以把数据发送给客户进程。通信结束后，刚才已使用过的客户端口号就被系统收回，以便给其他客户进程使用。
+\end{cnPoints}
+下面将分别讨论 UDP 和 TCP。UDP 比较简单，本章主要讨论 TCP。
+\cnRestoreMasterLeading\end{BookSubsection}\end{BookSection}\begin{BookSection}{用户数据报协议 UDP}{sec:cn-udp}\cnApplyFragmentLeading\cnPageHeadingTrim{7bp}
+\cnRestoreMasterLeading\begin{BookSubsection}{UDP 概述}{sec:cn-udp-intro}\cnApplyFragmentLeading\cnPageHeadingTrim{4bp}
+\begin{cnAside}[.82]
+用户数据报协议 UDP 只在 IP 的数据报服务之上增加了很少一点的功能，这就是复用和分用的功能以及差错检测的功能。UDP 的主要特点是：
+\cnNextAside[.147]{\cnVideoMark}
+\end{cnAside}
+\cnEndFragmentPage

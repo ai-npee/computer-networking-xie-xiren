@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\draw (104,88) circle [radius=37];\draw (478,88) circle [radius=37];
+\draw[fill=white] (24,83) rectangle (118,89);
+\draw[fill=white] (144,82) rectangle (440,91);
+\draw[thick,fill=white] (92,72) rectangle (130,98);
+\foreach \x in {103,113,123}{\draw (\x,73)--(\x,96);}
+\draw[thick,fill=white] (130,79) rectangle (141,93);
+\draw[->,line width=.68pt] (25,86)--(111,86);
+\draw[->,line width=.68pt] (180,87)--(244,87);\draw[->,line width=.68pt] (388,87)--(456,87);
+\draw[dotted] (326,87)--(345,87);
+\draw (255,89)--(257,89)--(257,83)--(265,83)--(265,89)--(272,89)--(272,83)--(280,83)--(280,89)--(287,89)--(287,83)--(295,83)--(295,89)--(302,89)--(302,83)--(310,83)--(310,89)--(317,89);
+\node[align=center] at (25,45) {在这里产生处理时延\\和排队时延};\draw (51,59)--(108,80);
+\node at (180,19) {在这里产生发送时延（即传输时延）};\draw (147,27)--(136,79);
+\draw[<->] (145,58)--node[fill=white,inner sep=2pt]{在这里产生传播时延}(440,58);
+\draw (145,49)--(145,80) (440,49)--(440,80);
+\node at (108,111) {队列};\node at (105,140) {节点 A};
+\node at (157,133) {发送器};\draw (149,124)--(136,94);
+\node at (283,118) {链\enspace 路};\node at (477,140) {节点 B};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.033cm,y=-.033cm,font=\fontsize{8.6bp}{11bp}\selectfont,line width=.4pt,>=stealth]
+\draw (0,22) rectangle (321,43);\draw (23,22)--(23,43) (299,22)--(299,43);
+\node at (11.5,33) {SOH};\node at (161,33) {装在帧中的数据部分};\node at (310,33) {EOT};
+\node at (10,3) {帧开始符};\node at (311,3) {帧结束符};
+\draw[->] (10,9)--(10,20) (311,9)--(311,20);
+\draw[->] (0,65)--(0,45);\node[below] at (0,65) {发送在前};
+\draw[->] (146,57)--(0,57);\draw[->] (174,57)--(321,57);\node at (160,57) {帧};
+\end{tikzpicture}

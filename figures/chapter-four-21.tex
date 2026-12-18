@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=.61cm,font=\fontsize{7.45bp}{9.5bp}\selectfont]
+\draw (-2.87,3.96) rectangle (-1.85,4.63);
+\draw[fill=black!8] (-1.85,3.96) rectangle (3.84,4.63);
+\node at (-2.36,4.28) {首部};
+\node[anchor=east] at (-2.97,4.28) {需要分片的数据报};
+\draw[<->] (-1.85,4.94)--(3.84,4.94) node[midway,fill=white] {数据部分共 3800 字节};
+\foreach \x/\n in {-1.77/字节 0,.21/1400,2.20/2800,3.72/3799}{
+ \draw[<-] (\x,3.95)--(\x,3.44);
+ \node at (\x,3.16) {\n};
+}
+\foreach \x in {-1.66,-1.47,-1.27,.19,.41,2.19,2.40,3.65}\draw[densely dotted] (\x,3.96)--(\x,4.63);
+\node[anchor=west] at (3.90,4.24) {片偏移 = \(0/8=0\)};
+\node[align=center,anchor=east] at (-4.98,2.31) {三个\\数据报片：};
+\foreach \x/\n/\first/\last/\off/\st/\en in {
+-4.92/1/{字节 0}/1399/0/-1.85/.21,-1.35/2/1400/2799/175/.21/2.2,2.28/3/2800/3799/350/2.2/3.84}{
+\draw[densely dashed] (\st,3.95)--({\x+.9},2.61) (\en,3.95)--({\x+3.01},2.61);
+\draw[fill=white] (\x,2) rectangle ++(.92,.63);
+\draw[fill=black!9] ({\x+.92},2) rectangle ++(2.11,.63);
+\foreach \d in {1.16,1.41,1.62,2.91}\draw[densely dotted] ({\x+\d},2)--++(0,.63);
+\node at (\x+.46,2.30) {首部 \n};
+\draw[<-] ({\x+.98},2)--++(0,-.48);
+\draw[<-] ({\x+2.91},2)--++(0,-.48);
+\node at (\x+.98,1.21) {\first};\node at (\x+2.91,1.21) {\last};
+\node[draw,align=center,inner sep=3pt] at (\x+1.53,.35) {数据报片 \n\\片偏移 = \ifnum\n=1 \(0/8=0\)\else \(\first/8=\off\)\fi};
+}
+\end{tikzpicture}

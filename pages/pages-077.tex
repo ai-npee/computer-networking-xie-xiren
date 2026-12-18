@@ -1,0 +1,38 @@
+\begin{BookFigure}{说明循环冗余检验原理的例子}{fig_crc_long_division}
+\input{figures/figure_crc_long_division}
+\end{BookFigure}
+\begin{BookParagraph}
+在接收端把接收到的数据以帧为单位进行 CRC 检验：把收到的每一个帧都除以同样的除数 \(P\)（模 2 运算），然后检查得到的余数 \(R\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果在传输过程中无差错，那么经过 CRC 检验后得出的余数 \(R\) 肯定是 0（读者可以自己验算一下。被除数现在是 101001001，而除数是 \(P=1101\)，看余数 \(R\) 是否为 0）。
+\end{BookParagraph}
+\begin{BookParagraph}
+但如果出现误码，那么余数 \(R\) 仍等于零的概率是非常非常小的（这可以通过不太复杂的概率计算得出，例如，可参考[TANE11]）。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，在接收端对收到的每一帧经过 CRC 检验后，有以下两种情况：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}若得出的余数 \(R=0\)，则判定这个帧没有差错，就接受(accept)。\end{BookRunInItem}
+\begin{BookRunInItem}{}若余数 \(R\ne0\)，则判定这个帧有差错（但无法确定究竟是哪一位或哪几位出现了差错），就丢弃。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+一种较方便的方法是用多项式来表示循环冗余检验过程。在上面的例子中，用多项式 \(P(X)=X^3+X^2+1\) 表示上面的除数 \(P=1101\)（最高位对应于 \(X^3\)，最低位对应于 \(X^0\)）。多项式 \(P(X)\) 称为\textbf{生成多项式}。现在广泛使用的生成多项式 \(P(X)\) 有以下几种：
+\end{BookParagraph}
+\begin{BookParagraph}
+\(\mathrm{CRC\mbox{-}16}=X^{16}+X^{15}+X^2+1\)\par
+\(\mathrm{CRC\mbox{-}CCITT}=X^{16}+X^{12}+X^5+1\)\par
+\(\mathrm{CRC\mbox{-}32}=X^{32}+X^{26}+X^{23}+X^{22}+X^{16}+X^{12}+X^{11}+X^{10}+X^8+X^7+X^5+X^4+X^2+X+1\)
+\end{BookParagraph}
+\begin{BookParagraph}
+在数据链路层，发送端帧检验序列 FCS 的生成和接收端的 CRC 检验都是用硬件完成的，处理很迅速，因此并不会延误数据的传输。
+\end{BookParagraph}
+\begin{BookParagraph}
+从以上的讨论不难看出，如果我们在传送数据时不以帧为单位来传送，那么就无法加入冗余码以进行差错检验。因此，如果要在数据链路层进行差错检验，就必须把数据划分为帧，每一帧都加上冗余码，一帧接一帧地传送，然后在接收方逐帧进行差错检验。
+\end{BookParagraph}
+\begin{BookParagraph}
+最后再强调一下，在数据链路层若仅仅使用循环冗余检验 CRC 差错检测技术，则只能做到对帧的\textbf{无差错接受}，即：\textbf{“凡是接收端数据链路层接受的帧，我们都能以非常接近于 1 的概率认为这些帧在传输过程中没有产生差错”}。接收端丢弃的帧虽然曾收到，但最终还是因为有差错被丢弃，即没有被接受。以上所述的可以\textbf{近似}地表述为（通常都是这样认为）：\textbf{“凡是接收端数据链路层接受的帧均无差错”}。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，我们现在并没有要求数据链路层向网络层提供“\textbf{可靠传输}”的服务。所谓“可靠传输”就是：数据链路层的发送端发送什么，在接收端就收到什么。传输差错可分为%

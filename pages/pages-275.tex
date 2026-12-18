@@ -1,0 +1,58 @@
+\begin{BookUnnumberedDiagram}
+\(\text{协议:// 主机名}\overbrace{\text{: 端口}}^{\text{通常省略}}\text{/ \quad 路\qquad 径}\)
+\end{BookUnnumberedDiagram}
+\begin{BookParagraph}
+URL 最左边的\textbf{协议}指出使用何种协议来获取该万维网文档。现在最常用的协议就是 http（超文本传送协议 HTTP），其次是 ftp（文件传送协议 FTP）。在协议后面的“://”是规定的格式，必须写上。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{主机名}是万维网文档所存放的主机的\textbf{域名}，通常以 www 开头，但这并不是硬性规定。主机名用点分十进制的 IP 地址代替也是可以的。
+\end{BookParagraph}
+\begin{BookParagraph}
+主机名后面的“\textbf{:端口}”就是端口号，但经常被省略掉。这是因为这个端口号通常就是协议的默认端口号（例如，协议 HTTP 的默认端口号为 80），因此就可以省略。但如不使用默认端口号，那么就必须写明现在所使用的端口号。
+\end{BookParagraph}
+\begin{BookParagraph}
+最后的\textbf{路径}可能是较长的字符串（其中还可包括若干斜线/），但有时也不需要使用。在路径后面可能还有一些选项，这里不进行介绍了。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在有些浏览器为了方便用户，在输入 URL 时，可以把最前面的“http://”甚至把主机名最前面的“www”省略，然后浏览器替用户把省略的字符添上。例如，用户只要键入 ctrip.com，浏览器就自动把未键入的字符补齐，变成 \nolinkurl{http://www.ctrip.com}。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们简单介绍使用得最多的一种 URL，即协议 HTTP。
+\end{BookParagraph}
+\begin{BookRunInHeading}{使用 HTTP 的 URL}{head_www_url_http}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+使用协议 HTTP 的 URL 最常用的形式是把“\textbf{:端口}”省略：
+\end{BookParagraph}
+\begin{BookUnnumberedDiagram}
+http://\quad 主机名 /\quad 路\qquad 径
+\end{BookUnnumberedDiagram}
+\begin{BookParagraph}
+若再将 URL 中的路径省略，则 URL 就指明互联网上的某个\textbf{主页}(home page)。主页是个很重要的概念，它可以是以下几种情况之一：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_www_host_home}
+一个 WWW 服务器的最高级别的页面。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_www_org_home}
+某一个组织或部门的一个定制的页面或目录。从这样的页面可链接到互联网上的与本组织或部门有关的其他站点。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_www_personal_home}
+由某一个人自己设计的描述他本人情况的 WWW 页面。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+例如，要查有关清华大学的信息，就可先进入到清华大学的主页，其 URL 为\booknote{Tsinghua 是清华大学创立时所用的拼音名字（那时拼音 ts 和现在的汉语拼音字母 q 的发音一样）。由于国外都早已知道 Tsinghua 这个名字，因此现在就不使用标准的汉语拼音 qinghua。}：
+\end{BookParagraph}
+\begin{BookUnnumberedDiagram}
+\nolinkurl{http://www.tsinghua.edu.cn}
+\end{BookUnnumberedDiagram}
+\begin{BookParagraph}
+这里省略了默认的端口号 80。我们从清华大学的主页入手，就可以通过许多不同的链接找到所要查找的各种有关清华大学各个部门的信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+更复杂一些的路径是指向层次结构的从属页面。例如：
+\begin{BookUnnumberedDiagram}
+{\fontsize{8.5bp}{10bp}\selectfont
+\(\text{\nolinkurl{http://}}\underbrace{\text{\nolinkurl{www.tsinghua.edu.cn}}}_{\text{主机域名}}\underbrace{\text{\nolinkurl{/publish/newthu_cnt/faculties/index.html}}}_{\text{路径名}}\)}
+\end{BookUnnumberedDiagram}

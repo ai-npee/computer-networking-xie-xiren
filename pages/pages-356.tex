@@ -1,0 +1,32 @@
+三个首部。现在 ESP 尾部中的“下一个首部”显然就是指 ESP 的有效载荷中的“原始的 IP 首部”，IP 的协议值是 4，因此“下一个首部”应填入的数值是 4。如果不是隧道方式而是运输方式，则“ESP 的有效载荷”就应当是 TCP 或 UDP 报文段，“下一个首部”的值也要改为另外的数值。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_esp_encrypt}
+按照安全关联 SA 指明的加密算法和密钥，对“ESP 的有效载荷（即原始的 IP 数据报）\(+\) ESP 尾部”（见\bookfigref{fig_ipsec_format} 中的“加密的部分”）进行加密。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_esp_index}
+对“加密的部分”完成加密后，就添加 ESP 首部。ESP 首部有两个 32 位字段。第一个字段存放安全参数索引 SPI。通过同一个 SA 的所有 IP 安全数据报都使用同样的 SPI 值。第二个字段是序号，鉴别要用到这个序号，它用来防止重放攻击。请注意，当分组重传时序号并不重复。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_esp_integrity}
+按照 SA 指明的算法和密钥，对“ESP 首部 \(+\) 加密的部分”（见\bookfigref{fig_ipsec_format} 中的“鉴别的部分”）生成报文鉴别码 MAC。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_esp_mac}
+把所生成的报文鉴别码 MAC 添加在 ESP 尾部的后面，和 ESP 首部、ESP 的有效载荷、ESP 尾部一起，构成 IP 安全数据报的有效载荷。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_esp_ip_header}
+生成新的 IP 首部，通常为 20 字节长，和普通的 IP 数据报的首部的格式是一样的。需要注意的是，首部中的协议字段的值是 50，表明在接收端，首部后面的有效载荷应交给 ESP 协议来处理。
+\end{BookKeyStep}
+\end{BookItems}
+\begin{BookParagraph}
+当分公司的路由器 \(\mathrm R_2\) 收到 IP 安全数据报后，先检查首部中的目的地址。发现目的地址就是 \(\mathrm R_2\)，于是路由器 \(\mathrm R_2\) 就继续处理这个 IP 安全数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+路由器 \(\mathrm R_2\) 找到 IP 首部的协议字段值（现在是 50），就把 IP 首部后面的所有字段（即 IP 安全数据报的有效载荷）都用 ESP 协议进行处理。先检查 ESP 首部中的安全参数索引 SPI，以确定收到的数据报属于哪一个安全关联 SA（因为路由器 \(\mathrm R_2\) 可能有多个安全关联）。路由器 \(\mathrm R_2\) 接着计算报文鉴别码 MAC，看是否和 ESP 尾部后面添加的报文鉴别码 MAC 相符。如是，即知收到的数据报的确是来自路由器 \(\mathrm R_1\)。再检验 ESP 首部中的序号，以证实有无被入侵者重放。接着要用和这个安全关联 SA 对应的加密算法和密钥，对已加密的部分进行解密。再根据 ESP 尾部中的填充长度，去除发送端填充的所有 0，还原出加密前的 ESP 有效载荷，也就是 \(\mathrm H_1\) 发送的原始 IP 数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+根据解密后得到的 ESP 尾部中“下一个首部”的值（现在是 4），把 ESP 的有效载荷交给 IP 来处理。当找到原始的 IP 首部中的目的地址是主机 \(\mathrm H_2\) 的 IP 地址时，就把整个的 IP 数据报传送给主机 \(\mathrm H_2\)。整个 IP 数据报的传送过程到此结束。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，在\bookfigref{fig_ipsec_format} 的“原始的 IP 首部”中，是用主机 \(\mathrm H_1\) 和 \(\mathrm H_2\) 的 IP 地址分别作为源地址和目的地址，而在 IP 安全数据报的“新的 IP 首部”中，是使用路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\) 的 IP 地址分别作为源地址和目的地址（这是\bookfigref[a]{fig_ipsec_sa}所示的情况）。但如果是\bookfigref[b]{fig_ipsec_sa}所示的情况，IP 安全数据报不经过另一个路由器 \(\mathrm R_2\)，那么在 IP 安全数据报的“新的 IP 首部”中，要用路由器 \(\mathrm R_1\) 和主机 \(\mathrm H_2\) 的 IP 地址分别作为 IP 安全数据报的源地址和目的地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+从以上的讨论可以看出，设想有一个 IP 安全数据报在互联网中被某人截获，如果截获者不知道此安全数据报的密码，那么他只能知道这是一个从路由器 \(\mathrm R_1\) 发往路由器 \(\mathrm R_2\) 的 IP 数据报，但却无法看懂其有效载荷中的数据含义。如果截获者篡改了数据报的源地址，那么安全数据报的鉴别功能可以保证源地址的真实性。假定截获者故意删除了安全数据报中的一些字节，但由于接收端的路由器 \(\mathrm R_2\) 能够进行完整性校验，就不会接收这种含有差错的信息。

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=.49cm,font=\fontsize{8.05bp}{9bp}\selectfont]
+\fill[black!13] (0,.1) rectangle (3.15,1.98);
+\node at (.64,2.26) {128};\node at (1.89,2.26) {14};\node at (3.14,2.26) {35};\node at (4.39,2.26) {7};
+\foreach \y/\title/\digits in {1.79/二进制 IP 地址/{10000000 00001110 00100011 00000111},1.18/地址掩码/{11111111 11111111 11110000 00000000},.56/按位 AND运算/{10000000 00001110 00100000 00000000}}{
+\node[anchor=east] at (-.13,\y) {\title};
+\node[anchor=west,inner sep=0pt] at (0,\y) {\digits};
+}
+\draw[line width=.55pt] (-2.55,.88)--(5.08,.88);
+\node[anchor=east] at (-.13,-.04) {网络地址};
+\node at (.64,-.04) {128};\node at (1.89,-.04) {14};\node at (3.14,-.04) {32};\node at (4.39,-.04) {0};\node at (5.14,-.04) {/20};
+\draw[<-] (0,-.78)--(.79,-.78);
+\draw[->] (2.33,-.78)--(3.15,-.78);
+\node at (1.58,-.78) {前缀 20 位};
+\end{tikzpicture}

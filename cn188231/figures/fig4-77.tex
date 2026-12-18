@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.45bp}{10bp}\selectfont]
+\draw[dashed,rounded corners=12bp] (0,0) rectangle (333,69);
+\draw[line width=.95bp] (41,17)--(195,17);
+\node at (116,8){$\mathrm{LAN}_1$};
+\node at (302,61){30.138.118/23};
+\foreach \x/\n/\c in {48/2/91,119/3/150,188/4/3}{
+ \draw[thin] (\x,17)--(\x,48); \pic at (\x,32){cnrouter};
+ \draw[line width=.85bp] ({\x-26},48)--({\x+27},48);
+ \node at (\x,55){$\mathrm{LAN}_{\n}$ \c{}个主机};}
+\draw[line width=.85bp] (197,32)--(263,32);\node at (230,37){$\mathrm{LAN}_5$ 15个主机};
+\end{tikzpicture}

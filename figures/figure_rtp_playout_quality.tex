@@ -1,0 +1,30 @@
+\begin{tikzpicture}[rtpfig,x=7.65mm,y=5.50mm]
+ \draw[rtpflow] (0,0)--(7.85,0) node[right,inner sep=1.3pt]{端到端时延};
+ \draw[rtpflow] (0,0)--(0,5.15);
+ \node[align=center,above,inner sep=2.3pt] at (-.60,4.63) {分组\\丢失率};
+ \foreach \x/\v in {1.70/100,3.13/150,5.90/400}{
+   \draw (\x,-.07)--(\x,.09);
+   \node[below,inner sep=1.6pt] at (\x,-.07){\v\ ms};
+ }
+ \foreach \y/\v in {1.03/5,2.02/10,4.12/20}{
+   \draw (-.09,\y)--(.10,\y);
+   \node[left,inner sep=1.5pt] at (-.11,\y){\v\,\%};
+ }
+ \draw[black!65] (0,4.12) .. controls (3.20,4.09) and (5.88,2.36) .. (5.95,.04);
+ \draw[black!65] (0,2.02) .. controls (1.89,2.07) and (3.13,1.10) .. (3.16,.02);
+ \draw[black!65] (0,1.03) .. controls (.93,1.03) and (1.59,.48) .. (1.66,.02);
+ \draw[black!45,densely dashed] (1.62,4.20)--(1.62,.50)--(6.93,.50);
+ \draw[semithick] (1.62,4.20) .. controls (1.65,2.95) and (1.54,1.84) .. (1.94,1.39)
+  .. controls (2.64,.53) and (4.22,.53) .. (6.95,.52);
+ \foreach \x/\y/\txt in {1.62/4.20/A,1.76/2.07/B,2.44/1.07/C,6.95/.52/D,1.62/.50/N}{
+ \draw[fill=white] (\x,\y) circle (1.2pt);
+ \node[above right,inner sep=1.65pt] at (\x,\y){\txt};
+ }
+ \node at (.77,4.43){不好};
+ \node[align=center] at (.81,3.26){基本\\可用};
+ \node at (.79,1.30){良好};
+ \node[align=right,left,inner sep=1.6pt] at (-.60,.28){长途电话\\质量};
+ \draw[rtpflow] (-.59,.32)--(.66,.32);
+ \draw[rtpflow] (2.87,2.04) .. controls (3.10,1.23) and (3.64,1.12) .. (4.75,.99);
+ \node[align=center] at (4.14,1.68){播放时延\\增大};
+\end{tikzpicture}

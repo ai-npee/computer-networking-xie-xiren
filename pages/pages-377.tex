@@ -1,0 +1,32 @@
+\begin{BookFigure}{使用 TCP 传送流式视频的主要步骤}{fig_media_tcp_pipeline}
+\input{figures/figure_media_tcp_pipeline}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookMediaStep}{media_tcp_get}
+用户使用 HTTP 获取存储在万维网服务器中的视频文件，然后把视频数据传送到 TCP 发送缓存中。若发送缓存已填满，就暂时停止传送。
+\end{BookMediaStep}
+\begin{BookMediaStep}{media_tcp_internet}
+从 TCP 发送缓存通过互联网向客户机中的 TCP 接收缓存传送视频数据，直到接收缓存被填满。
+\end{BookMediaStep}
+\begin{BookMediaStep}{media_tcp_prefetch}
+从 TCP 接收缓存把视频数据再传送到应用程序缓存（即媒体播放器的缓存）。这叫作预先存储。当预先存储在缓存中的视频数据存储到一定数量时，就开始播放。这个过程一般不超过 1 分钟。
+\end{BookMediaStep}
+\begin{BookMediaStep}{media_tcp_play}
+在播放时，媒体播放器等时地（即周期性地）把视频数据按帧读出，经解压缩后，把视频节目显示在用户的屏幕上。
+\end{BookMediaStep}
+\end{BookItems}
+\begin{BookParagraph}
+请注意。这里只有步骤\bookkeystep{media_tcp_play}的读出速率是严格按照源视频文件的规定速率来播放的。而前面的三个步骤中的数据传送速率则可以是任意的。如果用户暂停播放，那么图中的三个缓存将很快被填满，这时 TCP 发送缓存就暂停读取所要传送的视频文件，否则就会引起视频数据的丢失。以后，当用户继续播放时，媒体播放器每读出 \(n\) bit，TCP 发送缓存就可以从存储的视频文件再读取 \(n\) bit。如果客户机中的两个缓存经常处于填满状态，就能够较好地应付网络中偶然出现的拥塞。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果步骤\bookkeystep{media_tcp_internet}的传送速率小于步骤\bookkeystep{media_tcp_play}的读出速率，那么客户机中的两个缓存中的存量就会逐渐减少。当媒体播放器缓存的数据被取空后，播放就不得不暂停，直到后续的视频数据重新注入进来后才能再继续播放。实践证明，只要在步骤\bookkeystep{media_tcp_internet}的 TCP 平均传送速率达到视频节目规定的播放速率的两倍，媒体播放器一般就能流畅地播放网上的视频节目。
+\end{BookParagraph}
+\begin{BookParagraph}
+这里要指出，如果是观看实况转播，那么最好应当首先考虑使用 UDP 来传送。如果使用 TCP 传送，则当出现网络严重拥塞而产生播放的暂停时，就会使人难于接受。使用 UDP 传送时，即使因网络拥塞丢失了一些分组，对观看的感觉也会比突然出现暂停要好些。
+\end{BookParagraph}
+\begin{BookParagraph}
+顺便指出，我们在家中的宽带上网并不能保证媒体播放器一定能够流畅地回放任何视频节目。这是因为网络运营商只能保证，从用户家中到网络运营商的某个路由器之间的这段网络的数据速率。但从网络运营商到互联网上下载视频的某个媒体服务器的这段网络状况则是未知的，很可能在某些时段会出现一些网络拥塞。此外，还要考虑所选的视频节目的清晰度所要求的传输带宽。我们都知道，DVD 质量的视频和高清电视或 4K 超高清视频节目所要求的网速就相差很远。
+\end{BookParagraph}
+\begin{BookParagraph}
+流式媒体播放器问世后就很受欢迎。网民们不需要再随身携带刻录有视频节目的光盘，只要有能够上网的智能手机或轻巧的平板电脑，就能够随时上网观看各种视频音频节目。曾经在城市中很热闹的光盘销售商店，由于受到流式媒体的冲击，现已变得相当萧条。
+\end{BookParagraph}

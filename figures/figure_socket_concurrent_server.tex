@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.92cm,y=.64cm,font=\fontsize{7.8bp}{8.8bp}\selectfont,>=stealth,line width=.50pt]
+\draw (-3.95,-.63) rectangle (3.82,5.44);
+\draw (-3.95,1.38)--(3.82,1.38);
+\node[draw,circle,double,inner sep=4.0pt] (m) at (-2.72,4.11) {M};
+\node[above,inner sep=3pt] at (m.north) {主服务器进程};
+\node at (.86,4.15) {从属服务器进程};
+\foreach \x/\i in {-.69/1,.90/2,2.47/3}{
+  \node[draw,circle,inner sep=2.5pt,minimum size=7.5mm] (s\i) at (\x,2.49) {\(S_{\i}\)};
+  \draw[dashed,->] (m.east)--(s\i.north west);
+  \draw[<->] (s\i.south)--(\x,1.40);
+  \draw[fill=black!11] ({\x-.26},1.36) rectangle ++(.52,-.32);
+  \node[below,align=center] at (\x,1.04) {连接\\套接字};
+}
+\draw[->] (-2.72,1.38)--(m.south);
+\draw[fill=black!11] (-2.98,1.36) rectangle ++(.52,-.32);
+\node[below,align=center] at (-2.72,1.02) {接受连接请求\\的套接字\\（原来的套接字）};
+\draw[densely dotted,gray] (-1.50,-.63)--(-1.50,1.40);
+\draw[<->] (-1.19,-.23)--(2.83,-.23) node[midway,fill=white,inner sep=.5pt] {（新创建的套接字）};
+\node[anchor=west,align=center] (proc) at (4.77,3.18) {服务器\\应用进程};
+\node[anchor=west] (os) at (4.77,.24) {操作系统};
+\draw[->] (proc.west)--(4.00,3.18) (os.west)--(4.00,.24);
+\end{tikzpicture}

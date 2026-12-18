@@ -1,0 +1,33 @@
+的连接。当 A 撤销相应的传输控制块 TCB 后，就结束了这次的 TCP 连接。
+\end{BookParagraph}
+\begin{BookParagraph}
+为什么 A 在 TIME-WAIT 状态必须等待 2MSL 的时间呢？这有两个理由。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookOrdinalItem}{item_tcp_time_wait_ack}
+为了保证 A 发送的最后一个 ACK 报文段能够到达 B。这个 ACK 报文段有可能丢失，因而使处在 LAST-ACK 状态的 B 收不到对已发送的 FIN + ACK 报文段的确认。B 会超时重传这个 FIN + ACK 报文段，而 A 就能在 2MSL 时间内收到这个重传的 FIN + ACK 报文段。接着 A 重传一次确认，重新启动 2MSL 计时器。最后，A 和 B 都正常进入到 CLOSED 状态。如果 A 在 TIME-WAIT 状态不等待一段时间，而是在发送完 ACK 报文段后立即释放连接，那么就无法收到 B 重传的 FIN + ACK 报文段，因而也不会再发送一次确认报文段。这样，B 就无法按照正常步骤进入 CLOSED 状态。
+\end{BookOrdinalItem}
+\begin{BookOrdinalItem}{item_tcp_time_wait_old_session}
+防止上一节提到的“已失效的连接请求报文段”出现在本连接中。A 在发送完最后一个 ACK 报文段后，再经过时间 2MSL，就可以使本连接持续的时间内所产生的所有报文段都从网络中消失。这样就可以使下一个新的连接中不会出现这种旧的连接请求报文段。
+\end{BookOrdinalItem}
+\end{BookItems}
+\begin{BookParagraph}
+B 只要收到了 A 发出的确认，就进入 CLOSED 状态。同样，B 在撤销相应的传输控制块 TCB 后，就结束了这次的 TCP 连接。我们注意到，B 结束 TCP 连接的时间要比 A 早一些。
+\end{BookParagraph}
+\begin{BookParagraph}
+上述的 TCP 连接释放过程是\textbf{四报文握手}。
+\end{BookParagraph}
+\begin{BookParagraph}
+除时间等待计时器外，TCP 还设有一个\textbf{保活计时器}(keepalive timer)。设想有这样的情况：客户已主动与服务器建立了 TCP 连接。但后来客户端的主机突然出故障。显然，服务器以后就不能再收到客户发来的数据。因此，应当有措施使服务器不要再白白等待下去。这就是使用保活计时器。服务器每收到一次客户的数据，就重新设置保活计时器，时间的设置通常是两小时。若两小时没有收到客户的数据，服务器就发送一个探测报文段，以后则每隔 75 秒钟发送一次。若一连发送 10 个探测报文段后仍无客户的响应，服务器就认为客户端出了故障，接着就关闭这个连接。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{TCP 的有限状态机}{sec_tcp_state_machine}
+\begin{BookParagraph}
+为了更清晰地看出 TCP 连接的各种状态之间的关系，\bookfigref{fig_tcp_state_machine}给出了 TCP 的有限状态机。图中每一个方框是 TCP 可能具有的状态。每个方框中的大写英文字符串是 TCP 标准所使用的 TCP 连接状态名。状态之间的箭头表示可能发生的状态变迁。箭头旁边的字，表明引起这种变迁的原因，或表明发生状态变迁后又出现什么动作。请注意图中有三种不同的箭头。粗实线箭头表示对客户进程的正常变迁。粗虚线箭头表示对服务器进程的正常变迁。另一种细线箭头表示异常变迁。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们可以把\bookfigref{fig_tcp_state_machine}和前面的\bookfigref{fig_tcp_connection_start}、\bookfigref{fig_tcp_connection_release}对照起来看。在\bookfigref{fig_tcp_connection_start}和\bookfigref{fig_tcp_connection_release}中左边客户进程从上到下的状态变迁，就是\bookfigref{fig_tcp_state_machine}中粗实线箭头所指的状态变迁。而在\bookfigref{fig_tcp_connection_start}和\bookfigref{fig_tcp_connection_release}右边服务器进程从上到下的状态变迁，就是\bookfigref{fig_tcp_state_machine}中粗虚线箭头所指的状态变迁。
+\end{BookParagraph}
+\begin{BookParagraph}
+还有一些状态变迁，例如连接建立过程中的从 LISTEN 到 SYN-SENT 和从 SYN-SENT 到 SYN-RCVD。读者可分析在什么情况下会出现这样的变迁（见习题~\ref{ex_tcp_state_transition}）。
+\end{BookParagraph}

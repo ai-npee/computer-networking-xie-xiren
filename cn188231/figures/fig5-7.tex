@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10.2bp}\selectfont]
+\foreach \x/\u/\place in {39/发送方/1,287/接收方/2}{
+ \begin{scope}[shift={(\x,146)}]
+ \node at (3,18){\u}; \cnDocIcon
+ \ifnum\place=1\relax\node[anchor=west] at (11,6){应用进程};\else\node[anchor=east] at (-2,6){应用进程};\fi
+ \end{scope}}
+\draw[thin] (42,146)--(42,87) (291,146)--(291,85);
+\draw[fill=white,line width=.75bp] (9,57) rectangle (75,88) (259,55) rectangle (324,86);
+\node[anchor=west] at (11,82){TCP};\node[anchor=west] at (262,80){TCP};
+\foreach \j/\n in {3/21,2/20,1/19}{
+ \draw (47,{93+11*\j}) rectangle ++(10,11); \node at (52,{98.5+11*\j}){\n};}
+\draw[cnflow] (61,136)--(61,106);\node[anchor=west] at (62,137){字节流};
+\foreach \j/\n in {3/0,2/1,1/2,0/3}{
+ \draw (297,{96+11*\j}) rectangle ++(10,11); \node at (302,{101.5+11*\j}){\n};}
+\draw[cnflow] (310,99)--(310,131);\node[anchor=west] at (312,137){字节流};
+\cnByteRow{18}{61}{8.5}{18,17,16,15,14}
+\cnByteRow{283}{59}{8.5}{5,4}
+\node[cnoutline,rounded corners=4bp] (put) at (93,107){把字节写入\\发送缓存};
+\draw[cnflow] (put.south west)--(54,67);
+\node[cnoutline,rounded corners=4bp] (get) at (254,113){剥去TCP首部\\从接收缓存\\读取字节};
+\draw[cnflow] (get.south east)--(289,79);
+\node[cnoutline,rounded corners=4bp] (make) at (149,69){加上 TCP 首部\\构成 TCP 报文段};
+\draw[cnflow] (make.south west)--(89,40);
+\node[cnoutline,align=left] at (171,154){\fbox{H}\ 表示 TCP 报文段的首部\\[3bp]\fbox{x}\ 表示序号为 x 的数据字节};
+\draw[line width=.8bp] (41,57)--(41,21)--(290,21)--(290,55);
+\shade[draw,top color=black!63,bottom color=black!48,middle color=white] (49,13) rectangle (287,27);
+\draw[fill=black!10] (49,20) ellipse (2.9bp and 7bp);
+\node at (172,20){TCP 连接};
+\cnByteRow{63}{32}{8.5}{13,12,11,H}
+\cnByteRow{141}{32}{8.5}{10,9,H}
+\cnByteRow{212}{32}{8.5}{8,7,6,H}
+\foreach \x in {97,166.5,246}{\draw[cnflow] (\x,37.5)--++(8,0);}
+\node at (217,50){发送 TCP 报文段};
+\node at (168,3){TCP连接像一条管道，把字节流可靠地按序传送到目的进程};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Physical 459; original printed 448. Source 4-24 text and Figure A-3's 4-28 caption differ; both retained.
+\begin{BookUnnumberedTable}
+\begin{minipage}{343bp}\raggedleft\textbf{续表}\par\centering
+\renewcommand{\arraystretch}{1.14}\begin{tabular}{|p{58bp}|p{89bp}|p{90bp}|p{52bp}|}\hline
+\multicolumn{1}{|c|}{\textbf{动作}}&\multicolumn{1}{c|}{\textbf{交换表的状态}}&\multicolumn{1}{c|}{\textbf{向哪些接口转发帧}}&\multicolumn{1}{c|}{\textbf{说明}}\\\hline
+E 发送帧给 A&写入(E, 5)&略&略\\\hline
+A 发送帧给 E&更新(A, 1)的有效时间&略&略\\\hline
+\end{tabular}
+\end{minipage}
+\end{BookUnnumberedTable}
+\begin{ProofAnswerChapter}{4}\end{ProofAnswerChapter}
+\begin{ProofAnswer}{4-09}{ans:4-09}好处：转发分组更快。缺点：数据部分出现差错时不能及早发现。\end{ProofAnswer}
+\begin{ProofAnswer}{4-10}{ans:4-10}IP 首部中的源地址也可能变成错误的，要求错误的源地址上的主机重传数据报是没有意义的。不使用 CRC 可减少路由器进行检验的时间。\end{ProofAnswer}
+\begin{ProofAnswer}{4-11}{ans:4-11}10001011 10110001\end{ProofAnswer}
+\begin{ProofAnswer}{4-12}{ans:4-12}8B B1\end{ProofAnswer}
+\begin{ProofAnswer}{4-14}{ans:4-14}在目的站而不是在中间的路由器进行组装是由于：(1) 路由器处理数据更简单些；(2) 并非所有的数据报片都经过同样的路由器，因此在每一个中间的路由器进行组装可能总会缺少几个数据报片；(3) 也许分组后还要经过一个网络，它还要给这些数据报片划分成更小的片。如果在中间的路由器进行组装就可能会组装多次。\end{ProofAnswer}
+\begin{ProofAnswer}{4-15}{ans:4-15}由于分片，共分为 4 个数据报片，故第二个局域网上传送 3840 bit。\end{ProofAnswer}
+\begin{ProofAnswer}{4-16}{ans:4-16}(1) 当网络中某个 IP 地址和硬件地址的映射发生变化时，ARP 高速缓存中的相应的项目就要改变。例如，更换以太网网卡就会发生这样的事件。10～20 分钟更换一次网卡是合理的。超时时间太短会使 ARP 请求和响应分组的通信量太频繁，而超时时间太长会使更换网卡后的主机迟迟无法和网络上的其他主机通信。\par (2) 在源主机的 ARP 高速缓存中已经有了该目的 IP 地址的项目；源主机发送的是广播分组；源主机和目的主机使用点对点链路。\end{ProofAnswer}
+\begin{ProofAnswer}{4-17}{ans:4-17}6 次。主机用一次，每一个路由器各使用一次。\end{ProofAnswer}
+\begin{ProofAnswer}{4-18}{ans:4-18}(1) 接口 0；(2) $\mathrm{R}_2$；(3) $\mathrm{R}_4$；(4) $\mathrm{R}_3$；(5) $\mathrm{R}_4$。\end{ProofAnswer}
+\begin{ProofAnswer}{4-20}{ans:4-20}3 个。数据字段长度分别为 1480, 1480 和 1020 字节。片偏移字段的值分别为 0, 185 和 370。MF 字段的值分别为 1, 1 和 0。\end{ProofAnswer}
+\begin{ProofAnswer}{4-22}{ans:4-22}共同前缀是 22 位，即：\mbox{11010100 00111000 100001}。聚合的 CIDR 地址块是：212.56.132.0/22。\end{ProofAnswer}
+\begin{ProofAnswer}{4-23}{ans:4-23}前一个地址块包含了后一个。写出这两个地址块的二进制表示就可看出。\end{ProofAnswer}
+\begin{ProofAnswer}{4-24}{ans:4-24}答案如\bookfigref{fig:a-3}所示。\end{ProofAnswer}
+\input{master/late/figures/a-3}

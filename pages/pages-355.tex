@@ -1,0 +1,40 @@
+\begin{BookParagraph}
+若公司总部的主机 \(\mathrm H_1\) 要和某外地业务员的便携机 \(\mathrm H_2\) 进行安全通信，则情况将稍有不同（如\bookfigref[b]{fig_ipsec_sa} 所示）。可以看出，这时公司总部的路由器 \(\mathrm R_1\) 和外地业务员的便携机 \(\mathrm H_2\) 建立安全关联 SA（即路由器和主机之间的安全关联）。公司总部 \(\mathrm H_1\) 发送的 IP 数据报，通过路由器 \(\mathrm R_1\) 后，就变成了 IP 安全数据报。经过互联网中许多路由器的转发，最后到达 \(\mathrm H_2\)。可以看出，现在是在路由器 \(\mathrm R_1\) 和业务员的便携机 \(\mathrm H_2\) 之间构成了一个安全隧道。外地业务员利用事先安装在便携机 \(\mathrm H_2\) 中的 IPsec 对 IP 安全数据报进行鉴别和解密，还原 \(\mathrm H_1\) 发来的 IP 数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+建立安全关联 SA 的路由器或主机，必须维护这条 SA 的状态信息。我们以\bookfigref{fig_ipsec_sa} 中的安全关联 SA 为例，说明其状态信息应包括的项目：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+一个 32 位的连接标识符，称为\textbf{安全参数索引 SPI} (Security Parameter Index)。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+安全关联 SA 的源点和终点的 IP 地址（即路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\) 的 IP 地址）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+所使用的加密类型（例如，DES 或 AES）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+加密的密钥。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+完整性检查的类型（例如，使用报文摘要 MD5 或 SHA-1 的报文鉴别码 MAC）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+鉴别使用的密钥。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+当路由器 \(\mathrm R_1\) 要通过 SA 发送 IP 安全数据报时，就必须读取 SA 的这些状态信息，以便知道如何把 IP 数据报进行加密和鉴别。
+\end{BookParagraph}
+\begin{BookRunInHeading}{IP 安全数据报的格式}{sec_ipsec_wire}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\bookfigref{fig_ipsec_format} 是 IP 安全数据报的格式。下面以隧道方式为例，结合各字段的作用，讨论一下 IP 安全数据报是怎样构成的。图中的数字 \bookkeystep{key_esp_trailer} 至 \bookkeystep{key_esp_ip_header} 表示 IP 安全数据报构成的先后顺序。
+\end{BookParagraph}
+\begin{BookFigure}{IP 安全数据报的格式}{fig_ipsec_format}
+\input{figures/figure_ipsec_format}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookKeyStep}{key_esp_trailer}
+首先在原始的 IP 数据报（也就是 ESP 的有效载荷）后面添加 ESP 尾部。ESP 尾部有三个字段。第一个字段是填充字段，用全 0 填充。第二个字段是填充长度（8 位），指出填充字段的字节数。为什么要进行填充呢？这是因为在进行数据加密时，通常都要求数据块长度是若干字节（例如，4 字节）的整数倍。当 IP 数据报长度不满足此条件时，就必须用 0 进行填充。每个 0 为一个字节长。虽然填充长度（8 位）的最大值是 255，但实际上，填充很少会用到这个最大值。ESP 尾部最后一个字段是“下一个首部”（8 位）。这个字段的值指明，在接收端，ESP 的有效载荷应交给哪个协议来处理。如\bookfigref{fig_ipsec_format} 所示，IP 安全数据报有

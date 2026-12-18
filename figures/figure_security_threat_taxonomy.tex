@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=.9cm,y=.84cm,>=stealth,line width=.48pt,font=\fontsize{7.8bp}{9.0bp}\selectfont,
+  endpoint/.style={draw,circle,fill=white,inner sep=0pt,minimum size=4.6mm},
+  observer/.style={draw,ellipse,fill=white,inner sep=0pt,minimum width=6mm,minimum height=2.35mm}]
+  \draw[densely dotted,gray] (-.10,-.44) rectangle (13.08,1.98) 
+    (-.10,.22)--(13.08,.22) (2.90,-.44)--(2.90,1.98) (5.77,.22)--(5.77,1.98)
+    (8.65,.22)--(8.65,1.98) (11.55,.22)--(11.55,1.98);
+  \foreach \x in {0,2.87,5.74,8.61}{
+    \node[endpoint] (a) at ({.51+\x},1.10) {};
+    \node[endpoint] (b) at ({2.23+\x},1.10) {};
+    \node[above,inner sep=1.3pt] at (a.north) {源点};
+    \node[above,inner sep=1.3pt] at (b.north) {终点};
+  }
+  \node[endpoint] (a1) at (.51,1.10) {};
+  \node[endpoint] (b1) at (2.23,1.10) {};
+  \node[observer] (p1) at (1.41,.55) {};
+  \draw[->] (a1.east)--(b1.west);
+  \draw[->] (a1.east) ..controls (1.24,1.00) and (1.31,.89)..(p1.north);
+  \node[anchor=west,inner sep=.85pt] at (1.71,.43) {截获};
+  \node[endpoint] (a2) at (3.38,1.10) {};
+  \node[endpoint] (b2) at (5.10,1.10) {};
+  \node[observer] (p2) at (4.36,.55) {};
+  \draw[->] (a2.east)..controls(3.79,.91)and(4.21,.90)..(p2.north);
+  \draw[->] (p2.north)..controls(4.61,.90)and(4.85,.96)..(b2.west);
+  \node[anchor=west,inner sep=.85pt] at (4.63,.43) {篡改};
+  \node[endpoint] (b3) at (7.97,1.10) {};
+  \node[observer] (p3) at (7.12,.55) {};
+  \draw[->] (p3.north)..controls(7.17,.97)and(7.51,1.08)..(b3.west);
+  \node[anchor=west,align=left,inner sep=.85pt] at (7.43,.52) {恶意\\程序};
+  \node[endpoint] (b4) at (10.84,1.10) {};
+  \foreach \x/\y in {9.56/.63,9.88/.52,10.21/.49,10.54/.46}{
+    \node[observer,inner sep=0pt,minimum width=4.9mm] (burst) at (\x,\y) {};
+    \draw[->] (burst.north)--(b4.south west);
+  }
+  \node[anchor=west,align=left,inner sep=.85pt] at (11.07,.49) {拒绝\\服务};
+  \node at (12.29,1.09) {\(\cdots\)};
+  \node at (1.40,-.10) {被动攻击};
+  \node at (7.78,-.10) {主 动 攻 击};
+\end{tikzpicture}

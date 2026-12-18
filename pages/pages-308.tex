@@ -1,0 +1,49 @@
+前两个版本分别是 SNMPv2 和 SNMPv1。但一般可简称为 SNMP。SNMPv3 最大的改进就是安全特性。也就是说，只有被授权的人员才有资格执行网络管理的功能（如关闭某一条链路）和读取有关网络管理的信息（如读取一个配置文件的内容）。然而 SNMP 协议已相当庞大，一点也不“简单”，整个标准共有八个 RFC 文档[RFC 3411—3418，STD62]。因此这里只能给出一些最基本的概念。
+\end{BookParagraph}
+\begin{BookParagraph}
+若网络元素使用的不是 SNMP 协议而是另一种网络管理协议，那么 SNMP 协议就无法控制该网络元素。这时可使用\textbf{委托代理}(proxy agent)。委托代理能提供如协议转换和过滤操作等功能对被管对象进行管理。
+\end{BookParagraph}
+\begin{BookParagraph}
+SNMP 的网络管理由三个部分组成，即 SNMP 本身、\textbf{管理信息结构 SMI} (Structure of Management Information)和\textbf{管理信息库 MIB} (Management Information Base)。下面简述这三部分的作用。
+\end{BookParagraph}
+\begin{BookParagraph}
+SNMP 定义了管理站和代理之间所交换的分组格式。所交换的分组包含各代理中的对象（变量）名及其状态（值）。SNMP 负责读取和改变这些数值。
+\end{BookParagraph}
+\begin{BookParagraph}
+SMI 定义了命名对象和定义对象类型（包括范围和长度）的\textbf{通用规则}，以及把对象和对象的值进行\textbf{编码的规则}。这样做是为了确保网络管理数据的语法和语义无二义性。但从 SMI 的名称并不能看出它的功能。请注意，SMI 并不定义一个实体应管理的对象数目，也不定义被管对象名以及对象名及其值之间的关联。
+\end{BookParagraph}
+\begin{BookParagraph}
+MIB 在被管理的实体中创建了命名对象，并规定了其类型。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了更好地理解上述的几个组成部分，可以把它们和程序设计进行一下对比。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们在编程时要使用某种语言，而这种语言就是用来定义编程的规则。例如，一个变量名必须从字母开始而后接着是字母数字。在网络管理中，这些规则由 SMI 来定义。
+\end{BookParagraph}
+\begin{BookParagraph}
+在程序设计中必须对变量进行说明。例如，int counter，表示变量 counter 是整数类型。MIB 在网络管理中就做这样的事情。MIB 给每个对象命名，并定义对象的类型。
+\end{BookParagraph}
+\begin{BookParagraph}
+在编程中的说明语句之后，程序需要写出一些语句用来存储变量的值，并在需要时改变这些变量的值。协议 SNMP 在网络管理中完成这件任务。SNMP 按照 SMI 定义的规则，存储、改变和解释这些已由 MIB 说明的对象的值。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，SMI 建立规则，MIB 对变量进行说明，而 SNMP 完成网管的动作。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面就一一介绍上述的三个构件。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{管理信息结构 SMI}{sec_snmp_smi}
+\begin{BookParagraph}
+\textbf{管理信息结构 SMI} 是 SNMP 的重要组成部分。根据 \ref{sec_snmp_overview} 节所讲，SMI 的功能应当有三个，即规定：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}被管对象应怎样命名；\end{BookRunInItem}
+\begin{BookRunInItem}{}用来存储被管对象的数据类型有哪些；\end{BookRunInItem}
+\begin{BookRunInItem}{}在网络上传送的管理数据应如何编码。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookRunInHeading}{被管对象的命名}{head_smi_naming}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+SMI 规定，所有的被管对象都必须处在\textbf{对象命名树}(object naming tree)上。\bookfigref{fig_smi_oid_tree} 给出了对象命名树的一部分。对象命名树的根没有名字，它的下面有三个顶级对象，都是世界上著名的标准制定单位，即 ITU-T（过去叫作 CCITT）和 ISO，以及这两个组织的联合体，它%

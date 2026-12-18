@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=.021cm,y=-.021cm,font=\fontsize{8.0bp}{10bp}\selectfont]
+\tikzset{dataset/.style={draw,fill=white,minimum width=11mm,minimum height=4.35mm,inner sep=0pt},
+header/.style={dataset,minimum width=4.5mm,fill=black!9},
+signal/.style={thick}}
+\path[draw,top color=black!8,bottom color=black!29,middle color=white] (9,276)--(599,276) arc[start angle=-90,end angle=90,x radius=6,y radius=15]--(9,306)--cycle;
+\draw (9,291) ellipse (6 and 15);
+\foreach \x/\title/\dir in {34/主机 1/down,579/主机 2/up}{
+  \begin{scope}[xshift={.021cm*\x}]
+  \path[draw,fill=black!14] (-14,27)--(-8,21)--(25,21)--(25,271)--(19,278)--(-14,278)--cycle;
+  \draw[fill=white] (-14,27) rectangle (19,278);
+  \draw (19,27)--(25,21);
+  \foreach \y in {61,104,147,190,233}{\draw (-14,\y)--(19,\y)--(25,\y-6);}
+  \foreach \i/\y in {5/82,4/124,3/167,2/211,1/253}{\node at (13,\y) {\i};}
+  \node at (1,11) {\title};
+  \end{scope}
+}
+\node at (35,46) {\(\mathrm{AP}_{1}\)};
+\node at (579,46) {\(\mathrm{AP}_{2}\)};
+\foreach \i/\y/\xa/\xb in {5/87/162/440,4/128/137/463,3/170/112/488,2/213/87/513}{
+ \draw[densely dotted] (55,\y)--(565,\y);
+ \node[dataset,anchor=west] (d\i) at (\xa+15,\y) {数据};
+ \node[dataset,anchor=east] (e\i) at (\xb-15,\y) {数据};
+ \node[header,anchor=east] at (d\i.west) {\(\mathrm{H}_{\i}\)};
+ \node[header,anchor=east] at (e\i.west) {\(\mathrm{H}_{\i}\)};
+}
+\draw[densely dotted] (55,45)--(565,45);\node[dataset] at (191,45) {数据};\node[dataset] at (402,45) {数据};
+\node[header,anchor=west] at (d2.east) {\(\mathrm{T}_{2}\)};
+\node[header,anchor=west] at (e2.east) {\(\mathrm{T}_{2}\)};
+\draw[densely dotted] (55,254)--(565,254);\node[draw,fill=white] at (152,254) {10100\(\cdots\)比特流\(\cdots\)110100};
+\node[draw,fill=white] at (467,254) {10100\(\cdots\)比特流\(\cdots\)110100};
+\node[anchor=east] at (148,63) {首部};\draw[->,thin] (152,63)--(163,76);
+\node[anchor=west] at (222,184) {尾部};\draw[->,thin] (225,192)--(163,207);
+\draw[fill=white] (271,153) rectangle (339,278);
+\draw (271,190)--(339,190) (271,233)--(339,233) (305,190)--(305,278);
+\node at (304,140) {路由器};
+\node at (279,168) {3};\node at (282,211) {2};\node at (315,211) {2};\node at (282,255) {1};\node at (315,255) {1};
+\draw[->,very thick] (32,53)--(32,264);\draw[->,very thick] (578,268)--(578,62);
+\draw[->,very thick,rounded corners=4pt] (292,268)--(292,174)--(317,174)--(317,268);
+\node[align=center] at (83,291) {电信号\\或光信号};
+\node[align=center] at (218,291) {物理传\\输媒体};
+\node[align=center] at (386,291) {电信号\\或光信号};
+\node[align=center] at (522,291) {物理传\\输媒体};
+\foreach \x in {126,430}{\draw[signal] (\x,292)--++(9,0)--++(0,-4)--++(16,0)--++(0,7)--++(10,0)--++(0,-4)--++(12,0)--++(0,3)--++(16,0);}
+\end{tikzpicture}

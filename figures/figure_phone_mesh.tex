@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.020cm,y=-.020cm,font=\fontsize{8.1bp}{11bp}\selectfont]
+\input{figures/figure_network_endpoint_symbols}
+\draw (11,65)--(91,65);\pic at (11,65) {booktelephone};\pic at (91,65) {booktelephone};
+\coordinate (meshA) at (166,37);\coordinate (meshB) at (230,5);\coordinate (meshC) at (293,37);\coordinate (meshD) at (252,81);\coordinate (meshE) at (206,81);
+\foreach \a/\b in {A/B,A/C,A/D,A/E,B/C,B/D,B/E,C/D,C/E,D/E}{\draw (mesh\a)--(mesh\b);}
+\foreach \a in {A,B,C,D,E}{\pic at (mesh\a) {booktelephone};}
+\node[draw,fill=black!8,minimum width=11mm,minimum height=6.2mm] (switch) at (413,51) {交换机};
+\foreach \a/\b in {356/27,384/9,418/5,486/34,469/63,445/84,411/84,378/79,352/49}{\draw (switch)--(\a,\b);\pic at (\a,\b) {booktelephone};}
+\node at (452,11) {\(\cdots\)};
+\node at (53,115) {(a)};\node at (226,115) {(b)};\node at (410,115) {(c)};
+\node at (62,151) {(a) 两部电话直接相连};\node at (237,151) {(b) 5 部电话两两直接相连};\node at (426,151) {(c) 用交换机连接许多部电话};
+\end{tikzpicture}

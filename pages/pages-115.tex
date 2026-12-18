@@ -1,0 +1,23 @@
+\begin{BookChapter}{网络层}{chap_network_layer}
+\begin{BookParagraph}
+本章讨论网络互连问题。在介绍网络层提供的两种服务和两个层面后，就进入本章的核心内容——网际协议 IP，这是本书的一个重点内容。只有深入地掌握了协议 IP 的主要内容，才能理解互联网是怎样工作的。本章还要讨论网际控制报文协议 ICMP、几种常用的路由选择协议、IPv6 的主要特点、IP 多播的概念等。在讨论虚拟专用网 VPN 和网络地址转换 NAT 后，最后简单介绍多协议标记交换 MPLS 和软件定义网络 SDN 的基本概念。
+\end{BookParagraph}
+\begin{BookParagraph}
+本章最重要的内容是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}虚拟互连网络和两种服务、两个层面的概念。\end{BookRunInItem}
+\begin{BookRunInItem}{}IP 地址与 MAC 地址的关系。\end{BookRunInItem}
+\begin{BookRunInItem}{}传统分类的 IP 地址和无分类域间路由选择 CIDR（后者是重点）。\end{BookRunInItem}
+\begin{BookRunInItem}{}路由选择协议的工作原理。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookSection}{网络层的几个重要概念}{sec_network_concepts}
+\begin{BookSubsection}{网络层提供的两种服务}{sub_network_services}
+\begin{BookParagraph}
+在计算机网络领域，网络层应该向运输层提供怎样的服务（“面向连接”还是“无连接”）曾引起了长期的争论。争论焦点的实质就是：在计算机通信中，可靠交付应当由谁来负责？是网络还是端系统？
+\end{BookParagraph}
+\begin{BookParagraph}
+有些人认为应当借助于电信网的成功经验，让网络负责可靠交付。大家知道，传统电信网的主要业务是提供电话服务。电信网使用昂贵的程控交换机（其软件也非常复杂），用\textbf{面向连接}的通信方式，使电信网络能够向用户（实际上就是电话机）提供可靠传输的服务。因此他们认为，计算机网络也应模仿打电话所使用的面向连接的通信方式。当两台计算机进行通信时，也应当先建立连接（但在分组交换中是建立一条\textbf{虚电路 VC} (Virtual Circuit)\booknote{虚电路表示这只是一条逻辑上的连接，分组都沿着这条逻辑连接（\textbf{好像}是一条物理连接）按照存储转发方式传送，\textbf{而并不是真正建立了}一条物理连接。请注意，电路交换的电话通信是先建立了一条真正的连接。因此分组交换的虚连接和电路交换的连接只是类似而已，并不完全一样。}），以预留双方通信所需的一切网络资源。然后双方就沿着已建立的虚电路发送分组。这样的分组的首部不需要填写完整的目的主机地址，而只需要填写这条虚电路的编号（一个不大的整数），因而减少了分组的开销。这种通信方式如果再使用可靠传输的网络协议，就可使所发送的分组无差错按序到达终点，当然也不丢失、不重复。在通信结束后要释放建立的虚电路。\bookfigref[a]{fig_network_services}是网络提供虚电路服务的示意图。主机 \(\mathrm H_1\) 和 \(\mathrm H_2\) 之间交换的分组都必须在事先建立的虚电路上传送。
+\end{BookParagraph}
+\begin{BookParagraph}
+但互联网的先驱者却提出一种崭新的网络设计思路。他们认为，电信网提供的端到端可靠传输的服务对传统的电话业务无疑是很合适的，因为那时电信网的终端（电话机）非常%

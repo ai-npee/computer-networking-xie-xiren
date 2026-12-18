@@ -1,0 +1,30 @@
+\begin{ProofVector}[x=1bp,y=1bp]{A占用期间C与D均推迟，第一个争用窗口中C退避时间短先发送，D冻结剩余退避计数；C结束后D继续剩余退避并发送DATA。}
+\ProofLane{信道}{116}{0}{339}
+\ProofLane{A}{89}{0}{339}
+\ProofLane{C}{55}{0}{339}
+\ProofLane{D}{21}{0}{339}
+\foreach \x/\y in {22/89,90/55,57/21}{\draw[->] (\x,\y)--++(0,14);}
+\foreach \a/\b in {39/132,164/249,283/330}{\fill[gray!18] (\a,117) rectangle (\b,126);\node[above,inner sep=.1pt] at ({(\a+\b)/2},117) {信道忙};}
+\ProofFrame{A: DATA$\to$B，B: ACK$\to$A}{39}{132}{89}{12}
+\ProofFrame{DATA + SIFS + ACK}{163}{250}{55}{12}
+\ProofFrame{DATA}{284}{330}{21}{12}
+\ProofDuration{DIFS}{22}{39}{102}
+\ProofDuration{DIFS}{132}{150}{102}
+\ProofDuration{DIFS}{250}{268}{68}
+\ProofSlots{150}{192}{89}{10}{21}
+\ProofSlots{150}{163}{55}{10}{7}
+\ProofSlots{268}{310}{55}{10}{22}
+\ProofSlots{150}{170}{21}{10}{10}
+\ProofSlots{268}{284}{21}{10}{8}
+\ProofDuration{CW}{150}{192}{83}
+\foreach \x/\y/\lab in {83/102/占用信道,174/100/争用期,151/68/退避,204/68/占用信道,291/66/争用期,158/34/退避,282/34/退避,313/34/占用信道}{\node[above,inner sep=.15pt] at (\x,\y) {\lab};}
+\draw[densely dashed] (150,107)--(150,5) (268,70)--(268,5);
+\draw[dashed,->] (90,46)--node[fill=white,inner sep=.5pt]{推迟接入} (149,46);
+\draw[dashed,->] (57,12)--node[fill=white,inner sep=.5pt]{推迟接入} (149,12);
+\draw[dashed,->] (170,12)--node[fill=white,inner sep=.5pt]{推迟接入} (267,12);
+\draw[->] (194,41) node[above,inner sep=.6pt]{冻结}--(170,23);
+\node[align=center,inner sep=.3pt] at (258,45) {空\\闲};
+\node[draw,align=center,inner sep=2bp] at (29,-9) {有数据要发送 $\uparrow$};
+\node[draw,align=center,inner sep=2bp] at (150,-10) {所有推迟接入站点\\此时开始争用信道};
+\node[draw,align=center,inner sep=2bp] at (268,-10) {下一次开始\\争用信道};
+\end{ProofVector}

@@ -1,0 +1,29 @@
+一个多端口的网桥，而每个端口都直接与某台单主机或另一个集线器相连，且工作在全双工方式。以太网交换机能同时连通许多对端口，使每一对相互通信的主机都能够独占通信媒体那样，无碰撞地传输数据。
+\item 高速以太网有 100 Mbit/s 的快速以太网、吉比特以太网和 10 Gbit/s 的 10 吉比特以太网。最近还发展到 400 吉比特以太网。在宽带接入技术中，也常使用高速以太网进行接入。
+\end{itemize}
+\end{BookChapterSummary}
+\begin{BookExercises}{exercises_datalink}
+\begin{BookExercise}{ch3_ex01}数据链路（即逻辑链路）与链路（即物理链路）有何区别？“链路接通了”与“数据链路接通了”的区别何在？\end{BookExercise}
+\begin{BookExercise}{ch3_ex02}数据链路层中的链路控制包括哪些功能？试讨论数据链路层做成可靠的链路层有哪些优点和缺点。\end{BookExercise}
+\begin{BookExercise}{ch3_ex03}网络适配器的作用是什么？网络适配器工作在哪一层？\end{BookExercise}
+\begin{BookExercise}{ch3_ex04}数据链路层的三个基本问题（封装成帧、透明传输和差错检测）为什么都必须加以解决？\end{BookExercise}
+\begin{BookExercise}{ch3_ex05}如果在数据链路层不进行封装成帧，会发生什么问题？\end{BookExercise}
+\begin{BookExercise}{ch3_ex06}PPP 协议的主要特点是什么？为什么 PPP 不使用帧的编号？PPP 适用于什么情况？为什么 PPP 协议不能使数据链路层实现可靠传输？\end{BookExercise}
+\begin{BookExercise}{ch3_ex07}
+要发送的数据为 1101011011。采用 CRC 的生成多项式是 \(P(X)=X^4+X+1\)。试求应添加在数据后面的余数。\par
+若要发送的数据在传输过程中最后一个 1 变成了 0，即变成了 1101011010，问接收端能否发现？\par
+若要发送的数据在传输过程中最后两个 1 都变成了 0，即变成了 1101011000，问接收端能否发现？\par
+采用 CRC 检验后，数据链路层的传输是否就变成了可靠的传输？
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex08}要发送的数据为 101110。采用 CRC 的生成多项式是 \(P(X)=X^3+1\)。试求应添加在数据后面的余数。\end{BookExercise}
+\begin{BookExercise}{ch3_ex09}一个 PPP 帧的数据部分（用十六进制写出）是 7D 5E FE 27 7D 5D 7D 5D 65 7D 5E。试问真正的数据是什么（用十六进制写出）？\end{BookExercise}
+\begin{BookExercise}{ch3_ex10}PPP 协议使用同步传输技术传送比特串 0110111111111100。试问经过零比特填充后变成怎样的比特串？若接收端收到的 PPP 帧的数据部分是 0001110111110111110110，试问删除发送端加入的零比特后会变成怎样的比特串？\end{BookExercise}
+\begin{BookExercise}{ch3_ex11}试分别讨论以下各种情况在什么条件下是透明传输，在什么条件下不是透明传输。（提示：请弄清什么是“透明传输”，然后考虑能否满足其条件。）
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ch3_e11a}普通的电话通信。\end{BookExercisePart}
+\begin{BookExercisePart}{ch3_e11b}互联网提供的电子邮件服务。\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex12}PPP 协议的工作状态有哪几种？当用户要使用 PPP 协议和 ISP 建立连接进行通信时，需要建立哪几种连接？每一种连接解决什么问题？\end{BookExercise}
+\begin{BookExercise}{ch3_ex13}局域网的主要特点是什么？为什么局域网采用广播通信方式而广域网不采用呢？\end{BookExercise}
+\begin{BookExercise}{ch3_ex14}常用的局域网的网络拓扑有哪些种类？现在最流行的是哪种结构？为什么早期的以%

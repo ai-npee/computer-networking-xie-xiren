@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.4bp}{10bp}\selectfont]
+\foreach \y/\row in {48/{0/30/4,30/31/5,61/60/0,121/121/28},36/{0/121/1,121/25/0,146/96/0},24/{0/61/4,61/60/17,121/121/{首部检验和（待计算后写入）}},12/{0/242/10.12.14.5},0/{0/242/12.6.7.9}}{
+ \foreach \x/\w/\v in \row{\draw (\x,\y) rectangle ++(\w,12); \node at ({\x+\w/2},{\y+6}){\v};}
+}
+\end{tikzpicture}

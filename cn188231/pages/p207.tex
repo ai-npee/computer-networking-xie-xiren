@@ -1,0 +1,28 @@
+% PDF physical 218; printed 207.
+\cnStartFragmentPage{207}
+\begin{cnQuestions}
+\cnQCont 地址数。
+\cnQ 已知一/27 网络中有一个地址是 167.199.170.82，问这个网络的网络掩码、网络前缀长度和网络后缀长度是多少？
+\cnQ 已知条件\hyperref[q:cn-4-45]{同上题}，试求这个地址块的地址数、首地址以及末地址各是多少？
+\cnQ 某单位分配到一个地址块 14.24.74.0/24。该单位需要用到三个子网，对这三个子地址块的具体要求是：子网 $\mathrm N_1$ 需要 120 个地址，子网 $\mathrm N_2$ 需要 60 个地址，子网 $\mathrm N_3$ 需要 10 个地址。请给出地址块的分配方案。
+\cnQ 如图\,\ref{fig:cn-q448} 所示，网络 145.13.0.0/16 划分为四个子网 $\mathrm N_1$、$\mathrm N_2$、$\mathrm N_3$ 和 $\mathrm N_4$。这四个子网与路由器 R 连接的接口分别是 m0, m1, m2 和 m3。路由器 R 的第五个接口 m4 连接到互联网。
+\begin{cnFigure}{习题 \cnRef{q:cn-4-48}{4-48} 的图}{fig:cn-q448}
+\scalebox{.91}{\input{cn188231/figures/fig4-80}}
+\end{cnFigure}
+\cnPart 试给出路由器 R 的路由表。
+\cnPart 路由器 R 收到一个分组，其目的地址是 145.13.160.78。试给出这个分组是怎样被转发的。
+\cnQ 收到一个分组，其目的地址 D = 11.1.2.5。要查找的转发表中有这样三项：
+\begin{cnAnswerLines}
+\cnAnswerLine 路由 1 到达网络 11.0.0.0/8
+\cnAnswerLine 路由 2 到达网络 11.1.0.0/16
+\cnAnswerLine 路由 3 到达网络 11.1.2.0/24
+\end{cnAnswerLines}
+\noindent 试问在转发这个分组时应当选择哪一个路由？
+\cnQ \hyperref[q:cn-4-49]{同上题}。假定路由 1 的目的网络 11.0.0.0/8 中有一台主机 H，其 IP 地址是 11.1.2.3。当我们发送一个分组给主机 H 时，根据最长前缀匹配准则，上面的这个转发表却把这个分组转发到路由 3 的目的网络 11.1.2.0/24。是最长前缀匹配准则有时会出错吗？
+\cnQ 已知一 CIDR 地址块为 200.56.168.0/21。
+\cnPart 试用二进制形式表示这个地址块。
+\cnPart 这个 CIDR 地址块包括有多少个 C 类地址块？
+\cnQ 建议的 IPv6 协议没有首部检验和。这样做的优点是什么？
+\cnQ 在 IPv4 首部中有一个“协议”字段，但在 IPv6 的固定首部中却没有。这是为什么？
+\end{cnQuestions}
+\cnEndFragmentPage

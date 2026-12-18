@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.91cm,y=.85cm,line width=.46pt,font=\fontsize{8.2bp}{10bp}\selectfont,>=stealth]
+  \node[align=center] (initial) at (0,3.52) {TCP 连接建立};
+  \node[draw,minimum width=6.12cm,minimum height=1.65cm] (slow) at (0,1.97) {};
+  \node[align=center] at (0,2.55) {慢开始};
+  \node[align=center] at (0,1.97) {拥塞窗口 \(\mathrm{cwnd}=1\)\\按指数规律增大};
+  \node[align=center] at (0,1.37) {\(\mathrm{cwnd}\geqslant\mathrm{ssthresh}\)};
+  \node[right] at (-3.32,1.96) {超时};
+  \node[align=center] at (2.62,2.04) {3 个重复\\的 ACK};
+  \node[draw,minimum width=6.12cm,minimum height=1.36cm] (avoid) at (0,-1.08) {};
+  \node[align=center] at (0,-.53) {拥塞避免};
+  \node[align=center] at (0,-1.31) {拥塞窗口 cwnd\\按线性规律增大};
+  \node[right] at (-3.32,-1.15) {超时};
+  \node[align=center] at (2.62,-1.13) {3 个重复\\的 ACK};
+  \node[draw,align=center,inner sep=3pt] (thresholdleft) at (-5.10,3.42)
+    {\(\mathrm{ssthresh}=\mathrm{cwnd}/2\)\\\(\mathrm{cwnd}=1\)};
+  \node[draw,align=center,inner sep=3pt] (thresholdright) at (5.15,.37)
+    {\(\mathrm{ssthresh}=\mathrm{cwnd}/2\)\\\(\mathrm{cwnd}=\mathrm{ssthresh}\)};
+  \node (end) at (0,-2.97) {TCP 连接释放};
+  \draw[->] (initial.south)--(slow.north);
+  \draw[->] (slow.south)--(avoid.north);
+  \draw[->] (avoid.south)--(end.north);
+  \draw[->] (thresholdleft.east)-|(-1.37,2.95);
+  \draw (-3.37,2.01)--(-5.10,2.01);
+  \draw[->] (-3.37,-1.09)-| (thresholdleft.south);
+  \draw[->] (3.37,2.03)-| (thresholdright.north);
+  \draw[->] (3.37,-1.09)-| (thresholdright.south);
+  \draw[->] (thresholdright.west)--(0,.37);
+\end{tikzpicture}

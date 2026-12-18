@@ -1,0 +1,30 @@
+\begin{BookParagraph}
+再看一下数码照片。假定分辨率为 \(1280\times960\)（中等质量）。若每个像素用 24 位进行编码，则一张未经压缩的照片的字节数约合 3.52 MB（这里 \(1~\text{B}=8~\text{bit}\)，\(1~\text{M}=2^{20}\)）。
+\end{BookParagraph}
+\begin{BookParagraph}
+活动图像的信息量就更大，如不压缩的彩色电视信号的数据率超过 250 Mbit/s。
+\end{BookParagraph}
+\begin{BookParagraph}
+因此在网上传送多媒体信息都无例外地采用各种信息压缩技术。例如在话音压缩方面的标准有：移动通信的 GSM（13 kbit/s），IP 电话使用的 G.729（8 kbit/s）和 G.723.1（6.4 kbit/s 和 5.3 kbit/s）；在立体声音乐的压缩技术有 MP3（128 kbit/s 或 112 kbit/s）。在视频信号方面有：VCD 质量的 MPEG 1（1.5 Mbit/s）和 DVD 质量的 MPEG 2（3～6 Mbit/s）。由于多媒体信息压缩技术本身不是计算机网络技术范畴，本书将不讨论有关数据压缩方面的内容。
+\end{BookParagraph}
+\begin{BookOrdinalItem}{media_delay}
+\textbf{在传输多媒体数据时，对时延和时延抖动均有较高的要求}。
+\end{BookOrdinalItem}
+\end{BookItems}
+\begin{BookParagraph}
+首先要说明的是，“传输多媒体数据”隐含地表示了“边传输边播放”的意思。因为如果是把多媒体音频/视频节目先下载到计算机的硬盘中，等下载完毕后再去播放，那么在互联网上传输多媒体数据就没有什么更多的特点值得我们专门来讨论（仅仅是数据量非常大而已）。设想我们想欣赏网上的某个视频或音频节目。如果必须先花好几个小时（准确的时间事先还不知道）来下载它，等下载完毕后才能开始播放，那么这显然是很不方便的。因此，今后讨论在互联网上传输多媒体数据时，都是指含有“边传输边播放”的特点。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们知道，模拟的多媒体信号只有经过数字化后才能在互联网上传送。就是对模拟信号要经过采样和模数转换变为数字信号，然后将一定数量的比特组装成分组进行传送。这些分组在发送时的时间间隔都是\textbf{恒定的}，通常称这样的分组为\textbf{等时的}(isochronous)。这种等时分组进入互联网的速率也是恒定的。但传统的\textbf{互联网本身是非等时的}。这是因为在使用 IP 协议的互联网中，每一个分组是独立地传送，因而这些分组在到达接收端时就变成为\textbf{非等时的}。如果我们在接收端对这些以非恒定速率到达的分组边接收边还原，那么就一定会产生很大的失真。\bookfigref{fig_media_non_isochronous} 说明了互联网是非等时的这一特点。
+\end{BookParagraph}
+\begin{BookFigure}{互联网是非等时的}{fig_media_non_isochronous}
+\input{figures/figure_media_non_isochronous}
+\end{BookFigure}
+\begin{BookParagraph}
+要解决这一问题，可以在接收端设置适当大小的缓存\booknote{请不要和运输层 TCP 的缓存弄混。这里所说的缓存是在应用层的缓存。}，当缓存中的分组数达到一定的数量后再以恒定速率按顺序将这些分组读出进行还原播放。\bookfigref{fig_media_jitter_queue} 说明了缓存的作用。
+\end{BookParagraph}
+\begin{BookFigure}{缓存把非等时的分组变换为等时的}{fig_media_jitter_queue}
+\input{figures/figure_media_jitter_queue}
+\end{BookFigure}
+\begin{BookParagraph}
+从\bookfigref{fig_media_jitter_queue} 可看出，缓存实际上就是一个先进先出的队列。图中标明的 \(T\) 叫作\textbf{播放时延}，这就是从最初的分组开始到达缓存算起，经过时间 \(T\) 后就按固定时间间隔把缓存中的分组

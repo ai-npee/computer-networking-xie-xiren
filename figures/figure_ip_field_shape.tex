@@ -1,0 +1,10 @@
+\newcommand{\ipfieldshape}[1]{%
+\draw (27,16) rectangle (290,35);
+\draw (178,16)--(178,35);
+\node at (102.5,25.5) {#1};\node at (234,25.5) {主 机 号};\node[anchor=east] at (24,25.5) {IP 地址};
+\draw (27,4)--(27,16) (290,4)--(290,16) (27,35)--(27,50) (178,35)--(178,50) (290,35)--(290,50);
+\draw[<->] (27,9)--(290,9);\node[fill=white,inner sep=1.3pt] at (159,9) {32 位};
+\draw[<->] (27,44)--(178,44);\draw[<->] (178,44)--(290,44);
+\node[fill=white,inner sep=1.3pt] at (102.5,44) {\(n\) 位};
+\node[fill=white,inner sep=1.3pt] at (234,44) {\((32-n)\) 位};
+}

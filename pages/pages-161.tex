@@ -1,0 +1,61 @@
+\begin{BookDecisionBranch}
+若下一跳路由器地址是 X，则把收到的项目替换原路由表中的项目（见\bookreftext{explain_rip_same_next_hop}{解释 3}）。\par
+否则（即这个项目是：到目的网络 Net，但下一跳路由器不是 X）。
+\begin{BookDecisionBranch}
+若收到的项目中的距离 \(d\) 小于路由表中的距离，则进行更新（见\bookreftext{explain_rip_shorter}{解释 4}），\par
+否则什么也不做（见\bookreftext{explain_rip_no_update}{解释 5}）。
+\end{BookDecisionBranch}
+\end{BookDecisionBranch}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+若 3 分钟还没有收到相邻路由器的更新路由表，则把此相邻路由器记为不可达的路由器，即把距离置为 16（距离为 16 表示不可达）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+返回。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+上面给出的距离向量算法的基础就是 Bellman-Ford 算法（或 Ford-Fulkerson 算法）。这种算法的要点是这样的：
+\end{BookParagraph}
+\begin{BookParagraph}
+设 X 是节点 A 到 B 的最短路径上的一个节点。若把路径 \(\mathrm{A}\to\mathrm{B}\) 拆成两段路径 \(\mathrm{A}\to\mathrm{X}\) 和 \(\mathrm{X}\to\mathrm{B}\)，则每一段路径 \(\mathrm{A}\to\mathrm{X}\) 和 \(\mathrm{X}\to\mathrm{B}\) 也都分别是节点 A 到 X 和节点 X 到 B 的最短路径。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面是对上述距离向量算法的五点解释。
+\end{BookParagraph}
+\begin{BookExplanations}
+\begin{BookExplanation}{explain_rip_increment}
+这样做是为了便于进行本路由表的更新。假设从位于地址 X 的相邻路由器发来的 RIP 报文的某一个项目是：“Net2, 3, Y”，意思是“我经过路由器 Y 到网络 Net2 的距离是 3”，那么本路由器就可推断出：“我经过 X 到网络 Net2 的距离应为 \(3+1=4\)”。于是，本路由器就把收到的 RIP 报文的这一个项目修改为“Net2, 4, X”，作为下一步和路由表中原有项目进行比较时使用（只有比较后才能知道是否需要更新）。读者可注意到，收到的项目中的 Y 对本路由器是没有用的，因为 Y 不是本路由器的下一跳路由器地址。
+\end{BookExplanation}
+\begin{BookExplanation}{explain_rip_new_network}
+表明这是新的目的网络，应当加入到路由表中。例如，本路由表中没有到目的网络 Net2 的路由，那么在路由表中就要加入新的项目“Net2, 4, X”。
+\end{BookExplanation}
+\begin{BookExplanation}{explain_rip_same_next_hop}
+为什么要替换呢？因为这是最新的消息，要以最新的消息为准。到目的网络的距离有可能增大或减小，但也可能没有改变。例如，不管原来路由表中的项目是“Net2, 3, X”还是“Net2, 5, X”，都要更新为现在的“Net2, 4, X”。
+\end{BookExplanation}
+\begin{BookExplanation}{explain_rip_shorter}
+例如，若路由表中已有项目“Net2, 5, P”，就要更新为“Net2, 4, X”。因为到网络 Net2 的距离原来是 5，现在减到 4，更短了。
+\end{BookExplanation}
+\begin{BookExplanation}{explain_rip_no_update}
+若距离更大了，显然不应更新。若距离不变，更新后得不到好处，因此也不更新。
+\end{BookExplanation}
+\end{BookExplanations}
+\begin{BookExample}{ex_rip_routing_update}
+已知路由器 \(\mathrm R_6\) 有\booktableref{tab_rip_initial_r6}所示的路由表。现在收到相邻路由器 \(\mathrm R_4\) 发来的路由更新信息，如\booktableref{tab_rip_initial_r4}所示。试更新路由器 \(\mathrm R_6\) 的路由表。
+\begin{BookTablePanels}
+\begin{BookTablePanel}{路由器 \(\mathrm R_6\) 的路由表}{tab_rip_initial_r6}
+\begin{tabular}{|>{\centering\arraybackslash}p{.12\linewidth}|>{\centering\arraybackslash}p{.085\linewidth}|>{\centering\arraybackslash}p{.155\linewidth}|}
+\hline \textbf{目的网络}&\textbf{距离}&\textbf{下一跳路由器}\\\hline
+Net2&3&\(\mathrm R_4\)\\\hline
+Net3&4&\(\mathrm R_5\)\\\hline
+\(\cdots\)&\(\cdots\)&\(\cdots\)\\\hline
+\end{tabular}
+\end{BookTablePanel}
+\begin{BookTablePanel}{\(\mathrm R_4\) 发来的路由更新信息}{tab_rip_initial_r4}
+\begin{tabular}{|>{\centering\arraybackslash}p{.12\linewidth}|>{\centering\arraybackslash}p{.085\linewidth}|>{\centering\arraybackslash}p{.155\linewidth}|}
+\hline \textbf{目的网络}&\textbf{距离}&\textbf{下一跳路由器}\\\hline
+Net1&3&\(\mathrm R_1\)\\\hline
+Net2&4&\(\mathrm R_2\)\\\hline
+Net3&1&直接交付\\\hline
+\end{tabular}
+\end{BookTablePanel}

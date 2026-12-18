@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.031cm,y=-.031cm,font=\fontsize{8.45bp}{10.5bp}\selectfont,line width=.4pt,>=stealth]
+\draw (0,46) rectangle (334,67);\draw (23,46)--(23,67) (92,46)--(92,67) (115,46)--(115,67) (309,46)--(309,67);
+\node at (11.5,57) {SOH};\node at (104,57) {EOT};\node at (322,57) {EOT};
+\draw (0,44)--(0,17) (334,44)--(334,17);
+\draw[->] (128,20)--(0,20);\draw[->] (202,20)--(334,20);\node at (165,20) {完整的帧};
+\draw (23,44)--(23,34) (309,44)--(309,34);
+\draw[->] (143,36)--(23,36);\draw[->] (190,36)--(309,36);\node at (166,36) {数据部分};
+\node at (91,3) {出现了“EOT”};\draw[->] (94,8)--(104,45);
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] (0,71)--(114,71) (116,71)--(334,71);
+\draw[->] (0,91)--(0,68);\node[anchor=north] at (0,93) {发送在前};
+\node[align=center] at (64,92) {被接收端\\误认为是一个帧};\node at (224,88) {被接收端当作无效帧而丢弃};
+\end{tikzpicture}

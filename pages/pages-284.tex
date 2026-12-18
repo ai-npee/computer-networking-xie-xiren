@@ -1,0 +1,32 @@
+\begin{BookParagraph}
+并非所有的浏览器都支持所有的 HTML 标签。若某一个浏览器不支持某一个 HTML 标签，则浏览器将忽略此标签，但在一对不能识别的标签之间的文本仍然会被显示出来。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面是一个简单例子，用来说明 HTML 文档中标签的用法。在每一个语句后面的花括号中的字是给读者看的注释，在实际的 HTML 文档中并没有这种注释。
+\end{BookParagraph}
+\begin{BookHTMLExample}
+\BookHTMLLine{0}{<HTML>}{HTML 文档开始}
+\BookHTMLLine{0}{<HEAD>}{首部开始}
+\BookHTMLLine{1}{<TITLE>一个 HTML 的例子</TITLE>}{“一个 HTML 的例子”是文档的标题}
+\BookHTMLLine{0}{</HEAD>}{首部结束}
+\BookHTMLLine{0}{<BODY>}{主体开始}
+\BookHTMLLine{1}{<H1>HTML 很容易掌握</H1>}{“HTML 很容易掌握”是主体的 1 级题头}
+\BookHTMLLine{1}{<P>这是第一个段落。</P>}{<P>和</P>之间的文字是一个段落}
+\BookHTMLLine{1}{<P>这是第二个段落。</P>}{<P>和</P>之间的文字是一个段落}
+\BookHTMLLine{0}{</BODY>}{主体结束}
+\BookHTMLLine{0}{</HTML>}{HTML 文档结束}
+\end{BookHTMLExample}
+\begin{BookParagraph}
+把上面的 HTML 文档存入 D 盘的文件夹 HTML 中，文件名是 HTML-example.html（注意：实际的文档中没有注释部分）。当浏览器读取了该文档后，就按照 HTML 文档中的各种标签，根据浏览器所使用的显示器的尺寸和分辨率大小，重新进行排版并显示出来。\bookfigref{fig_html_ie} 表示 IE 浏览器在计算机屏幕上显示出的与该文档有关部分的画面。文档的标题(title)“一个 HTML 的例子”显示在浏览器上面的标题栏中。文件的路径显示在地址栏中。再下面就是文档的主体部分。主体部分的\textbf{题头}(heading)，即文档主体部分的标题“HTML 很容易掌握”，用较大的字号显示出来，因为在标签中指明了使用的是 1 级题头<H1>。
+\end{BookParagraph}
+\begin{BookParagraph}
+目前已开发出了很好的制作万维网网页的软件工具，使我们能够像使用 Word 文字处理器那样很方便地制作各种页面。即使我们用 Word 文字处理器编辑了一个文件，但只要在“另存为(Save As)”时选取文件后缀为 .htm 或 .html，就可以很方便地把 Word 的 .doc 格式文件转换为浏览器可以显示的 HTML 格式的文档。
+\end{BookParagraph}
+\begin{BookFigure}{在屏幕上显示的 HTML 文档主体部分的例子}{fig_html_ie}
+\input{figures/figure_html_ie}
+\end{BookFigure}
+\begin{BookParagraph}
+HTML 允许在万维网页面中插入图像。一个页面本身带有的图像称为\textbf{内含图像}(inline image)。HTML 标准并没有规定该图像的格式。实际上，大多数浏览器都支持 GIF 和 JPEG 文件。很多格式的图像占据的存储空间太大，因而这种图像在互联网传送时就很浪费时间。例如，一幅\textbf{位图文件}(.bmp)可能要占用 500～700 KB 的存储空间。倘若将此图像改存为经压缩的 .gif 格式，则可能只有十几个千字节，大大减少了存储空间。
+\end{BookParagraph}
+\begin{BookParagraph}
+HTML 还规定了链接的设置方法。我们知道每个链接都有一个\textbf{起点和终点}。链接的起点说明在万维网页面中的什么地方可以引出一个链接。在一个页面中，链接的起点可以是一个字或几个字，或是一幅图，或是一段文字。在浏览器所显示的页面上，链接的起点是很容易%

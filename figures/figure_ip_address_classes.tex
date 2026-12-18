@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=.030cm,y=-.030cm,font=\fontsize{8.05bp}{10.4bp}\selectfont,line width=.44pt,>=stealth]
+\foreach \y/\code/\w/\cut/\len/\remain/\r in {10/0/8/52/8/24/主机号,40/10/13/104/16/16/主机号,70/110/20/156/24/8/主机号,100/1110/24/0/0/0/多播地址,126/1111/24/0/0/0/{保留为今后使用}}{
+ \draw (0,\y) rectangle (208,\y+14);
+ \draw[densely dashed] (\w,\y)--(\w,\y+14);
+ \node[inner sep=.5pt] at (\w/2,\y+7) {\code};
+ \ifnum\cut>0
+  \draw (\cut,\y)--(\cut,\y+25) (0,\y+14)--(0,\y+25) (208,\y+14)--(208,\y+25);
+  \node at ({(\cut+\w)/2},\y+7) {网络号};
+  \node at ({(\cut+208)/2},\y+7) {\r};
+  \draw[<->] (0,\y+21)--(\cut,\y+21);\draw[<->] (\cut,\y+21)--(208,\y+21);
+  \node[fill=white,inner sep=1pt] at (\cut/2,\y+21) {\len{} 位};
+  \node[fill=white,inner sep=1pt] at ({(\cut+208)/2},\y+21) {\remain{} 位};
+ \else
+  \node at (118,\y+7) {\r};
+ \fi
+}
+\foreach \c/\y in {A/17,B/47,C/77,D/107,E/133}{\node[anchor=east] at (-3,\y) {\c{} 类地址};}
+\draw (0,1)--(0,10) (208,1)--(208,10); \draw[<->] (0,4)--(208,4);
+\node[fill=white,inner sep=1pt] at (104,4) {32 位};
+\node at (104,152) {(a)};
+\draw (275,70) circle[radius=46];
+\foreach \ang in {90,112.5,135,180,270}{\draw (275,70)--({275+46*cos(\ang)},{70-46*sin(\ang)});}
+\node at (297,70) {A 类};
+\node at (256,95) {B 类};
+\node at (246,61) {C 类};
+\node at (237,16) {D 类};\draw[->] (241,22)--(255,44);
+\node at (264,11) {E 类};\draw[->] (264,17)--(267,43);
+\node at (275,152) {(b)};
+\end{tikzpicture}

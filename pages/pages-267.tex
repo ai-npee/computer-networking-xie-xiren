@@ -1,0 +1,25 @@
+ 时，该本地域名服务器立即就能将所查询的主机名转换为它的 IP 地址，而不需要再去询问其他的域名服务器。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为了提高域名服务器的可靠性，DNS 域名服务器都把数据复制到几个域名服务器来保存，其中的一个是\textbf{主域名服务器}(master name server)，其他的是\textbf{辅助域名服务器}(secondary name server)。当主域名服务器出故障时，辅助域名服务器可以保证 DNS 的查询工作不会中断。主域名服务器定期把数据复制到辅助域名服务器中，而更改数据只能在主域名服务器中进行。这样就保证了数据的一致性。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面简单讨论一下域名的解析过程。这里要注意两点。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookOrdinalItem}{item_dns_recursive}
+主机向本地域名服务器的查询一般都采用\textbf{递归查询}(recursive query)。所谓递归查询就是：如果主机所询问的本地域名服务器不知道被查询域名的 IP 地址，那么本地域名服务器就以 DNS 客户的身份，向其他根域名服务器继续发出查询请求报文（即替该主机继续查询），而不是让该主机自己进行下一步的查询。因此，递归查询返回的查询结果或者是所要查询的 IP 地址，或者是报错，表示无法查询到所需的 IP 地址。
+\end{BookOrdinalItem}
+\begin{BookOrdinalItem}{item_dns_iterative}
+本地域名服务器向根域名服务器的查询通常采用\textbf{迭代查询}(iterative query)。迭代查询的特点是这样的：当根域名服务器收到本地域名服务器发出的迭代查询请求报文时，要么给出所要查询的 IP 地址，要么告诉本地域名服务器：“你下一步应当向哪一个域名服务器进行查询”。然后让本地域名服务器进行后续的查询（而不是替本地域名服务器进行后续的查询）。根域名服务器通常是把自己知道的顶级域名服务器的 IP 地址告诉本地域名服务器，让本地域名服务器再向顶级域名服务器查询。顶级域名服务器在收到本地域名服务器的查询请求后，要么给出所要查询的 IP 地址，要么告诉本地域名服务器下一步应当向哪一个权限域名服务器进行查询，本地域名服务器就这样进行迭代查询。最后，知道了所要解析的域名的 IP 地址，然后把这个结果返回给发起查询的主机。当然，本地域名服务器也可以采用递归查询，这取决于最初的查询请求报文的设置要求使用哪一种查询方式。
+\end{BookOrdinalItem}
+\end{BookItems}
+\begin{BookParagraph}
+\bookfigref{fig_dns_request_paths}用例子说明了这两种查询的区别。
+\end{BookParagraph}
+\begin{BookFigure}{DNS 查询举例}{fig_dns_request_paths}
+\input{figures/figure_dns_request_paths}
+\end{BookFigure}
+\begin{BookParagraph}
+假定域名为 m.xyz.com 的主机想知道另一台主机（域名为 y.abc.com）的 IP 地址。例如，%

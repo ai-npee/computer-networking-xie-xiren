@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10bp}\selectfont]
+\foreach \shift/\kind in {0/lose,188/late}{
+ \begin{scope}[xshift=\shift bp]
+  \cnTimeline{126}
+  \cnWaitMark{120}{79}
+  \draw[cnpacketarrow] (0,119)--(52,104);
+  \draw[cnpacketarrow] (0,79)--(52,64);
+  \draw[cnflow] (52,63)--(0,47);
+  \draw[cnpacketarrow] (0,45)--(52,29);
+  \node[anchor=east,inner sep=1bp] at (-9,120){发送 \cnMsg{1}};
+  \node[anchor=east,inner sep=1bp] at (-9,80){超时重传 \cnMsg{1}};
+  \node[anchor=east,inner sep=1bp] at (-1,46){发送 \cnMsg{2}};
+  \node[anchor=west,inner sep=1bp] at (55,102){确认 \cnMsg{1}};
+  \node[cnoutline,anchor=west] at (56,62){丢弃重复的 \cnMsg{1}\\重传确认 \cnMsg{1}};
+  \def\cnlost{lose}
+  \ifx\kind\cnlost
+   \draw[cnflow] (52,101)--(26,93); \draw[dashed] (24,93)--(0,85);
+   \node[font=\large] at (26,93){×};
+   \node at (26,1){(a) 确认丢失};
+  \else
+   \draw[cnflow] (52,101) .. controls (5,89) and (43,31) .. (0,23);
+   \node[cnoutline,anchor=east] at (-2,24){收下迟到的确认\\但什么也不做};
+   \node at (26,1){(b) 确认迟到};
+  \fi
+ \end{scope}}
+\end{tikzpicture}

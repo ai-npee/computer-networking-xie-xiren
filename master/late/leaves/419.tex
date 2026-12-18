@@ -1,0 +1,24 @@
+% Physical 430; original printed 419.
+从\bookfigref[a]{fig:9-11}可以看出，802.11 数据帧由以下三大部分组成：
+\begin{BookFigure}{802.11 局域网的帧格式}{fig:9-11}
+\input{master/late/figures/9-11}
+\end{BookFigure}
+\footnotetext{注：802.11 标准上使用的名词是分配系统 DS，但在解释中，指出这里的 DS 也包含接入点 AP。因此我们在这里使用接入点 AP 代替 DS。}
+\begin{BookItems}
+\begin{BookRunInItem}{}MAC 首部，共 30 字节。帧的复杂性都在帧的 MAC 首部。\end{BookRunInItem}
+\begin{BookRunInItem}{}帧主体，也就是帧的数据部分，不超过 2312 字节。这个数值比以太网的最大长度长很多。不过 802.11 帧的长度通常都小于 1500 字节。\end{BookRunInItem}
+\begin{BookRunInItem}{}帧检验序列 FCS 是 MAC 尾部，共 4 字节。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookRunInHeading}{关于 802.11 数据帧的地址}{topic:mac-address}\end{BookRunInHeading}
+802.11 数据帧最特殊的地方就是有四个地址字段。这几个地址与帧控制字段中的“去往 AP”（移动站发送到接入点）和“来自 AP”（从接入点发往移动站）这两个子字段的数值有关。
+
+地址 1 永远是接收地址（即直接接收数据帧的节点地址）。
+
+地址 2 永远是发送地址（即实际发送数据帧的节点地址）。
+
+地址 3 和地址 4 取决于数据帧中的“来自 AP”和“去往 AP”这两个子字段的数值。
+
+这里要再强调一下，上述地址都是 MAC 地址，即硬件地址（在数据链路层不可能使用 IP 地址），而 AP 的 MAC 地址就是在 9.1.1 节介绍的 BSSID。\booktableref{tab:9-2}给出了 802.11 帧的地址字段最常用的两种情况（在有基础设施的网络中一般只使用前三种地址，很少使用仅在自组移动网络中使用的地址 4）。
+\begin{BookTable}{802.11 帧的地址字段最常用的两种情况}{tab:9-2}
+\input{master/late/tables/9-2}
+\end{BookTable}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[qosfig,x=7.2mm,y=5.10mm]
+ \begin{scope}[shift={(-.35,1.37)},xscale=2.36,yscale=1.78]\pic {qosbucket};\end{scope}
+ \draw[qosbrace,black!64] (.48,2.30)--(.48,.66) node[midway,right,inner sep=3.35pt,align=left]{漏桶中最多\\装入 \(b\) 个权标};
+ \draw[qosflow] (-2.42,2.51) .. controls (-1.62,2.51) and (-.35,2.31) .. (-.35,1.93);
+ \draw[fill=black!18,draw=none] (-3.23,2.50) ellipse[x radius=.62,y radius=.105];
+ \node at (-2.22,3.00){注入漏桶的速率为每秒 \(r\) 个权标};
+ \BookQOSQueue{-4.21}{-1.00}{2.15}{.42}{5}
+ \node[above,inner sep=1.3pt] at (-3.05,-.55){等待权标};
+ \node[qosgate] (gate) at (-.35,-1.00){拿走\\权标};
+ \draw[qosflow] (-5.65,-1.00)--(-4.21,-1.00) (-2.06,-1.00)--(gate.west)
+  (-.35,.65)--(gate.north) (gate.east)--(2.67,-1.00);
+ \node[above,inner sep=1.25pt] at (-5.15,-.97){分组到达};
+ \node[align=center,above,inner sep=.95pt] at (1.42,-.92){准许分组\\进入网络};
+ \BookMediaCompactCloud{4.04}{-.92}{1.38}{1.62}{互联网}
+ \node at (.01,-2.32){在任何时间间隔 \(t\) 内准许进入网络的分组数不能超过 \(rt+b\)};
+\end{tikzpicture}

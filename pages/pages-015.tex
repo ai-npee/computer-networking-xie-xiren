@@ -1,0 +1,31 @@
+的转发表，使得转发表能够在整个网络拓扑发生变化时及时更新。
+\end{BookParagraph}
+\begin{BookFigure}{分组交换的示意图}{fig_packet_network}
+\input{figures/figure_packet_network}
+\end{BookFigure}
+\begin{BookParagraph}
+当我们讨论互联网的核心部分中的路由器转发分组的过程时，往往把单个的网络简化成一条\textbf{链路}，而路由器成为核心部分的\textbf{节点}，如\bookfigref[b]{fig_packet_network}所示。这种简化图看起来可以更加突出重点，因为在转发分组时最重要的就是要知道路由器之间是怎样连接起来的。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在假定在\bookfigref[b]{fig_packet_network}中的主机 \(\mathrm{H}_{1}\) 向主机 \(\mathrm{H}_{5}\) 发送数据。主机 \(\mathrm{H}_{1}\) 先将分组逐个地发往与它直接相连的路由器 A。此时，除链路 \(\mathrm{H}_{1}\)–A 外，其他通信链路并不被目前通信的双方所占用。需要注意的是，即使是链路 \(\mathrm{H}_{1}\)–A，也只是当分组正在此链路上传送时才被占用。在各分组传送之间的空闲时间，链路 \(\mathrm{H}_{1}\)–A 仍可为其他主机发送的分组使用。
+\end{BookParagraph}
+\begin{BookParagraph}
+路由器 A 把主机 \(\mathrm{H}_{1}\) 发来的分组放入缓存。假定从路由器 A 的转发表中查出应把该分组转发到链路 A–C。于是分组就传送到路由器 C。当分组正在链路 A–C 传送时，该分组并不占用网络其他部分的资源。
+\end{BookParagraph}
+\begin{BookParagraph}
+路由器 C 继续按上述方式查找转发表，假定查出应转发到路由器 E。当分组到达路由器 E 后，路由器 E 就最后把分组直接交给主机 \(\mathrm{H}_{5}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+假定在某一个分组的传送过程中，链路 A–C 的通信量太大，那么路由器 A 可以把分组沿另一个路由传送，即先转发到路由器 B，再转发到路由器 E，最后把分组送到主机 \(\mathrm{H}_{5}\)。在网络中可同时有多台主机进行通信，如主机 \(\mathrm{H}_{2}\) 也可以经过路由器 B 和 E 与主机 \(\mathrm{H}_{6}\) 通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+这里要注意，路由器暂时存储的是一个个短分组，而不是整个的长报文。短分组是暂存在路由器的存储器（即内存）中而不是存储在磁盘中的。这就保证了较高的交换速率。
+\end{BookParagraph}
+\begin{BookParagraph}
+在图中只画了一对主机 \(\mathrm{H}_{1}\) 和 \(\mathrm{H}_{5}\) 在进行通信。实际上，互联网可以容许非常多的主机同时进行通信，而一台主机中的多个进程（即正在运行中的多道程序）也可以各自和不同主机中的不同进程进行通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+应当注意，分组交换在传送数据之前不必先占用一条端到端的通信资源。分组在哪段链路上传送才占用那段链路的通信资源。分组到达一个路由器后，先暂时存储下来，查找转发表，然后从另一条合适的链路转发出去。分组在传输时就这样逐段地断续占用通信资源，而且还省去了建立连接和释放连接的开销，因而数据的传输效率更高。
+\end{BookParagraph}
+\begin{BookParagraph}
+互联网采取了专门的措施，保证了数据的传送具有非常高的可靠性（在第 5 章 5.4 节介绍运输层协议时要着重讨论这个问题）。当网络中的某些节点或链路突然出故障时，在各路%

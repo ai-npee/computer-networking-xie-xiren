@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=.027cm,y=-.027cm,font=\fontsize{8.1bp}{10bp}\selectfont,line width=.4pt,>=stealth]
+\input{figures/figure_switch_pc_shapes}
+\foreach \x/\s in {40/0,292/1}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw (0,8) rectangle (76,129); \node[above] at (38,6) {以太网交换机};
+ \foreach \a/\b/\p/\c in {0/20/1/A,0/38/2/C,76/20/3/B,76/38/4/D}{
+  \pgfmathsetmacro{\edge}{\a==0?-25:101}
+  \pgfmathsetmacro{\port}{\a==0?5.5:70.5}
+  \draw (\a,\b)--(\edge,\b-6);
+  \switchpc{\edge}{\b-6}
+  \node at ({\edge+(\a==0?-11:11)},\b-8) {\c};
+  \node[draw,fill=white,inner sep=1pt,minimum width=3.2mm] at (\port,\b) {\p};
+ }
+ \node at (38,57) {交换表};
+ \draw (5,65) rectangle (71,125) (46,65)--(46,125);
+ \foreach \y in {77,89,101,113}{\draw (5,\y)--(71,\y);}
+ \node[font=\fontsize{7.3bp}{9.1bp}\selectfont] at (25.5,71) {MAC地址};\node[font=\fontsize{7.3bp}{9.1bp}\selectfont] at (58,71) {端口};
+ \ifnum\s=1
+  \node at (25,83) {A};\node at (58,83) {1};
+  \node at (25,95) {B};\node at (58,95) {3};
+ \fi
+ \end{scope}
+}
+\node[anchor=east] at (283,83) {A 从端口 1 发送一帧给 B};
+\node[anchor=east] at (283,95) {B 从端口 3 发送一帧给 A};
+\draw[->] (283,83)--(297,83) (283,95)--(297,95);
+\node at (78,141) {(a) 交换表一开始是空的};
+\node at (330,141) {(b) 交换了两帧后的交换表};
+\end{tikzpicture}

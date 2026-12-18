@@ -1,0 +1,19 @@
+% Bring all independently verified sections together. No standalone seed counters
+% from any predecessor proof, and no fixture text.
+\documentclass{networkbook}
+\usepackage{networkfront,networklegacy188231,network-late-merge,network-tail}
+\input{shared/layout/network-back-semantics}
+\cnFragmentJoinBeforetrue
+\cnFragmentJoinAftertrue
+\CnLegacyAlias{sec:cn-rsvp}{sec_media_intserv}
+\CnLegacyAlias{chap_transport_layer}{ch:cn-transport}
+\CnLegacyAlias{sec_tcp_stop_wait}{sec:cn-stop-and-wait}
+\newcommand{\cnStartJoinedFragmentPage}[1]{\gdef\cnFragmentPageValue{#1}\booksourcepage{#1}}
+\hypersetup{pdftitle={计算机网络（第8版）},pdfauthor={谢希仁}}
+\begin{document}
+\bookinput{front/front-master}
+\bookinput{master/pages-001-187}
+\bookinput{master/pages-188-231}
+\bookinput{shared/layout/network-back-pages}
+\bookinput{master/pages-401-474}
+\end{document}

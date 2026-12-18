@@ -1,0 +1,16 @@
+\begin{ProofVector}[x=1bp,y=1bp]{移动自组网内六台平等便携机。源节点A经三个转发节点B、C、D与目的节点E通信；节点F在覆盖范围内但不参与本链路。}
+\draw[densely dotted] (125,54) ellipse[x radius=113,y radius=35];
+\ProofMobile{a}{73,33}{A}
+\ProofMobile{b}{39,64}{B}
+\ProofMobile{c}{99,80}{C}
+\ProofMobile{d}{170,78}{D}
+\ProofMobile{e}{223,60}{E}
+\ProofMobile{f}{176,36}{F}
+\foreach \p/\q in {a/b,b/c,c/d,d/e}{\draw[-{Stealth[length=5bp]},shorten >=8bp,shorten <=8bp,line width=.56bp] (\p)--(\q);}
+\node[below=7bp] at (a) {源节点};
+\node[left=10bp,inner sep=0pt] at (b) {转发节点};
+\node[above=7bp] at (c) {转发节点};
+\node[above=7bp] at (d) {转发节点};
+\node[right=12bp,inner sep=0pt] at (e) {目的节点};
+\node at (126,56) {自组网络};
+\end{ProofVector}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.2bp}{9.6bp}\selectfont]
+\foreach \name/\x/\y/\w/\h/\code in {AS1/135/22/64/34/RIP,AS2/224/52/57/25/OSPF,AS3/41/56/57/26/OSPF,AS4/125/80/62/31/RIP}{
+ \node[draw,fill=black!7,cloud,cloud puffs=8,aspect=2,minimum width=\w bp,minimum height=\h bp,inner sep=1bp] at (\x,\y){};
+}
+\foreach \name/\x/\y/\t in {a1/111/22/{1a},b1/162/31/{1b},c1/129/43/{1c},d1/136/11/{1d},
+ a2/195/45/{2a},b2/249/43/{2b},c2/222/65/{2c},
+ a3/60/48/{3a},b3/24/50/{3b},c3/37/67/{3c},
+ a4/161/76/{4a},b4/138/92/{4b},c4/92/76/{4c}}
+ \coordinate (\name) at (\x,\y);
+\foreach \a/\b in {a1/c1,a1/b1,a1/d1,b1/d1,a2/b2,a2/c2,b2/c2,a3/b3,b3/c3,b4/a4,b4/c4,c3/c4,a3/c1,b1/a2}
+ \draw[thin] (\a)--(\b);
+\draw[dotted] (a4)--(c2);
+\node[draw,cloud,cloud puffs=7,minimum width=17bp,minimum height=13bp,inner sep=0pt] (X) at (136,68){X};
+\draw[thin] (X)--(a4);
+\foreach \name/\t/\dx/\dy in {a1/{1a}/-4/8,b1/{1b}/10/-5,c1/{1c}/0/8,d1/{1d}/6/-7,
+ a2/{2a}/-4/8,b2/{2b}/9/-5,c2/{2c}/-4/8,
+ a3/{3a}/8/8,b3/{3b}/-11/6,c3/{3c}/-2/8,
+ a4/{4a}/5/8,b4/{4b}/7/6,c4/{4c}/-6/8}{
+ \pic[scale=.72,transform shape] at (\name){cnrouter};
+ \node[inner sep=0pt] at ([shift={(\dx,\dy)}]\name){$\mathrm R_{\t}$};
+}
+\foreach \i/\x/\y in {1/92/18,2/251/70,3/5/70,4/109/96}
+ \node[draw,fill=white,inner sep=2.4bp] at (\x,\y){$\mathrm{AS}_{\i}$};
+\foreach \x/\y/\t in {145/33/RIP,219/50/OSPF,48/58/OSPF,113/76/RIP}
+ \node at (\x,\y){\t};
+\node[anchor=east] (m1) at (119,0){接口1};
+\node[anchor=west] (m2) at (154,0){接口2};
+\draw[thin] (m1.east)--([xshift=-5bp]d1.center) (m2.west)--([xshift=5bp]d1.center);
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\(\mathrm H_2\) 发送数据时，从协议的层次上看，数据的流动如\bookfigref[b]{fig_datalink_role}所示。主机 \(\mathrm H_1\) 和 \(\mathrm H_2\) 都有完整的五层协议栈，但路由器在转发分组时使用的协议栈只有下面的三层\booknote{当路由器之间在交换路由信息时，根据所使用的路由选择协议的不同，也有可能需要使用运输层协议。见下一章的 4.5 节。}。数据进入路由器后要先从物理层上到网络层，在转发表中找到下一跳的地址后，再下到物理层转发出去。因此，数据从主机 \(\mathrm H_1\) 传送到主机 \(\mathrm H_2\) 需要在路径中的各节点的协议栈向上和向下流动多次，如图中的浅灰色箭头所示。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而当我们专门研究数据链路层的问题时，在许多情况下我们可以只关心在协议栈中水平方向的各数据链路层。于是，当主机 \(\mathrm H_1\) 向主机 \(\mathrm H_2\) 发送数据时，我们可以想象数据就是在数据链路层从左向右沿水平方向传送，如\bookfigref{fig_datalink_horizontal}中从左到右的粗箭头所示，即通过以下这样的链路：
+\end{BookParagraph}
+\begin{center}
+\(\mathrm H_1\) 的链路层\(\to\)\(\mathrm R_1\) 的链路层\(\to\)\(\mathrm R_2\) 的链路层\(\to\)\(\mathrm R_3\) 的链路层\(\to\)\(\mathrm H_2\) 的链路层
+\end{center}
+\begin{BookFigure}{只考虑数据在数据链路层的流动}{fig_datalink_horizontal}
+\input{figures/figure_datalink_horizontal}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref{fig_datalink_horizontal}指出，从数据链路层来看，\(\mathrm H_1\) 到 \(\mathrm H_2\) 的通信可以看成由四段不同的链路层通信组成，即：\(\mathrm H_1\to\mathrm R_1\)，\(\mathrm R_1\to\mathrm R_2\)，\(\mathrm R_2\to\mathrm R_3\) 和 \(\mathrm R_3\to\mathrm H_2\)。这四段不同的链路层可能采用不同的数据链路层协议。
+\end{BookParagraph}
+\begin{BookSection}{数据链路层的几个共同问题}{sec_datalink_issues}
+\begin{BookParagraph}
+本节重点讨论使用点对点信道的数据链路层的一些基本问题。其中的某些概念对广播信道也是适用的。
+\end{BookParagraph}
+\begin{BookSubsection}{数据链路和帧}{sub_datalink_frame}
+\begin{BookParagraph}
+我们在这里要明确一下，“链路”和“数据链路”并不是一回事。
+\end{BookParagraph}
+\begin{BookParagraph}
+所谓\textbf{链路}(link)就是从一个节点\textbf{到相邻节点}的一段物理线路（有线或无线），而中间没有任何其他的交换节点。在进行数据通信时，两台计算机之间的通信路径往往要经过许多段这样的链路。可见链路只是一条路径的组成部分。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{数据链路}(data link)则是另一个概念。这是因为当需要在一条链路上传送数据时，除了必须有一条物理线路外，还必须有一些必要的通信协议来控制这些数据的传输（这将在后面几节讨论）。若把实现这些协议的硬件和软件加到链路上，就构成了数据链路。现在最常用%

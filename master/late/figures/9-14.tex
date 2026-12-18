@@ -1,0 +1,9 @@
+\begin{ProofVector}[x=1bp,y=1bp]{两个皮可网重叠并以共同设备连为扩散网。图中M为主设备，S为从设备，P为搁置设备。}
+\draw (41,39) circle[radius=37bp];\draw[densely dotted] (101,39) circle[radius=37bp];
+\node[inner sep=.8pt] at (42,36) {皮可网 1};
+\node[inner sep=.8pt] at (101,37) {皮可网 2};
+\foreach \x/\y/\lab in {42/65/M,21/56/S,15/32/S,32/14/S,54/20/S,54/50/P,71/42/S,119/41/M,99/55/S,110/16/S,90/20/P}
+ {\node[draw,circle,minimum size=11bp,inner sep=.1pt] at (\x,\y) {\lab};}
+\draw[decorate,decoration={brace,amplitude=4bp}] (22,80)--(112,80);
+\node[above,inner sep=.8pt] at (65,87) {扩散网};
+\end{ProofVector}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.033cm,y=-.033cm,font=\fontsize{8.5bp}{11bp}\selectfont,line width=.42pt,>=stealth]
+\foreach \a/\b/\s in {0/23/{F\\7E},23/46/{A\\FF},46/69/{C\\03},69/114/协议,114/234/信息部分,234/279/FCS,279/302/{F\\7E}}{
+ \draw (\a,47) rectangle (\b,72);\node[align=center] at ({(\a+\b)/2},59.5) {\s};
+}
+\draw[fill=black!5] (114,7) rectangle (234,26);
+\node at (174,16) {IP 数据报};
+\draw[fill=white] (171,26)--(177,26)--(177,42)--(181,42)--(174,50)--(167,42)--(171,42)--cycle;
+\draw[dashed,black!60] (114,26)--(114,46) (234,26)--(234,46);
+\draw[->] (145,-5)--(114,-5);\draw[->] (204,-5)--(234,-5);\node at (174,-5) {可变长度};
+\draw[decorate,decoration={brace,amplitude=3pt}] (0,44)--(114,44) (234,44)--(302,44);
+\node at (57,35) {首部};\node at (268,35) {尾部};
+\draw[->] (0,22)--(0,42);\node[above] at (0,22) {先发送};
+\node[anchor=east] at (-5,82) {字节};
+\foreach \x/\n in {11.5/1,34.5/1,57.5/1,91.5/2,174/{不超过 1500 字节},256.5/2,291/1}{\node at (\x,82) {\n};}
+\draw[->] (132,98)--(0,98);\draw[->] (170,98)--(302,98);\node at (152,98) {PPP 帧};
+\end{tikzpicture}

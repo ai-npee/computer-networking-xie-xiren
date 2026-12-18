@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.030cm,y=-.030cm,font=\fontsize{8.45bp}{10.5bp}\selectfont,line width=.42pt,>=stealth]
+\draw[->] (-25,55)--(361,55) node[above] {\(t\)};
+\draw[fill=black!10] (186,27) rectangle (322,55);\node at (254,41) {发 送 成 功};
+\foreach \a/\b in {0/46,46/92,139/186}{
+ \draw[dashed] (\a,36)--(\a,60) (\b,36)--(\b,65);
+ \node at ({(\a+\b)/2},44) {争用期};
+ \draw[<->] (\a,65)--(\b,65);\node[fill=white,inner sep=1.3pt] at ({(\a+\b)/2},65) {\(2\tau\)};
+}
+\node at (115,44) {\(\cdots\)};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,27)--(186,27);\node at (94,12) {发生碰撞};
+\draw (186,8)--(186,68) (322,55)--(322,70) (346,8)--(346,93) (0,66)--(0,93);
+\draw[->] (226,16)--(186,16);\draw[->] (308,16)--(346,16);\node at (267,16) {占用信道时间};
+\draw[<->] (186,65)--(322,65);\node[fill=white,inner sep=1pt] at (254,65) {\(T_0\)};
+\draw[<->] (322,65)--(346,65);\node[fill=white,inner sep=.8pt] at (334,65) {\(\tau\)};
+\draw[->] (116,85)--(0,85);\draw[->] (228,85)--(346,85);\node at (173,85) {发送一帧所需的平均时间};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[ipsecdrawing,y=5.7mm]
+ \draw[fill=white] (-7.65,3.12) rectangle (7.92,4.30);
+ \draw (-5.78,3.12)--(-5.78,4.30);
+ \node[ipmark] at (-7.37,3.99) {6};
+ \node[align=center] at (-6.69,3.71) {新的\\IP 首部};
+ \node at (1.05,3.70) {IP\quad 安\quad 全\quad 数\quad 据\quad 报\quad 的\quad 有\quad 效\quad 载\quad 荷};
+ \draw[<-] (-7.65,3.76)--(-8.54,3.76);
+ \node[align=center,font=\fontsize{7.0bp}{7.6bp}\selectfont] at (-8.67,3.69) {发\\送\\在\\前};
+ \node[below,inner sep=1.1pt] at (-6.76,3.10) {协议\(=50\)};
+ \BookIPSpan{-7.65}{7.92}{4.69}{IP 安全数据报}
+ \draw[dashed,black!58] (-5.78,3.12)--(-5.78,.98) (7.92,3.12)--(7.92,.98)
+  (-3.48,2.17)--(-3.48,.98) (3.04,1.54)--(3.04,.98) (4.63,2.77)--(4.63,.98);
+ \BookIPSpan{-5.78}{4.63}{2.69}{\bookkeynumber{4} 鉴别的部分}
+ \BookIPSpan{-3.48}{4.63}{1.98}{\bookkeynumber{2} 加密的部分(填充为 4 字节的倍数)}
+ \BookIPSpan{-3.48}{3.04}{1.40}{ESP 的有效载荷}
+ \draw[fill=white] (-5.78,-.19) rectangle (7.92,.99);
+ \foreach \x in {-3.48,-1.68,3.04,4.63}{\draw (\x,-.19)--(\x,.99);}
+ \node[ipmark] at (-5.46,.66) {3};
+ \node[align=center] at (-4.56,.42) {ESP\\首部};
+ \node[align=center] at (-2.58,.42) {原始的\\IP 首部};
+ \node[align=center] at (.68,.42) {原始的 IP 数据报\\的有效载荷};
+ \node[ipmark] at (3.30,.66) {1};
+ \node[align=center] at (3.94,.42) {ESP\\尾部};
+ \node[ipmark] at (4.92,.66) {5};
+ \node[align=center] at (6.31,.42) {报文鉴别码\\MAC};
+ \path[fill=black!13] (-5.78,-.19)--(-3.48,-.19)--(-2.90,-1.02)--(-7.81,-1.02)--cycle;
+ \path[fill=black!13] (3.04,-.19)--(4.63,-.19)--(6.86,-1.02)--(1.17,-1.02)--cycle;
+ \draw[fill=white] (-7.81,-2.22) rectangle (-2.90,-1.02);
+ \draw (-7.81,-1.63)--(-2.90,-1.63);
+ \node at (-5.36,-1.33) {安全参数索引 SPI};
+ \node at (-5.36,-1.92) {序号};
+ \node[below,inner sep=1.9pt] at (-5.36,-2.23) {32 位};
+ \draw[fill=white] (1.17,-1.63) rectangle (6.86,-1.02);
+ \draw (2.93,-1.63)--(2.93,-1.02) (4.71,-1.63)--(4.71,-1.02);
+ \node at (2.05,-1.31) {00…00}; \node at (3.85,-1.31) {填充长度};
+ \node at (5.81,-1.31) {下一个首部};
+ \node[below,inner sep=1.6pt] at (2.05,-1.63) {填充};
+ \node[below,inner sep=1.6pt] at (3.85,-1.63) {8 位};
+ \node[below,align=center,inner sep=1.6pt] at (5.81,-1.63) {8 位\\协议\(=4\)};
+\end{tikzpicture}

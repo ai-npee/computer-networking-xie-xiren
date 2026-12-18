@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.026cm,y=-.026cm,font=\fontsize{8.45bp}{10bp}\selectfont,line width=.4pt,>=stealth]
+\foreach \x/\i in {24/A,269/B}{
+ \draw[fill=white] (\x,12) rectangle (\x+85,95);
+ \draw (\x,39)--(\x+85,39) (\x,66)--(\x+85,66);
+ \node at (\x+42.5,5) {节点\i};
+ \node[draw,fill=black!10,minimum width=10mm,inner sep=1.3bp] at (\x+42.5,25) {IP 数据报};
+ \draw[fill=black!3] (\x+13,48) rectangle (\x+72,62);
+ \draw[densely dashed] (\x+21,48)--(\x+21,62) (\x+64,48)--(\x+64,62);
+ \node at (\x+6,56) {帧};
+ \node[draw,fill=black!8,inner sep=1.3bp,minimum width=14mm] at (\x+42.5,79) {1010\(\cdots\cdots\)0110};
+}
+\draw[fill=white] (49,33)--(85,33)--(85,42)--(91,42)--(67,50)--(43,42)--(49,42)--cycle;
+\node at (67,40) {装入};
+\draw[fill=white] (294,48)--(330,48)--(330,41)--(335,41)--(312,33)--(289,41)--(294,41)--cycle;
+\node at (312,42) {取出};
+\draw[->] (67,63)--(67,76);\draw[->] (312,74)--(312,63);
+\foreach \y/\layer in {25/网络层,54/数据链路层,77/物理层}{\node[anchor=east] at (18,\y) {\layer};}
+\draw (67,96)--(67,115)--(312,115)--(312,96);
+\foreach \x in {70,76,140,147,214,221,292,300,307}{\fill[black!65] (\x,104) rectangle (\x+3,111);}
+\foreach \x in {86,234}{\draw[very thick] (\x,109)--(\x+6,109)--(\x+6,104)--(\x+13,104)--(\x+13,109)--(\x+21,109)--(\x+21,105)--(\x+26,105)--(\x+26,110)--(\x+33,110)--(\x+33,106)--(\x+43,106);}
+\node at (201,98) {链路上传送的是电信号或光信号};
+\node[above] at (185,137) {链路};
+\node at (184,143) {(a) 三层的简化模型};
+\foreach \x/\i in {24/A,269/B}{
+ \draw[fill=white] (\x,169) rectangle (\x+85,204);
+ \node at (\x+42.5,161) {节点\i};
+}
+\node[anchor=east] at (18,185) {数据链路层};
+\draw (109,197)--(269,197);\node at (184,208) {链路};
+\foreach \x in {106,188,270}{
+ \node[draw,fill=black!8,minimum width=7mm,inner sep=1.4bp] at (\x,187) {帧};
+ \draw[->,thick] (\x+14,187)--(\x+28,187);
+}
+\node at (124,172) {发送};\node at (253,172) {接收};\node at (186,172) {链路上传送的是帧};
+\node at (185,224) {(b) 只考虑数据链路层};
+\end{tikzpicture}

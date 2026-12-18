@@ -1,0 +1,70 @@
+\begin{tikzpicture}[x=.82cm,y=.65cm,>=stealth,font=\fontsize{7.5bp}{9.3bp}\selectfont,
+  state/.style={draw,fill=white,inner sep=2.5pt,minimum height=14pt},
+  abnormal/.style={->,line width=.43pt},
+  client/.style={->,line width=1.2pt},
+  server/.style={->,densely dashed,line width=1.2pt},
+  lbl/.style={fill=white,inner sep=.4pt,align=center}]
+  \path[fill=black!7] (-4.25,.15)--(2.01,.15)--(2.01,-4.23)--(-4.25,-4.23)--cycle;
+  \draw[gray] (-4.25,-4.23)--(2.01,-4.23)--(2.01,.15);
+  \draw[gray] (2.45,-1.95)--(4.77,-1.95)--(4.77,2.14);
+  \node[state] (closed) at (0,8.49) {CLOSED};
+  \node[above,inner sep=1pt] at (closed.north) {起点};
+  \node[state] (listen) at (0,6.57) {LISTEN};
+  \node[state] (recv) at (-3.80,4.44) {SYN-RCVD};
+  \node[state] (sent) at (3.75,4.44) {SYN-SENT};
+  \node[state] (est) at (-.15,1.73) {ESTABLISHED};
+  \node[state] (closewait) at (3.72,1.73) {CLOSE-WAIT};
+  \node[state] (wait1) at (-3.84,-.67) {FIN-WAIT-1};
+  \node[state] (closing) at (0,-.67) {CLOSING};
+  \node[state] (lastack) at (3.72,-1.43) {LAST-ACK};
+  \node[state] (wait2) at (-3.84,-3.55) {FIN-WAIT-2};
+  \node[state] (timewait) at (0,-3.55) {TIME-WAIT};
+  \draw[server] ([xshift=-4pt]closed.south)--([xshift=-4pt]listen.north)
+    node[pos=.43,left,lbl] {被动打开};
+  \draw[abnormal] ([xshift=5pt]listen.north)--([xshift=5pt]closed.south)
+    node[pos=.26,right,lbl] {关闭};
+  \draw[client] (closed.south east)--(sent.north)
+    node[pos=.31,right,lbl] {主动打开\\发送 SYN};
+  \draw[server] (listen.north west)--(recv.north)
+    node[pos=.47,above left,lbl] {收到 SYN\\发送 SYN + ACK};
+  \draw[abnormal] (recv.north east)--(listen.south west)
+    node[pos=.42,below right,lbl] {收到 RST};
+  \draw[abnormal] (listen.south east)--(sent.north west);
+  \node[lbl] at (.74,6.00) {被动打开};
+  \node[lbl] at (1.91,5.27) {发送 SYN};
+  \draw[abnormal] (sent.west)--(recv.east)
+    node[pos=.54,above,lbl] {收到 SYN，发送 SYN + ACK}
+    node[pos=.53,below,lbl] {同时打开};
+  \draw[server] (recv.south east)--(est.north west)
+    node[pos=.30,above right,lbl] {收到 ACK};
+  \draw[client] (sent.south west)--(est.north east);
+  \node[lbl] at (3.37,3.21) {收到 SYN + ACK\\发送 ACK};
+  \node[below=1pt,lbl] at (sent.south) {主动打开};
+  \node[above=2pt,lbl] at (est.north) {数据传送\\阶段};
+  \draw[abnormal] (recv.south)--(wait1.north);
+  \node[lbl] at (-3.28,2.20) {关闭\\发送 FIN};
+  \draw[client] (est.south west)--(wait1.north east);
+  \node[lbl] at (-2.27,1.39) {关闭\\发送 FIN};
+  \draw[server] (est.east)--(closewait.west)
+    node[pos=.46,above,lbl] {收到 FIN\\发送 ACK};
+  \node[state] at (0,.77) {主动关闭};
+  \node[state] at (3.70,2.51) {被动关闭};
+  \draw[server] (closewait.south)--(lastack.north)
+    node[pos=.42,left,lbl] {关闭\\发送 FIN};
+  \draw[abnormal] (wait1.east)--(closing.west)
+    node[pos=.52,above,lbl] {收到 FIN\\发送 ACK};
+  \node[above=1pt,lbl] at (closing.north) {同时关闭};
+  \draw[client] (wait1.south)--(wait2.north)
+    node[pos=.55,right,lbl] {收到 ACK};
+  \draw[abnormal] (wait1.south east)--(timewait.north west);
+  \node[lbl] at (-1.23,-1.86) {收到 FIN + ACK\\发送 ACK};
+  \draw[abnormal] (closing.south)--(timewait.north);
+  \node[lbl] at (.75,-2.40) {收到 ACK};
+  \draw[client] (wait2.east)--(timewait.west)
+    node[pos=.49,above,lbl] {收到 FIN\\发送 ACK};
+  \draw[client,rounded corners=12pt] (timewait.east)--(6.42,-3.55)--(6.42,8.49)--(closed.east);
+  \node[below=1pt,lbl] at (timewait.south) {等待 2MSL 时间后};
+  \draw[server] (lastack.east)--(6.42,-1.43)
+    node[pos=.53,above,lbl] {收到 ACK};
+  \draw[abnormal] (sent.east)--(6.42,4.44) node[pos=.47,above,lbl] {关闭\\或超时};
+\end{tikzpicture}

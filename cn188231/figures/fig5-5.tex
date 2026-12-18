@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10bp}\selectfont]
+\shade[top color=black!42,bottom color=white] (0,116)--(203,116)--(59,89)--(21,89)--cycle;
+\shade[top color=black!42,bottom color=white] (59,74)--(201,74)--(110,51)--(77,51)--cycle;
+\shade[top color=black!42,bottom color=white] (77,39) rectangle (240,19);
+\foreach \x/\w/\b/\label in {0/68/4/{源 IP 地址},68/67/4/{目的 IP 地址},135/17/1/0,152/16/1/17,168/35/2/UDP长度}{
+ \draw[fill=white] (\x,116) rectangle ++(\w,16);
+ \node at ({\x+\w/2},124){\label};
+ \node at ({\x+\w/2},138){\b};
+}
+\node[anchor=east] at (0,137){字节};
+\node[anchor=east] at (16,95){字节};
+\draw[dashed] (20,74) rectangle (58.5,89);
+\node at (39,81.5){伪首部};\node at (39,95){12};
+\foreach \x/\w/\t in {58.5/36/源端口,94.5/36/目的端口,130.5/35/长度,165.5/35/检验和}{
+ \draw[fill=white] (\x,74) rectangle ++(\w,15);
+ \node at ({\x+\w/2},81.5){\t};\node at ({\x+\w/2},95){2};}
+\foreach \x/\y/\w/\t in {77/39/36/UDP首部,113/39/127/{UDP 的数据部分},42/10/35/{IP 首部},77/10/163/{IP 数据报的数据部分}}{
+ \draw[fill=white] (\x,\y) rectangle ++(\w,15);\node at ({\x+\w/2},{\y+7.5}){\t};}
+\draw[fill=white] (155,39)--(155,28)--(152,28)--(158,18)--(164,28)--(161,28)--(161,39)--cycle;
+\draw[fill=white] (42,15)--(29,15)--(29,12)--(18,17.5)--(29,23)--(29,20)--(42,20)--cycle;
+\end{tikzpicture}

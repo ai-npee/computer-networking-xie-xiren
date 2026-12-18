@@ -1,0 +1,10 @@
+\input{figures/chapter-four-symbols}
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\fontsize{8.05bp}{9.65bp}\selectfont]
+\node[cloud,cloud puffs=10,cloud puff arc=115,aspect=2.05,draw=black!65,fill=black!3,align=center,minimum width=2.9cm] (a) at (-2.94,.03) {用内部网关协议\\（例如，RIP）};
+\node[cloud,cloud puffs=10,cloud puff arc=115,aspect=2.05,draw=black!65,fill=black!3,align=center,minimum width=2.9cm] (b) at (2.94,.03) {用内部网关协议\\（例如，OSPF）};
+\node at (-2.94,1.26) {自治系统 A};\node at (2.94,1.26) {自治系统 B};
+\draw[<->] (-1.55,.22)--(1.55,.22);
+\pic at (-1.33,.22) {chapter four router};\pic at (1.33,.22) {chapter four router};
+\node at (-1.36,.65) {\(\mathrm R_1\)};\node at (1.43,.65) {\(\mathrm R_2\)};
+\node[align=center,above] at (0,.21) {用外部网关协议\\（例如，BGP-4）};
+\end{tikzpicture}

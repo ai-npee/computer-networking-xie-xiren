@@ -1,0 +1,67 @@
+ \(30,38\) 和 \(50\) 时，发生了分组的丢失。再假定分组的超时重传时间正好是下一个 RTT 开始的时间。试画出拥塞窗口（也就是发送窗口）与 RTT 的关系曲线，画到发送第 51 个分组为止。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_congestion_algorithms}
+在 TCP 的拥塞控制中，什么是慢开始、拥塞避免、快重传和快恢复算法？这里每一种算法各起什么作用？“乘法减小”和“加法增大”各用在什么情况下？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_congestion_small_series}
+设 TCP 的 ssthresh 的初始值为 8（单位为报文段）。当拥塞窗口上升到 12 时网络发生了超时，TCP 使用慢开始和拥塞避免。试分别求出 \(\mathrm{RTT}=1\) 到 \(\mathrm{RTT}=15\) 的各拥塞窗口大小。你能说明拥塞窗口每一次变化的原因吗？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_cwnd_table}
+TCP 的拥塞窗口 cwnd 大小与 RTT 的关系如下所示：
+\begin{BookExerciseData}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{|c|*{13}{c|}}
+\hline
+cwnd & 1 & 2 & 4 & 8 & 16 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 \\ \hline
+RTT  & 1 & 2 & 3 & 4 & 5  & 6  & 7  & 8  & 9  & 10 & 11 & 12 & 13 \\ \hline
+cwnd & 40 & 41 & 42 & 21 & 22 & 23 & 24 & 25 & 26 & 1 & 2 & 4 & 8 \\ \hline
+RTT  & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 \\ \hline
+\end{tabular}
+\end{BookExerciseData}
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_1}
+试画出如\bookfigref{fig_tcp_cwnd_evolution}所示的拥塞窗口与 RTT 的关系曲线。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_2}
+指明 TCP 工作在慢开始阶段的时间间隔。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_3}
+指明 TCP 工作在拥塞避免阶段的时间间隔。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_4}
+在 \(\mathrm{RTT}=16\) 和 \(\mathrm{RTT}=22\) 之后发送方是通过收到三个重复的确认还是通过超时检测到丢失了报文段？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_5}
+在 \(\mathrm{RTT}=1\)、\(\mathrm{RTT}=18\) 和 \(\mathrm{RTT}=24\) 时，门限 ssthresh 分别被设置为多大？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_6}
+在 RTT 等于多少时发送出第 70 个报文段？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_cwnd_table_part_7}
+假定在 \(\mathrm{RTT}=26\) 之后收到了三个重复的确认，因而检测出了报文段的丢失，那么拥塞窗口 cwnd 和门限 ssthresh 应设置为多大？
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_noncongestion_loss}
+TCP 在进行流量控制时，以分组的丢失作为产生拥塞的标志。有没有不是因拥塞而引起分组丢失的情况？如有，请举出三种情况。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_through_connection}
+用 TCP 传送 512 字节的数据。设窗口为 100 字节，而 TCP 报文段每次也是传送 100 字节的数据。再设发送方和接收方的起始序号分别选为 100 和 200，试画出类似于\bookfigref{fig_tcp_connection_start}的工作示意图。从连接建立阶段到连接释放都要画上（可不考虑传播时延）。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_connection_release_ack}
+在\bookfigref{fig_tcp_connection_release}中所示的连接释放过程中，在 ESTABLISHED 状态下，服务器进程能否先不发送 \(\mathrm{ack}=u+1\) 的确认？（因为后面要发送的连接释放报文段中仍有 \(\mathrm{ack}=u+1\) 这一信息。）
+\end{BookExercise}
+\begin{BookExercise}{ex_tcp_state_transition}
+在\bookfigref{fig_tcp_state_machine}中，在什么情况下会发生从状态 SYN-SENT 到状态 SYN-RCVD 的变迁？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_release_variants}
+试以具体例子说明为什么一个运输连接可以有多种方式释放。可以设两个互相通信的用户分别连接在网络的两节点上。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_release_and_data}
+解释为什么突然释放运输连接就可能会丢失用户数据，而使用 TCP 的连接释放方法就可保证不丢失数据。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_handshake_counterexample}
+试用具体例子说明为什么在运输连接建立时要使用三报文握手。说明如不这样做可能会出现什么情况。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_connection_time}
+一客户向服务器请求建立 TCP 连接。客户在 TCP 连接建立的三报文握手中的最后一个报文段中捎带上一些数据，请求服务器发送一个长度为 \(L\) 字节的文件。假定：

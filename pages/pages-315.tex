@@ -1,0 +1,38 @@
+\begin{BookRunInItem}{}
+\textbf{差错索引}(error index)\qquad 在请求报文中，这个字段是零。当代理进程响应时，若出现 noSuchName、badValue 或 readOnly 的差错，代理进程就设置一个整数，指明有差错的变量在变量列表中的偏移。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{变量绑定}(variable-bindings)\qquad 指明一个或多个变量的名和对应的值。在请求报文中，变量的值应忽略（类型是 NULL）。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为了大致了解 ASN.1 给出的定义的形式，下面举出定义 GetRequest-PDU 的例子。两个连字符“\BookDoubleHyphen”后面的是注解。
+\end{BookParagraph}
+\begin{BookASNDefinition}
+\BookASNText{Get-request-PDU ::= [0]}{[0]表示上下文类，编号为 0}
+\BookASNText{\hspace{1em}IMPLICIT SEQUENCE \{}{类型是 SEQUENCE}
+\BookASNVariable{request-id}{integer32,}{变量 request-id 的类型是 integer32}
+\BookASNVariable{error-status}{INTEGER \{0..18\},}{变量 error-status 取值为 0～18 的整数}
+\BookASNVariable{error-index}{INTEGER \{0..max-bindings\},}{变量 error-index 取值为 0～max-bindings 的整数}
+\BookASNVariable{variable-bindings}{VarBindList \}}{变量 variable-binding 的类型是 VarBindList}
+\end{BookASNDefinition}
+\begin{BookParagraph}
+但变量 VarBindList 是什么类型呢？还需要继续定义（这里从略）。上面 ASN.1 定义中的第二行中的 IMPLICIT 叫作隐式标记，是为了在进行编码时可省去对 IMPLICIT 后面的类型(SEQUENCE)的编码，使最后得出的编码更加简洁。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们假定管理者发送 GetRequest-PDU，为的是从某路由器的代理进程获得“收到 UDP 数据报的数目”的信息。从\BookOutsideFigure{fig_smi_oid_tree}{6-21} 可以看出，mib-2 下面第 7 个节点是 udp，而 udp 节点下面的第一个节点就是 udpInDatagrams。由于这个节点已经是叶节点（即没有连接在它下面的子节点了），读取这个节点的数值时应在节点标识符后面加上 0，即 1.3.1.1.2.1.7.1.0。这样，可得出 GetRequest-PDU 的 ASN.1 编码，如\bookfigref{fig_snmp_tlv_tree} 所示。
+\end{BookParagraph}
+\begin{BookFigure}{GetRequest-PDU 的 ASN.1 编码}{fig_snmp_tlv_tree}
+\input{figures/figure_snmp_tlv_tree}
+\end{BookFigure}
+\begin{BookParagraph}
+可以把图中各字段的十六进制编码表示如下。
+\end{BookParagraph}
+\begin{BookSNMPCodePair}[.39]
+\BookSNMPPairLine{A0 1D}{GetRequest-PDU，上下文类型，长度 \(\mathrm{1D}_{16}=29\)}
+\BookSNMPPairLine{\hspace{.42em}02 04 05 AE 56 02}{INTEGER 类型，长度 \(\mathrm{04}_{16}\)，request-id = 05 AE 56 02}
+\BookSNMPPairLine{\hspace{.42em}02 01 00}{INTEGER 类型，长度 \(\mathrm{01}_{16}\)，error status = \(\mathrm{00}_{16}\)}
+\BookSNMPPairLine{\hspace{.42em}02 01 00}{INTEGER 类型，长度 \(\mathrm{01}_{16}\)，error index = \(\mathrm{00}_{16}\)}
+\BookSNMPPairLine{\hspace{.82em}30 0F}{SEQUENCE OF 类型，长度 \(\mathrm{0F}_{16}=15\)}
+\BookSNMPPairLine{\hspace{.82em}30 0D}{SEQUENCE 类型，长度 \(\mathrm{0D}_{16}=13\)}
+\end{BookSNMPCodePair}

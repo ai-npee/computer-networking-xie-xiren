@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8bp}{9.5bp}\selectfont]
+\coordinate (S1) at (60,61);\coordinate (S2) at (128,61);\coordinate (S3) at (98,30);
+\coordinate (H1) at (68,7);\coordinate (H2) at (136,7);
+\coordinate (H3) at (166,38);\coordinate (H4) at (166,72);
+\coordinate (H5) at (17,41);\coordinate (H6) at (17,72);
+\coordinate (C) at (91,99);
+\draw (H1)--(S3)--(H2) (H3)--(S2)--(H4) (H5)--(S1)--(H6) (S1)--(S2)--(S3)--(S1);
+\draw[dashed,line width=.8bp] (C)--(S1) (C)--(S2) (C)--(S3);
+\draw[fill=black!14] (85,95) rectangle (96,122);\draw[fill=black!45] (96,95)--(99,98)--(99,125)--(96,122)--cycle;
+\draw[thin] (85,112)--(96,112) (85,105)--(96,105);
+\node at (94,132){OpenFlow 控制器};
+\foreach \h in {H1,H2,H3,H4,H5,H6}{\pic[scale=1.15,transform shape] at (\h){cnhost};}
+\foreach \s in {S1,S2,S3}{\pic at (\s){cnrouter};}
+\foreach \s/\n in {S1/1,S2/2,S3/3}\node[above=3bp] at (\s){$\mathrm{S}_{\n}$};
+\foreach \h/\n in {H1/1,H2/2,H3/3,H4/4,H5/5,H6/6}
+ \node[inner sep=0pt,font=\tiny] at ([yshift=5bp]\h){$\mathrm{H}_{\n}$};
+\foreach \c/\x/\y/\t/\align in {H1/-11/3/10.1.0.1/east,H2/11/3/10.1.0.2/west,H3/11/3/10.2.0.3/west,
+ H4/11/3/10.2.0.4/west,H5/-11/3/10.3.0.5/east,H6/-11/3/10.3.0.6/east}
+  \node[anchor=\align,inner sep=0pt] at ([shift={(\x,\y)}]\c){\t};
+\foreach \r/\x/\y/\p in {
+ S1/-14/8/1,S1/-17/-5/2,S1/7/-9/3,S1/13/5/4,
+ S2/-13/4/1,S2/-10/-8/2,S2/10/-7/3,S2/13/7/4,
+ S3/-14/4/1,S3/-8/-9/2,S3/10/-9/3,S3/13/6/4}
+ \node[font=\tiny,inner sep=0pt] at ([shift={(\x,\y)}]\r){\p};
+\end{tikzpicture}

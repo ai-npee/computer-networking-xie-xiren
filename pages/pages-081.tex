@@ -1,0 +1,40 @@
+字段表示一个帧的开始或结束。因此标志字段就是 PPP 帧的定界符。连续两帧之间只需要用一个标志字段。如果出现连续两个标志字段，就表示这是一个空帧，应当丢弃。
+\end{BookParagraph}
+\begin{BookParagraph}
+首部中的地址字段 A 规定为 0xFF（即 11111111），控制字段 C 规定为 0x03（即 00000011）。最初曾考虑以后再对这两个字段的值进行其他定义，但至今也没有给出。可见这两个字段实际上并没有携带 PPP 帧的信息。
+\end{BookParagraph}
+\begin{BookFigure}{PPP 帧的格式}{fig_ppp_frame_fields}
+\input{figures/figure_ppp_frame_fields}
+\end{BookFigure}
+\begin{BookParagraph}
+PPP 首部的第四个字段是 2 字节的协议字段。当协议字段为 0x0021 时，PPP 帧的信息字段就是 IP 数据报。若为 0xC021，则信息字段是 PPP 链路控制协议 LCP 的数据，而 0x8021 表示这是网络层的控制数据。
+\end{BookParagraph}
+\begin{BookParagraph}
+信息字段的长度是可变的，不超过 1500 字节。
+\end{BookParagraph}
+\begin{BookParagraph}
+尾部中的第一个字段（2 字节）是使用 CRC 的帧检验序列 FCS。
+\end{BookParagraph}
+\begin{BookRunInHeading}{字节填充}{topic_ppp_byte_stuff}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+当信息字段中出现和标志字段一样的比特(0x7E)组合时，就必须采取一些措施使这种形式上和标志字段一样的比特组合不出现在信息字段中。
+\end{BookParagraph}
+\begin{BookParagraph}
+当 PPP 使用异步传输时，它把转义符定义为 0x7D（即 01111101），并使用\textbf{字节填充}，RFC 1662 规定了如下所述的填充方法：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}把信息字段中出现的每一个 0x7E 字节转变成为 2 字节序列(0x7D, 0x5E)。\end{BookRunInItem}
+\begin{BookRunInItem}{}若信息字段中出现一个 0x7D 的字节（即出现了和转义字符一样的比特组合），则把 0x7D 转变成为 2 字节序列(0x7D, 0x5D)。\end{BookRunInItem}
+\begin{BookRunInItem}{}若信息字段中出现 ASCII 码的控制字符（即数值小于 0x20 的字符），则在该字符前面要加入一个 0x7D 字节，同时将该字符的编码加以改变。例如，出现 0x03（在控制字符中是“传输结束”ETX）就要把它转变为 2 字节序列(0x7D, 0x23)。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+由于在发送端进行了字节填充，因此在链路上传送的信息字节数就超过了原来的信息字节数。但接收端在收到数据后再进行与发送端字节填充相反的变换，就可以正确地恢复出原来的信息。
+\end{BookParagraph}
+\begin{BookRunInHeading}{零比特填充}{topic_ppp_bit_stuff}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+PPP 协议用在 SONET/SDH 链路时，使用同步传输（一连串的比特连续传送）而不是异步传输（逐个字符地传送）。在这种情况下，PPP 协议采用零比特填充方法来实现透明传输。
+\end{BookParagraph}
+\begin{BookParagraph}
+零比特填充的具体做法是：在发送端，先扫描整个信息字段（通常用硬件实现，但也可用软件实现，只是会慢些）。只要发现有 5 个连续 1，则立即填入一个 0。因此经过这种零比特填充后的数据，就可以保证在信息字段中不会出现 6 个连续 1。接收端在收到一个帧时，%

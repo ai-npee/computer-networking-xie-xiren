@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8.6bp}{10.3bp}\selectfont]
+\foreach \y/\sent in {71/0,7/1}{
+ \fill[black!12] ({\sent*17.2},\y-5) rectangle ++(86,26);
+ \draw[line width=.84bp] ({\sent*17.2},\y-5) rectangle ++(86,26);
+ \foreach \n in {1,...,12}{
+  \draw[fill=white,thin] ({(\n-1)*17.2},\y) rectangle ++(17.2,15);
+  \node[inner sep=0pt] at ({(\n-.5)*17.2},\y+7.5){\n};}
+ \draw[cnflow] (187,\y-9)--(239,\y-9) node[right] {\(t\)};}
+\node[above] at (43,92){发送窗口};
+\node[above] at (58,28){发送窗口};
+\draw[cnheavy] (85,36)--(101,36);
+\node[right] at (102,36){向前};
+\node[anchor=east] (packet) at (-11,99){分组的序号};
+\draw[cnflow] (packet.south)--(7,81);
+\node at (82,56){(a) 发送窗口是 5};
+\node at (106,-9){(b) 收到一个确认后发送窗口向前滑动};
+\end{tikzpicture}

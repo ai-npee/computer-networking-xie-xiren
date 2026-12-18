@@ -1,0 +1,31 @@
+ 中的 IP (IP-in-IP)。
+\end{BookParagraph}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{基于核心的发现技术}。这种方法对于多播组的大小在较大范围内变化时都适合。这种方法是对每一个多播组 G 指定一个\textbf{核心}(core)路由器，给出它的 IP 单播地址。核心路由器按照前面讲过的方法创建出对应于多播组 G 的转发树。如果有一个路由器 \(\mathrm R_1\) 向这个核心路由器发送数据报，那么它在途中经过的每一个路由器都要检查其内容。当数据报到达参加了多播组 G 的路由器 \(\mathrm R_2\) 时，\(\mathrm R_2\) 就处理这个数据报。如果 \(\mathrm R_1\) 发出的是一个多播数据报，其目的地址是 G 的组地址，\(\mathrm R_2\) 就向多播组 G 的成员转发这个多播数据报。如果 \(\mathrm R_1\) 发出的数据报是一个请求加入多播组 G 的数据报，\(\mathrm R_2\) 就把这个信息加到它的路由中，并用隧道技术向 \(\mathrm R_1\) 转发每一个多播数据报的一个副本。这样，参加到多播组 G 的路由器就从核心向外增多了，扩大了多播转发树的覆盖范围。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+目前还没有在整个互联网范围使用的多播路由选择协议。下面是一些建议使用的多播路由选择协议。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{距离向量多播路由选择协议} DVMRP (Distance Vector Multicast Routing Protocol)是在互联网上使用的第一个多播路由选择协议[RFC 1075]。由于在 UNIX 系统中实现 RIP 的程序叫作 routed，所以在 routed 的前面加表示多播的字母 m，叫作 mrouted，它使用 DVMRP 在路由器之间传播路由信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{基于核心的转发树 CBT} (Core Based Tree) [RFC 2189, 2201]。这个协议使用核心路由器作为转发树的根节点。一个大的自治系统 AS 可划分为几个区域，每一个区域选择一个核心路由器（也叫作中心路由器 center router，或汇聚点路由器 rendezvous router）。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{开放最短通路优先的多播扩展 MOSPF} (Multicast extensions to OSPF) [RFC 1585]。这个协议是单播路由选择协议 OSPF 的扩充，使用于一个机构内。MOSPF 使用多播链路状态路由选择创建出基于源点的多播转发树。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{协议无关多播-稀疏方式 PIM-SM} (Protocol Independent Multicast-Sparse Mode) [RFC 7761，STD83]。这是唯一成为互联网标准的一个协议，它使用和 CBT 同样的方法构成多播转发树。采用“协议无关”这个名词是强调：虽然在建立多播转发树时是使用单播数据报来和远程路由器联系的，但这并不要求使用特定的单播路由选择协议。这个协议适用于组成员的分布非常分散的情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{协议无关多播-密集方式 PIM-DM} (Protocol Independent Multicast-Dense Mode) [RFC 3973]。这个协议适用于组成员的分布非常集中的情况，例如组成员都在一个机构之内。PIM-DM 不使用核心路由器，而是使用洪泛方式转发数据报。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{虚拟专用网 VPN 和网络地址转换 NAT}{sec_vpn_nat}
+\begin{BookSubsection}{虚拟专用网 VPN}{sec_vpn}
+\begin{BookParagraph}
+由于 IP 地址的紧缺，一个机构能够申请到的 IP 地址数往往远小于本机构所拥有的主机数。考虑到互联网并不很安全，一个机构内也并不需要把所有的主机接入到外部的互联网。实际上，在许多情况下，很多主机主要还是和本机构内的其他主机进行通信（例如，在大型商场或宾馆中，有很多用于营业和管理的计算机。显然这些计算机并不都需要和互联网相连）。假定在一个机构内部的计算机通信也是采用 TCP/IP 协议，那么从原则上讲，对于这些%

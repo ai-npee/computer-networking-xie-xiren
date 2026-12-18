@@ -1,0 +1,24 @@
+\item 本数字证书所使用的签名算法
+\item 数字证书签发者的唯一标识符
+\item 数字证书的有效期（有效期开始到结束的日期范围）
+\item 主体名（或主题名，公钥和数字证书拥有者的唯一标识符）
+\item 公钥（数字证书拥有者的公钥和使用算法的标识符，对应的私钥由证书拥有者保存）
+\end{BookCertificateFields}
+\begin{BookParagraph}
+X.509 提出把多级认证中心链接起来的，构成一个树状的\textbf{认证系统}（如\bookfigref[a]{fig_security_cert_chain} 所示）。在多级认证系统的末端就是用户（A～E）。在 X.509 中并没有规定这种链接需要多少级，也没有给每一级的认证中心规定统一的名称。但最高一级的认证中心都称为\textbf{根认证中心} (Root CA)，即公认可信的认证中心（或无条件信任的），且其公钥是公开的。在这种树状的认证系统中，可以有不止一个根 CA。从根 CA 向下的所有链接都称为\textbf{信任链}，表示处在这条链接上的认证机构都是可信的。
+\end{BookParagraph}
+\begin{BookFigure}{树状结构的多级认证系统(a)和证书链(b)}{fig_security_cert_chain}
+\input{figures/figure_security_cert_chain}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref[a]{fig_security_cert_chain} 最右边的一串链接就是一条信任链的例子：\underline{根 CA\(\to\)中间 \(\mathrm{CA}_2\)\(\to\)用户 E}。与这条信任链对应的是\textbf{证书链}（如\bookfigref[b]{fig_security_cert_chain} 所示），通过图中所示的链接，就可以查到本证书的签发者，也可以知道用谁的公钥来验证本证书中的签名。在这条证书链中，根 CA 给中间 \(\mathrm{CA}_2\) 签发了中间证书，并使用根 CA 的私钥进行数字签名。中间 \(\mathrm{CA}_2\) 可以用根 CA 的公钥，对证书中的根 CA 签名进行验证。因此中间证书是可信的和不可篡改的。同理，中间 \(\mathrm{CA}_2\) 给下面的一个用户签发了用户证书，并使用中间 \(\mathrm{CA}_2\) 的私钥进行数字签名。用户可以用中间 \(\mathrm{CA}_2\) 的公钥，对用户证书中的中间 \(\mathrm{CA}_2\) 的签名进行验证。因此，这个用户证书也是可信的和不可篡改的。请注意，最顶层的根证书的数字签名是\textbf{自签名}（即自己的私钥给自己签名）。根证书不需要其他的认证机构对其签名，是我们的信任链的起点。
+\end{BookParagraph}
+\begin{BookParagraph}
+若证书链中的某个认证中心没有严格遵守证书所规定的要求（例如，把证书转让给了其他单位，但并未严格验证其身份），那么这个节点以下的证书是否还可信，就应重新验证。用户若发现私钥被盗或遗失，应及时报告上级 CA，以便撤销证书。每一个 CA 应当有一个公布于众的、用本 CA 的私钥签名\textbf{证书撤销名单}，并定期更新。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{互联网使用的安全协议}{sec_security_protocols}
+\begin{BookParagraph}
+前面几节所讨论的网络安全原理都可用在互联网中，目前在网络层、运输层和应用层都有相应的网络安全协议。下面分别介绍这些协议的要点。
+\end{BookParagraph}

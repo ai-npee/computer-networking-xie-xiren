@@ -1,0 +1,32 @@
+\begin{BookFigure}{采用点分十进制记法能够提高可读性}{fig_dotted_decimal}
+\input{figures/figure_dotted_decimal}
+\end{BookFigure}
+\begin{BookParagraph}
+前面所讲的给每个主机（或路由器）的\textbf{接口}分配一个 IP 地址，其含义就是这个 IP 地址不但标志了这个主机（或路由器），而且还标志了此接口所连接的网络。因此，32 位的 IP 地址采用两级结构，由两个字段组成。第一个字段是\textbf{网络号}，它标志主机（或路由器）所连接到的网络。一个网络号在整个互联网范围内必须是唯一的。第二个字段是\textbf{主机号}，它标志该主机（对路由器来说，就是标志该路由器）。一个主机号在所连接的网络（即前面的网络号所指明的网络）中必须是唯一的。由此可见，一个 IP 地址\textbf{在整个互联网范围内是唯一的}。因此，IP 地址可以记为：
+\end{BookParagraph}
+\begin{BookEquation}{eq_classful_address}
+\text{IP 地址}\;::=\;\{\langle\text{网络号}\rangle,\langle\text{主机号}\rangle\}
+\end{BookEquation}
+\begin{BookParagraph}
+式\eqref{eq_classful_address}中的符号“::=”表示“定义为”。IP 地址中包含网络号就表明，不连网的主机就没有 IP 地址。一定要记住，IP 地址指明了\textbf{连接到某个网络上的一个主机}（或路由器）。为简单起见，当不涉及路由器时，后面我们都以主机为例来介绍 IP 地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_ip_net_host_fields}表示 IP 地址中的网络号和主机号的位置。具体的规定是：IP 地址中的前 \(n\) 位是主机所连接的网络号，而 IP 地址中后面的 \((32-n)\) 位是主机号。现在的问题是，当我们看到一个 IP 地址时，怎样知道它的网络号的位数 \(n\) 是多少？下面我们就来讨论这个问题。
+\end{BookParagraph}
+\begin{BookFigure}{IP 地址中的网络号和主机号字段}{fig_ip_net_host_fields}
+\input{figures/figure_ip_net_host_fields}
+\end{BookFigure}
+\begin{BookRunInHeading}{分类的 IP 地址}{topic_classful_address}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在互联网发展早期采用的是分类的 IP 地址，也就是在\bookfigref{fig_ip_net_host_fields}中的 \(n\) 是固定的几个数之一。分类的方法如\bookfigref[a]{fig_ip_address_classes}所示。分类的方法非常简单。这里 A 类（\(n=8\)）、B 类（\(n=16\)）和 C 类（\(n=24\)）地址都是\textbf{单播地址}（一对一通信），是最常用的。D 类是多播地址（一对多通信，我们将在 \bookreftext{sec_ip_multicast}{4.7 节}讨论 IP 多播），而 E 类是保留地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+32 位的 IP 地址空间共有 \(2^{32}\)（即 4294967296，接近 43 亿）个地址。A 类地址空间共有 \(2^{31}\) 个地址，占整个 IP 地址空间的 50\%。B 类地址空间共有 \(2^{30}\) 个地址，占整个 IP 地址空间的 25\%。整个 C 类地址空间共有 \(2^{29}\) 个地址，占整个 IP 地址的 12.5\%。D 类和 E 类地址各占整个 IP 地址的 6.25\%。\bookfigref[b]{fig_ip_address_classes}给出了各类地址占 IP 地址总数的比例。
+\end{BookParagraph}
+\begin{BookParagraph}
+从\bookfigref[a]{fig_ip_address_classes}可以看出，如果给出一个二进制数表示的 IP 单播地址，那么就可以很容易知道是哪类地址，并且也能看出这个二进制数表示的网络号和主机号。
+\end{BookParagraph}
+\begin{BookParagraph}
+例如，给出一个 IP 地址 10000000 00001110 00100011 00000111。对比一下\bookfigref[a]{fig_ip_address_classes}，不难看出，这是一个 B 类地址，前 16 位是网络号，后 16 位是主机号。
+\end{BookParagraph}

@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=.64cm,font=\fontsize{7.7bp}{8.8bp}\selectfont]
+\node[cloud,cloud puffs=10,cloud puff arc=115,aspect=1.48,draw=black!65,fill=black!4,minimum width=1.6cm] (web) at (-4.7,4.6) {互联网};
+\draw[fill=black!5] (.65,4.42) ellipse[x radius=1.9cm,y radius=.85cm];
+\node at (-1.21,5.10) {ISP};
+\draw[fill=white] (.65,4.62) ellipse[x radius=1.09cm,y radius=.42cm];
+\node at (.65,4.62) {206.0.68.0/22};
+\draw[->] (2.41,5.04)--(1.57,4.77);
+\node[anchor=west,inner sep=2pt] at (2.38,5.04) {大学};
+\draw[double,->] (-1.25,4.52)--(web.east);
+\node at (-2.42,4.94) {206.0.64.0/18};
+\node at (-2.42,4.32) {路由聚合};
+\foreach \x/\rad/\height/\to/\ip/\n/\dept/\list in {
+-4.25/1.43/.80cm/-.22/{206.0.68.0/23}/1/一系/{206.0.68.0/25\\206.0.68.128/25\\206.0.69.0/25\\206.0.69.128/25},
+-1.15/1.43/.80cm/.39/{206.0.70.0/24}/2/二系/{206.0.70.0/26\\206.0.70.64/26\\206.0.70.128/26\\206.0.70.192/26},
+1.62/1.2/.51cm/1.02/{206.0.71.0/25}/3/三系/{206.0.71.0/26\\206.0.71.64/26},
+4.43/1.32/.51cm/1.55/{206.0.71.128/25}/4/四系/{206.0.71.128/26\\206.0.71.192/26}}{
+\draw[double,->] (\x,3) --(\to,4.45);
+\node[fill=white,inner sep=1.5pt] at ({.68*\x+.32*\to},3.74) {\ip};
+\draw[fill=white] (\x,2.34) ellipse[x radius=\rad cm,y radius=\height];
+\node[align=center] at (\x,2.34) {\list};
+\node at (\x,.79) {\dept};
+}
+\node[anchor=north west,inner sep=0pt,font=\fontsize{7.05bp}{9.05bp}\selectfont] at (-5.75,.23) {
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{|c|l|l|c|}
+\hline
+单位&地址块&\multicolumn{1}{c|}{二进制表示的地址块}&相当于C类网络数\\\hline
+ISP&206.0.64.0/18&11001110 00000000 01*&64\\
+大学&206.0.68.0/22&11001110 00000000 010001*&4\\
+一系&206.0.68.0/23&11001110 00000000 0100010*&2\\
+二系&206.0.70.0/24&11001110 00000000 01000110*&1\\
+三系&206.0.71.0/25&11001110 00000000 01000111 0*&1/2\\
+四系&206.0.71.128/25&11001110 00000000 01000111 1*&1/2\\\hline
+\end{tabular}};
+\node[align=left,anchor=north west,text width=2.31cm,inner sep=0pt] at (3.06,-.18) {表中星号 * 是一种常用的简写方式，表示星号后面的二进制主机号都省略了};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% Physical 471; original printed 460. Last leaf of Appendix A; Appendix B starts on 461.
+\begin{ProofAnswerContinuation}
+因为 $r_1<Rw_1/(\sum w_i)$（题目已知），所以 $Q_1(t)\le b_1$，故流 1 在 WFQ 队列中排队的分组数的最大值是 $b_1$。\par
+这些分组被服务的速率的最小值是 $w_1R/(\sum w_i)$，因此流 1 中任何分组的最大时延是
+\begin{ProofMath}b_1(\sum w_i)/w_1R=d_{\max}\end{ProofMath}
+\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{8-27}{ans:8-27}如\bookfigref{fig:a-13}所示，第二个漏桶的大小是 1，权标产生的速率是 $p/\mathrm{s}$。\end{ProofAnswer}
+\input{master/late/figures/a-13}
+\begin{ProofAnswer}{8-32}{ans:8-32}按题意，此二叉树的叶节点有 $2^n$ 个，故二叉树的深度为 $n+1$。每一个节点向其上游节点发送一个 RESV 报文，故总共发送 $2^{n+1}-1$ 个 RESV 报文。\end{ProofAnswer}
+\begin{ProofAnswer}{8-33}{ans:8-33}80 kbit/s。25\%。\end{ProofAnswer}
+\begin{ProofAnswer}{8-34}{ans:8-34}(2) 3, 4, 6, 7, 8。 (3) 3 和 6。 (4) $t=10$。\end{ProofAnswer}
+\begin{ProofAnswer}{8-35}{ans:8-35}(1) 20 kbit/s。\quad (2) 5 kbit/s。\end{ProofAnswer}
+\begin{ProofAnswerChapter}{9}\end{ProofAnswerChapter}
+\begin{ProofAnswer}{9-24}{ans:9-24}(1) 一般来说，两个无线网络的名字不会是一样的。如果 A 和 B 只有一个人在通话，那么是可以的。虽然两个 AP 都能同时收到信号，但其中的一个会丢弃地址错误的帧。如果两人同时进行通话，由于信道 11 是共同使用的，就必然产生冲突，两个 AP 无法正常工作。\par (2) 两个 AP 可以正常工作。\end{ProofAnswer}
+\begin{ProofAnswer}{9-26}{ans:9-26}总共的时间 $=974.2\,\mu\mathrm{s}$。\end{ProofAnswer}
+\begin{ProofAnswer}{9-27}{ans:9-27}(1) 1 报文/2 时隙。 (2) 2 报文/1 时隙。 (3) 1 报文/1 时隙。\par
+(4) ① 1 报文/1 时隙。 ② 2 报文/1 时隙。 ③ 2 报文/1 时隙。\par
+(5) ① 1 报文/4 时隙。 ②时隙 1：报文 A$\to$B，报文 D$\to$C；时隙 2：ACK B$\to$A；时隙 3：ACK C$\to$D。得出 2 报文/3 时隙。 ③时隙 1：报文 C$\to$D；时隙 2：ACK D$\to$C，报文 A$\to$B；时隙 3：ACK B$\to$A。得出 2 报文/3 时隙。
+\end{ProofAnswer}

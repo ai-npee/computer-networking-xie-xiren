@@ -1,0 +1,19 @@
+\begin{tikzpicture}[kdsequence,x=8.5mm]
+ \def\certificate#1#2#3#4{%
+  \node[kdfield,minimum width=28mm] at (#1,#2) {证书拥有者：#3\\#3 的公钥};
+  \node[kdfield,minimum width=28mm] at (#1,{#2-.86}) {证书签发者：#4};
+ }
+ \node[align=right,left,inner sep=2pt] at (-5.55,.73) {未签名的\\B 的数字证书};
+ \certificate{-5.52}{.96}{B}{CA}
+ \certificate{4.20}{.23}{B}{CA}
+ \node[above,inner sep=1.6pt] at (5.85,1.08) {已签名的 B 的数字证书};
+ \draw (4.06,-1.56) rectangle (7.63,1.02);
+ \node[kdfield,minimum width=28mm] (signed) at (4.20,-1.23) {CA 的数字签名};
+ \node[kdpkt,inner xsep=2.1pt,minimum height=3mm] (hash) at (-3.91,-1.09) {\(H(X)\)};
+ \node[left,inner sep=2pt] at (hash.west) {固定长度散列};
+ \node[kdfield,minimum width=27mm,align=center] (proof) at (-.48,-1.18) {CA 的数字签名};
+ \draw[->] (-3.91,-.16)--(hash.north) node[midway,left,inner sep=1.3pt] {散列运算};
+ \draw[->] (hash.east)--(proof.west) node[midway,above,inner sep=1.2pt,align=center] {CA 用私钥\\进行 \(D\) 运算};
+ \draw[->,dashed] (-2.22,.82)--(4.19,.23);
+ \draw[->,dashed] (proof.east)--(signed.west);
+\end{tikzpicture}

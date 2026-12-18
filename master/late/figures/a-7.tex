@@ -1,0 +1,22 @@
+\begin{ProofAccessibleFigure}{习题 5-20 的图}{fig:a-7}{通过按相对时差存放的链表调度超时重传：推进实时时钟后，移去第一个超时节点，其余节点保持各自相邻时间差。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.3bp}{8.6bp}\selectfont,line width=.46bp,>=Stealth]
+\foreach \x/\time in {0/{t_0},198/{t_0+t_{\mathrm{out}}}}{
+ \node[above] at ({\x+28},54){实时时钟};
+ \draw (\x,40) rectangle ({\x+55},53);\draw ({\x+9},40)--({\x+9},53);
+ \fill ({\x+4.5},46) circle[radius=1bp];
+ \node at ({\x+31},46){$\time$};
+ \draw[->] ({\x+4.5},46)--({\x+4.5},23) to[out=-90,in=180] ({\x+16},18);
+}
+\foreach \x/\labs/\seqnum in {16/{t_{\mathrm{out}}}/0,76/{t_1-t_0}/1,135/{t_2-t_1}/2,214/{t_1-t_0}/1,273/{t_2-t_1}/2}{
+ \draw (\x,11) rectangle ({\x+43},24);
+ \draw ({\x+23},11)--({\x+23},24) ({\x+33},11)--({\x+33},24);
+ \node at ({\x+11.5},17.5){$\labs$};\node at ({\x+28},17.5){\seqnum};\fill ({\x+38},17.5) circle[radius=1bp];
+ \draw[->] ({\x+38},17.5)--({\x+58.7},17.5);
+}
+\node[align=center] at (16,-7){重传分组需要\\经过的时间};
+\node[align=center] at (65,-7){重传分组\\的序号};
+\node[align=center] at (105,37){指向下一次超时重传};
+\draw[->] (27,1)--(30,11) (62,2)--(46,11) (78,32)--(65,18);
+\node at (263,-6){经过时间 $t_{\mathrm{out}}$ 后的情况};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

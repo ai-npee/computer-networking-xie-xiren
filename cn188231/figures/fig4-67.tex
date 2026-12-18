@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10bp}\selectfont]
+\foreach \j/\sh in {1/70,2/0}{
+ \begin{scope}[yshift=\sh bp]
+ \foreach \n/\x/\y in {A/33/34,B/85/48,C/130/34,D/60/16,E/112/16,H1/7/44,H2/7/17,H3/151/46,H4/151/18}
+  \coordinate (\n) at (\x,\y);
+ \draw[thin] (H1)--(A)--(B)--(C)--(H3) (H2)--(A)--(D)--(E)--(C)--(H4);
+ \foreach \n in {H1,H2,H3,H4}{\pic[scale=.88,transform shape] at (\n){cnhost};}
+ \foreach \n in {A,B,C,D,E}{
+   \ifnum\j=1\relax \pic[scale=.77,transform shape] at (\n){cnrouter};
+   \else \pic[scale=.75,transform shape] at (\n){cnlsr};\fi
+ }
+ \ifnum\j=1\relax
+  \draw[cnheavy,line width=2bp] ([yshift=7bp]A)--([yshift=6bp]B) to[out=0,in=152] ([yshift=8bp,xshift=-5bp]C);
+  \draw[cnflow] ([shift={(5,5)}]H1)--([shift={(-5,5)}]A);
+  \draw[cnflow] ([shift={(5,1)}]H2)--([shift={(-5,-4)}]A);
+  \draw[cnflow] ([shift={(3,4)}]C)--([shift={(-6,5)}]H3);
+  \draw[cnflow] ([shift={(4,-2)}]C)--([shift={(-7,2)}]H4);
+  \node[below=1.5bp] at (85,1){(a) 传统路由选择协议使最短路径 A→B→C 过载};
+ \else
+  \draw[cnheavy] ([shift={(5,4)}]H1)--([yshift=4bp]A)--([yshift=5bp]B)--([yshift=4bp]C)--([shift={(-5,4)}]H3);
+  \draw[cnheavy] ([shift={(4,-1)}]H2)--([yshift=-4bp]A)--([yshift=-4bp]D)--([yshift=-4bp]E)--([yshift=-4bp]C)--([shift={(-6,-1)}]H4);
+  \node[below=1.5bp] at (84,1){(b) 利用 FEC 使通信量较为均衡};
+ \fi
+ \foreach \n/\t/\x/\y in {A/A/0/11,B/B/0/11,C/C/0/11,D/D/0/9,E/E/0/9,H1/{$\mathrm{H}_1$}/-13/5,H2/{$\mathrm{H}_2$}/-13/5,H3/{$\mathrm{H}_3$}/13/5,H4/{$\mathrm{H}_4$}/13/5}
+  \node[inner sep=0pt] at ([shift={(\x,\y)}]\n){\t};
+ \end{scope}
+}
+\end{tikzpicture}

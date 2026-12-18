@@ -1,0 +1,28 @@
+\begin{tikzpicture}[tlsdrawing,y=6.2mm]
+ \node[tlsflowcloud,inner xsep=3.9mm,inner ysep=3.8mm] (wan) at (-6.40,.19) {互联网};
+ \node[above,inner sep=1.6pt] at (-6.40,1.64) {不可信的网络};
+ \node[tlsflowcloud,inner xsep=2.8mm,inner ysep=3.6mm] (lan) at (6.28,.15) {内联网};
+ \path[draw,dashed,line width=1.0pt,rounded corners=11pt] (4.45,-1.48) rectangle (8.02,1.77);
+ \node at (6.24,1.55) {可信的网络};
+ \draw[densely dashed,rounded corners=10pt,black!60] (-1.13,-1.96) rectangle (8.25,3.14);
+ \draw[->] (-1.15,2.50)--(-3.61,2.50) node[left,inner sep=1.4pt] {防火墙的外面};
+ \node at (1.15,2.51) {防火墙}; \node at (5.00,2.51) {防火墙的里面};
+ \draw[fill=white] (-3.61,-1.59) rectangle (3.88,1.72);
+ \draw[fill=black!8] (-3.61,1.72)--(-3.04,2.18)--(4.44,2.18)--(3.88,1.72)--cycle;
+ \draw[fill=black!15] (3.88,-1.59)--(4.44,-1.13)--(4.44,2.18)--(3.88,1.72)--cycle;
+ \draw[densely dashed,black!60] (-1.13,-1.95)--(-1.13,2.81);
+ \draw (wan.east)--(-2.94,.22);
+ \draw (2.58,.22)--(4.75,.22);
+ \pic[scale=1.20] at (-2.38,.22) {iprouter};
+ \pic[scale=1.20] at (2.02,.22) {iprouter};
+ \node[align=center] at (-2.39,1.17) {分组过滤\\路由器};
+ \node[align=center] at (2.02,1.15) {分组过滤\\路由器};
+ \node at (-.02,1.42) {应用网关};
+ \node[tlsbox,minimum width=9.5mm,minimum height=9.0mm] (g) at (-.03,.33) {G};
+ \draw (g.north west)--([xshift=2.8pt,yshift=2.8pt]g.north west)--([xshift=2.8pt,yshift=2.8pt]g.north east)--(g.north east);
+ \draw (g.south east)--([xshift=2.8pt,yshift=2.8pt]g.south east)--([xshift=2.8pt,yshift=2.8pt]g.north east);
+ \draw[semithick] (-2.95,-.78)--(-.27,-.78)--(-.27,-.02) (.24,-.02)--(.24,-.78)--(2.55,-.78)
+    (-2.38,.04)--(-2.38,-.78) (2.02,.04)--(2.02,-.78);
+ \node at (-1.97,-1.13) {外局域网};
+ \node at (1.39,-1.13) {内局域网};
+\end{tikzpicture}

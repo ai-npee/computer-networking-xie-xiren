@@ -1,0 +1,25 @@
+2488.320 & 2.5 Gbit/s & OC-48/STS-48 & STM-16 & 38880\\\hline
+4976.640 & -- & OC-96/STS-96 & STM-32 & 77760\\\hline
+9953.280 & 10 Gbit/s & OC-192/STS-192 & STM-64 & 155520\\\hline
+39813.120 & 40 Gbit/s & OC-768/STS-768 & STM-256 & 622080\\\hline
+\end{BookLongTable}
+\begin{BookParagraph}
+现在可以在网上查到 OC-1920/STM-640（对应于 100 Gbit/s）和 OC-3840/STM-1234（对应于 200 Gbit/s）的记法，但未见到更多有关应用的报道。
+\end{BookParagraph}
+\begin{BookParagraph}
+SDH/SONET 定义了标准光信号，规定了波长为 1310 nm 和 1550 nm 的激光源。在物理层定义了帧结构。SDH 的帧结构是以 STM-1 为基础的，更高的等级是用 \(N\) 个 STM-1 复用组成 STM-\(N\)，如 4 个 STM-1 构成 STM-4，16 个 STM-1 构成 STM-16。
+\end{BookParagraph}
+\begin{BookParagraph}
+SDH/SONET 标准的制定，使北美、日本和欧洲这三个地区三种不同的数字传输体制在 STM-1 等级上获得了统一。各国都同意将这一速率以及在此基础上的更高的数字传输速率作为国际标准。这是第一次真正实现了数字传输体制上的世界性标准。现在 SDH/SONET 标准已成为公认的新一代理想的传输网体制，因而对世界电信网络的发展具有重大的意义。SDH 标准也适合于微波和卫星传输的技术体制。
+\end{BookParagraph}
+\end{BookSection}
+\begin{BookSection}{宽带接入技术}{sec_broadband_access}
+\begin{BookParagraph}
+在第 1 章中已讲过，用户要连接到互联网，必须先连接到某个 ISP，以便获得上网所需的 IP 地址。在互联网的发展初期，用户都是利用电话的用户线通过调制解调器连接到 ISP 的，经过多年的努力，从电话的用户线接入到互联网的速率最高只能达到 56 kbit/s。为了提高用户的上网速率，近年来已经有多种宽带技术进入用户的家庭。然而目前“宽带”尚无统一的定义。很早以前，有人认为只要接入到互联网的速率远大于 56 kbit/s 就是宽带。后来美国联邦通信委员会 FCC 认为只要双向速率之和超过 200 kbit/s 就是宽带。以后，宽带的标准也不断提高。2015 年 1 月，美国联邦通信委员会 FCC 又对接入网的“宽带”进行了重新定义，将原定的宽带下行速率调整至 25 Mbit/s，原定的宽带上行速率调整至 3 Mbit/s。
+\end{BookParagraph}
+\begin{BookParagraph}
+从宽带接入的媒体来看，可以划分为两大类。一类是有线宽带接入，而另一类是无线宽带接入。由于无线宽带接入比较复杂，我们将在第 9 章中讨论这个问题。下面我们只限于讨论有线宽带接入。
+\end{BookParagraph}
+\begin{BookSubsection}{ADSL 技术}{sub_adsl}
+\begin{BookParagraph}
+\textbf{非对称数字用户线 ADSL} (Asymmetric Digital Subscriber Line)技术是\textbf{用数字技术对现有模拟电话的用户线进行改造}，使它能够承载宽带数字业务。虽然标准模拟电话信号的频带被限制在 300～3400 Hz 的范围内（这是电话局的交换机设置的标准话路频带），但用户线本身实际可通过的信号频率却超过 1 MHz。ADSL 技术把 0～4 kHz 低端频谱留给传统电话使用，而把原来没有被利用的高端频谱留给用户上网使用。ADSL 的 ITU 的标准是 G.992.1（或称 G.dmt，表示它使用 DMT 技术，见后面的介绍）。由于用户当时上网主要是从互联网下载各种文档，而向互联网发送的信息量一般都不太大，因此 ADSL 的下行（从 ISP 到用户）带%

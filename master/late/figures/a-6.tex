@@ -1,0 +1,24 @@
+\begin{ProofAccessibleFigure}{习题 5-19 的图}{fig:a-6}{三种可能的发送窗口相对于接收窗口的位置。接收窗口包含阴影的序号 7 单元，发送分组序号按模 8 循环。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.6bp}{8.8bp}\selectfont,line width=.48bp,>=Stealth]
+\draw (-26,0)--(255,0) (-26,14)--(255,14);
+\foreach \x/\z in {0/7,13/0,26/1,39/2,52/3,65/4,78/5,91/6,104/7,117/0,130/1,143/2,156/3,169/4}{
+ \pgfmathsetmacro\XX{\x*1.22+19}
+ \draw (\XX,0)--(\XX,14);
+ \node[inner sep=.15bp] at ({\XX+7.93},7){\z};
+}
+\draw (225.2,0)--(225.2,14);
+\node at (-12,7){$\cdots$};\node at (239,7){$\cdots$};
+% The central 7 begins at x=145.88 in this diagram.
+\fill[black!16] (145.88,.2) rectangle (161.65,13.8);
+\node at (153.76,7){7};
+\draw[|-|] (54,23)--(145.88,23) node[midway,fill=white,inner sep=1bp]{$W_T$};
+\draw[|-|] (145.88,23)--(225.2,23) node[midway,fill=white,inner sep=1bp]{$W_T$};
+\draw[|-|] (119,34)--(194,34) node[midway,fill=white,inner sep=1bp]{$W_T$};
+\node at (86,29){③};\node at (178,29){②};\node at (146,41){①};
+\draw[->] (131,-6)--(145.88,-6);\draw[<-] (161.74,-6)--(176,-6);
+\draw (145.88,-11)--(145.88,0) (161.74,-11)--(161.74,0);
+\node at (154,-8){$W_R$};
+\draw[->] (191,-7)--(231,-7) node[midway,below,inner sep=.65bp]{向前};
+\node[align=center] at (-10,29){发送分组\\的序号};\draw[->] (-2,20)--(15,14);
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

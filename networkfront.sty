@@ -1,0 +1,87 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{networkfront}[2026/12/18 Exact-source front matter for networkbook]
+% This package is only used by the complete/source-contents entry, not prior proofs.
+\newcommand{\bookfrontanchor}[1]{\booksourcepage{front.#1}}
+\definecolor{BookCoverDark}{HTML}{082B3A}
+\definecolor{BookCoverBlue}{HTML}{0D5885}
+\definecolor{BookCoverBase}{HTML}{072C5C}
+\definecolor{BookCoverRule}{HTML}{259ECF}
+\definecolor{BookInnerBase}{HTML}{E1DDD6}
+\newcommand{\BookCoverTop}{%
+ {\fontsize{13.5bp}{17bp}\selectfont “十二五”普通高等教育本科国家级规划教材\par}%
+ \vspace{5.2bp}{\fontsize{12.4bp}{16bp}\selectfont 计算机网络经典教材系列\par}}
+\newcommand{\BookCoverMain}{%
+ {\fontsize{58bp}{66bp}\selectfont 计算机网络\par}\vspace{7bp}%
+ {\fontsize{34bp}{41bp}\selectfont （第 8 版）\par}}
+\newcommand{\BookCoverMicro}{%
+ {\fontsize{11.8bp}{14bp}\selectfont 微课版（教学视频 教学课件PPT）}}
+\newcommand{\BookCoverAuthor}{%
+ {\fontsize{17.5bp}{22bp}\selectfont 谢希仁\quad 编著}}
+\newcommand{\BookCoverMark}[2]{%
+ \node[anchor=north,inner sep=0pt,align=center,text=#1,
+  font=\sffamily\bfseries,text width=.90\paperwidth] at ([yshift=#2]current page.north) {\BookCoverTop};}
+\newenvironment{BookCoverPage}[2]{\clearpage\thispagestyle{empty}\thispdfpagelabel{#2}%
+ \noindent\bookfrontanchor{#1}\pdfbookmark[0]{#2}{front.cover.#1}\makebox[0pt]{}\ignorespaces}%
+ {\par\vfill\clearpage}
+\newcommand{\BookOuterCover}{%
+ \begin{BookCoverPage}{01}{彩色外封}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[BookCoverBase] (current page.north west) rectangle (current page.south east);
+ \fill[BookCoverDark] (current page.north west) rectangle ([yshift=-92bp]current page.north east);
+ \fill[BookCoverBlue] ([yshift=-92bp]current page.north west) rectangle ([yshift=-381bp]current page.north east);
+ \fill[BookCoverRule] ([yshift=-151bp]current page.north west) rectangle ([yshift=-160bp]current page.north east);
+ \fill[BookCoverRule] ([yshift=-374bp]current page.north west) rectangle ([yshift=-381bp]current page.north east);
+ \BookCoverMark{white}{-33bp}
+ \node[white,anchor=north east,font=\sffamily\bfseries] at ([xshift=-13bp,yshift=-124bp]current page.north east) {\BookCoverMicro};
+ \node[white,anchor=north,align=center,font=\sffamily\bfseries,text width=.94\paperwidth] at ([yshift=-192bp]current page.north) {\BookCoverMain};
+ \node[white,anchor=north,font=\sffamily\bfseries] at ([yshift=-418bp]current page.north) {\BookCoverAuthor};
+ \node[white,anchor=south,font=\sffamily\bfseries\fontsize{11.5bp}{15bp}\selectfont,align=center]
+      at ([yshift=30bp]current page.south) {中国工信出版集团\qquad 电子工业出版社};
+ \end{tikzpicture}%
+ \end{BookCoverPage}}
+\newcommand{\BookInnerCover}{%
+ \begin{BookCoverPage}{02}{黑白内封}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[black] (current page.north west) rectangle ([yshift=-99bp]current page.north east);
+ \fill[BookInnerBase] ([yshift=-405bp]current page.north west) rectangle (current page.south east);
+ \fill[black!52] ([yshift=-204bp]current page.north west) rectangle ([yshift=-213bp]current page.north east);
+ \fill[black!47] ([yshift=-400bp]current page.north west) rectangle ([yshift=-412bp]current page.north east);
+ \BookCoverMark{white}{-33bp}
+ \node[black,anchor=north east,font=\sffamily\bfseries] at ([xshift=-13bp,yshift=-177bp]current page.north east) {\BookCoverMicro};
+ \node[black,anchor=north,align=center,font=\sffamily\bfseries,text width=.94\paperwidth] at ([yshift=-242bp]current page.north) {\BookCoverMain};
+ \node[black,anchor=north,font=\sffamily\bfseries] at ([yshift=-438bp]current page.north) {\BookCoverAuthor};
+ \node[black,anchor=south,align=center,font=\fontsize{10.3bp}{16.7bp}\selectfont]
+      at ([yshift=33bp]current page.south) {电子工业出版社\\Publishing House of Electronics Industry\\北京·BEIJING};
+ \end{tikzpicture}%
+ \end{BookCoverPage}}
+\newenvironment{BookImprintPage}{\clearpage\thispagestyle{empty}\thispdfpagelabel{出版资料}\pdfbookmark[0]{内容简介与出版资料}{front.imprint}%
+ \bookfrontanchor{03}\fontsize{9.65bp}{14.85bp}\selectfont}{\par\clearpage}
+\newenvironment{BookCopyrightNotice}{\par\addvspace{20bp}\noindent\bfseries\ignorespaces}{\par}
+\newenvironment{BookCIPData}{\par\addvspace{25bp}\noindent\bfseries 图书在版编目（CIP）数据\par\nobreak\vspace{7bp}\normalfont\ignorespaces}{\par}
+\newenvironment{BookPrintedImprint}{\par\addvspace{44bp}\noindent\begin{tabular}{@{}l@{\hspace{.4em}}l@{\hspace{1.4em}}l@{}}}{\end{tabular}\par}
+\newcommand{\BookImprintLine}[3]{#1&#2&#3\\}
+\newcommand{\BookImprintTail}[1]{\par\addvspace{16bp}#1\par}
+\newenvironment{BookSourceTOC}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}{\par}
+\newenvironment{BookSourceTOCPage}[2]{%
+ \clearpage\bookfrontanchor{#1}%
+ \ifnum#2=1\relax
+ \pdfbookmark[0]{目录}{front.source.toc}%
+ \vspace*{43bp}{\centering\sffamily\fontsize{16.5bp}{20bp}\selectfont 目\hspace{2.1em}录\par}%
+ \vspace*{17bp}%
+ \fi
+ \fontsize{9.7bp}{13.65bp}\selectfont
+ }{\par}
+% Keep the source page number in sight but use the named heading's real location
+% for the hyperlink. No fake page links on a partial proof.
+\newcommand{\BookTOCLink}[2]{\if\relax\detokenize{#1}\relax#2\else\bookreftext{#1}{#2}\fi}
+\newcommand{\BookTOCLine}[4]{%
+ \par\noindent\hspace*{#1}\BookTOCLink{#2}{#3}%
+ \nobreak\leaders\hbox to 1.73bp{\hss\raisebox{.03ex}{.}\hss}\hfill\kern0pt%
+ \BookTOCLink{#2}{\makebox[1.78em][r]{#4}}\par}
+\newcommand{\BookTOCMajor}[4]{%
+ \ifdim\pagetotal>1pt\vspace{6.2bp}\fi
+ \BookTOCLine{0em}{#1}{\textsf{\bfseries#2\quad#3}}{#4}\vspace{5.2bp}}
+\newcommand{\BookTOCSection}[4]{\BookTOCLine{2.12em}{#1}{\makebox[2.12em][l]{#2}#3}{#4}}
+\newcommand{\BookTOCSubsection}[4]{\BookTOCLine{4.25em}{#1}{\makebox[3.03em][l]{#2}#3}{#4}}
+\newcommand{\BookTOCMinor}[3]{\BookTOCLine{2.12em}{#1}{#2}{#3}}
+\endinput

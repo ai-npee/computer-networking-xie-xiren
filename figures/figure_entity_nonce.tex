@@ -1,0 +1,20 @@
+\begin{tikzpicture}[authdiagram]
+  \pic[scale=.55] at (-3.59,3.64) {doccomputer};
+  \pic[scale=.55] at (3.59,3.64) {doccomputer};
+  \node[left,inner sep=1.9pt] at (-3.91,3.74) {A};
+  \node[right,inner sep=1.9pt] at (3.91,3.74) {B};
+  \draw[->] (-3.59,3.31)--(-3.59,-.52) (3.59,3.31)--(3.59,-.52);
+  \node[left,inner sep=1.8pt] at (-3.69,-.34) {时间};
+  \draw[->,semithick] (-3.59,2.69)--(3.59,2.69);
+  \node[authpacket,minimum width=19mm] at (.03,2.69) {A, \(R_{\mathrm A}\)};
+  \draw[<-,semithick] (-3.59,1.55)--(3.59,1.55);
+  \node[authpacket,minimum width=30mm,minimum height=10mm] (rb) at (.06,1.55) {};
+  \node at (-.48,1.18) {\(R_{\mathrm B},\)};
+  \node[authengine,minimum width=9mm] at (.68,1.20) {\(R_{\mathrm A}\)};
+  \pic[scale=.82] at (.35,1.59) {authlock};
+  \node[left,inner sep=1.4pt] at (.20,1.89) {\(K_{\mathrm{AB}}\)};
+  \draw[->,semithick] (-3.59,.11)--(3.59,.11);
+  \node[authengine,minimum width=9mm] at (.25,.11) {\(R_{\mathrm B}\)};
+  \pic[scale=.82] at (-.20,.48) {authlock};
+  \node[left,inner sep=1.4pt] at (-.39,.56) {\(K_{\mathrm{AB}}\)};
+\end{tikzpicture}

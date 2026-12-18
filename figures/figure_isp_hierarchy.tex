@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.021cm,y=-.021cm,font=\fontsize{8.2bp}{10bp}\selectfont,semithick,
+tier/.style={draw,ellipse,fill=white,minimum width=25mm,minimum height=6.1mm,inner sep=0pt},
+subtier/.style={tier,minimum width=17mm,minimum height=5.2mm},
+customer/.style={subtier,minimum width=12mm},
+local/.style={subtier,draw=none,minimum width=11mm,minimum height=5mm},
+endpc/.pic={\draw[fill=black!18] (-9,7) rectangle (9,10);\draw[fill=white] (-6,-7) rectangle (6,6);\draw[line width=.25pt] (-4,-5) rectangle (4,4);}]
+\node[tier,fill=black!13] (source) at (100,27) {内容提供者};
+\node[tier] (backtop) at (337,21) {主干 ISP};\node[tier] (backleft) at (214,75) {主干 ISP};\node[tier] (backright) at (463,67) {主干 ISP};
+\node[subtier] (areaa) at (78,125) {地区 ISP};\node[subtier] (areab) at (245,125) {地区 ISP};\node[subtier] (areac) at (395,125) {地区 ISP};\node[subtier] (aread) at (559,125) {地区 ISP};
+\node[local] (loca) at (90,185) {本地 ISP};\node[local] (locb) at (182,185) {本地 ISP};\node[local] (locc) at (270,185) {本地 ISP};
+\node[local] (locd) at (350,185) {本地 ISP};\node[local] (loce) at (437,185) {本地 ISP};\node[local] (locf) at (513,185) {本地 ISP};\node[local] (locg) at (589,185) {本地 ISP};
+\node[customer] (big) at (53,234) {大公司};\node[customer] (cmp) at (274,242) {公司};
+\node (eduone) at (139,243) {校园网};\node (edutwo) at (200,243) {校园网};
+\draw (source)--(backtop)--(backleft)--(backright)--(backtop) (source)--(backleft) (source)--(backright) (source)--(areaa)--(backleft) (backleft)--(areab) (backright)--(areac) (backright)--(aread);
+\draw (source)--(locb) (source)--(174,116) (areaa)--(big) (areaa)--(loca) (areab)--(locb) (areab)--(locc) (locb)--(eduone) (locb)--(edutwo) (areac)--(locd) (areac)--(loce) (aread)--(locf) (aread)--(locg);
+\draw[double] (areaa)--node[fill=white,inner sep=2pt] {IXP}(areab) (areac)--node[fill=white,inner sep=2pt] {IXP}(aread);
+\node[fill=white,inner sep=1pt] at (316,124) {\(\cdots\)};\node at (137,185) {\(\cdots\)};
+\draw (locd)--(cmp) (locd)--(338,235) (locd)--(393,236) (loce)--(399,236) (loce)--(465,235) (locf)--(483,236) (locf)--(546,236) (locg)--(601,238);
+\foreach \x in {374,436,516}{\node at (\x,243) {\(\cdots\)};}
+\pic at (338,245) {endpc};\pic at (601,246) {endpc};\node at (320,242) {A};\node at (584,242) {B};
+\foreach \x in {90,182,270,350,437,513,589}{\draw (\x-20,190) arc (145:35:25 and 9);}
+\node[draw,double,double distance=.75pt,inner sep=5pt] at (332,294)
+{举例：主机A\(\rightarrow\)本地 ISP\(\rightarrow\)地区 ISP\(\rightarrow\)主干 ISP\(\rightarrow\)地区 ISP\(\rightarrow\)本地 ISP\(\rightarrow\)主机B};
+\end{tikzpicture}

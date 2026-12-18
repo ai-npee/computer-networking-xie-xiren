@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8bp}{10bp}\selectfont]
+\cnFullBay{69}{34}{53}{}
+\cnSeqStrip{69}{33}{34}{41}{60}
+\node[anchor=south,align=center] at (137,94){A 的发送窗口\\向前滑动};
+\draw[cnheavy] (155,103)--(183,103);
+\draw[decorate,decoration={brace,amplitude=3bp},thin] (163.2,90)--(284,90)
+ node[midway,above=3bp]{可用窗口增大};
+\cnWinPtr{34}{69}{\cnPointer{1}}
+\cnWinPtr{42}{69}{\cnPointer{2}}
+\cnWinPtr{54}{69}{\cnPointer{3}}
+\node[anchor=north,inner sep=.6bp] at (34,66){已发送并收到确认};
+\node[anchor=north,inner sep=.6bp] at (124,63){已发送但未收到确认};
+\node[anchor=north,inner sep=.6bp] at (218,63){允许发送但尚未发送};
+\node[align=center,anchor=north west,inner sep=.4bp] at (301,66){不允许\\发送};
+\cnFullBay{7}{34}{53}{允许接收}
+\cnSeqStrip{7}{33}{37}{38}{40}
+\node[above,inner sep=.4bp] at (182,25){B 的接收窗口向前滑动};
+\draw[cnheavy] (230,28)--(258,28);
+\node[anchor=north west,inner sep=.6bp] at (2,4){已发送确认并交付主机};
+\node[align=center,anchor=north west,inner sep=.4bp] at (299,4){不允许\\接收};
+\foreach \x in {116.4,126.6,147}{\draw[cnflow] (\x,-7)--(\x,7);}
+\node[draw,thin,fill=white,anchor=north] at (132,-6){未按序收到};
+\draw[cnflow] (215,-19)--(270,-19) node[right]{时间};
+\end{tikzpicture}

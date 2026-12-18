@@ -1,0 +1,30 @@
+上有很多链接的对象（如图片等）需要依次进行链接，那么每一次链接下载都导致 \(2\times\mathrm{RTT}\) 的开销。另一种开销就是万维网客户和服务器每一次建立新的 TCP 连接都要分配缓存和变量。特别是万维网服务器往往要同时服务于大量客户的请求，所以这种\textbf{非持续连接}会使万维网服务器的负担很重。好在浏览器都能够打开 5～10 个并行的 TCP 连接，而每一个 TCP 连接处理客户的一个请求。因此，使用并行 TCP 连接可以缩短响应时间。
+\end{BookParagraph}
+\begin{BookParagraph}
+协议 HTTP/1.1 较好地解决了这个问题，它使用了\textbf{持续连接}(persistent connection)。所谓持续连接就是万维网服务器在发送响应后仍然在一段时间内保持这条连接，使同一个客户（浏览器）和该服务器可以继续在这条连接上传送后续的 HTTP 请求报文和响应报文。这并不局限于传送同一个页面上链接的文档，而是只要这些文档都在同一个服务器上就行。协议 HTTP/1.1 的持续连接有两种工作方式，即\textbf{非流水线方式}(without pipelining)和\textbf{流水线方式}(with pipelining)。
+\end{BookParagraph}
+\begin{BookParagraph}
+非流水线方式的特点，是客户在收到前一个响应后才能发出下一个请求。因此，在 TCP 连接已建立后，客户每访问一次对象都要用去一个往返时间 RTT。这比非持续连接要用去两倍 RTT 的开销，节省了建立 TCP 连接所需的一个 RTT 时间。但非流水线方式还是有缺点的，因为服务器在发送完一个对象后，其 TCP 连接就处于空闲状态，浪费了服务器资源。
+\end{BookParagraph}
+\begin{BookParagraph}
+流水线方式的特点，是客户在收到 HTTP 的响应报文之前就能够接着发送新的请求报文。于是一个接一个的请求报文到达服务器后，服务器就可连续发回响应报文。因此，使用流水线方式时，客户访问\textbf{所有的对象}只需花费一个 RTT 时间。流水线工作方式使 TCP 连接中的空闲时间减少，提高了下载文档效率。
+\end{BookParagraph}
+\begin{BookParagraph}
+最初网页是以文本为主，但很快发展到使用大量的图片、音频和视频，并且对页面的实时性要求也越来越高（如视频聊天或直播），这样就使得协议 HTTP/1.1 已无法跟上互联网的发展了。于是谷歌公司在 2009 年开发了软件 SPDY，用来提高协议 HTTP/1.1 的工作效率。IETF 在此基础上与谷歌合作完成了协议 HTTP/2，而谷歌也停止了对 SPDY 的继续完善工作。
+\end{BookParagraph}
+\begin{BookParagraph}
+协议 HTTP/2 是协议 HTTP/1.1 的升级版本，其 HTTP 方法/状态码/语义等都没有改变，其主要特点如下：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_http_parallel_response}
+我们知道，HTTP/1.1 具有流水线的工作方式。这就是在 TCP 连接建立后，客户可以连续向服务器发出许多个请求，而不必等到收到一个响应后再发送下一个请求。但服务器发回响应时必须按先后顺序排队，逐个地发送给客户。有时遇到某个响应迟迟不能发回，那么排在后面的一些响应就必须等待很长的时间。HTTP/2 把服务器发回的响应变成可以\textbf{并行地发回}（使用同一个 TCP 连接），这就大大缩短了服务器的响应时间。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_connection_reuse}
+使用 HTTP/1.1 时，当客户收到服务器发回的响应后，原来建立的 TCP 连接就释放了。如果客户还要继续向该服务器发送新的请求，就必须重新建立 TCP 连接。HTTP/2 允许客户\textbf{复用} TCP 连接进行多个请求，这样就节省了 TCP 连续多次建立和释放连接所花费的时间。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_binary_frames}
+HTTP/1.1 的请求和响应报文是\textbf{面向文本的}(text-oriented)。当客户连续发送请求并受到响应时，在 TCP 连接上传送的 HTTP 报文首部成为不小的开销。在这些首部中有很多字段是重复的。为此，HTTP/2 把所有的报文都划分为许多较小的\textbf{二进制编码的帧}，并采用了新的压缩算法，不发送重复的首部字段，大大减少了首部的开销，提高了传输效率。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+因此，现在主流的浏览器都支持 HTTP/2。但是，有的服务器还未来得及更新，仍然只%

@@ -1,0 +1,25 @@
+能够互相通信就必须进行\textbf{非常复杂的 MAC 地址转换工作}，因此由用户或用户主机来完成这项工作几乎是不可能的事。即使是对分布在全世界的以太网 MAC 地址进行寻址，也是极其困难的。然而 IP 编址把这个复杂问题解决了。连接到互联网的主机只需各自拥有一个 IP 地址，它们之间的通信就像连接在同一个网络上那样简单方便，即使必须多次调用 ARP 来找到 MAC 地址，但这个过程都是由计算机软件自动进行的，对用户来说是看不见的。
+\end{BookParagraph}
+\begin{BookParagraph}
+因此，在虚拟的 IP 网络上用 IP 地址进行通信给广大的计算机用户带来了很大的方便。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{IP 数据报的格式}{sec_ip_datagram_format}
+\begin{BookParagraph}
+IP 数据报的格式说明协议 IP 都具有什么功能。在协议 IP 的标准中，描述首部格式的宽度是 32 位（即 4 字节）。\bookfigref{fig_ipv4_datagram_format}是 IP 数据报的完整格式[RFC 791，STD5]。
+\end{BookParagraph}
+\begin{BookFigure}{IP 数据报的格式}{fig_ipv4_datagram_format}
+\bookinput{figures/chapter-four-20}
+\end{BookFigure}
+\begin{BookParagraph}
+从\bookfigref{fig_ipv4_datagram_format}可看出，一个 IP 数据报由首部和数据两部分组成。首部的前一部分长度是\textbf{固定的}，共 20 字节，是所有 IP 数据报必须具有的。在首部的固定部分的后面是一些\textbf{可选字段}，其长度是可变的。下面介绍首部各字段的意义。
+\end{BookParagraph}
+\begin{BookRunInHeading}{IP 数据报首部的固定部分中的各字段}{topic_ipv4_fixed_header_fields}
+\end{BookRunInHeading}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{版本}\quad 占 4 位，指协议 IP 的版本。通信双方使用的协议 IP 的版本必须一致。这里讨论的协议 IP 版本号为 4（即 IPv4）。关于 IPv6（即版本 6 的协议 IP），我们将在后面的 \bookreftext{sec_ipv6}{4.5 节}讨论。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{首部长度}\quad 占 4 位，可表示的最大十进制数值是 15。请注意，首部长度字段所表示数的单位是 32 位字长（1 个 32 位字长是 4 字节）。因为 IP 首部的固定部分是 20 字节，因此首部长度字段的最小值是 5（即二进制表示的首部长度是 0101）。而当首部长度字段为最大值 1111 时（即十进制的 15），就表明首部长度达到最大值——15 个 32 位字长，即 60 字节。当 IP 分组的首部长度不是 4 字节的整数倍时，必须利用最后的填充字段加以填充。因此 IP 数据报的数据部分永远在 4 字节的整数倍时开始，这样在实现协议 IP 时较为方便。首部长度限制为 60 字节的缺点是有时可能不够用，但这样做是希望用户尽量减少开销。最常用的首部长度是 20 字节，不使用任何可选字段。
+\end{BookRunInItem}

@@ -1,0 +1,29 @@
+\begin{BookFigure}{基于 ADSL 的接入网的组成}{fig_adsl_access}
+\input{figures/figure_adsl_access}
+\end{BookFigure}
+\begin{BookParagraph}
+ADSL 最大的好处就是可以利用现有电话网中的用户线（铜线），而不需要重新布线。有许多老的建筑，电话线都早已存在。但若重新铺设光纤，往往会对原有建筑产生一些损坏。从尽量少损坏原有建筑考虑，使用 ADSL 进行宽带接入就非常合适了。到 2006 年 3 月为止，全世界的 ADSL 用户已超过 1.5 亿户。
+\end{BookParagraph}
+\begin{BookParagraph}
+最后我们要指出，ADSL 借助于在用户线两端安装的 ADSL 调制解调器（即 ATU-R 和 ATU-C）对数字信号进行了调制，使得调制后的数字信号的频谱适合在原来的用户线上传输。用户线本身并没有发生变化，但给用户的感觉是：加上 ADSL 调制解调器的用户线好像能够直接把用户计算机产生的数字信号传送到远方的 ISP。正因为这样，原来的用户线加上两端的调制解调器就变成了可以传送数字信号的数字用户线 DSL。
+\end{BookParagraph}
+\begin{BookParagraph}
+ADSL 技术也在发展。现在 ITU-T 已颁布了更高速率的 ADSL 标准，即 G 系列标准，例如 ADSL2（G.992.3 和 G.992.4）和 ADSL2+（G.992.5），它们都称为第二代 ADSL，目前已开始被许多 ISP 采用和投入运营。第二代 ADSL 改进的地方主要是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+通过提高调制效率得到了更高的数据率。例如，ADSL2 要求至少应支持下行 8 Mbit/s、上行 800 kbit/s 的速率。而 ADSL2+则将频谱范围从 1.1 MHz 扩展至 2.2 MHz（相应的子信道数目也增多了），下行速率可达 16 Mbit/s（最大传输速率可达 25 Mbit/s），而上行速率可达 800 kbit/s。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+采用了\textbf{无缝速率自适应技术 SRA} (Seamless Rate Adaptation)，可在运营中不中断通信和不产生误码的情况下，根据线路的实时状况，自适应地调整数据率。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+改善了线路质量评测和故障定位功能，这对提高网络的运行维护水平具有非常重要的意义。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+这里我们要强调一下，ADSL 并不适合于企业。这是因为企业往往需要使用上行信道发送大量数据给许多用户。为了满足企业的需要，ADSL 技术有几种变型。例如，对称 DSL，即 SDSL (Symmetric DSL)，它把带宽平均分配到下行和上行两个方向，很适合于企业使用，每个方向的速率分别为 384 kbit/s 或 1.5 Mbit/s，距离分别为 5.5 km 或 3 km。还有一种使用一对线或两对线的对称 DSL 叫作 HDSL (High speed DSL)，用来取代 T1 线路的\textbf{高速数字用户线}，数据速率可达 768 kbit/s 或 1.5 Mbit/s，距离为 2.7～3.6 km。
+\end{BookParagraph}
+\begin{BookParagraph}
+还有一种比 ADSL 更快的、用于短距离传送（300～1800 m）的 VDSL (Very high speed DSL)，即\textbf{甚高速数字用户线}，也很值得注意。这也就是 ADSL 的快速版本。VDSL 的下行速率达 50～55 Mbit/s，上行速率是 1.5～2.5 Mbit/s。2011 年 ITU-T 颁布了更高速率的 VDSL2（即第二代的 VDSL）的标准 G.993.2。VDSL2 能够提供的上行和下行速率都能够达到 100 Mbit/s。用这样的速率能够非常流畅地观看视频节目。
+\end{BookParagraph}

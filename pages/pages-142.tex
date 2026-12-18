@@ -1,0 +1,31 @@
+\begin{BookParagraph}
+路由器 \(\mathrm R_1\) 的部分转发表已在\bookfigref{fig_ipv4_forwarding_subnets}右上方给出了。转发表中第 1 列就是“前缀匹配”，这是因为查找转发表的过程就是\textbf{寻找前缀匹配的过程}。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在先检查路由器 \(\mathrm R_1\) 的转发表中的第 1 行。
+\end{BookParagraph}
+\begin{BookParagraph}
+源主机 \(\mathrm H_1\) 要发送的分组的目的地址是 128.1.2.132。本网络 128.1.2.192/26 的前缀有 26 位，因此本网络的掩码是 26 个 1，后面是 6 个 0。目的地址和子网掩码按位 AND 运算的结果是 128.1.2.128/26（见\bookfigref[a]{fig_ipv4_forwarding_and}）。很明显，AND 运算结果与转发表第 1 行的前缀不匹配。
+\end{BookParagraph}
+\begin{BookParagraph}
+接着检查路由器 \(\mathrm R_1\) 的转发表中的第 2 行。运算结果是 128.1.2.128/26，如\bookfigref[b]{fig_ipv4_forwarding_and}所示。这个结果和转发表第 2 行的前缀相匹配。因此按照转发表第 2 行指出的，在网络 \(\mathrm N_2\) 上进行分组的直接交付（通过路由器 \(\mathrm R_1\) 的接口 1）。这时路由器 \(\mathrm R_1\) 调用 ARP，解析出目的主机 \(\mathrm H_2\) 的 MAC 地址，再封装成链路层的帧，直接交付连接在本网络 \(\mathrm N_2\) 上的目的主机 \(\mathrm H_2\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果按照同样的方法，检查路由器 \(\mathrm R_1\) 的转发表中的第 3 行，不难得出不匹配的结果。
+\end{BookParagraph}
+\end{BookSolution}
+\end{BookExample}
+\begin{BookParagraph}
+从以上例子可看出，查找转发表的过程就是逐行\textbf{寻找前缀匹配的过程}。我们再看下一个例子。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{最长前缀匹配}{sec_longest_prefix_match}
+\begin{BookExample}{ex_longest_prefix_match}
+假定在\bookfigref{fig_prefix_match_forwarding_input}的例子中，路由器 \(\mathrm R_1\) 收到一个目的地址为 128.1.24.1 的分组，请给出分组的转发接口。请注意，公司 B 包含三个子网，但这些网络前缀并没有出现在路由器 \(\mathrm R_1\) 的转发表中。这是因为公司 B 采用了路由聚合，把三个子网的所有地址聚合为一个网络前缀 128.1.24.0/22。
+\begin{BookFigure}{分组交给路由器 \(\mathrm R_1\) 进行转发}{fig_prefix_match_forwarding_input}
+\bookinput{figures/chapter-four-25}
+\end{BookFigure}
+\begin{BookSolution}
+我们把进入路由器 \(\mathrm R_1\) 的分组的目的地址分别和路由器 \(\mathrm R_1\) 的转发表第 1 行、第 2 行子网掩码进行按位 AND 运算。运算结果都是“匹配”（建议读者自行验算一下）。那么，哪一个结果是正确的呢？现在就来分析这个问题。\par
+网络前缀 128.1.24.0/22 可以划分为 4 个更小的/24 前缀（\bookfigref{fig_aggregate_four_prefixes}）。其中的一个前缀 128.1.24.0/24 分配给公司 A，另外 3 个前缀分配给公司 B。公司 B 把得到的 3 个前缀聚合成一个更大的前缀 128.1.24.0/22，作为路由器 \(\mathrm R_1\) 的转发表中的一个项目。请注意，这个前缀和原来的前缀在形式上是一样的，但实际的区别是很大的：在\bookfigref{fig_aggregate_four_prefixes}左边的网络前缀中包含地址 128.1.24.1，但公司 B 的聚合后的网络前缀则不包含这个地址。因此在本例中，即分组应当从接口 1 转发到公司 A。\par
+那么为什么地址 128.1.24.1 不在公司 B 的聚合前缀 128.1.24.0/22 中，但匹配运算的结果却是匹配呢？这是因为在转发表中的项目 128.1.24.0/22 并未说明是由哪几个子网聚合而成的。

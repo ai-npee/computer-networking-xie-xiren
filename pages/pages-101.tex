@@ -1,0 +1,37 @@
+\begin{BookRunInItem}{}如果不同的系使用不同的以太网技术（如数据率不同），那么就不可能用集线器将它们互连起来。如果在\bookfigref{fig_ethernet_extended_hubs}中，一个系使用 10 Mbit/s 的适配器，而另外两个系使用 10/100 Mbit/s 的适配器，那么用集线器连接起来后，大家都只能工作在 10 Mbit/s 的速率。集线器基本上是个多端口（也称为接口）的转发器，它并不能把帧进行缓存。\end{BookRunInItem}
+\end{BookItems}
+\end{BookSubsection}
+\ifdefined\BookEndAfterEthernetPhysical\expandafter\endinput\fi
+\begin{BookSubsection}{在数据链路层扩展以太网}{sub_datalink_ethernet_extension}
+\begin{BookParagraph}
+扩展以太网更常用的方法是在数据链路层进行的。最初人们使用的是\textbf{网桥}(bridge)。网桥对收到的帧根据其 MAC 帧的目的地址进行\textbf{转发}和\textbf{过滤}。当网桥收到一个帧时，并不是向所有的端口转发此帧，而是根据此帧的目的 MAC 地址，查找网桥中的地址表，然后确定将该帧转发到哪一个端口，或者是把它丢弃（即过滤）。
+\end{BookParagraph}
+\begin{BookParagraph}
+1990 年问世的\textbf{交换式集线器}(switching hub)，很快就淘汰了网桥。交换式集线器常称为以太网\textbf{交换机}(switch)或\textbf{第二层交换机}(L2 switch)，强调这种\textbf{交换机工作在数据链路层}。
+\end{BookParagraph}
+\begin{BookParagraph}
+“交换机”并无准确的定义和明确的概念。著名网络专家 Perlman 认为：“交换机”应当是一个\textbf{市场名词}，而交换机的出现的确使数据的转发更加快速了[PERL00]。本书也使用这个广泛被接受的名词——\textbf{以太网交换机}。下面简单地介绍以太网交换机的特点。
+\end{BookParagraph}
+\begin{BookRunInHeading}{以太网交换机的特点}{topic_ethernet_switch_features}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+以太网交换机实质上就是一个\textbf{多端口的网桥}，通常都有十几个或更多的端口，和工作在物理层的转发器、集线器有很大的差别。以太网交换机的每个端口都直接与一个单台主机或另一个以太网交换机相连，并且一般都工作在\textbf{全双工方式}。以太网交换机还具有并行性，即能同时连通多对端口，使多对主机能同时通信（而网桥只能一次分析和转发一个帧）。相互通信的主机都\textbf{独占传输媒体，无碰撞地传输数据}。换句话说，每一个端口和连接到端口的主机构成了一个碰撞域，具有 \(N\) 个端口的以太网交换机的碰撞域共有 \(N\) 个。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网交换机的端口还有存储器，能在输出端口繁忙时把到来的帧进行缓存。因此，如果连接在以太网交换机上的两台主机，同时向另一台主机发送帧，那么当这台主机的端口繁忙时，发送帧的这两台主机的端口会把收到的帧暂存一下，以后再发送出去。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网交换机是一种即插即用设备，其内部的\textbf{帧交换表}（又称为\textbf{地址表}）是通过\textbf{自学习}算法自动地逐渐建立起来的。实际上，这种交换表就是一个\textbf{内容可寻址存储器 CAM} (Content Addressable Memory)。以太网交换机由于使用了专用的交换结构芯片，用硬件转发收到的帧，其转发速率要比使用软件转发的网桥快很多。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网交换机的性能远远超过普通的集线器，而且价格也不贵，这就使工作在物理层的集线器逐渐地退出了市场。
+\end{BookParagraph}
+\begin{BookParagraph}
+对于传统的 10 Mbit/s 的共享式以太网，若共有 10 个用户，则每个用户占有的平均带宽只有 1 Mbit/s。若使用以太网交换机来连接这些主机，虽然在每个端口到主机的带宽还是 10 Mbit/s，但由于一个用户在通信时是独占而不是和其他网络用户共享传输媒体的带宽，因此对于拥有 10 个端口的交换机的总容量则为 100 Mbit/s。这正是交换机的最大优点。
+\end{BookParagraph}
+\begin{BookParagraph}
+从共享总线以太网转到交换式以太网时，所有接入设备的软件和硬件、适配器等都不需要做任何改动。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网交换机一般都具有多种速率的端口，例如，可以具有 10 Mbit/s, 100 Mbit/s 和 1 Gbit/s 的端口的各种组合，这就大大方便了各种不同情况的用户。
+\end{BookParagraph}

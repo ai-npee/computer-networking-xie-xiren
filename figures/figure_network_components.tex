@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.5bp}{10bp}\selectfont,line width=.48pt]
+  \path[inner color=black!9,outer color=white] (0,-.03) ellipse (4.57cm and 2.17cm);
+  \draw[fill=white,densely dotted] (0,0) ellipse (3.21cm and 1.34cm);
+  \tikzset{
+    host/.pic={
+      \draw[fill=black!14] (-.25,-.15) rectangle (.25,-.07);
+      \draw[fill=black!20] (-.23,-.07)--(-.20,.03)--(.20,.03)--(.23,-.07)--cycle;
+      \draw[fill=white] (-.18,.03) rectangle (.18,.28);
+      \draw[line width=.25pt] (-.15,.06) rectangle (.15,.25);
+      \draw[line width=.25pt] (-.12,-.10)--(.12,-.10);
+    },
+    network/.pic={
+      \draw[fill=black!30] (-.40,-.04) .. controls (-.44,.08) and (-.35,.13) .. (-.29,.13)
+       .. controls (-.31,.27) and (-.14,.33) .. (-.06,.29)
+       .. controls (.04,.37) and (.18,.31) .. (.22,.25)
+       .. controls (.37,.23) and (.37,.15) .. (.36,.10)
+       .. controls (.49,.03) and (.44,-.10) .. (.34,-.12)
+       .. controls (.29,-.25) and (.16,-.25) .. (.10,-.22)
+       .. controls (-.02,-.32) and (-.16,-.27) .. (-.22,-.22)
+       .. controls (-.38,-.23) and (-.45,-.13) .. (-.40,-.04) --cycle;
+    },
+    router/.pic={
+      \path[draw,fill=black!75] (-.28,.05) arc (180:360:.28 and .10)
+        -- (.28,-.04) arc (0:-180:.28 and .10) -- cycle;
+      \draw[fill=black!34] (0,.07) ellipse (.28cm and .105cm);
+      \draw[white,line width=.6pt] (-.14,.013)--(.13,.126) (-.14,.126)--(.13,.013);
+      \draw[white,line width=.5pt] (-.14,.126)--(-.07,.125) (-.14,.126)--(-.125,.094)
+        (.13,.126)--(.05,.128) (.13,.126)--(.111,.092)
+        (.13,.013)--(.05,.01) (.13,.013)--(.105,.045)
+        (-.14,.013)--(-.062,.011) (-.14,.013)--(-.122,.042);
+    }
+  }
+  \pic at (-3.28,1.13) {host}; \pic at (2.94,1.41) {host};
+  \pic at (-4.20,.15) {host}; \pic at (4.06,.11) {host};
+  \pic at (-2.88,-1.27) {host}; \pic at (2.94,-1.31) {host}; \pic at (-.33,-1.96) {host};
+  \pic at (-2.43,-.06) {network}; \pic at (.13,.74) {network};
+  \pic at (2.61,.21) {network}; \pic at (-.79,-.85) {network}; \pic at (1.38,-.83) {network};
+  \pic at (-1.33,.42) {router}; \pic at (1.42,.64) {router}; \pic at (2.36,-.42) {router};
+  \pic at (.36,-.91) {router}; \pic at (-1.83,-.49) {router};
+  \node[draw,fill=white,inner sep=2.4pt] at (0,1.88) {互联网的边缘部分};
+  \node[draw,fill=white,inner sep=2.4pt] at (0,0) {互联网的核心部分};
+  \node[right,inner sep=1pt] at (-3.08,1.32) {主机};
+  \node[above,inner sep=1pt] at (-1.33,.71) {路由器};
+  \node[above,inner sep=1pt] at (-2.43,.32) {网络};
+\end{tikzpicture}

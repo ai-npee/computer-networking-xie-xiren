@@ -1,0 +1,10 @@
+% Local numbered plot point support; target refs link to the actual generated point.
+\makeatletter
+\@ifundefined{bookplotref}{%
+  \newcounter{bookplotpoint}[figure]
+  \newfontfamily\BookPlotSymbolFont[Path=fonts/]{DejaVuSans.ttf}
+  \newcommand{\BookPlotMark}[1]{{\BookPlotSymbolFont\symbol{\numexpr"2775+#1\relax}}}
+  \newcommand{\BookPlotPoint}[1]{\refstepcounter{bookplotpoint}\label{#1}\BookPlotMark{\value{bookplotpoint}}}
+  \newcommand{\bookplotref}[1]{\hyperref[#1]{\ifcsname r@#1\endcsname\BookPlotMark{\getrefnumber{#1}}\else??\fi}}
+}{}
+\makeatother

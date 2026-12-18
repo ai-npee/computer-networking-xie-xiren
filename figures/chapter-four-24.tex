@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=.74cm,font=\fontsize{7.75bp}{9.3bp}\selectfont]
+\foreach \y/\letter/\addr in {2.9/a/128.1.2.192,.14/b/128.1.2.128}{
+ \begin{scope}[shift={(0,\y)}]
+ \node at (-3.53,.2) {(\letter)};
+ \node[anchor=east] at (-.02,.79) {目的主机 IP 地址};
+ \node[anchor=east] at (-.02,.34) {\addr/26的掩码};
+ \node[anchor=east] at (-.02,-.11) {按位 AND 运算};
+ \node[anchor=east] at (-.02,-.56) {得出结果};
+ \node at (2.7,1.26) {128\quad.\quad1\quad.\quad2\quad.\quad132};
+ \node at (2.7,.79) {10000000 00000001 00000010 10000100};
+ \node at (2.7,.34) {11111111 11111111 11111111 11000000};
+ \node at (2.7,-.11) {10000000 00000001 00000010 10000000};
+ \node at (2.7,-.56) {128\quad.\quad1\quad.\quad2\quad.\quad128};
+ \node at (5.19,-.56) {/26};
+ \draw (-2.75,.10)--(5.21,.10);
+ \end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.0215cm,y=-.0215cm,semithick,font=\fontsize{8.2bp}{10bp}\selectfont]
+\tikzset{
+pc/.pic={\draw[fill=black!20] (-10,7) rectangle (10,11);\draw[fill=black!18] (-9,7)--(-7,4)--(7,4)--(9,7);\draw[fill=white] (-6,-7) rectangle (6,4);\draw[line width=.25pt] (-4,-5) rectangle (4,2);},
+hub/.pic={\draw[fill=black!48] (-13,3)--(11,3)--(15,-5)--(-7,-5)--cycle;\draw[fill=black!75] (-13,3)--(-13,5)--(11,5)--(11,3);},
+router/.pic={\draw[fill=black!58] (-12,1) arc (180:360:12 and 4)--(12,4) arc (0:180:12 and 4)--cycle;\draw[fill=black!22] (0,0) ellipse (12 and 4);\draw[white] (-5,-2)--(5,2) (-5,2)--(5,-2);},
+net/.style={draw,fill=black!19,cloud,cloud puffs=7,cloud puff arc=115,aspect=1.2,inner sep=1pt,minimum width=8mm,minimum height=5mm}}
+\draw[double,double distance=1pt] (14,6) rectangle (132,167);
+\node at (70,25) {图例};
+\pic at (44,54) {pc};\node at (96,54) {计算机};
+\pic at (44,84) {hub};\node at (96,84) {集线器};
+\pic at (44,113) {router};\node at (96,113) {路由器};
+\node[net,minimum width=5.5mm] at (44,143) {};\node at (96,143) {网络};
+\node at (246,16) {计算机网络（网络）};\node at (406,10) {互连网（网络的网络）};
+\foreach \a/\b in {244/53,179/101,226/135,305/122}{\draw[densely dotted] (\a,\b) circle [radius=14];}
+\draw (244,53)--(179,101) (244,53)--(226,135) (244,53)--(305,122);
+\pic at (244,53) {hub};\pic at (179,99) {pc};\pic at (226,133) {pc};\pic at (305,120) {pc};
+\node[anchor=west] at (258,46) {节点};\node[anchor=west] at (276,82) {链路};
+\draw[densely dotted] (429,34) .. controls (395,16) and (355,23) .. (350,57) .. controls (320,72) and (335,122) .. (372,124) .. controls (375,161) and (423,172) .. (447,151) .. controls (478,177) and (513,161) .. (519,148) .. controls (558,168) and (587,119) .. (572,100) .. controls (558,79) and (551,75) .. (552,67) .. controls (541,17) and (473,15) .. (429,34);
+\node[net] (a) at (417,51) {网络};\node[net] (b) at (507,54) {网络};\node[net] (c) at (370,91) {网络};\node[net] (d) at (459,104) {网络};\node[net] (e) at (554,103) {网络};\node[net] (f) at (404,131) {网络};\node[net] (g) at (502,142) {网络};
+\draw (a)--(460,42)--(b) (a)--(422,82)--(b)--(530,81)--(e) (b)--(497,95)--(e) (c)--(422,82)--(d)--(497,95)--(g) (422,82)--(f)--(455,142)--(g)--(531,120)--(e) (d)--(455,142);
+\pic at (460,42) {router};\pic at (422,82) {router};\pic at (530,81) {router};\pic at (497,95) {router};\pic at (455,142) {router};\pic at (531,120) {router};
+\node at (247,183) {(a)};\node at (477,183) {(b)};
+\end{tikzpicture}

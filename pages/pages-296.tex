@@ -1,0 +1,36 @@
+政的 EMS 直接把邮件送到用户家中不同，它并没有把邮件直接发送到收件人的计算机中。但有些邮件服务器为了防止垃圾邮件和计算机病毒，拒绝接收从一般用户直接发来的邮件。
+\end{BookParagraph}
+\begin{BookParagraph}
+电子邮件由\textbf{信封}(envelope)和\textbf{内容}(content)两部分组成。电子邮件的传输程序根据邮件信封上的信息来传送邮件。这与邮局按照信封上的信息投递信件是相似的。
+\end{BookParagraph}
+\begin{BookParagraph}
+在邮件的信封上，最重要的是收件人的地址。TCP/IP 体系的电子邮件系统规定\textbf{电子邮件地址}(E-mail address)的格式如下：
+\end{BookParagraph}
+\begin{BookEquation}{eq_mail_address}
+  \text{用\enspace 户\enspace 名\enspace @\enspace 邮\enspace 件\enspace 服\enspace 务\enspace 器\enspace 的\enspace 域\enspace 名}
+\end{BookEquation}
+\begin{BookParagraph}
+在式\eqref{eq_mail_address}中，符号“@”应读作“at”，表示“在”的意思。例如，在电子邮件地址“xyz@abc.com”中，“abc.com”就是邮件服务器的\textbf{域名}，而“xyz”就是在这个邮件服务器中收件人的\textbf{用户名}，也就是\textbf{收件人邮箱名}，是收件人为自己定义的字符串标识符。但应注意，这个用户名在邮件服务器中必须是唯一的（当用户定义自己的用户名时，邮件服务器要负责检查该用户名在本服务器中的唯一性）。这样就保证了每一个电子邮件地址在世界范围内是唯一的。这对保证电子邮件能够在整个互联网范围内的准确交付是十分重要的。电子邮件的用户一般采用容易记忆的字符串。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{简单邮件传送协议 SMTP}{sec_mail_smtp}
+\begin{BookParagraph}
+下面介绍 SMTP 的一些主要特点。
+\end{BookParagraph}
+\begin{BookParagraph}
+SMTP 规定了在两个相互通信的 SMTP 进程之间应如何交换信息。由于 SMTP 使用客户服务器方式，因此负责发送邮件的 SMTP 进程就是 SMTP 客户，而负责接收邮件的 SMTP 进程就是 SMTP 服务器。至于邮件内部的格式，邮件如何存储，以及邮件系统应以多快的速度来发送邮件，SMTP 也都未做出规定。
+\end{BookParagraph}
+\begin{BookParagraph}
+SMTP 规定了 14 条命令和 21 种应答信息。每条命令用几个字母组成，而每一种应答信息一般只有一行信息，由一个 3 位数字的代码开始，后面附上（也可不附上）很简单的文字说明。下面通过发送方和接收方的邮件服务器之间的 SMTP 通信的三个阶段介绍几个最主要的命令和响应信息。
+\end{BookParagraph}
+\begin{BookRunInHeading}{连接建立}{head_smtp_connection}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+发件人的邮件送到发送方邮件服务器的邮件缓存后，SMTP 客户就每隔一定时间（例如 30 分钟）对邮件缓存扫描一次。如发现有邮件，就使用 SMTP 的熟知端口号码 25 与接收方邮件服务器的 SMTP 服务器建立 TCP 连接。在连接建立后，接收方 SMTP 服务器要发出“220 Service ready”（服务就绪）。然后 SMTP 客户向 SMTP 服务器发送 HELO 命令，附上发送方的主机名。SMTP 服务器若有能力接收邮件，则回答：“250 OK”，表示已准备好接收。若 SMTP 服务器不可用，则回答“421 Service not available”（服务不可用）。
+\end{BookParagraph}
+\begin{BookParagraph}
+如在一定时间内（例如三天）发送不了邮件，邮件服务器会把这个情况通知发件人。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{SMTP 不使用中间的邮件服务器}。不管发送方和接收方的邮件服务器相隔有多远，不管在邮件传送过程中要经过多少个路由器，TCP 连接总是在发送方和接收方这两个邮件服务器之间直接建立。当接收方邮件服务器出故障而不能工作时，发送方邮件服务器只能等待一段时间后再尝试和该邮件服务器建立 TCP 连接，而不能先找一个中间的邮件服务器建立 TCP 连接。
+\end{BookParagraph}

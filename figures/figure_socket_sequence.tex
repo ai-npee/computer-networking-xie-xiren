@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.95cm,y=.69cm,>=stealth,font=\fontsize{8.6bp}{9.7bp}\selectfont,line width=.50pt,
+  socketcall/.style={font=\ttfamily\fontsize{8.3bp}{9.3bp}\selectfont,inner sep=1.7pt},socketflow/.style={->}]
+  \node at (-2.15,5.93) {客户端};
+  \node at (2.48,5.93) {服务器端};
+  \node[socketcall] (csock) at (-2.15,3.58) {socket};
+  \node[socketcall] (cconn) at (-2.15,2.73) {connect};
+  \node[socketcall] (csend) at (-2.15,1.88) {send};
+  \node[socketcall] (crecv) at (-2.15,1.03) {recv};
+  \node[socketcall] (cclose) at (-2.15,.18) {close};
+  \node[socketcall] (ssock) at (2.48,5.46) {socket};
+  \node[socketcall] (sbind) at (2.48,4.61) {bind};
+  \node[socketcall] (slisten) at (2.48,3.76) {listen};
+  \node[socketcall] (sacc) at (2.48,2.91) {accept};
+  \node[socketcall] (srecv) at (2.48,2.06) {recv};
+  \node[socketcall] (ssend) at (2.48,1.21) {send};
+  \node[socketcall] (sclose) at (2.48,.36) {close};
+  \foreach \a/\b in {csock/cconn,cconn/csend,csend/crecv,crecv/cclose,
+                      ssock/sbind,sbind/slisten,slisten/sacc,sacc/srecv,srecv/ssend,ssend/sclose}{
+       \draw[socketflow] (\a.south)--(\b.north);}
+  \draw[densely dashed,->] (cconn.east)--(sacc.west) node[pos=.41,above,inner sep=1pt] {连接建立请求};
+  \draw[densely dashed,->] (csend.east)--(srecv.west);
+  \draw[densely dashed,->] (ssend.west)--(crecv.east);
+  \draw[->,rounded corners=7pt] (crecv.west)--(-3.79,1.03)--(-3.79,1.88)--(csend.west);
+  \draw[->,rounded corners=7pt] (ssend.east)--(4.10,1.21)--(4.10,2.06)--(srecv.east);
+  \draw[->,rounded corners=9pt] (sclose.east)--(4.68,.36)--(4.68,2.91)--(sacc.east);
+\end{tikzpicture}

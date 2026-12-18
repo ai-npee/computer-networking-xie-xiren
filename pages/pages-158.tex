@@ -1,0 +1,38 @@
+上提出的 6 个方面也可有不同的侧重。
+\end{BookParagraph}
+\begin{BookParagraph}
+应当指出，路由选择是个非常复杂的问题，因为它是网络中的所有节点共同协调工作的结果。其次，路由选择的环境往往是不断变化的，而这种变化有时无法事先知道，例如，网络中出了某些故障。此外，当网络发生拥塞时，就特别需要有能缓解这种拥塞的路由选择策略，但恰好在这种条件下，很难从网络中的各节点获得所需的路由选择信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+倘若从路由算法能否随网络的通信量或拓扑自适应地进行调整变化来划分，则只有两大类，即\textbf{静态路由选择策略}与\textbf{动态路由选择策略}。静态路由选择也叫作\textbf{非自适应路由选择}，其特点是简单和开销较小，但不能及时适应网络状态的变化。对于很简单的小网络，完全可以采用静态路由选择，用人工配置每一条路由。动态路由选择也叫作\textbf{自适应路由选择}，其特点是能较好地适应网络状态的变化，但实现起来较为复杂，开销也比较大。因此，动态路由选择适用于较复杂的大网络。
+\end{BookParagraph}
+\begin{BookRunInHeading}{分层次的路由选择协议}{topic_hierarchical_routing}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+互联网采用的路由选择协议主要是自适应的（即动态的）、分布式路由选择协议。由于以下两个原因，互联网采用分层次的路由选择协议：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+互联网的规模非常大。如果让所有的路由器知道所有的网络应怎样到达，则这种路由表将非常大，处理起来也太花时间。而所有这些路由器之间交换路由信息所需的带宽就会使互联网的通信链路饱和。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+许多单位不愿意外界了解自己单位网络的布局细节和本部门所采用的路由选择协议（这属于本部门内部的事情），但同时还希望连接到互联网上。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为此，可以把整个互联网划分为许多较小的\textbf{自治系统}(autonomous system)，一般都记为 AS。自治系统 AS 是在单一技术管理下的许多网络、IP 地址以及路由器，而这些路由器使用一种自治系统内部的路由选择协议和共同的度量。每一个 AS 对其他 AS 表现出的是\textbf{一个单一的和一致的路由选择策略}[RFC 4271]。这样，互联网就把路由选择协议划分为两大类，即：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{内部网关协议} IGP (Interior Gateway Protocol)\quad 即在一个自治系统内部使用的路由选择协议，而这与在互联网中的其他自治系统选用什么路由选择协议无关。目前这类路由选择协议使用得最多的是 RIP 和 OSPF 协议（IS-IS 协议也很流行，但不介绍了）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{外部网关协议} EGP (External Gateway Protocol)\quad 若源主机和目的主机处在不同的自治系统中（这两个自治系统可能使用不同的内部网关协议），那么在不同自治系统 AS 之间的路由选择，就需要使用外部网关协议 EGP。目前使用最多的外部网关协议是 BGP 的版本 4（BGP-4）。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+自治系统之间的路由选择也叫作\textbf{域间路由选择}(interdomain routing)，而在自治系统内部的路由选择叫作\textbf{域内路由选择}(intradomain routing)。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_routing_autonomous_systems}是两个自治系统互连在一起的示意图。每个自治系统自己决定在本自治系统内部运行哪一个内部路由选择协议（例如，可以是 RIP，也可以是 OSPF）。但每个自治系统都有一个或多个路由器（图中的路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\)）除运行本系统的内部路由选择协议外，还要运行自治系统间的路由选择协议（BGP-4）。
+\end{BookParagraph}

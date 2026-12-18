@@ -1,0 +1,13 @@
+% Physical 426; original printed 415.
+\begin{BookRunInHeading}{时间间隔 DIFS 的重要性}{topic:difs}\end{BookRunInHeading}
+在\bookfigref{fig:9-7}中，站点 A 要向站点 B 发送数据。A 监听信道。若信道在时间间隔 DIFS 内一直都是空闲的（理由下面就要讲到），A 就可以在 $t_0$ 时间发送数据帧 DATA。B 收到后立即发回确认 ACK。B 开始发送确认的时刻，实际上必然略滞后于 B 收完 DATA 的时间，滞后的时间是 SIFS。这是因为 B 收到数据帧后，必须进行 CRC 检验。若检验无差错，再从接收状态转为发送状态，这些动作不可能在瞬间完成。SIFS 值在 802.11 标准中均有规定。因此，从 A 发送数据帧 DATA 开始，到收到确认 ACK 为止的这段时间(DATA + SIFS + ACK)，必须不允许任何其他站发送数据，这样才不会发生碰撞。为此，802.11 标准规定了每个站必须同时使用以下的两个方法。
+\begin{BookFigure}{A 向 B 发送数据，B 发回确认}{fig:9-7}
+\input{master/late/figures/9-7}
+\end{BookFigure}
+第一个方法是用软件实现的\textbf{虚拟载波监听} (Virtual Carrier Sense) 的机制。这就是让源站 A 把要占用信道的时间（即 DATA + SIFS + ACK），以微秒为单位，写入其数据帧 DATA 的首部（在后面的 \bookreftext{sec:mac-frame}{9.1.4} 节还要介绍首部的各字段）。所有处在站点 A 的广播范围内的各站，都能够收到这一信息，并创建自己的\textbf{网络分配向量 NAV} (Network Allocation Vector)。NAV 指出了信道忙的持续时间，意思是：“A 和 B 以外的站点都不能在这段时间发送数据”。
+
+第二个方法是在物理层用硬件实现\textbf{载波监听}。每个站检查收到的信号强度是否超过一定的门限数值，用此判断是否有其他移动站在信道上发送数据。任何站要发送数据之前，必须监听信道。只要监听到信道忙，就不能发送数据。
+
+从\bookfigref{fig:9-7}可以看出，$t_1$ 至 $t_2$ 这段时间 SIFS，信道是空闲的。为了保证在这小段空闲时间不让其他站点发送数据，802.11 标准定义了比 SIFS 更长的时间间隔 DIFS (DCF IFS)，并且规定，凡在空闲时间想发送数据的站点，必须等待时间 DIFS 后才能发送。这就保证了确认帧 ACK 得以优先发送。这个重要措施使得在这段时间(DATA + SIFS + ACK)，整个信道好像是 A 和 B 专用的，因为其他站点暂时都不能发送数据。
+\begin{BookRunInHeading}{争用信道的过程}{topic:channel-contend}\end{BookRunInHeading}
+现假定在站点 A 和 B 通信的过程中，站点 C 和 D 也要发送数据（如\bookfigref{fig:9-8}所示）。但 C 和 D 检测到信道忙，因此必须\textbf{推迟接入}(defer access)，以免发生碰撞。很明显，如果有两个或更多的站，在等待信道进入空闲状态后，大家都经过规定的时间间隔 DIFS 再同时发送数据，那么必然产生碰撞。因此，协议 CSMA/CA 规定，所有推迟接入的站，都必须在\textbf{争用期}执行统一的退避算法开始公平地\textbf{争用信道}。

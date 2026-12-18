@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.4bp}{10bp}\selectfont]
+\shade[top color=black!42,bottom color=white] (69,68) rectangle (193,53);
+\shade[top color=black!42,bottom color=white] (30,32) rectangle (193,16);
+\foreach \x/\y/\w/\s in {69/68/124/{应用层报文},30/32/39/{UDP 首部},69/32/124/{UDP 用户数据报的数据部分},0/0/30/{IP 首部},30/0/163/{IP 数据报的数据部分}}{
+ \draw[line width=.87bp,fill=white] (\x,\y) rectangle ++(\w,16);
+ \node at ({\x+\w/2},{\y+8}){\s};
+}
+\foreach \x/\y in {131/68,90/32}{
+ \draw[fill=white] (\x-2,\y)--(\x-2,\y-7)--(\x-4.6,\y-7)--(\x,\y-18)--(\x+4.6,\y-7)--(\x+2,\y-7)--(\x+2,\y)--cycle;
+}
+\draw[fill=white] (0,6)--(-12,6)--(-12,4)--(-23,8)--(-12,12)--(-12,10)--(0,10)--cycle;
+\foreach \y/\s in {76/应用层,40/运输层,8/{IP 层}}\node[anchor=west] at (196,\y){\s};
+\end{tikzpicture}

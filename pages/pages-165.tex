@@ -1,0 +1,23 @@
+全网共有多少个路由器，以及哪些路由器是相连的，其代价是多少，等等。每一个路由器使用链路状态数据库中的数据，构造出自己的路由表（例如，使用 Dijkstra 的最短路径路由算法）。我们注意到，协议 RIP 的每一个路由器虽然知道到所有的网络的距离以及下一跳路由器，但却\textbf{不知道全网的拓扑结构}（只有到了下一跳路由器，才能知道再下一跳应当怎样走）。
+\end{BookParagraph}
+\begin{BookParagraph}
+OSPF 的链路状态数据库能较快地进行更新，使各个路由器能及时更新其路由表。OSPF 的\textbf{更新过程收敛得快}是其重要优点。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了使 OSPF 能够用于规模很大的网络，OSPF 将一个自治系统再划分为若干个更小的范围，叫作\textbf{区域}(area)。\bookfigref{fig_ospf_areas}就表示一个自治系统划分为四个区域。每一个区域都有一个 32 位的区域标识符（用点分十进制形式表示）。当然，一个区域也不能太大，在一个区域内的路由器最好不超过 200 个。
+\end{BookParagraph}
+\begin{BookParagraph}
+划分区域的好处就是把利用洪泛法交换链路状态信息的范围局限于每一个区域而不是整个的自治系统，这就减少了整个网络上的通信量。在一个区域内部的路由器只知道本区域的完整网络拓扑，而不知道其他区域的网络拓扑的情况。为了使每一个区域能够和本区域以外的区域进行通信，OSPF 使用\textbf{层次结构的区域划分}。在上层的区域叫作\textbf{主干区域}(backbone area)。主干区域的标识符规定为 0.0.0.0。主干区域的作用是用来连通其他在下层的区域。从其他区域来的信息都由\textbf{区域边界路由器}(area border router)进行概括。在\bookfigref{fig_ospf_areas}中，路由器 \(\mathrm R_3\)、\(\mathrm R_4\) 和 \(\mathrm R_7\) 都是区域边界路由器，而显然，每一个区域至少应当有一个区域边界路由器。在主干区域内的路由器叫作\textbf{主干路由器}(backbone router)，如 \(\mathrm R_3\)、\(\mathrm R_4\)、\(\mathrm R_5\)、\(\mathrm R_6\) 和 \(\mathrm R_7\)。一个主干路由器可以同时是区域边界路由器，如 \(\mathrm R_3\)、\(\mathrm R_4\) 和 \(\mathrm R_7\)。在主干区域内还要有一个路由器专门和本自治系统外的其他自治系统交换路由信息。这样的路由器叫作\textbf{自治系统边界路由器}（如\bookfigref{fig_ospf_areas}中的 \(\mathrm R_6\)）。
+\end{BookParagraph}
+\begin{BookFigure}{OSPF 划分为两种不同的区域}{fig_ospf_areas}
+\bookinput{figures/chapter-four-42}
+\end{BookFigure}
+\begin{BookParagraph}
+采用分层次划分区域的方法虽然使交换信息的种类增多了，同时也使 OSPF 协议更加复杂了。但这样做却能使每一个区域内部交换路由信息的通信量大大减小，因而使 OSPF 协议能够用于规模很大的自治系统中。这里，我们再一次地看到划分层次在网络设计中的重要性。
+\end{BookParagraph}
+\begin{BookParagraph}
+除了以上的几个基本特点外，OSPF 还具有下列的一些特点：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+OSPF 允许管理员给每条路由指派不同的代价。例如，高带宽的卫星链路对于非实时的业务可设置为较低的代价，但对于时延敏感的业务就可设置为非常高的代价。因此，\textbf{OSPF 对于不同类型的业务可计算出不同的路由}。链路的代价可以是 1 至 65535 中的任何一个无量纲的数，因此十分灵活。商用的网络在使用 OSPF 时，通常根据链路带宽来计算链路%

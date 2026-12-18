@@ -1,0 +1,29 @@
+\begin{ProofAccessibleFigure}{习题 5-47 的图}{fig:a-10}{两种时序：客户端请求连接、请求发送文件 L；根据 nM 与 R(RTT)+M 的大小关系，发送序列及第一个确认返回时机不同。}
+\begin{tikzpicture}[x=1bp,y=.92bp,font=\fontsize{7.4bp}{8.8bp}\selectfont,line width=.49bp,>=Stealth]
+\foreach \dx/\part/\q/\count in {0/a/{>}/8,178/b/{<}/4}{
+ \begin{scope}[shift={(\dx,0)}]
+ \ProofTimingPair{0}{52}{138}
+ \node[above] at (0,0){客户};
+ \node[above] at (52,0){服务器};
+ \draw[dotted] (0,-6)--(52,-6) (0,-32)--(52,-32);
+ \draw[->] (0,-6)--(52,-19) (52,-19)--(0,-32) (0,-32)--(52,-43);
+ \node[align=right,anchor=east,inner sep=1.3bp] at (0,-7){连接请求};
+ \node[align=right,anchor=east,inner sep=1.3bp] at (0,-30){请求发送\\文件 $L$};
+ \draw[decorate,decoration={brace,amplitude=3.2bp}] (54,-6)--(54,-32) node[midway,right,inner sep=7bp]{RTT};
+ \foreach \j in {1,...,\count}{
+  \draw[fill=black!8] (52,{-43-(\j-1)*8})--(0,{-57-(\j-1)*8}) -- (0,{-65-(\j-1)*8})--(52,{-51-(\j-1)*8})--cycle;
+ }
+ \draw[->] (0,-65)--(52,-79);
+ \draw[->] (0,-87)--(52,-101);
+ \draw[decorate,decoration={brace,amplitude=3.2bp}] (54,-43)--(54,-51) node[midway,right,inner sep=6bp]{$M/R$};
+ \draw[decorate,decoration={brace,amplitude=3.2bp}] (54,-51)--(54,-79) node[midway,right,inner sep=6bp]{RTT};
+ \draw (66,-43)--(89,-43)--(89,{-43-\count*8})--(66,{-43-\count*8});
+ \node[right,inner sep=1.2bp] at (89,{-43-\count*4}){$nM/R$};
+ \draw[->] (71,-98)--(34,-73);
+ \node[align=center,anchor=west] at (73,-100){第一个确认\\返回};
+ \node[below,inner sep=0pt] at (28,-150){(\part) 当 $nM\q R\,(\mathrm{RTT})+M$};
+ \end{scope}
+}
+\draw[decorate,decoration={brace,mirror,amplitude=3.2bp}] (-1,-57)--(-1,-121) node[midway,left,inner sep=6bp]{$L/R$};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.032cm,y=-.032cm,font=\fontsize{8.5bp}{10.6bp}\selectfont,line width=.42pt,>=stealth]
+\node[anchor=east,align=center] at (3,10) {信息字段中出现了和\\标志字段 F 完全一样\\的 8 比特组合};
+\node[anchor=east,align=center] at (3,53) {发送端在 5 个连续 1 之后\\填入 0 比特再发送出去};
+\node[anchor=east,align=center] at (3,97) {在接收端把 5 个连续 1\\之后的 0 比特删除};
+\fill[black!15] (51,-7) rectangle (119,8);
+\foreach \b [count=\i from 0] in {0,1,0,0,1,1,1,1,1,1,0,0,0,1,0,1,0}{\node[font=\ttfamily\bfseries,inner sep=0pt] at ({30+8.5*\i},0) {\b};}
+\draw[decorate,decoration={brace,mirror,amplitude=2.5pt}] (51,8)--(119,8);
+\node[below] at (85,13) {会被误认为是标志字段 F};
+\foreach \y/\note in {38/发送端填入 0 比特,84/接收端删除填入的 0 比特}{
+ \fill[black!19] (102,\y-7) rectangle (111,\y+7);
+ \foreach \b [count=\i from 0] in {0,1,0,0,1,1,1,1,1,0,1,0,0,0,1,0,1,0}{\node[font=\ttfamily\bfseries,inner sep=0pt] at ({30+8.5*\i},\y) {\b};}
+ \node at (106.5,\y+24) {\note};
+}
+\draw[->,line width=.75pt] (106.5,55)--(106.5,46);
+\draw[->,line width=.75pt] (106.5,92)--(106.5,101);
+\end{tikzpicture}

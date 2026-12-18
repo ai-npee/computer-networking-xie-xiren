@@ -1,0 +1,31 @@
+性化搜索功能的设置和用户检索界面的友好性上。元搜索引擎的查全率和查准率都比较高。
+\end{BookParagraph}
+\begin{BookRunInHeading}{Google 搜索技术的特点}{head_www_search_pagerank}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+Google 的搜索引擎性能优良，因为它使用了先进的硬件和软件。以往的大多数的搜索引擎是使用少量大型服务器，在访问高峰期，搜索的速度就会明显减慢。Google 则利用在互联网上相互链接的计算机来快速查找每个搜索的答案，并且成功地缩短了查找的相应时间。Google 的搜索软件可同时进行许多运算，它的核心技术就是 PageRank\textsuperscript{TM}，译为\textbf{网页排名}。
+\end{BookParagraph}
+\begin{BookParagraph}
+PageRank 对搜索出来的结果按重要性进行排序，这是 Google 的两个创始人 Larry Page 和 Sergey Brin 共同开发出来的[W-PageRank]。由于用户在有限的时间内，不可能阅读全部的搜索结果（因为数量往往非常大），而通常仅仅是查阅一下前几个（或前几十个）项目。因此用户希望检索结果能够按重要性来排序。但怎样确定某个页面的重要性呢？传统的搜索引擎往往是检查关键字在网页上出现的频率。PageRank 技术则把整个互联网当作了一个整体对待，检查整个网络链接的结构，并确定哪些网页重要性最高。更具体些，就是如果有很多网站上的链接都指向页面 A，那么页面 A 就比较重要。PageRank 对链接的数目进行加权统计。对来自重要网站的链接，其权重也较大。统计链接数目的问题是一个二维矩阵相乘的问题，从理论上讲，这种二维矩阵的元素数是网页数目的平方。对于 1 亿个网页，这个矩阵就有 1 亿亿个元素。这样大的矩阵相乘，计算量是非常大的。Larry Page 和 Sergey Brin 两人利用稀疏矩阵计算的技巧，大大地简化了计算量。他们用迭代的方法解决了这个问题。他们先假定所有网页的排名是相同的，并且根据此初始值，算出各个网页的第一次迭代排名，再根据第一次迭代排名算出第二次的排名。他们从理论上证明了不论初始值如何选取，这种算法都保证了网页排名的估计值能够收敛到排名的真实值。这种算法是完全没有任何人工干预的，厂商不可能用金钱购买网页的排名。Google 还要进行超文本匹配分析，以确定哪些网页与正在执行的特定搜索相关。在综合考虑整体重要性以及与特定查询的相关性之后，Google 就把最相关、最可靠的搜索结果放在首位。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而有一些著名网站通过“竞价排名”把虚假广告信息放在检索结果的首位，结果误导了消费者，使受骗者蒙受很大的损失。因此对网络搜索的结果，我们应认真分析其真伪，提高辨别能力，不要随意轻信网络检索的广告信息（哪怕是知名度很高的网站）。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{博客和微博}{sec_www_blog}
+\begin{BookParagraph}
+近年来，万维网的一些新的应用广为流行，这就是博客和微博。下面进行简单的介绍。
+\end{BookParagraph}
+\begin{BookRunInHeading}{博客}{head_www_blog}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+我们知道，建立网站就是万维网的一种应用。博客(blog)和网站有很相似的地方。博客的作者可以源源不断地往万维网上的个人博客里填充内容，供其他网民阅读。网民可以用浏览器上网阅读博客、发表评论，也可以什么都不做。
+\end{BookParagraph}
+\begin{BookParagraph}
+博客是万维网日志(weblog)的简称。也有人把 blog 进行音译，译为“部落格”，或“部落阁”。还有人用“博文”来表示“博客文章”。
+\end{BookParagraph}
+\begin{BookParagraph}
+本来，网络日志是指个人撰写并在互联网上发布的、属于网络共享的个人日记。但现在它不仅可以是个人日记，而且可以有无数的形式和大小，也没有任何实际的规则。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在博客已经极大地扩充了互联网的应用和影响，成为了所有网民都可以参与的一种%

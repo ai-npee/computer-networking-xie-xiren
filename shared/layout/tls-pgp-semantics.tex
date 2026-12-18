@@ -1,0 +1,15 @@
+\newenvironment{BookTLSURLBar}{\par\addvspace{4bp}\centering\sffamily}{\par\addvspace{5bp}}
+\newenvironment{BookTLSBrowserPanels}{\par\centering\addvspace{3bp}\begin{tabular}{@{}c@{\hspace{3.8em}}c@{}}}{\end{tabular}\par\addvspace{3bp}}
+\newcommand{\BookTLSLock}{\tikz[baseline=-.36ex,scale=.45]{\draw[line width=.58pt](-.115,.07)--(-.115,.20) arc[start angle=180,end angle=0,radius=.115]--(.115,.07);\fill (-.20,-.20) rectangle (.20,.09);\fill[white](0,-.04) circle(.031);}}
+\newcommand{\BookTLSUnsecure}{\tikz[baseline=-.36ex,scale=.45]{\draw[line width=.50pt](-.115,.07)--(-.115,.20) arc[start angle=180,end angle=0,radius=.115]--(.115,.07);\draw[line width=.50pt](-.20,-.20) rectangle (.20,.09);\draw[line width=.70pt](-.26,-.23)--(.27,.32);}}
+\newcommand{\BookTLSInfo}{\tikz[baseline=-.26ex]{\node[circle,draw=black!65,inner sep=.4pt,font=\fontsize{6.2bp}{6.2bp}\selectfont]{i};}}
+\newcommand{\BookTLSShield}{\tikz[baseline=-.28ex,scale=.50]{\draw[line width=.50pt](-.15,.21)--(.15,.21)--(.15,.02) .. controls (.13,-.11) and (.05,-.14) .. (0,-.18) .. controls (-.05,-.14) and (-.13,-.11) .. (-.15,.02)--cycle;\draw (0,-.08)--(0,.12);}}
+\tikzset{
+ tlsdrawing/.style={x=7.8mm,y=5.75mm,font=\fontsize{7.85bp}{9.1bp}\selectfont,line width=.49pt,>=stealth},
+ tlsbox/.style={authengine,inner xsep=3pt,inner ysep=1.8pt,minimum height=4.7mm},
+ tlsmark/.style={ipmark,font=\fontsize{6.5bp}{6.5bp}\selectfont},
+ tlsspan/.style={decorate,decoration={brace,amplitude=2.25pt}},
+ tlspacketblur/.style={draw,fill=black!10,line width=.78pt},
+ tlsflowcloud/.style={documentarycloud,inner xsep=6.5mm,inner ysep=5.0mm}
+}
+\usetikzlibrary{decorations.pathreplacing}

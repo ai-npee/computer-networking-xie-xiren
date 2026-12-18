@@ -1,0 +1,33 @@
+来的国际电报电话咨询委员会 CCITT\booknote{鉴于“有线电”和“无线电”的关系日益密切，国际电信联盟 ITU (International Telecommunication Union)已将国际电报电话咨询委员会 CCITT 和国际无线电咨询委员会 CCIR 合并为\textbf{电信标准化部门} TSS (Telecommunication Standardization Sector)。从 1993 年 3 月 1 日起，CCITT 和 CCIR 不复存在，有关电信的标准就由国际电信联盟 ITU 的电信标准化部门颁布，并在每个建议书的前面加上 ITU-T 这几个字。例如，原来的 CCITT X.25 现在就称为 ITU-T X.25。为了节约经费，以后不再是每隔四年就出版全套的建议书，而是只出版新通过的建议书或旧建议书中有变化的部分。CCITT 虽然不存在了，但过去 CCITT 所制定的标准并未作废，凡未过时的标准我们在需要时都可继续引用。}联合制定的。从历史上来看，CCITT 原来是从通信的角度考虑一些标准的制定的，而 ISO 则关心信息的处理。但随着科学技术的发展，通信与信息处理的界限变得比较模糊了。于是，通信与信息处理就都成为 CCITT 与 ISO 所共同关心的领域。CCITT 的建议书 X.200 就是关于开放系统互连基本参考模型的，它和上面提到的 ISO 7498 基本上是相同的。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{协议与划分层次}{sub_protocol_layering}
+\begin{BookParagraph}
+在计算机网络中要做到有条不紊地交换数据，就必须遵守一些事先约定好的规则。\textbf{这些规则明确规定了所交换的数据的格式以及有关的同步问题}。这里所说的同步不是狭义的（即同频或同频同相）而是广义的，即在一定的条件下应当发生什么事件（例如，应当发送一个应答信息），因而\textbf{同步含有时序的意思}。这些\textbf{为进行网络中的数据交换而建立的规则、标准或约定称为网络协议}(network protocol)。网络协议也可简称为\textbf{协议}。更进一步讲，网络协议主要由以下三个要素组成：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_protocol_syntax}
+\textbf{语法}，即数据与控制信息的结构或格式；
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_protocol_semantics}
+\textbf{语义}，即需要发出何种控制信息，完成何种动作以及做出何种响应；
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_protocol_timing}
+\textbf{同步}，即事件实现顺序的详细说明。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+由此可见，网络协议是计算机网络不可缺少的组成部分。实际上，只要我们想让连接在网络上的另一台计算机做点什么事情（例如，从网络上的某台主机下载文件），都需要有协议。但是当我们经常在自己的个人电脑上进行文件存盘操作时，就\textbf{不需要任何网络协议}，除非这个用来存储文件的磁盘是网络上的某个文件服务器的磁盘。
+\end{BookParagraph}
+\begin{BookParagraph}
+协议通常有两种不同的形式。一种是使用便于人来阅读和理解的文字描述。另一种是使用让计算机能够理解的程序代码。这两种不同形式的协议都必须能对网络上的信息交换过程做出精确的解释。
+\end{BookParagraph}
+\begin{BookParagraph}
+ARPANET 的研制经验表明，对于非常复杂的计算机网络协议，其结构应该是层次式的。我们可以举一个简单的例子来说明划分层次的概念。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在假定我们在主机 1 和主机 2 之间通过一个通信网络传送文件。这是一项比较复杂的工作，因为需要做不少的工作。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们可以将要做的工作划分为三类。第一类工作与传送文件直接有关。例如，发送端的文件传送应用程序应当确信接收端的文件管理程序已做好接收和存储文件的准备。若两台主机所用的文件格式不一样，则至少其中的一台主机应完成文件格式的转换。这两项工作可用一个文件传送模块来完成。这样，两台主机可将文件传送模块作为最高的一层（如\bookfigref{fig_layering_example} 所示）。在这两个模块之间的虚线表示两台主机系统交换文件和一些有关文件交换的命令。
+\end{BookParagraph}

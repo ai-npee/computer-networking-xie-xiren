@@ -1,0 +1,41 @@
+\begin{ProofAccessibleFigure}{使用直接路由选择向移动站发送数据报}{fig:9-24}{先由通信者代理查询归属代理和访问 N1 的锚外地代理。移动站 A 从 N1 移到 N2 时，新外地代理登记并告知锚外地代理，供后续转发。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.6bp}{9bp}\selectfont,>=Stealth,line width=.5bp]
+\draw (5,105)--(71,105) (227,102)--(294,102) (263,32)--(333,32);
+\draw (45,87)--(45,105) (242,83)--(242,102) (282,12)--(282,32) (118,23)--(105,23);
+\draw[->,black!42,line width=.88bp] (116,26)--(52,83);
+\draw[->,black!42,line width=.88bp] (128,24)--(231,79);
+\draw[->,black!42,line width=.88bp] (247,85)--(263,102)--(263,108);
+\draw[->,black!42,dotted,line width=.9bp] (49,117)--(262,117);
+\draw[->,black!42,dotted,line width=.9bp] (270,110)--(320,42);
+\draw[->,black!42,line width=.88bp] (317,33)--(288,14);
+\draw[->,black!42,line width=.88bp] (278,16)--(248,80);
+\draw[->,black!42,line width=.88bp] (239,79) .. controls (239,58) and (251,28) .. (276,13);
+\ProofLaptop{40}{112}{.9}
+\ProofLaptop{265}{109}{.9}
+\ProofLaptop{322}{38}{.9}
+\ProofLaptop{102}{23}{.9}
+\ProofLittleRouter{Nhome}{45}{87}
+\ProofLittleRouter{Nanchor}{242}{83}
+\ProofLittleRouter{Nnew}{282}{12}
+\ProofLittleRouter{Ncorrespond}{118}{23}
+\node[above] at (44,134){归属网络};
+\node[above] at (266,131){被访网络 $\mathrm{N}_1$};
+\node[above] at (289,45){被访网络 $\mathrm{N}_2$};
+\node[left] at (34,118){移动站 A};
+\node[left] at (259,115){A};
+\node[right] at (330,46){A};
+\node[left] at (Nhome.west){归属代理};
+\node[right] at (250,75){锚外地代理};
+\node[below] at (282,6){新外地代理};
+\node[left] at (95,25){通信者 B};
+\node[below,align=center] at (118,17){通信者\\代理};
+\node at (154,84){广域网};
+\ProofBlackStepNode{78}{62}{1}
+\ProofBlackStepNode{163}{45}{2}
+\ProofBlackStepNode{255}{96}{3}
+\ProofBlackStepNode{294}{84}{4}
+\ProofBlackStepNode{303}{38}{5}
+\ProofBlackStepNode{261}{63}{6}
+\ProofBlackStepNode{242}{59}{7}
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

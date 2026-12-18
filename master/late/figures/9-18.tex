@@ -1,0 +1,26 @@
+\begin{ProofVector}[x=1bp,y=1bp]{引入GPRS后，基站控制器BSC/PCU接入核心网中的话音电路交换域与分组交换域。MSC、GMSC与公用电话网连通，SGSN和GGSN与互联网连通。}
+\ProofTowerCluster{0}{0}{bscpcu}
+\ProofCoreLegend{-4}{108}{移动用户}{基站}
+\node at (84,101) {基站子系统};
+\node[align=center,inner sep=.6pt] at (107,73) {基站\\控制器};
+\node[left,inner sep=.6pt] at (8,95) {空中接口};\draw[->] (7,91)--(20,77);
+\draw[densely dotted,rounded corners=12bp] (134,-2) rectangle (273,118);
+\node[above,inner sep=.6pt] at (203,118) {核心网};
+\draw[rounded corners=12bp] (137,60) rectangle (270,115);
+\draw[rounded corners=12bp] (137,1) rectangle (270,57);
+\ProofRouter{msc}{169,82}{MSC}
+\ProofRouter{gmsc}{236,82}{GMSC}
+\node[align=center] at (169,103) {移动\\交换中心};
+\node[align=center] at (236,103) {网关移动\\交换中心};
+\ProofRouter{sgsn}{169,37}{SGSN}
+\ProofRouter{ggsn}{236,37}{GGSN}
+\node[align=center] at (169,20) {GPRS 服务\\支持节点};
+\node[align=center] at (236,20) {网关 GPRS\\支持节点};
+\node at (207,66) {电路交换域（话音通信）};
+\node at (207,6) {分组交换域（数据通信）};
+\draw (bscpcu)--(msc)--(gmsc);
+\draw (bscpcu)--(sgsn)--(ggsn);
+\ProofCloud{pstn}{306,84}{公用电话网}
+\ProofCloud{wan}{306,39}{互联网}
+\draw (gmsc)--(pstn) (ggsn)--(wan);
+\end{ProofVector}

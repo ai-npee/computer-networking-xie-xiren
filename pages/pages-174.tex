@@ -1,0 +1,50 @@
+\(\mathrm{AS}_1\) 中的每一个路由器，就应采用热土豆路由选择算法。这种算法把分组比喻为烫手的热土豆，要尽快地转发出去。对于\bookfigref{fig_bgp_hot_potato_routing}的例子，就是要使分组尽快离开 \(\mathrm{AS}_1\)，而不考虑从哪个路由器离开 \(\mathrm{AS}_1\)。或者说，要让分组经过最少的转发次数离开本 AS。这时要使用内部网关协议（如协议 OSPF 或 RIP）。对于不同的路由器，得出的选择结果是不同的。
+\end{BookParagraph}
+\begin{BookParagraph}
+例如，对于 \(\mathrm{AS}_1\) 中的路由器 \(\mathrm R_1\)，若要使转发的分组尽快离开 \(\mathrm{AS}_1\)，应选择 \(\mathrm R_4\) 作为其下一跳，因此应选择 \underline{BGP 路由 2}。这样，\(\mathrm R_1\) 的转发路径应当是：\(\mathrm R_1\to\mathrm R_4\to\)\underline{BGP 路由 2}。
+\end{BookParagraph}
+\begin{BookParagraph}
+同理，对于 \(\mathrm R_2\)，若要使转发的分组尽快离开 \(\mathrm{AS}_1\)，应选择 \(\mathrm R_3\) 作为其下一跳，因此应选择 \underline{BGP 路由 1}。这样，\(\mathrm R_2\) 的转发路径应当是：\(\mathrm R_2\to\mathrm R_3\to\)\underline{BGP 路由 1}。
+\end{BookParagraph}
+\begin{BookBulletTopic}
+选择路由器 \textbf{BGP 标识符}的数值最小的路由。
+\end{BookBulletTopic}
+\begin{BookParagraph}
+当以上几种方法都无法找出最好的 BGP 路由时，就可使用 BGP 标识符来选择路由。在 BGP 进行交互的报文中，其首部有一 4 字节的字段，叫作 \textbf{BGP 标识符}，记为 \textbf{BGP ID}。这个字段被赋予一个无符号整数作为运行 BGP 的路由器的唯一标识符。具有多个接口的路由器有多个 IP 地址。BGP ID 就使用该路由器的 IP 地址中数值最大的一个。
+\end{BookParagraph}
+\begin{BookRunInHeading}{BGP 的四种报文}{topic_bgp_messages}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在协议 BGP 刚运行时，BGP 连接的对等端要相互交换整个的 BGP 路由表。但以后只需要在 BGP 路由发生变化时，才更新有变化的部分。这样做对节省网络带宽和减少路由器的处理开销方面都有好处。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 RFC 4271 中规定了 BGP-4 的四种报文：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+OPEN（打开）报文，用来与 BGP 连接对等端建立关系。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+UPDATE（更新）报文，用来通告某一路由的信息，以及列出要撤销的路由。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+KEEPALIVE（保活）报文，用来周期性地证实与对等端的连通性。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+NOTIFICATION（通知）报文，用来发送检测到的差错。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+OPEN 报文是两个路由器之间建立了 TCP 连接后接着就必须发送的报文。OPEN 报文的作用是相互识别对方，协商一些协议参数（如计时器的时间）。收到 OPEN 报文的路由器，就发回 KEEPALIVE 报文表示接受建立 BGP 连接。
+\end{BookParagraph}
+\begin{BookParagraph}
+UPDATE 报文是 BGP 协议的核心，用来撤销它以前曾经通知过的路由，或宣布增加新的路由。撤销路由可以一次撤销许多条，但增加新路由时，每个更新报文只能增加一条。
+\end{BookParagraph}
+\begin{BookParagraph}
+虽然 BGP 连接的两端建立了 TCP 连接，传输报文是可靠的，但 TCP 上层的 BGP 是否始终正常工作还无法确知。在对等端之间定期传送 BGP 路由表是不可取的，因为 BGP 路由表往往过于庞大，这样做会使网络的通信量过大。因此协议 BGP 采用的方法是让 BGP 连接的两个对等端之间，周期性地交换 KEEPALIVE 报文，以表示协议工作正常。KEEPALIVE 报文只包含 BGP 报文的通用首部（19 字节长），因此不会在网络上产生多少开销。
+\end{BookParagraph}
+\begin{BookParagraph}
+每个路由器都有一个\textbf{保持时间计时器}(Hold Timer)。路由器每收到一个 BGP 报文，这个计时器就重置一次，继续从 0 开始计时。如果在商定的保持时间内没有收到对等端发来的任何一种 BGP 报文，就认为对方已经不能工作了。发送 KEEPALIVE 报文的时间间隔取为双方事先商定的\textbf{保持时间}(Hold Time)的 1/3。例如，在 BGP 连接建立阶段，双方商定保持时间为 180 秒，那么 KEEPALIVE 报文就每隔 60 秒发送一次。如果两个对等端选择的保持时间不一致，就选择数值较小的一个作为彼此使用的保持时间。保持时间也可选择为 0。在这种情况下就永远不发送 KEEPALIVE 报文，表明这条 BGP 连接总是正常工作的。
+\end{BookParagraph}
+\begin{BookParagraph}
+BGP 可以很容易地解决距离向量路由选择算法中的“坏消息传播得慢”这一问题。当某%

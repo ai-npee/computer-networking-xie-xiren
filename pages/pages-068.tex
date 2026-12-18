@@ -1,0 +1,22 @@
+的 ADSL 和 HFC 宽带接入方式中，用于远距离的传输媒体也早都使用了光缆，只是到了临近用户家庭的地方，才转为铜缆（电话的用户线和同轴电缆）。我们知道，一个家庭用户远远用不了一根光纤的通信容量。为了有效地利用光纤资源，在光纤干线和广大用户之间，还需要铺设一段中间的转换装置即\textbf{光配线网 ODN} (Optical Distribution Network)，使得数十个家庭用户能够共享一根光纤干线。\bookfigref{fig_pon_structure}是现在广泛使用的无源光配线网的示意图。“无源”表明在光配线网中无须配备电源，因此基本上不用维护，其长期运营成本和管理成本都很低。无源光配线网常称为\textbf{无源光网络 PON} (Passive Optical Network)。
+\end{BookParagraph}
+\begin{BookFigure}{无源光配线网的组成}{fig_pon_structure}
+\input{figures/figure_pon_structure}
+\end{BookFigure}
+\begin{BookParagraph}
+在\bookfigref{fig_pon_structure}中，\textbf{光线路终端 OLT} (Optical Line Terminal)是连接到光纤干线的终端设备。OLT 把收到的下行数据发往无源的 \(1\!:\!N\) \textbf{光分路器}(splitter)，然后用广播方式向所有用户端的\textbf{光网络单元 ONU} (Optical Network Unit) 发送。典型的光分路器使用分路比是 1:32，有时也可以使用多级的光分路器。每个 ONU 根据特有的标识只接收发送给自己的数据，然后转换为电信号发往用户家中。每一个 ONU 到用户家中的距离可根据具体情况来设置，OLT 则给各 ONU 分配适当的光功率。如果 ONU 在用户家中，那就是光纤到户 FTTH 了。
+\end{BookParagraph}
+\begin{BookParagraph}
+当 ONU 发送上行数据时，先把电信号转换为光信号，光分路器把各 ONU 发来的上行数据汇总后，以 TDMA 方式发往 OLT，而发送时间和长度都由 OLT 集中控制，以便有序地共享光纤主干。
+\end{BookParagraph}
+\begin{BookParagraph}
+光配线网采用波分复用，上行和下行分别使用不同的波长。
+\end{BookParagraph}
+\begin{BookParagraph}
+无源光网络 PON 的种类很多，但最流行的有以下两种，各有其优缺点。
+\end{BookParagraph}
+\begin{BookParagraph}
+一种是以太网无源光网络 EPON (Ethernet PON)，已在 2004 年 6 月形成了 IEEE 的标准 802.3ah，较新的版本是 802.3ah-2008。EPON 在链路层使用以太网协议，利用 PON 的拓扑结构实现了以太网的接入。EPON 的优点是：与现有以太网的兼容性好，并且成本低，扩展性强，管理方便。在第 3 章 3.5.4 节还要讨论这个问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+另一种是吉比特无源光网络 GPON (Gigabit PON)，其标准是 ITU 在 2003 年 1 月批准的%

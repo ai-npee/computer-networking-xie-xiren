@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=.60cm,font=\fontsize{7.8bp}{9.3bp}\selectfont]
+\draw (0,2.75) rectangle (3.22,3.24); \draw (.67,2.75)--(.67,3.24);
+\node at (.335,3) {首部};\node at (1.96,3) {应用层数据};
+\draw[dotted] (0,2.75)--(0,2.1) (3.22,2.75)--(3.22,2.09);
+\draw[<->] (0,2.55)--(3.22,2.55) node[midway,fill=white] {TCP 报文};
+\draw (-.69,1.69) rectangle (3.22,2.16); \draw (0,1.69)--(0,2.16);
+\node at (-.345,1.94) {首部};
+\draw[dotted] (-.69,1.69)--(-.69,1.15) (3.22,1.69)--(3.22,1.15);
+\draw[<->] (-.69,1.45)--(3.22,1.45) node[midway,fill=white] {IP 数据报};
+\draw (-1.39,.66) rectangle (3.93,1.16); \draw (-.69,.66)--(-.69,1.16) (3.22,.66)--(3.22,1.16);
+\node at (-1.05,.91) {首部};\node at (3.58,.91) {尾部};
+\draw[<->] (-1.39,.40)--(3.93,.40) node[midway,fill=white] {MAC 帧};
+\node[draw,rounded corners=2pt,fill=black!4] (i) at (-1.13,2.63) {IP 地址};
+\node[draw,rounded corners=2pt,fill=black!4] (m) at (-2.15,1.91) {MAC 地址};
+\draw[->] (i.south east)--(-.26,2.13); \draw[->] (m.south east)--(-1.06,1.10);
+\node[anchor=east] at (-1.99,.94) {发送};\draw[->,double] (-1.41,.94)--(-1.91,.94);
+\node[align=center] at (5.09,1.92) {网络层及以上\\使用 IP 地址};
+\node[align=center] at (5.09,.72) {数据链路层\\使用 MAC 地址};
+\draw[densely dotted] (3.57,1.40)--(6.49,1.40);
+\draw[->,double] (5.08,2.39)--(5.08,2.96);
+\end{tikzpicture}

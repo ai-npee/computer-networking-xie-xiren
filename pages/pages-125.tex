@@ -1,0 +1,27 @@
+类这种分类地址已成为历史[RFC 1812]。由于很多文献和资料现在都仍然引用传统的分类的 IP 地址，因此我们对分类的 IP 地址还要进行简单的叙述。
+\end{BookParagraph}
+\begin{BookParagraph}
+把 IP 地址划分为 A 类、B 类、C 类三个类别，当初是这样考虑的：各种网络的差异很大，有的网络拥有很多主机，而有的网络上的主机则很少。把 IP 地址划分为 A 类、B 类和 C 类是为了更好地满足不同用户的需求。
+\end{BookParagraph}
+\begin{BookParagraph}
+这种分类的 IP 地址由于网络号的位数是固定的，因此管理简单、使用方便、转发分组迅速，完全可以满足当时互联网在美国的科研需求。后来，为了更加灵活地使用 IP 地址，出现了划分子网的方法，在 IP 地址的主机号中，插入一个子网号，把两级的 IP 地址变为三级的 IP 地址。谁也没有预料到，互联网在 20 世纪 90 年代突然迅速地发展起来了。互联网从美国专用的科研实验网演变到世界范围开放的商用网！互联网用户的猛增，使得 IP 地址的数量面临枯竭的危险。这时，人们才注意到原来分类的 IP 地址在设计上确实有很不合理的地方。例如，一个 A 类网络地址块的主机号数目超过了 1677 万个！当初美国的很多大学都可以分配到一个 A 类网络地址块。一个大学怎么会需要这样多的 IP 地址？但在互联网出现早期，人们就是认为 IP 地址是用不完的，不需要精打细算地分配。又如，一个 C 类网络地址块可指派的主机号只有 254 个。但不少单位需要有 300 个以上的 IP 地址，那么干脆申请一个 B 类网络地址块（可以指派的主机号有 65534 个），宁可多要些 IP 地址，把多余的地址保留以后慢慢用。这样就浪费了不少的地址资源。即使后来采用了划分子网的方法，也无法解决 IP 地址枯竭的问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+于是，在 20 世纪 90 年代，当发现 IP 地址在不久后将会枯竭时，一种新的\textbf{无分类编址}方法就问世了。这种方法虽然也无法解决 IP 地址枯竭的问题，但可以推迟 IP 地址用尽的日子。下一节就介绍现在已普遍采用的这种编址方法。
+\end{BookParagraph}
+\begin{BookRunInHeading}{无分类编址 CIDR}{topic_cidr}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+这种编址方法的全名是\textbf{无分类域间路由选择 CIDR} (Classless Inter-Domain Routing，CIDR 的读音是“sider”)[RFC 4632]，其要点有以下三个。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{网络前缀}\par
+CIDR 把\bookfigref{fig_ip_net_host_fields}中的网络号改称为\textbf{“网络前缀”}(network-prefix)（或简称为\textbf{“前缀”}），用来指明网络，剩下的后面部分仍然是主机号，用来指明主机。在有些文献中也把主机号字段称为\textbf{后缀}(suffix)。CIDR 的记法是：
+\begin{BookEquation}{eq_cidr_address}
+\text{IP 地址}\;::=\;\{\langle\text{网络前缀}\rangle,\langle\text{主机号}\rangle\}
+\end{BookEquation}
+\bookfigref{fig_ip_cidr_fields}说明了 CIDR 的网络前缀和主机号的位置。看起来，这和\bookfigref{fig_ip_net_host_fields}也没有什么不同，只是把“网络号”换成为“网络前缀”。其实不然。这里最大的区别就是网络前缀的位数 \(n\) 不是固定的数，而是可以在 0～32 之间选取任意的值。
+\begin{BookFigure}{CIDR 表示的 IP 地址}{fig_ip_cidr_fields}
+\input{figures/figure_ip_cidr_fields}
+\end{BookFigure}
+CIDR 使用\textbf{“斜线记法”}(slash notation)，或称为 \textbf{CIDR 记法}，即在 IP 地址后面加上斜%

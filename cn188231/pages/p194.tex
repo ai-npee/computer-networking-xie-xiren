@@ -1,0 +1,16 @@
+% PDF physical 205, original printed 194.
+\cnStartFragmentPage{194}
+为了解决上述问题，一种保留了 MPLS 的主要特点，但更加简单的新的源路由选择协议出现了。这就是\textbf{段路由选择协议}（Segment Routing），简称为 SR。但不少人都使用“段路由协议”这样更加简单的名称。在 SR 中，“段（segment）”就是标签，也就是转发指令的一种标识符。SR 的工作原理仍然是基于标签交换的，不过现在不需要使用协议 LDP，因此简化了设备运行的协议数量。SR 由源节点为发送的报文指定路径，并将路径转换成有序的段列表（Segment List），即 MPLS 标签栈，它被封装在分组首部。网络中的其他节点就执行首部中的指令（即标签）进行转发。
+
+整个网络设有控制器，也就是 SDN 控制器（见\,\ref{sec:cn-sdn}\,节）。控制器收集并掌握全网的拓扑信息和链路状态信息，计算出分组应传送的整个路径。控制器负责给分组分配 SR 标签，这些标签指明了分组从源点到终点的路径。当分组到达某个网络节点时，节点就根据分组携带的标签转发到下一个节点。
+
+现在 SR 还向 IPv6 演进，这就是 SRv6。它直接利用 IPv6 字段作为标签寻址。而前面介绍的在 MPLS 基础上的 SR 则称为 SR-MPLS。
+\cnRestoreMasterLeading\end{BookSubsection}\end{BookSection}\begin{BookSection}{软件定义网络 SDN 简介}{sec:cn-sdn}\cnApplyFragmentLeading
+SDN 的概念最初由斯坦福大学 N. McKeown 于 2009 年首先提出。当时还只是在学术界进行探讨的一种新的网络体系结构。但随后几年发展很快，不少企业相继采用。其中最成功的案例就是谷歌建于 2010～2012 年的数据中心网络 B4。几年来网络 B4 运行的结果证明，基于 SDN 的专用广域网确实可以大大提高网络带宽利用率，网络运行更加稳定，管理更加高效简化，运行费用也明显降低了。目前，SDN 已经引起人们的密切关注。
+
+在本章开始的\,\cnRef{sec:cn-data-control}{4.1.2}\,节，我们初步介绍了网络层数据层面和控制层面的基本概念。现在有关 SDN 的资料已相当丰富。限于篇幅，下面我们只能对 SDN 进行简单的介绍。
+
+我们知道，在 SDN 中，数据层面中的交换机是由控制层面进行控制的，图\,\ref{fig:cn-openflow-interface} 表明这种控制是通过协议 OpenFlow 来实现的。协议 OpenFlow 是一个得到高度认可的标准，在讨论 SDN 时往往与 OpenFlow 一起讨论。因此，有人会误认为 SDN 就是 OpenFlow。其实这二者有着很大的区别。SDN 不是协议，更不是一种产品。SDN 是一个体系结构，是一种设计、构建和管理网络的新方法或新概念，其要点就是把网络的控制层面和数据层面分离，而让控制层面利用软件来控制数据层面中的许多设备。可以把协议 OpenFlow 看成是在 SDN 体系结构中控制层面和数据层面之间的通信接口，它使得控制层面的控制器可以对数据层面中的物理设备或虚拟设备，进行直接访问和操纵。这种控制在\textbf{逻辑上是集中式的}，是\textbf{基于流的控制}。
+\begin{cnFigure}{协议 OpenFlow 是控制层面和数据层面的接口}{fig:cn-openflow-interface}\input{cn188231/figures/fig4-70}\end{cnFigure}
+协议 OpenFlow 1.0 是 2009 年底发表的最早的版本，之后每年都进行更新，经过 12 次
+\cnEndFragmentPage

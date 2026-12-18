@@ -1,0 +1,47 @@
+\begin{BookParagraph}
+此后，音频/视频文件被下载，所用的协议是运行在 UDP 上的。可以是后面要介绍的 RTP，也可以是其他专用的协议。在音频/视频流播放的过程中，媒体播放器可以随时暂停（利用 PAUSE 报文）和继续播放（利用 PLAY 报文），也可以快进或快退。
+\end{BookParagraph}
+\begin{BookKeyStep}{media_rtsp_teardown}
+用户在不想继续观看时，可以由 RTSP 客户发送 TEARDOWN 报文断开连接。
+\end{BookKeyStep}
+\begin{BookKeyStep}{media_rtsp_reply4}
+媒体服务器的 RTSP 服务器发送响应 RESPONSE 报文。
+\end{BookKeyStep}
+\end{BookItems}
+\begin{BookParagraph}
+请注意，以上编号的步骤\bookkeystep{media_rtsp_setup}至\bookkeystep{media_rtsp_reply4}都使用实时流协议 RTSP。在\bookfigref{fig_media_rtsp} 中步骤\bookkeystep{media_rtsp_reply3}后面没有编号的“音频/视频流”则使用另外的传送音频/视频数据的协议，如 RTP。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{交互式音频/视频}{sec_media_interactive}
+\begin{BookParagraph}
+限于篇幅，在本节中我们只介绍交互式音频，即 IP 电话。IP 电话是在互联网上传送多媒体信息的一个例子。通过 IP 电话的讨论，可以有助于了解在互联网上传送多媒体信息应当解决好哪些问题。
+\end{BookParagraph}
+\begin{BookSubsection}{IP 电话概述}{sec_media_voip}
+\begin{BookRunInHeading}{狭义的和广义的 IP 电话}{head_media_voip_kinds}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+IP 电话有多个英文同义词。常见的有 VoIP (Voice over IP)，Internet Telephony 和 VON (Voice On the Net)。但 IP 电话的含义却有不同的解释。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{狭义}的 IP 电话就是指在 IP 网络上打电话。所谓“IP 网络”就是“使用 IP 协议的分组交换网”的简称。这里的网络可以是互联网，也可以是包含有传统的电路交换网的互联网络，不过在互联网络中至少要有一个 IP 网络。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{广义}的 IP 电话则不仅仅是电话通信，而且还可以是在 IP 网络上进行交互式多媒体实时通信（包括话音、视像等），甚至还包括\textbf{即时传信} IM (Instant Messaging)。即时传信是在上网时就能从屏幕上得知有哪些朋友也正在上网。若有，则彼此可在网上即时交换信息（文字的或声音的），也包括使用一点对多点的多播技术。目前流行的即时传信应用程序有微信、Skype、QQ 和 MSN Messenger [CHEN07]，很受网民的欢迎。IP 电话可看成是一个正在演进的多媒体服务平台，是话音、视像、数据综合的基础结构。在某些条件下（例如使用宽带的局域网），IP 电话的话音质量甚至还优于普通电话。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面讨论狭义的 IP 电话[COLL01]，而广义的 IP 电话在原理上是一样的。
+\end{BookParagraph}
+\begin{BookParagraph}
+其实 IP 电话并非新概念。早在 20 世纪 70 年代初期 ARPANET 刚开始运行不久，美国即着手研究如何在计算机网络上传送电话信息，即所谓的\textbf{分组话音通信}。但在很长一段时间里，分组话音通信发展得并不快。主要的原因是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}缺少廉价的高质量、低速率的话音信号编解码软件和相应的芯片。\end{BookRunInItem}
+\begin{BookRunInItem}{}计算机网络的传输速率和路由器处理速率均不够快，因而导致传输时延过大。\end{BookRunInItem}
+\begin{BookRunInItem}{}没有保证实时通信\textbf{服务质量} QoS (Quality of Service)的网络协议。\end{BookRunInItem}
+\begin{BookRunInItem}{}计算机网络的规模较小，而通信网只有在具有一定规模后才能产生经济效益。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookRunInHeading}{IP 电话网关}{head_media_voip_gateway}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+然而到了 20 世纪 90 年代中期，上述的几个问题才相继得到了较好的解决。于是美国的

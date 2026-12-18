@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.1bp}{11bp}\selectfont]
+\foreach \x/\kind in {0/a,167/b}{
+ \begin{scope}[xshift={.022cm*\x}]
+ \if\kind a\fill[black!12] (5,38) rectangle (55,68);\else\fill[black!78] (5,38) rectangle (55,68);\draw[fill=black!21] (55,43) rectangle (69,61);\fi
+ \foreach \xb/\yb/\xe/\ye in {55/47/154/17,55/51/153/45,55/55/154/65,55/59/152/89}{
+  \pgfmathsetmacro\xfirst{(2*\xb+\xe)/3}
+  \pgfmathsetmacro\yfirst{(2*\yb+\ye)/3}
+  \pgfmathsetmacro\xsecond{(\xb+2*\xe)/3}
+  \pgfmathsetmacro\ysecond{(\yb+2*\ye)/3}
+  \draw[thick,black!72] (\xb,\yb) to[out=1,in=181] (\xfirst,\yfirst) to[out=-9,in=179] (\xe,\ye);
+  \draw[thick,black!42] (\xb,\yb+2) to[out=2,in=180] (\xsecond,\ysecond) to[out=-9,in=179] (\xe,\ye+2);
+ }
+ \node at (71,9) {带绝缘层的铜线};\draw[->] (84,13)--(107,32);
+ \node at (32,96) {PVC 套层};\draw[->] (29,88)--(42,66);
+ \if\kind b
+  \node at (91,96) {铝箔屏蔽层};\draw[->] (88,88)--(61,60);
+  \node at (155,96) {接地线};\draw[->] (144,88)--(124,80);
+ \fi
+ \end{scope}
+}
+\node at (73,122) {(a) 无屏蔽双绞线 UTP};
+\node at (254,122) {(b) 屏蔽双绞线 STP（F/UTP）};
+\foreach \n/\label/\y in {4/3/43,8/5/78}{
+ \node at (408,\y-15) {\label\ 类线};
+ \draw[thick,domain=0:135,samples=160] plot (\x+342,{\y+5*sin((\x/135)*\n*360)});
+ \draw[thick,black!45,domain=0:135,samples=160] plot (\x+342,{\y-5*sin((\x/135)*\n*360)});
+}
+\node at (416,122) {(c) 不同绞合度的双绞线};
+\foreach \x/\lbl/\shield in {119/{F/UTP}/1,248/{U/FTP}/0,376/{F/FTP}/1}{
+ \node at (\x,147) {\lbl};
+ \draw[fill=black!9] (\x,202) circle [radius=42];
+ \ifnum\shield=1\draw[double,black!45] (\x,202) circle [radius=38];\fi
+ \foreach \dx/\dy in {0/-20,21/0,0/20,-21/0}{
+  \draw[fill=black!24] (\x+\dx,202+\dy) circle [radius=9];
+  \ifnum\x>119\draw[thin] (\x+\dx,202+\dy) circle [radius=12];\fi
+ }
+}
+\node[align=center] at (183,228) {铝箔\\屏蔽层};\draw[->] (171,224)--(147,220);
+\node[align=center] at (313,228) {铝箔\\屏蔽层};\draw[->] (295,225)--(271,218) (333,222)--(348,217);
+\node at (240,266) {(d) 三种不同类型的10GBASE-T电缆};
+\end{tikzpicture}

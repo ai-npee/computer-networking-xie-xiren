@@ -1,0 +1,29 @@
+% Streamed lists for the printed Chapter 5 exercise block. Whole exercises may span files.
+\makeatletter
+\@ifundefined{BookExercise}{%
+  \newcounter{bookexercise}[chapter]
+  \renewcommand{\thebookexercise}{\thechapter-\ifnum\value{bookexercise}<10 0\fi\arabic{bookexercise}}
+  \providecommand{\theHbookexercise}{\theHchapter.\arabic{bookexercise}}
+  \newcounter{bookexpart}[bookexercise]
+  \renewcommand{\thebookexpart}{\arabic{bookexpart}}
+  \providecommand{\theHbookexpart}{\theHbookexercise.\arabic{bookexpart}}
+  \newenvironment{BookExercises}[1]{%
+    \phantomsection\label{#1}%
+    \par\noindent{\sffamily\bfseries\fontsize{13bp}{16bp}\selectfont 习题\par}\vspace{8pt}%
+    \begin{list}{\bfseries\thebookexercise}{%
+      \usecounter{bookexercise}%
+      \setlength{\leftmargin}{2.95em}\setlength{\labelwidth}{2.25em}\setlength{\labelsep}{.7em}%
+      \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}%
+  }{\end{list}}
+  \newenvironment{BookExercise}[1]{\item\label{#1}\ignorespaces}{\par}
+  \newenvironment{BookExerciseParts}{%
+    \begin{list}{(\thebookexpart)}{%
+      \usecounter{bookexpart}%
+      \setlength{\leftmargin}{1.75em}\setlength{\labelwidth}{1.45em}\setlength{\labelsep}{.30em}%
+      \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}%
+  }{\end{list}}
+  \newenvironment{BookExercisePart}[1]{\item\if\relax\detokenize{#1}\relax\else\label{#1}\fi\ignorespaces}{\par}
+}{}
+\@ifundefined{BookExerciseData}{\newenvironment{BookExerciseData}{\par\smallskip\centering}{\par\smallskip}}{}
+\@ifundefined{BookExerciseMath}{\newenvironment{BookExerciseMath}{\begin{equation*}}{\end{equation*}}}{}
+\makeatother

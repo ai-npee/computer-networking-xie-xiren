@@ -1,0 +1,69 @@
+\tikzset{
+  mediadraw/.style={x=7.3mm,y=5.5mm,font=\fontsize{7.9bp}{9.05bp}\selectfont,line width=.49pt,>=stealth},
+  mediashell/.style={draw,align=center,fill=white,inner sep=2.1pt},
+  mediaflow/.style={->,semithick},
+  mediaresponse/.style={<-,semithick},
+  medialabel/.style={inner sep=1.2pt},
+  mediamark/.style={draw=none,circle,fill=black,text=white,font=\fontsize{6.7bp}{6.7bp}\selectfont,minimum size=2.68mm,inner sep=0pt},
+  mediacloud/.style={documentarycloud,inner xsep=1.6mm,inner ysep=3.7mm},
+  medianetphone/.pic={
+    \path[draw,fill=black!17,rounded corners=1.2pt] (-.40,-.18)--(-.32,.12)--(.32,.12)--(.41,-.18)--cycle;
+    \draw[fill=black!55,rounded corners=1.0pt] (-.51,.16) .. controls (-.42,.50) and (.41,.50) .. (.52,.16)
+      --(.37,.08)--(.23,.21)--(-.23,.21)--(-.37,.08)--cycle;
+    \foreach \x in {-.13,0,.13}{\foreach \y in {-.02,-.11}{\fill (\x,\y) circle (.025);}}
+  },
+  mediatelepc/.pic={
+    \pic at (0,0) {doccomputer};
+    \path[draw,fill=black,rounded corners=.5pt] (-.79,.57)
+      .. controls (-.96,.49) and (-.79,.11) .. (-.61,.05)
+      --(-.52,.16)--(-.63,.24)--(-.67,.21)
+      .. controls (-.73,.26) and (-.77,.38) .. (-.76,.45)
+      --(-.70,.46)--(-.70,.57)--cycle;
+  },
+  mediapacket/.pic={
+    \draw[fill=white] (-.28,-.22)--(.16,-.03)--(.16,.30)--(-.28,.10)--cycle;
+    \draw[fill=black!16] (.16,-.03)--(.27,.03)--(.27,.35)--(.16,.30)--cycle;
+    \draw[fill=black!8] (-.28,.10)--(.16,.30)--(.27,.35)--(-.18,.15)--cycle;
+  }
+}
+\newenvironment{BookMediaStep}[1]{\par\refstepcounter{bookitem}\label{#1}\indent 步骤\bookkeynumber{\arabic{bookitem}}：\ignorespaces}{\par}
+\newcommand{\BookMediaPulse}[3]{\draw (#1,0)--(#1,#3)--({#1+#2},#3)--({#1+#2},0);}
+\newcommand{\BookMediaArrow}[3]{%
+ \draw[->,line width=.45pt] (#1,#3)--(#2,#3);%
+}
+\newcommand{\BookMediaHosts}{%
+ \node at (-3.72,4.65) {客户机};
+ \pic[scale=.63] at (-3.72,3.61) {doccomputer};
+ \node at (3.18,4.79) {服务器};
+ \pic[scale=.62] at (3.18,3.57) {docserver};
+}
+\newcommand{\BookMediaBrowser}{%
+ \draw[mediashell] (-4.44,1.61) rectangle (-2.94,3.04);
+ \node at (-3.70,2.33) {浏览器};
+}
+\newcommand{\BookMediaWebServer}{%
+ \node[align=center] at (3.32,2.38) {万维网\\服务器};
+}
+\newcommand{\BookMediaFlow}[5]{%
+ \draw[mediaflow] (#1,#3)--(#2,#3) node[midway,above,inner sep=1.0pt]{#5};
+  \node[mediamark] at ({#1+0.08},{#3+.29}) {#4};
+ 
+}
+\newcommand{\BookMediaCompactCloud}[5]{%
+ \begin{scope}[shift={(#1,#2)},xscale=#3,yscale=#4]
+ \path[draw,fill=black!3] (-1,0) .. controls (-1.16,.26) and (-.93,.54) .. (-.71,.42)
+   .. controls (-.69,.70) and (-.36,.75) .. (-.28,.52)
+   .. controls (-.10,.76) and (.17,.79) .. (.32,.54)
+   .. controls (.53,.72) and (.75,.60) .. (.78,.40)
+   .. controls (1.00,.52) and (1.13,.24) .. (1,0)
+   .. controls (1.11,-.27) and (.97,-.45) .. (.73,-.38)
+   .. controls (.67,-.66) and (.43,-.65) .. (.28,-.47)
+   .. controls (.10,-.68) and (-.11,-.68) .. (-.28,-.46)
+   .. controls (-.45,-.67) and (-.70,-.60) .. (-.76,-.36)
+   .. controls (-1.03,-.44) and (-1.16,-.20) .. (-1,0)--cycle;
+ \node[inner sep=.3pt] at (0,.02) {#5};
+ \end{scope}%
+}
+
+\newcommand{\BookMediaOpeningNote}[1]{\footnote[1]{注：#1}}
+\newenvironment{BookMediaResumedSteps}[1]{\begin{BookItems}\setcounter{bookitem}{#1}}{\end{BookItems}}

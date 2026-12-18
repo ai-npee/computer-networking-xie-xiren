@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.04cm,y=.515cm,line width=.46pt,font=\fontsize{8.1bp}{10bp}\selectfont,>=stealth]
+  \draw[->] (0,.34)--(0,-9.5) node[below right,inner sep=1pt] {\(t\)};
+  \draw[->] (3.98,.34)--(3.98,-9.5) node[below right,inner sep=1pt] {\(t\)};
+  \node[above] at (0,.38) {发送方}; \node[above] at (3.98,.38) {接收方};
+  \foreach \i/\y in {1/0,2/-1.1,4/-3.3,5/-4.4,6/-5.5,7/-6.6}{
+    \draw[->] (0,\y) node[left,inner sep=2pt] {发送 \(\mathrm M_{\i}\)}--(3.98,{\y-.71});
+  }
+  \draw[->] (0,-2.2) node[left,inner sep=2pt] {发送 \(\mathrm M_3\)}--(2.45,-2.64);
+  \path[draw,fill=white] (2.46,-2.50)--(2.92,-2.51)--(2.67,-2.22)--(3.13,-2.40)
+    --(3.19,-2.12)--(3.40,-2.43)--(3.71,-2.20)--(3.63,-2.49)--(4.06,-2.48)
+    --(3.71,-2.75)--(4.01,-2.94)--(3.56,-2.92)--(3.63,-3.22)
+    --(3.35,-3.03)--(3.20,-3.26)--(3.06,-3.01)--(2.69,-3.17)
+    --(2.87,-2.87)--(2.48,-2.91)--(2.71,-2.72)--cycle;
+  \node[inner sep=0pt] at (3.31,-2.70) {丢失};
+  \foreach \letter/\send/\receive in {1/-.95/-1.67,2/-2.04/-2.76}{
+    \draw[->] (3.98,\send) node[right,inner sep=2pt] {确认 \(\mathrm M_{\letter}\)}--(0,\receive);
+  }
+  \foreach \send/\receive in {-4.23/-5.06,-5.35/-6.19,-6.47/-7.30}{
+    \draw[->] (3.98,\send) node[right,inner sep=2pt] {重复确认 \(\mathrm M_2\)}--(0,\receive);
+    \draw[densely dashed,->] (0,\receive)--(-1.47,\receive);
+  }
+  \node[draw,align=center,minimum width=3.0cm,minimum height=1.66cm] at (-3.02,-6.22)
+    {收到3个连续的\\对 \(\mathrm M_2\) 的重复确认，\\立即快重传 \(\mathrm M_3\)};
+  \draw[->] (0,-7.74)--(3.98,-8.71)
+    node[pos=.58,above,sloped,inner sep=1pt] {立即快重传 \(\mathrm M_3\)};
+\end{tikzpicture}

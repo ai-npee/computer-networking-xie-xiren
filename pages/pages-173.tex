@@ -1,0 +1,35 @@
+把从 \(\mathrm R_2\) 离开 \(\mathrm{AS}_1\) 的 BGP 路由的 LOCAL-PREF 值设为 200。这一信息通过 iBGP 通告 \(\mathrm{AS}_1\) 内部的所有路由器。这样，凡是有分组要转发到 \(\mathrm{AS}_4\)，都优先选择从 \(\mathrm R_1\) 离开 \(\mathrm{AS}_1\)。
+\end{BookParagraph}
+\begin{BookFigure}{LOCAL-PREF 值较高的路由优先}{fig_bgp_local_pref}
+\bookinput{figures/chapter-four-50}
+\end{BookFigure}
+\begin{BookParagraph}
+但是，即使所有的通信量都通过这条高速链路，使得链路负荷过重，协议 BGP 也无法把一些负载调整到负载较轻的那条低速链路上。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果从几条 BGP 路由中找不出本地偏好值最高的路由，则执行下一条。
+\end{BookParagraph}
+\begin{BookBulletTopic}
+选择具有 \textbf{AS 跳数最少}的路由。
+\end{BookBulletTopic}
+\begin{BookParagraph}
+现观察\bookfigref{fig_bgp_as_hop_count}的例子。从 \(\mathrm{AS}_1\) 到 \(\mathrm{AS}_5\) 共有两条 BGP 路由，即 \(\mathrm{AS}_1\to\mathrm{AS}_2\to\mathrm{AS}_3\to\mathrm{AS}_5\) 和 \(\mathrm{AS}_1\to\mathrm{AS}_4\to\mathrm{AS}_5\)。根据选择具有 AS 跳数最少的原则，我们应选择只通过 1 个 AS 的 BGP 路由，即 \(\mathrm{AS}_1\to\mathrm{AS}_4\to\mathrm{AS}_5\)。但是没有想到，分组在 \(\mathrm{AS}_4\) 中反而要经过更多次数的转发（或许 \(\mathrm{AS}_4\) 是个很大的 AS），可能要花费更长的时间。可见选择经过 AS 数量最少的路由 \(\mathrm{AS}_1\to\mathrm{AS}_4\to\mathrm{AS}_5\) 未必更好。这个例子再次说明了协议 BGP 无法选择出最佳路由。
+\end{BookParagraph}
+\begin{BookFigure}{根据经过 AS 跳数的多少选择 BGP 路由}{fig_bgp_as_hop_count}
+\bookinput{figures/chapter-four-51}
+\end{BookFigure}
+\begin{BookBulletTopic}
+使用\textbf{热土豆路由选择算法}。
+\end{BookBulletTopic}
+\begin{BookParagraph}
+如果按前两种方法都无法选择最好的路由，那么就在要进入 BGP 路由的 AS，执行热土豆路由选择算法。例如在\bookfigref{fig_bgp_hot_potato_routing}中，从 \(\mathrm{AS}_1\) 出发，共有两条 BGP 路由可到达 \(\mathrm{AS}_3\)：
+\end{BookParagraph}
+\begin{BookParagraph}
+\underline{BGP 路由 1}：从 \(\mathrm R_3\) 离开 \(\mathrm{AS}_1\)，然后进入 \(\mathrm{AS}_2\)，再到 \(\mathrm{AS}_3\)。\par
+\underline{BGP 路由 2}：从 \(\mathrm R_4\) 离开 \(\mathrm{AS}_1\)，然后进入 \(\mathrm{AS}_2\)，再到 \(\mathrm{AS}_3\)。
+\end{BookParagraph}
+\begin{BookFigure}{热土豆路由选择算法的应用举例（图中的连接都是物理连接）}{fig_bgp_hot_potato_routing}
+\bookinput{figures/chapter-four-52}
+\end{BookFigure}
+\begin{BookParagraph}
+假定这两条 BGP 路由的本地偏好相同，同时所经过的 AS 个数也相同。在这种情况下，%

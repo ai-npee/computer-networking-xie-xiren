@@ -1,0 +1,22 @@
+（这样可以保持兼容性），同时将争用期增大为 512 字节。凡发送的 MAC 帧长不足 512 字节时，就用一些特殊字符填充在帧的后面，使 MAC 帧的发送长度增大到 512 字节，这对有效载荷\booknote{\textbf{有效载荷}(payload)是个很常用的名词。它表示在一个分组中，去掉首部和尾部（如果有尾部的话）的控制字段后，剩下的有用的数据部分。显然，在不同层次中，有效载荷所代表的内容是不一样的。例如，数据链路层一个帧的有效载荷，就包含了网络层 IP 数据报的 IP 首部和数据部分。而从网络层看，只有 IP 数据报中的数据部分，才是网络层 IP 数据报的有效载荷。如果 IP 数据报中的数据是运输层的 TCP 报文段，那么从运输层看，其有效载荷只是运输层 TCP 报文段中的数据部分（要把 TCP 的首部去除）。}并无影响。接收端在收到以太网的 MAC 帧后，要把所填充的特殊字符删除后才向高层交付。当原来仅 64 字节长的短帧填充到 512 字节时，所填充的 448 字节就造成了很大的开销。
+\end{BookParagraph}
+\begin{BookParagraph}
+为此，吉比特以太网还增加了一种功能称为\textbf{分组突发}(packet bursting)。这就是当很多短帧要发送时，第一个短帧要采用上面所说的载波延伸的方法进行填充。但随后的一些短帧则可一个接一个地发送，它们之间只需留有必要的帧间最小间隔即可。这样就形成一串分组的突发，直到达到 1500 字节或稍多一些为止。当吉比特以太网工作在全双工方式时（即通信双方可同时进行发送和接收数据），不使用载波延伸和分组突发。
+\end{BookParagraph}
+\begin{BookParagraph}
+吉比特以太网交换机可以直接与多个图形工作站相连，也可用作百兆以太网的主干网，与百兆比特或吉比特交换机相连，然后再和大型服务器连接在一起。\bookfigref{fig_gigabit_ethernet_layout}是吉比特以太网的一种配置举例。
+\end{BookParagraph}
+\begin{BookFigure}{吉比特以太网的配置举例}{fig_gigabit_ethernet_layout}
+\input{figures/figure_gigabit_ethernet_layout}
+\end{BookFigure}
+\end{BookSubsection}
+\begin{BookSubsection}{10 吉比特以太网(10GbE)和更快的以太网}{sub_10gbe}
+\begin{BookParagraph}
+10GbE 并非把吉比特以太网的速率简单地提高到 10 倍，因为还有许多技术上的问题要解决。下面是 10GbE 的主要特点。顺便指出，10 吉比特就是 \(10\times10^9\) 比特，有人愿意称之为“万兆比特”。虽然“万”是中国的一种常用的计量单位，但这与国际上通用的表示方法不一致，因此本书不予采用。
+\end{BookParagraph}
+\begin{BookParagraph}
+10GbE 的帧格式与 10 Mbit/s, 100 Mbit/s 和 1 Gbit/s 以太网的\textbf{帧格式完全相同}，并保留了 802.3 标准规定的\textbf{以太网最小帧长}和\textbf{最大帧长}。这就使用户在将其已有的以太网进行升级时，仍能和较低速率的以太网很方便地通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{10GbE 只工作在全双工方式}，因此\textbf{不存在争用问题，当然也不使用 CSMA/CD 协议}。这就使得 10GbE 的传输距离大大提高了（因为不再受必须进行碰撞检测的限制）。
+\end{BookParagraph}

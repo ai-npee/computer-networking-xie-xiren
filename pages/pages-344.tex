@@ -1,0 +1,36 @@
+但其散列值的长度为 160 位（比 MD5 的 128 位多了 25\%）。SHA-1 也是先把输入报文划分为许多 512 位长的数据块，然后经过复杂运算后得出散列值。SHA-1 比 MD5 更安全，但计算起来却比 MD5 要慢些。1995 年发布的新版本 SHA-1 [RFC 3174]在安全性方面有了很大的改进。
+\end{BookParagraph}
+\begin{BookParagraph}
+但 SHA-1 后来也被证明其实际安全性并未达到设计要求，并且也曾被王小云教授的研究团队攻破。谷歌也宣布了攻破 SHA-1 的消息。现在 SHA-1 已被另外的两个版本 SHA-2 [RFC 6234]和 SHA-3 [W-SHA3]所替代。SHA-2 和 SHA-3 都各有好几种类型。前者有 SHA-224, SHA-256, SHA-384 和 SHA-512，后者有 SHA3-224, SHA3-256, SHA3-384 和 SHA3-512。在上面名称最后的 3 位数字表示散列的位数。这里需要指出，SHA-3 采用了与 SHA-2 完全不同的散列函数。现在许多组织都已纷纷宣布停用 SHA-1。例如，微软于 2017 年 1 月 1 日起停止支持 SHA-1 证书，而以前签发的 SHA-1 证书也必须更换为 SHA-2 证书。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，MD5 或 SHA-1 “被攻破”，是指有人能设法找出具有相同散列值的一对报文。这样就动摇了 MD5 或 SHA-1 的安全性。但是，密码学家目前尚无法把一个任意已知的报文 \(X\)，篡改为具有同样 MD5 或 SHA-1 散列值的另一报文 \(Y\)。
+\end{BookParagraph}
+\begin{BookRunInHeading}{用报文鉴别码实现报文鉴别}{head_security_mac}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+下面进一步讨论怎样使用散列函数来实现报文鉴别。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面给出的三个简单步骤，给出鉴别报文的初步概念。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+用户 A 首先根据自己的明文 \(X\) 计算出散列 \(H(X)\)（例如，使用 MD5）。为简单起见，我们把得出的散列 \(H(X)\) 记为 \(H\)。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+用户 A 把散列 \(H\) 拼接在明文 \(X\) 的后面，生成了扩展的报文 \((X,H)\)，然后发送给 B。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+用户 B 收到了这个扩展的报文 \((X,H)\)。因为散列的长度 \(H\) 是早已知道的固定值，因此很容易把收到的散列 \(H\) 和明文 \(X\) 分离开。B 通过散列函数的运算，计算出所收到的明文 \(X\) 的散列 \(H(X)\)。若 \(H(X)=H\)，则 B 就认为所收到的明文是 A 发送过来的。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookSafetyNote}
+原书随后演示用无密钥散列冒充发送方的操作，未照录。上述无密钥散列的匹配仅表明报文与所附摘要一致，不能证明发送者身份；需要有密钥的报文鉴别码或经验证的数字签名。
+\end{BookSafetyNote}
+\begin{BookParagraph}
+因此，必须设法对上述的攻击进行防范。解决的办法可以是：A 把\textbf{双方共享的密钥} \(K\)（\(K\) 就是一串不太长的字符串）拼接到报文 \(X\) 后，进行散列运算（如\bookfigref{fig_auth_mac} 所示）。散列运算得出的结果为\textbf{固定长度}的 \(H(X+K)\)，称为\textbf{报文鉴别码 MAC} (Message Authentication Code)。请注意：局域网中使用的媒体接入控制 MAC 正好也使用这三个字母，因此在看到缩写词 MAC 时应注意上下文。A 把报文鉴别码 MAC 拼接在报文 \(X\) 后面，得到扩展的报文，发送给 B。我们注意到，共享密钥 \(K\) 并没有出现在网上传送的扩展的报文中。
+\end{BookParagraph}
+\begin{BookParagraph}
+B 收到扩展的报文后，把报文鉴别码 MAC 与报文 \(X\) 进行分离。B 再用同样的密钥 \(K\) 与报文 \(X\) 拼接，再进行散列运算，把得出的结果 \(H(X+K)\) 与分离出的报文鉴别码 MAC 进行比较。如相等，就可确认收到的报文 \(X\) 的确是 A 发送的。只要入侵者不掌握密钥 \(K\)，就无法伪造 A 的报文鉴别码 MAC，因而无法伪造 A 发送的报文。像这样的报文鉴别码称为\textbf{数字签名}，或\textbf{数字指纹}。\bookfigref{fig_auth_mac} 所示的过程就是 A 对报文进行了签名，而 B 对报文进行了鉴别。
+\end{BookParagraph}

@@ -1,0 +1,58 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{network-tail}[2026/12/18 Computer Networks eighth edition appendices B and C]
+\RequirePackage{url}
+\urlstyle{same}
+\newenvironment{TailLeaf}[1]{%
+ \clearpage\setcounter{page}{#1}\fontsize{10.38bp}{14.55bp}\selectfont
+ \ifnum#1=461\relax\fontsize{10.35bp}{15.0bp}\selectfont\fi
+ \ifnum#1=472\relax\fontsize{9.77bp}{13.13bp}\selectfont\fi
+ \ifnum#1=473\relax\fontsize{9.72bp}{12.89bp}\selectfont\fi
+ \ifnum#1=474\relax\fontsize{10.35bp}{15.15bp}\selectfont\fi
+ \ignorespaces
+}{\par}
+\newenvironment{TailAppendix}[3]{%
+ \par\vspace*{33bp}\phantomsection\label{#3}%
+ \addcontentsline{toc}{chapter}{附录 #1\texorpdfstring{\quad}{ }#2}%
+ {\centering\sffamily\fontsize{16.5bp}{20bp}\selectfont 附录 #1\quad #2\par}%
+ \nobreak\vspace{17bp}%
+}{\par}
+\newenvironment{TailGlossary}{\par\setlength{\parindent}{0pt}\raggedright}{\par}
+\newcommand\TailGlossRoman[1]{{\booklatinfont #1}}
+\newsavebox\tailglossbox
+\newcommand\TailFitLine[2]{%
+ \sbox\tailglossbox{#2}%
+ \ifdim\wd\tailglossbox>#1\relax\resizebox{#1}{!}{\usebox\tailglossbox}%
+ \else\usebox\tailglossbox\fi
+}
+\newcommand\TailGloss[3]{\par\noindent\TailFitLine{\linewidth}{{\booklatinfont\bfseries #1}\,#2\enspace#3}\par}
+\newcommand\TailGlossLongEnglish[4]{%
+ \par\noindent\TailFitLine{\linewidth}{{\booklatinfont\bfseries #1}\,\TailGlossRoman{(#2}}\par
+ \noindent\hspace*{3.7em}\TailFitLine{\dimexpr\linewidth-3.7em\relax}{\TailGlossRoman{#3)}\enspace#4}\par
+}
+\newcommand\TailGlossLongChinese[4]{%
+ \TailGloss{#1}{\TailGlossRoman{(#2)}}{#3}%
+ \noindent\hspace*{.70\linewidth}#4\par
+}
+
+
+\newenvironment{TailRefHeading}[3]{%
+ \par\addvspace{8bp}\phantomsection\label{#3}%
+ \addcontentsline{toc}{section}{#1. #2}%
+ {\sffamily\bfseries\fontsize{11.2bp}{14.3bp}\selectfont\noindent #1.\enspace #2\par}\nobreak\vskip8bp
+}{\par}
+\newcounter{tailref}
+\newcommand\TailItalic[1]{{\booklatinfont\itshape #1}}
+\newcommand\TailMono[1]{{\fontfamily{lmtt}\selectfont #1}}
+\newenvironment{TailReference}[1]{%
+ \par\refstepcounter{tailref}\label{bib:#1}%
+ \leftskip=6.25em\parindent=0pt\noindent\llap{\makebox[6.25em][l]{[#1]}}\ignorespaces
+}{\par}
+\newsavebox\tailurlbox
+\newenvironment{TailWebReference}[2]{%
+ \par\refstepcounter{tailref}\label{bib:#1}%
+ \noindent\sbox\tailurlbox{{\booklatinfont[#1]\quad\detokenize{#2}}}%
+ \ifdim\wd\tailurlbox>\linewidth
+   \resizebox{\linewidth}{!}{\usebox\tailurlbox}%
+ \else\usebox\tailurlbox\fi\ignorespaces
+}{\par}
+\endinput

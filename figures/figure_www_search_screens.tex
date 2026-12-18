@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.60cm,y=.60cm,font=\fontsize{5.5bp}{7bp}\selectfont]
+\draw (0,3.10) rectangle (20,6.12);
+\node[font=\sffamily\fontsize{21bp}{22bp}\selectfont,text=black!75] at (9.93,5.30) {Go\textcolor{black!24}{o}gle};
+\node[text=black!40] at (11.65,4.64) {简体中文};
+\draw[black!25] (4.82,3.39) rectangle (14.94,4.03);
+\draw[gray] (5.02,3.55)--(5.02,3.88);
+\draw[gray,line width=.72pt] (14.58,3.68)--(14.58,3.90);
+\draw[gray] (14.49,3.71) arc[start angle=180,end angle=360,radius=.09] (14.58,3.62)--(14.58,3.57);
+\node[font=\fontsize{7.5bp}{9bp}\selectfont] at (10,2.72) {\BookScreenPanel{fig_www_search_full}\quad 全文检索举例};
+\draw (0,-.83) rectangle (20,2.28);
+\node[anchor=west,font=\fontsize{8bp}{9bp}\selectfont\bfseries] at (.28,1.52) {\textit{sina} 新浪网};
+\node[anchor=west,font=\fontsize{5.4bp}{6.5bp}\selectfont] at (.79,1.16) {sina.com.cn};
+\draw[black!19] (2.93,1.12) rectangle (11.05,1.88);
+\fill[black!32] (9.73,1.12) rectangle (11.05,1.88);
+\node[gray,anchor=west] at (3.08,1.50) {新闻};
+\draw[white] (10.28,1.54) circle (.11) (10.36,1.47)--(10.49,1.34);
+\node[text=black!35] at (12.20,1.50) {厦门};
+\fill[black!40] (14.80,1.00) rectangle (16.70,1.94);
+\draw[white,line width=.7pt] (14.84,1.11)--(15.29,1.69)--(15.71,1.32)--(16.07,1.56)--(16.58,1.29);
+\node[font=\bfseries\fontsize{4.35bp}{5.35bp}\selectfont,align=left,anchor=west,inner sep=1pt] at (16.76,1.42) {网络举报 APP 下载\\互联网违法和不良信息举报};
+\foreach \row [count=\y from 0] in {
+ {新闻,军事,社会,国际,体育,NBA,中超,英超,博客,专栏,文史,天气,时尚,女性,健康,育儿,城市,福建,江苏,English,微博},
+ {财经,股票,基金,期货,娱乐,明星,电影,星座,视频,综艺,航拍,直播,教育,高考,公益,佛学,旅游,航空,彩票,高尔夫,邮箱},
+ {科技,手机,探索,外汇,汽车,报价,买车,秒车,房产,二手房,家居,收藏,图片,读书,情感,法院,游戏,页游,手游,SHOW,更多}}{%
+ \foreach \caption [count=\x from 0] in \row {\node[anchor=center,font=\fontsize{4.6bp}{5.2bp}\selectfont] at ({.39+.957*\x},{.62-.48*\y}) {\caption};}}
+\node[font=\fontsize{7.5bp}{9bp}\selectfont] at (10,-1.23) {\BookScreenPanel{fig_www_search_directory}\quad 分类检索举例};
+\end{tikzpicture}

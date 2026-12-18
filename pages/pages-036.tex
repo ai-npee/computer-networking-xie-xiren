@@ -1,0 +1,22 @@
+\begin{BookOpeningFigure}{无限循环的协议}{fig_infinite_protocol}
+\input{figures/figure_infinite_protocol}
+\end{BookOpeningFigure}
+\begin{BookParagraph}
+这个例子告诉我们，看似非常简单的协议，设计起来要考虑的问题还是比较多的。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{TCP/IP 的体系结构}{sub_tcp_ip_architecture}
+\begin{BookParagraph}
+前面已经说过，TCP/IP 的体系结构比较简单，它只有四层。\bookfigref{fig_tcp_ip_four} 给出了这种四层协议表示方法的例子。
+\end{BookParagraph}
+\begin{BookFigure}{TCP/IP 四层协议的表示方法举例}{fig_tcp_ip_four}
+\input{figures/figure_tcp_ip_four}
+\end{BookFigure}
+\begin{BookParagraph}
+应当指出，技术的发展并不遵循严格的 OSI 分层概念。实际上现在的互联网使用的 TCP/IP 体系结构有时已经演变成为\bookfigref{fig_tcp_ip_alternative} 所示的那样，即某些应用程序可以直接使用 IP 层，或直接使用最下面的链路层[PETE12]。虽然 TCP/IP 协议族得到了非常广泛的应用，但对 TCP/IP 体系结构的批评意见也有不少。例如，这个体系结构没有清晰地阐明区分开服务、接口和协议之间的关系，而链路层并非真正的一个层次，而仅仅是强调了 IP 层需要这样一个与网络的接口。这个体系结构没有把重要的物理层和链路层的内容包含进来。
+\end{BookParagraph}
+\begin{BookFigure}{TCP/IP 体系结构的另一种表示方法}{fig_tcp_ip_alternative}
+\input{figures/figure_tcp_ip_alternative}
+\end{BookFigure}
+\begin{BookParagraph}
+还有另一种方法用来表示 TCP/IP 协议族（如\bookfigref{fig_tcp_ip_hourglass} 所示），它的特点是上下两头大而中间小：应用层和网络接口层都有多种协议，而中间的 IP 层很小，上层的各种协议都向下%

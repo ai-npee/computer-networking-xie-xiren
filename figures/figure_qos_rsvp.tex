@@ -1,0 +1,40 @@
+\begin{tikzpicture}[qosfig,x=7.05mm,y=4.65mm]
+ \foreach \dy/\mode in {0/a,-4.92/b}{
+ \begin{scope}[shift={(0,\dy)}]
+  \coordinate (h1) at (-6.78,0); \coordinate (r1) at (-4.37,0); \coordinate (r2) at (-1.93,0);
+  \coordinate (r3) at (.89,1.08); \coordinate (r4) at (.89,-.92);
+  \coordinate (h2) at (3.52,1.49); \coordinate (h3) at (3.52,.44);
+  \coordinate (h4) at (3.52,-1.39); \coordinate (h5) at (.18,-2.15);
+  \draw (h1)--(r1)--(r2)--(r3) (r2)--(r4)
+    (r3)--(2.28,1.08) (2.28,.30)--(2.28,1.71) (2.28,1.49)--(h2) (2.28,.44)--(h3)
+    (r4)--(2.27,-.92) (2.27,-.69)--(2.27,-1.59) (2.27,-1.39)--(h4)
+    (r4)--(.89,-1.70)--(-1.10,-1.70) (.18,-1.70)--(h5);
+  \foreach \place/\lab in {r1/1,r2/2,r3/3,r4/4}{
+     \pic[scale=.95] at (\place){qosrouter};
+     \node[above,inner sep=1.8pt] at (\place){\(\mathrm R_{\lab}\)};
+  }
+  \foreach \place/\lab/\rate in {h1/1/{},h2/2/{50 kbit/s},h3/3/{100 kbit/s},h4/4/{3 Mbit/s},h5/5/{3 Mbit/s}}{
+     \pic[scale=.63] at (\place){doccomputer};
+     \def\qoshone{1}\ifx\lab\qoshone
+        \node[left,inner sep=2.8pt] at (\place){\(\mathrm H_1\)};
+     \else
+        \node[right,inner sep=4.0pt] at (\place){\(\mathrm H_{\lab}\)\enspace \rate};
+     \fi
+  }
+  \node[above,inner sep=2.1pt] at (-6.78,.54){源点};
+  \def\qosmodea{a}\ifx\mode\qosmodea
+    \foreach \xa/\ya/\xb/\yb in {-6.04/.24/-4.94/.24,-3.68/.24/-2.50/.24,-.98/.57/-.08/.92,-.98/-.36/-.07/-.75,1.68/1.25/2.72/1.62,1.71/.79/2.76/.47,1.67/-1.08/2.77/-1.37,.63/-1.26/.30/-1.98}{
+      \draw[->,line width=.86pt] (\xa,\ya)--(\xb,\yb);
+    }
+    \node[qosbox,rounded corners=1.4pt] at (-4.99,-1.84){\(\longrightarrow\)\quad 表示 PATH 报文};
+    \node at (-.32,-2.99){(a) 源点用多播发送 PATH 报文};
+  \else
+    \foreach \xa/\ya/\xb/\yb/\rlabel in {-4.93/.24/-6.03/.24/{3 Mbit/s},-2.54/.24/-3.69/.24/{3 Mbit/s},-.09/.98/-1.02/.57/{100 kbit/s},-.08/-.81/-1.02/-.36/{3 Mbit/s},2.75/1.61/1.68/1.28/{},2.73/.47/1.67/.82/{},2.77/-1.37/1.67/-1.08/{},.30/-1.99/.63/-1.29/{}}{
+      \draw[->,line width=.77pt,black!77] (\xa,\ya)--(\xb,\yb) node[midway,above,sloped,inner sep=1.30pt]{\rlabel};
+    }
+    \node[qosbox,rounded corners=1.4pt] at (-4.99,-1.84){\(\Longrightarrow\)\quad 表示 RESV 报文};
+    \node at (-.32,-2.99){(b) 各终点向源点返回 RESV 报文};
+  \fi
+ \end{scope}
+ }
+\end{tikzpicture}

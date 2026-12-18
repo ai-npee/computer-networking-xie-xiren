@@ -1,0 +1,29 @@
+相似。一听见会场安静，我们就立即发言，但偶尔也会发生几个人同时抢着发言而产生冲突的情况。\bookfigref{fig_csma_collision_timing}所示的例子可以说明这种情况。设图中的局域网两端的站 A 和 B 相距 1 km，用同轴电缆相连。\textbf{电磁波在 1 km 电缆的传播时延约为 5 μs}（这个数字应当记住）。因此，A 向 B 发出的数据，在约 5 μs 后才能传送到 B。换言之，B 若在 A 发送的数据到达 B 之前发送自己的帧（因为这时 B 的载波监听检测不到 A 所发送的信息），则必然要在某个时间和 A 发送的帧发生碰撞。碰撞的结果是两个帧都变得无用。在局域网的分析中，常把总线上的\textbf{单程端到端传播时延}记为 \(\tau\)。发送数据的站希望尽早知道是否发生了碰撞。那么，A 发送数据后，\textbf{最迟}要经过多长时间才能知道自己发送的数据和其他站发送的数据有没有发生碰撞？从\bookfigref{fig_csma_collision_timing}不难看出，这个时间最多是\textbf{两倍的总线端到端的传播时延}\((2\tau)\)，或总线的\textbf{端到端往返传播时延}。由于局域网上任意两个站之间的传播时延有长有短，因此\textbf{局域网必须按最坏情况设计}，即取总线两端的两个站之间的传播时延（这两个站之间的距离最大）为端到端传播时延。
+\end{BookParagraph}
+\begin{BookFigure}{传播时延对载波监听的影响}{fig_csma_collision_timing}
+\input{figures/figure_csma_collision_timing}
+\end{BookFigure}
+\begin{BookParagraph}
+显然，在使用 CSMA/CD 协议时，一个站\textbf{不可能同时进行发送和接收（但必须边发送边监听信道）}。因此使用 CSMA/CD 协议的以太网不可能进行全双工通信而只能进行\textbf{双向交替通信（半双工通信）}。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面是\bookfigref{fig_csma_collision_timing}中的一些重要的时刻。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 \(t=0\) 时，A 发送数据。B 检测到信道为空闲。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 \(t=\tau-\delta\) 时（这里 \(\tau>\delta>0\)），A 发送的数据还没有到达 B 时，由于 B 检测到信道是空闲的，因此 B 发送数据。
+\end{BookParagraph}
+\begin{BookParagraph}
+经过时间 \(\delta/2\) 后，即在 \(t=\tau-\delta/2\) 时，A 发送的数据和 B 发送的数据发生了碰撞，但这时 A 和 B 都不知道发生了碰撞。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 \(t=\tau\) 时，B 检测到发生了碰撞，于是停止发送数据。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 \(t=2\tau-\delta\) 时，A 也检测到发生了碰撞，因而也停止发送数据。
+\end{BookParagraph}
+\begin{BookParagraph}
+A 和 B 发送数据均失败，它们都要推迟一段时间再重新发送。
+\end{BookParagraph}

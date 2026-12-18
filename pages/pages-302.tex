@@ -1,0 +1,33 @@
+们的二进制编码\booknote{ASCII 码原来定义为 7 位码。但最初为了增加检错能力就增加了一个奇偶检验位，因而使用一个字节（8 位）表示一个 ASCII 码。于是 ASCII 码就变成了 8 位码，但其最高位一定是 0，而后面的 7 位就是最初定义的 ASCII 编码。}需要 96 位，和原来的 32 位相比，开销达 200\%。而等号“=”的二进制代码为 00111101，即十六进制的 3D，因此等号“=”的 quoted-printable 编码为“=3D”。
+\end{BookParagraph}
+\begin{BookParagraph}
+对于任意的二进制文件，可用 base64 编码。这种编码方法是先把二进制代码划分为一个个 24 位长的单元，然后把每一个 24 位单元划分为 4 个 6 位组。每一个 6 位组按以下方法转换成 ASCII 码。6 位的二进制代码共有 64 种不同的值，从 0 到 63。用 A 表示 0，用 B 表示 1，等等。26 个大写字母排列完毕后，接下去再排 26 个小写字母，再后面是 10 个数字，最后用“+”表示 62，而用“/”表示 63。再用两个连在一起的等号“==”和一个等号“=”分别表示最后一组的代码只有 8 位或 16 位。回车和换行都忽略，它们可在任何地方插入。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面是一个 base64 编码的例子：
+\end{BookParagraph}
+\begin{BookBinaryExample}
+\BookBinaryLine{24 位二进制代码}{\multicolumn{4}{c}{01001001 00110001 01111001}}
+\BookBinaryLine{划分为 4 个 6 位组}{010010 & 010011 & 000101 & 111001}
+\BookBinaryLine{对应的 base64 编码}{S & T & F & 5}
+\BookBinaryLine{用 ASCII 编码发送}{01010011 & 01010100 & 01000110 & 00110101}
+\end{BookBinaryExample}
+\begin{BookParagraph}
+不难看出，24 位的二进制代码采用 base64 编码后变成了 32 位，开销为 8 位，占 32 位的 25\%。
+\end{BookParagraph}
+\begin{BookRunInHeading}{内容类型}{head_mime_content_type}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+MIME 标准规定 Content-Type 说明必须含有两个标识符，即内容\textbf{类型}(type)和\textbf{子类型}(subtype)，中间用“/”分开。
+\end{BookParagraph}
+\begin{BookParagraph}
+MIME 一直到现在还是草案标准。除了内容类型和子类型，MIME 允许发件人和收件人自己定义专用的内容类型。但为避免可能出现名字冲突，标准要求为专用的内容类型选择的名字要以字符串 X-开始。后来陆续出现了几百个子类型，而且子类型的数目还在不断地增加。现在可以在网站上查出现有的 MIME 类型和子类型的名称，以及申请新的子类型的具体步骤[W-MEDIA-TYPE]。\booktableref{tab_mail_mime_type} 列出了 MIME 常用的内容类型、子类型举例及其说明\booknote{GIF (Graphics Interchange Format), JPEG (Joint Photographic Expert Group) 和 TIFF (Tagged Image File Format)都是静止图像（如照片）格式的标准，前两者是压缩的，后者可以是压缩的，也可以是不压缩的。而 MPEG (Motion Picture Experts Group)是活动图像（如电影）的压缩标准，包括 MPEG 视频、MPEG 音频和 MPEG 系统（视频音频同步）三个部分。QuickTime 是苹果公司的媒体播放器。VRML (Virtual Reality Modeling Language)是虚拟现实建模语言。PDF (Portable Document Format)是 Adobe 公司开发的一种电子文件格式。ZIP 是一种文件压缩算法。}。
+\end{BookParagraph}
+\begin{BookTable}{可出现在 MIME Content-Type 说明中的类型及子类型举例}{tab_mail_mime_type}
+\begin{BookMIMETypeMatrix}
+\BookMailRow{text（文本）& plain, html, xml, css& 不同格式的文本}
+\BookMailRow{image（图像）& gif, jpeg, tiff& 不同格式的静止图像}
+\BookMailRow{audio（音频）& basic, mpeg, mp4& 可听见的声音}
+\BookMailRow{video（视频）& mpeg, mp4, quicktime& 不同格式的影片}
+\end{BookMIMETypeMatrix}
+\end{BookTable}

@@ -1,0 +1,23 @@
+\begin{BookFigure}{DS 域、边界路由器和内部路由器的示意图}{fig_qos_ds_domains}
+\input{figures/figure_qos_ds_domains}
+\end{BookFigure}
+\begin{BookRunInItem}{}
+边界路由器中的功能较多，可分为\textbf{分类器}(classifier)和\textbf{通信量调节器}(conditioner)两大部分。调节器又由\textbf{标记器}(marker)、\textbf{整形器}(shaper)和\textbf{测定器}(meter)三个部分组成。分类器根据分组首部中的一些字段（如源地址、目的地址、源端口、目的端口或分组的标识等）对分组进行分类，然后将分组交给标记器。标记器根据分组的类别设置 DS 字段的值。以后在分组的转发过程中，就根据 DS 字段的值使分组得到相应的服务。测定器根据事先商定的 SLA 不断地测定分组流的速率（与事前商定的数值相比较），然后确定应采取的行动，例如，可重新打标记或交给整形器进行处理。整形器中设有缓存队列，可以将突发的分组峰值速率平滑为较均匀的速率，或丢弃一些分组。在分组进入内部路由器后，路由器就根据分组的 DS 值进行转发。\bookfigref{fig_qos_ds_boundary} 给出了边界路由器中各功能块的关系。
+\end{BookRunInItem}
+\begin{BookFigure}{边界路由器中的各功能块的关系}{fig_qos_ds_boundary}
+\input{figures/figure_qos_ds_boundary}
+\end{BookFigure}
+\begin{BookRunInItem}{}
+DiffServ 提供了一种\textbf{聚合}(aggregation)功能。DiffServ 不是为网络中的每一个流维持供转发时使用的状态信息，而是把若干个流根据其 DS 值聚合成少量的流。路由器对相同 DS 值的流都按相同的优先级进行转发。这就大大简化了网络内部的路由器的转发机制。区分服务 DiffServ 不需要使用 RSVP 信令。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookRunInHeading}{每跳行为 PHB}{head_qos_phb}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+DiffServ 定义了在转发分组时体现服务水平的\textbf{每跳行为} PHB (Per-Hop Behavior)。所谓\textbf{“行为”}就是指在转发分组时路由器对分组是怎样处理的。“行为”的例子可以是：“首先转发这个分组”或“最后丢弃这个分组”。“每跳”是强调这里所说的行为只涉及本路由器转发的这一跳的行为，而下一个路由器再怎样处理则与本路由器的处理无关。这和 IntServ/RSVP 考虑的服务质量是“端到端”的很不一样。
+\end{BookParagraph}
+\begin{BookParagraph}
+IETF 的 DiffServ 工作组已经定义了两种 PHB，即\textbf{迅速转发} PHB 和\textbf{确保转发} PHB。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{迅速转发} PHB (Expedited Forwarding PHB)可记为 EF PHB，或 EF [RFC 3246，建议标准]。EF 指明离开一个路由器的通信量的数据率必须等于或大于某一数值。因此 EF PHB 用

@@ -1,0 +1,20 @@
+\begin{ProofVector}[x=1bp,y=1bp]{左图为被动扫描，两接入点先发信标帧，移动站A随后与AP2交换关联请求和响应；右图为主动扫描，站A广播探测，收到响应后与AP2交换关联请求和响应。}
+\def\pairsetup#1#2{\begin{scope}[shift={(#2,0)}]
+\draw[densely dotted] (40,50) circle[radius=42bp];\draw[densely dotted] (104,50) circle[radius=42bp];
+\node at (40,86) {BSS$_1$};\node at (106,86) {BSS$_2$};
+\ProofAP{#1po}{23,54}{AP$_1$}\ProofAP{#1pt}{119,61}{AP$_2$}
+\ProofMobile{#1mo}{74,23}{}
+\node[below,inner sep=1pt] at (#1mo) {A};
+\node at (74,-3) {(#1)};
+\end{scope}}
+\pairsetup{a}{0}\pairsetup{b}{177}
+\draw[->] (apo)--node[above,at start,sloped,inner sep=1pt]{\ProofStepNumber{❶}} (amo);
+\draw[->] ([xshift=-4bp]apt.center)--node[above,near start,sloped,inner sep=1pt]{\ProofStepNumber{❶}} ([xshift=-4bp]amo.center);
+\draw[->] (amo)--node[above,near start,sloped,inner sep=.4pt]{\ProofStepNumber{❷}} (apt);
+\draw[->] ([xshift=4bp]apt.center)--node[below,near start,sloped,inner sep=.5pt]{\ProofStepNumber{❸}} ([xshift=4bp]amo.center);
+\foreach \x/\y in {30/27,34/50,48/69,71/77,101/60,130/30}{\draw[densely dashed,->] (bmo)--node[pos=.65,above,sloped,inner sep=.2pt]{\ProofStepNumber{❶}} ({177+\x},\y);}
+\draw[->] (bpo)--node[above,near start,sloped,inner sep=1pt]{\ProofStepNumber{❷}} (bmo);
+\draw[->] ([xshift=-3.8bp]bpt.center)--node[above,near start,sloped,inner sep=.1pt]{\ProofStepNumber{❷}} ([xshift=-3.8bp]bmo.center);
+\draw[->] (bmo)--node[above,near start,sloped,inner sep=.7pt]{\ProofStepNumber{❸}} (bpt);
+\draw[->] ([xshift=4bp]bpt.center)--node[below,near start,sloped,inner sep=.7pt]{\ProofStepNumber{❹}} ([xshift=4bp]bmo.center);
+\end{ProofVector}

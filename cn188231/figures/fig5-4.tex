@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.2bp}{10bp}\selectfont]
+\foreach \shift/\n in {0/1,196/2}{
+ \begin{scope}[xshift=\shift bp]
+ \draw (0,68) rectangle (71,87);
+ \draw (0,34) rectangle (71,51);
+ \node at (35,94){\cnHost{\n}};
+ \ifnum\n=1\relax
+  \foreach \x/\p/\q in {12/1/a,35/2/b,58/3/c}{
+   \begin{scope}[shift={(\x-4,71)}]\cnDocIcon\end{scope}
+   \node[anchor=east,inner sep=1bp] at (\x-3,80){\cnProc{\p}};
+   \coordinate (P\p) at (\x,74);
+   \draw[fill=white] (\x-6,51) rectangle (\x+6,67);
+   \foreach \dy in {55,58,61,64}{\draw[thin] (\x-4,\dy)--(\x+4,\dy);}
+   \draw[cnflow] (\x,71)--(\x,66);
+   \draw[cnflow] (\x,50)--(35,34);
+   \node[anchor=east,inner sep=.7bp] at (\x-6,57){\q};
+  }
+  \node[anchor=east] at (-1,78){应用层};\node[anchor=east] at (-1,60){端口};\node[anchor=east] at (-1,42){运输层};
+  \node[anchor=west] (mux) at (86,42){复用};\draw[cnflow] (mux.west)--(70,42);
+  \node[anchor=west] (ap) at (89,79){应用进程};\draw[cnflow] (ap.west)--(62,78);
+ \else
+  \foreach \x/\p/\q in {22/4/x,47/5/y}{
+   \begin{scope}[shift={(\x-4,71)}]\cnDocIcon\end{scope}
+   \node[anchor=east,inner sep=1bp] at (\x-3,80){\cnProc{\p}};
+   \draw[fill=white] (\x-6,51) rectangle (\x+6,67);
+   \foreach \dy in {55,58,61,64}{\draw[thin] (\x-4,\dy)--(\x+4,\dy);}
+   \draw[cnflow] (\x,66)--(\x,71);
+   \draw[cnflow] (35,34)--(\x,51);
+   \node[anchor=east,inner sep=.7bp] at (\x-6,57){\q};
+  }
+  \node[anchor=west] at (74,78){应用层};\node[anchor=west] at (74,60){端口};\node[anchor=west] at (74,42){运输层};
+  \node[anchor=east] (demux) at (-14,42){分用};\draw[cnflow] (demux.east)--(2,42);
+  \node[anchor=east] (ap) at (-8,78){应用进程};\draw[cnflow] (ap.east)--(18,77);
+ \fi
+ \fill (35,34) circle[radius=1.3bp];
+ \end{scope}
+}
+\draw[densely dotted,black!55] (35,34)--(35,10)--(231,10)--(231,34);
+\node at (78,19){不可靠的信道};
+\foreach \x/\t in {117/{a→x},151/{b→x},182/{c→y}}{
+ \node at (\x,20){\t};\draw[cnflow] (\x-3,14)--(\x+3,14);}
+\node at (132,1){请注意：运输层之间的这条虚线\textbf{不是一条连接}};
+\end{tikzpicture}

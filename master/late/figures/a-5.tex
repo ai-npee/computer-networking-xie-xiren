@@ -1,0 +1,22 @@
+\begin{ProofAccessibleFigure}{习题 5-18 的图}{fig:a-5}{发送方第二次发送 M0 超时重传，又发送 M1。晚到的旧 M0 被接收方当成新的 M0；中间较新的 M0 丢失。}
+\begin{tikzpicture}[x=1bp,y=.88bp,font=\fontsize{7.8bp}{8.8bp}\selectfont,line width=.5bp,>=Stealth]
+\ProofTimingPair{0}{66}{147}
+\node[above] at (0,0){发送方};
+\node[above] at (66,0){接收方};
+\node[left] at (-5,-6){发送 $\mathrm{M}_0$};
+\node[left] at (-5,-42){超时重传 $\mathrm{M}_0$};
+\node[left] at (-2,-73){发送 $\mathrm{M}_1$};
+\node[left] at (-2,-101){发送 $\mathrm{M}_0$};
+\draw[->,line width=.82bp] (0,-6) .. controls (43,-12) and (18,-95) .. (63,-119);
+\draw[->] (0,-42)--(66,-55) (66,-55)--(0,-73) (0,-73)--(66,-87) (66,-87)--(0,-101);
+\draw[->] (0,-101)--(28,-111);
+\draw[->] (66,-123)--(0,-137);
+\draw[|-|] (-6,-6)--(-6,-42);
+\node[fill=white,circle,draw,inner sep=1bp] at (-6,-23){$\vcenter{\hbox{\tikz[x=1bp,y=1bp]{\draw (0,1.7)--(0,0)--(1.8,0);}}}$};
+\node[draw,fill=white,starburst,starburst points=10,inner sep=.25bp] at (28,-112){丢失};
+\node[draw,fill=black!8,anchor=west,inner sep=2bp] at (70,-55){确认 $\mathrm{M}_0$};
+\node[draw,fill=black!8,anchor=west,inner sep=2bp] at (70,-88){确认 $\mathrm{M}_1$};
+\node[draw,fill=black!8,anchor=west,align=center,inner sep=2bp] at (70,-122){收到旧的 $\mathrm{M}_0$\\确认 $\mathrm{M}_0$};
+\node[below] at (36,-154){旧的 $\mathrm{M}_0$ 被当成是新的 $\mathrm{M}_0$！};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

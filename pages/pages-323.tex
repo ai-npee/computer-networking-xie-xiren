@@ -1,0 +1,19 @@
+把哪些自己缺少的文件块发送过来。
+\end{BookParagraph}
+\begin{BookFigure}{在覆盖网络中对等方的相邻关系的示意图}{fig_p2p_overlay}
+\input{figures/figure_p2p_overlay}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref{fig_p2p_chunks} 是对等方之间互相传送数据块的示意图。例如，A 向 B、C 和 D 索取数据块，但 B 同时也向 C 和 D 传送数据块，D 和 C 还互相传送数据块。由于 P2P 对等用户的数量非常多，因此，从不同的对等方获得不同的数据块，然后组装成整个的文件，一般要比仅从一个地方下载整个的文件要快很多。
+\end{BookParagraph}
+\begin{BookFigure}{对等方之间互相传送文件数据块}{fig_p2p_chunks}
+\input{figures/figure_p2p_chunks}
+\end{BookFigure}
+\begin{BookParagraph}
+然而 A 必须做出两个重要决定。第一，哪些文件块是首先需要向其相邻对等方请求的？第二，在很多向 A 请求文件块的相邻对等方中，A 应当向哪些相邻对等方发送所请求的文件块？
+\end{BookParagraph}
+\begin{BookParagraph}
+对于第一个问题，A 要使用叫作\textbf{最稀有的优先}(rarest first)的技术。我们知道，凡是 A 所缺少的而正好相邻对等方已拥有的文件块，都应当去索取。可能其中的某些文件块，很多相邻对等方都有（即文件块的副本很多），这就是“不稀有的”文件块，以后可慢慢请求。如果 A 所缺少的文件块在相邻对等方中的副本很少，那就是“很稀有的”。因此，A 首先应当请求副本最少的文件块（即最稀有的）。否则，一旦拥有最稀有文件块的对等方退出了洪流，就会影响 A 对所缺文件块的收集。
+\end{BookParagraph}
+\begin{BookParagraph}
+对于第二个问题，BT 采用了一种更加机灵的算法，其基本思想就是：凡当前有以最高数据率向 A 传送文件块的某相邻对等方，A 就优先把所请求的文件块传送给该相邻对等方。具体来说，A 持续地测量从其相邻对等方接收数据的速率，并确定速率最高的 4 个相邻对等方。接着，A 就把文件块发送给这 4 个相邻对等方。每隔 10 秒钟，A 还要重新计算数据率，%

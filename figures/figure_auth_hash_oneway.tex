@@ -1,0 +1,14 @@
+\begin{tikzpicture}[authdiagram]
+  \draw[gray!65,fill=black!3] (-4.72,-1.25)..controls(-4.00,-1.61)and(-3.32,-.89)..(-2.73,-1.04)
+    --(-2.73,1.04)--(-4.72,1.04)--cycle;
+  \node[above] at (-3.75,1.09) {任意长度的明文 \(X\)};
+  \node[align=left,anchor=north west,font=\fontsize{5.55bp}{6.6bp}\selectfont,inner sep=1.5pt] at (-4.65,.97) {这是要发送的\\长度任意的明文，\\长度不限。};
+  \foreach \y in {.12,-.19,-.50,-.81}{\draw[densely dotted,gray!70] (-4.61,\y)--(-2.85,\y);}
+  \node[authengine,minimum width=21mm] (h) at (0,0) {单向散列变换};
+  \node[authengine,minimum width=17mm] (hv) at (4.19,0) {10010...1011};
+  \node[above,align=center] at (hv.north) {输出固定长度\\的散列值 \(H(X)\)};
+  \draw[->,line width=1.55pt,gray!78] (-2.71,0)--(h.west) (h.east)--(hv.west);
+  \draw[->,line width=1.55pt,gray!78] (hv.south west)--(2.94,-.70)--(-2.72,-.70);
+  \draw[line width=1.65pt] (-.23,-.48)--(.23,-.92) (-.23,-.92)--(.23,-.48);
+  \node[below] at (0,-.94) {逆向变换是不可能的};
+\end{tikzpicture}

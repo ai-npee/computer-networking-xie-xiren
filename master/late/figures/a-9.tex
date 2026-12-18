@@ -1,0 +1,34 @@
+\begin{ProofAccessibleFigure}{拥塞窗口与 RTT 的关系曲线}{fig:a-9}{RTT 1 到 6 为慢开始，拥塞窗口由 1 增至 32；RTT 6 至 16 等量增至 42，随后降为 21；RTT 17 至 22 等量增至 26，超时后回到 1，并在 RTT 26 达到 8。}
+\begin{tikzpicture}[x=8.45bp,y=3.72bp,font=\fontsize{7.4bp}{8.9bp}\selectfont,line width=.47bp,>=Stealth]
+\fill[black!9] (6,32) -- (16,42) -- (16,31.4) -- (6,31.4) --cycle;
+\fill[black!9] (17,21) -- (22,26) -- (22,20.6) -- (17,20.6) --cycle;
+\draw[->] (0,0)--(28.1,0) node[above,inner sep=1bp]{RTT};
+\draw[->] (0,0)--(0,45.8) node[above,inner sep=1.1bp]{拥塞窗口 cwnd};
+\foreach \i in {1,...,26}{\draw (\i,0)--(\i,.53);}
+\foreach \i in {2,4,...,26}{\node[below,inner sep=1.7bp] at (\i,0){\i};}
+\foreach \i in {4,8,...,44}{\draw (0,\i)--(.33,\i);\node[left,inner sep=1.5bp] at (0,\i){\i};}
+\node[below left,inner sep=.7bp] at (0,0){0};
+\draw[dotted] (0,32)--(6,32) (0,21)--(17,21) (0,43)--(17.7,43);
+\node[left,inner sep=16bp] at (0,32){ssthresh 的初始值};
+\node[left,inner sep=16bp] at (0,21){新的 ssthresh 值};
+\draw (1,1)--(2,2)--(3,4)--(4,8)--(5,16)--(6,32)--(16,42)--(17,21)--(22,26)--(23,1)--(24,2)--(25,4)--(26,8);
+\foreach \x/\y in {1/1,2/2,3/4,4/8,5/16,6/32,7/33,8/34,9/35,10/36,11/37,12/38,13/39,14/40,15/41,16/42,17/21,18/22,19/23,20/24,21/25,22/26,23/1,24/2,25/4,26/8}{\fill (\x,\y) circle[radius=1.58bp];}
+\node[above,inner sep=2bp] at (16,42){(42)};
+\node[left,inner sep=2bp] at (17,23){(21)};
+\node[right,inner sep=2bp] at (26,8){(8)};
+\node[align=center] at (8.9,39.5){拥塞避免\\“加法增大”};
+\node[align=center] at (20,29.4){拥塞避免\\“加法增大”};
+\node[right] at (19.1,34.6){“乘法减小”};
+\draw[->] (19.05,34.6)--(17.12,35);
+\node[right] at (20.75,44.7){收到三个重复确认};
+\draw[->] (20.65,44.55)--(16.55,42);
+\node[align=center] at (26.1,28.1){超时\\网络拥塞};
+\draw[->] (24.45,28.5)--(22.2,26.0);
+\node[right] at (6.25,4.2){指数规律增长};
+\draw[->] (6.2,4.4)--(3.8,5.55);
+\node[left] at (-2.42,4.2){慢开始};
+\draw[->] (-2.3,4.1)--(-.38,1.6);
+\node[fill=black!6,below,inner sep=2bp] at (3.35,-3.3){慢开始};
+\node[fill=black!6,below,inner sep=2bp] at (24.4,-3.3){慢开始};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

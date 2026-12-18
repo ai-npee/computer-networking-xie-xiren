@@ -1,0 +1,12 @@
+% Physical 443; original printed 432.
+LTE 必须向后兼容 3G 和 2G。因此很多手机都标明其有 4G/3G/2G 功能。这表示如果 LTE 手机所在地还没有被 4G 网络覆盖，那么该手机还可使用原来 3G/2G 网络的功能。
+
+最初 LTE 把电话通信业务转交给原先的 3G UMTS 或 2G GSM 的电路交换网络来处理，以确保电话通信的质量。这叫作\textbf{电路交换回落 CSFB} (Circuit Switched FallBack)，意思是再退回到 3G/2G 的电路交换的网络来处理电话通信业务。但这种处理方法是过渡性质的。在 2012 年，基于 IP 的 VoLTE (Voice over LTE)问世了。VoLTE 也叫作高清电话业务，能够提供高质量的电话通信和视频电话，但 VoLTE 的运行要靠与 P-GW 相连的 \textbf{IP 多媒体子系统 IMS} (IP Multimedia Subsystem)。IMS 不属于 LTE，而是属于 IP 服务的范围，是 LTE 之外的另一个分组交换的网络系统。
+\begin{BookSubsection}{LTE 网络与互联网的连接}{sec:lte-internet}\end{BookSubsection}
+下面讨论 LTE 网络怎样连接到互联网，这需要用到 LTE 协议栈的概念。
+
+当用户设备 UE（如手机）开机后，就登记到 LTE 网络，以便使用网络资源来传送 IP 数据业务。在 LTE 网络内的数据路径由两大部分组成，即空口无线链路（UE$\to$eNB）和核心网中的隧道（eNB$\to$S-GW$\to$P-GW）。关于“隧道”下面还要详细讲解。\bookfigref{fig:9-21}是 LTE 的协议栈（用户层面），上面说到的数据在隧道中的通信使用 \textbf{GPRS 隧道协议 GTP} (GPRS Tunneling Protocol)，而 GTP-U 最后的字母 U，表示所传送的是用户层面(User plane)的数据。LTE 还使用另一个控制层面的隧道协议 GTP-C 来传输有关的信令（限于篇幅，这部分内容从略）。当上下文意思很明确时，也可把 GTP-U 简写为 GTP。只要用户设备 UE 移动时不超过 P-GW 的覆盖范围，P-GW 分配给 UE 的 IP 地址就不改变。
+\begin{BookFigure}{LTE 的协议栈（用户层面）}{fig:9-21}
+\input{master/late/figures/9-21}
+\end{BookFigure}
+当 UE 登记完成后，如果在一段时间（例如，10～30 秒）没有数据业务，为了节约宝%

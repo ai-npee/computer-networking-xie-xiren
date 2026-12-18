@@ -1,0 +1,57 @@
+\begin{BookParagraph}
+请求报文的第一行“请求行”只有三个内容，即\textbf{方法}、\textbf{请求资源的 URL}，以及 \textbf{HTTP 的版本}。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意：这里的名词“\textbf{方法}” (method)是面向对象技术中使用的专门名词。所谓“\textbf{方法}”就是对所请求的对象进行的\textbf{操作，这些方法实际上也就是一些命令}。因此，请求报文的类型是由它所采用的方法决定的。\booktableref{tab_http_request_methods}给出了请求报文中常用的几种方法。
+\end{BookParagraph}
+\begin{BookTable}{HTTP 请求报文的一些方法}{tab_http_request_methods}
+\begin{tabular}{|l|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{方法（操作）}}&\multicolumn{1}{c|}{\textbf{意义}}\\ \hline
+OPTION&请求一些选项的信息\\ \hline
+GET&请求读取由 URL 所标志的信息\\ \hline
+HEAD&请求读取由 URL 所标志的信息的首部\\ \hline
+POST&给服务器添加信息（例如，注释）\\ \hline
+PUT&在指明的 URL 下存储一个文档\\ \hline
+DELETE&删除指明的 URL 所标志的资源\\ \hline
+TRACE&用来进行环回测试的请求报文\\ \hline
+CONNECT&用于代理服务器\\ \hline
+\end{tabular}
+\end{BookTable}
+\begin{BookParagraph}
+下面是 HTTP 的请求报文的开始行（即请求行）的格式。请注意，在 GET 后面有一个空格，接着是某个完整的 URL，其后面又有一个空格，最后是 HTTP/1.1。
+\end{BookParagraph}
+\begin{BookUnnumberedDiagram}
+\texttt{GET http://www.xyz.edu.cn/dir/index.htm HTTP/1.1}
+\end{BookUnnumberedDiagram}
+\begin{BookParagraph}
+下面是一个完整的 HTTP 请求报文的例子：
+\end{BookParagraph}
+\begin{BookProtocolExample}
+\BookProtocolLine{GET /dir/index.htm HTTP/1.1}{\{请求行使用了相对 URL\}}
+\BookProtocolLine{Host: www.xyz.edu.cn}{\{此行是首部行的开始。这行给出主机的域名\}}
+\BookProtocolLine{Connection: close}{\{告诉服务器发送完请求的文档后就可释放连接\}}
+\BookProtocolLine{User-Agent: Mozilla/5.0}{\{表明用户代理是使用火狐浏览器 Firefox\}}
+\BookProtocolLine{Accept-Language: cn}{\{表示用户希望优先得到中文版的文档\}}
+\BookProtocolLine{}{\{请求报文的最后还有一个空行\}}
+\end{BookProtocolExample}
+\begin{BookParagraph}
+在请求行使用了相对 URL（即省略了主机的域名）是因为下面的首部行（第 2 行）给出了主机的域名。第 3 行是告诉服务器不使用持续连接，表示浏览器希望服务器在传送完所请求的对象后即关闭 TCP 连接。这个请求报文没有实体主体。
+\end{BookParagraph}
+\begin{BookParagraph}
+再看一下 HTTP 响应报文的主要特点。
+\end{BookParagraph}
+\begin{BookParagraph}
+每一个请求报文发出后，都能收到一个响应报文。响应报文的第一行就是\textbf{状态行}。
+\end{BookParagraph}
+\begin{BookParagraph}
+状态行包括三项内容，即 HTTP 的版本、状态码，以及解释状态码的简单短语。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{状态码}(Status-Code)都是三位数字的，分为 5 大类，原先有 33 种[RFC 2616]，后来又增加了几种[RFC 6585，建议标准]。这 5 大类的状态码都是以不同的数字开头的。
+\end{BookParagraph}
+\begin{BookParagraph}1xx 表示通知信息，如请求收到了或正在进行处理。\end{BookParagraph}
+\begin{BookParagraph}2xx 表示成功，如接受或知道了。\end{BookParagraph}
+\begin{BookParagraph}3xx 表示重定向，如要完成请求还必须采取进一步的行动。\end{BookParagraph}
+\begin{BookParagraph}4xx 表示客户的差错，如请求中有错误的语法或不能完成。\end{BookParagraph}
+\begin{BookParagraph}5xx 表示服务器的差错，如服务器失效无法完成请求。\end{BookParagraph}

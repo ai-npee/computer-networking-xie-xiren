@@ -1,0 +1,20 @@
+点的 IP 地址，就应当到节点 N4 去查找。请注意，资源 K31 和 K2 并非存放在节点 N4。
+\end{BookParagraph}
+\begin{BookParagraph}
+这就是说，每个资源由 Chord 环上与其标识符值\textbf{最接近}的下一个节点提供服务。我们再强调一下，Chord 环并非实际的网络。在 Chord 环上相邻的节点，在地理上很可能相距非常远。
+\end{BookParagraph}
+\begin{BookFigure}{基于 DHT 的 Chord 环}{fig_chord_ring}
+\input{figures/figure_chord_ring}
+\end{BookFigure}
+\begin{BookParagraph}
+Chord 环上的每一个节点都要维护两个指针变量，一个指向其后继节点，而另一个指向其前任节点。例如，在\bookfigpanelref{fig_chord_ring}{fig_chord_before} 中，N10 的后继节点是 N20（N10 沿顺时针方向的下一个节点），其前任节点是 N7（N10 沿逆时针方向的前一个节点）。如果一个新的节点 N13 加入进来，那么 N20 的前任节点就变为 N13，因而 K12 就要从 N20 的位置移到 N13，同时 N10 的后继节点就变为 N13（见\bookfigpanelref{fig_chord_ring}{fig_chord_after}）。此外，如果节点 N26 退出，那么 K23 就要移到 N30，而 N30 的前任节点就变为 N20，同时 N20 的后继节点变为 N30。
+\end{BookParagraph}
+\begin{BookParagraph}
+在这样的 Chord 环上查找资源，从理论上讲，任何一个节点，只要从其后继节点一个个地遍历查找下去，一定可以找到所查询的资源。可见要定位一个资源，平均需要沿环发送查找报文 \(N/2\) 个，或遍历 \(O(N)\) 个节点（\(N\) 为环上的总节点数）。显然，这种顺序查找的方法效率很低。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了加速查找，在 Chord 环上可以增加一些\textbf{指针表}(finger table)，它又称为\textbf{路由表}或\textbf{查找器表}。若 Chord 环上的标识符有 \(m\) 位（现在 \(m=5\)），则在节点 \(n\) 上的指针表可设置不超过 \(m\) 个指针，指向其后继的节点。我们先看\bookfigref{fig_chord_fingers} 中节点 N4 的指针表。指针表中的第 2 列是从 N4 可指向的多个后继节点。本来每一个节点仅仅指向沿顺时针方向的下一个后继节点，但现在则指向多个后继节点（在本例中就是 N7, N10 和 N20）。第 1 列的第 \(i\) 行是计算 \((\mathrm{N4}+2^{i-1})\)，用来得出后继节点。例如，第 4 行 \(i=4\)，算出 \((\mathrm{N4}+2^{i-1})=\mathrm{N4}+8=12\)，而 Chord 环上的节点 12 的后继节点是 N20。图中还画出了从 N4 到这几个后继节点的连线（这些连线就是 Chord 环上的弦，Chord 名字由此得出）。还有一点要注意的是，在 N20 的指针表中的第 5 行，\(\mathrm{N20}+16=36\)，但按照模 \(2^5\) 运算，\(36\bmod32=4\)，恰好节点 4 的后继节点是 N4。
+\end{BookParagraph}
+\begin{BookParagraph}
+假定在\bookfigref{fig_chord_fingers} 中的节点 N4 要查找 K29。如果用遍历各节点的方法，则要查找 5 次，即 N7\(\to\)N10\(\to\)N20\(\to\)N26\(\to\)N30。但若利用指针表，则 N4 首先在自己的指针表中寻找在不到 29 且最接近 29 的节点，即 N20，然后把定位资源 K29 的请求发送给 N20。在 N20 的指针表中继续类似的寻找。结果是：最接近 29 的节点是 N30。这就是存放资源 K29 的节点。这种查找方法类似于二分查找，只用了两次查找，定位一个资源仅需 \(O(\log_2 N)\) 步。
+\end{BookParagraph}

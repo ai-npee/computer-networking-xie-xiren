@@ -1,0 +1,33 @@
+\newenvironment{BookWithheldFigure}{%
+  \par\centering\smallskip\begin{minipage}{.70\linewidth}\centering
+  \fontsize{8.6bp}{12.8bp}\selectfont\hrule\smallskip
+}{\par\smallskip\hrule\end{minipage}\par\smallskip}
+\tikzset{
+ authengine/.style={draw,fill=white,rectangle,align=center,minimum height=5.0mm,inner xsep=2.7pt,inner ysep=1.4pt},
+ authpacket/.style={authengine,minimum width=15.0mm},
+ authdark/.style={authengine,fill=black!88,text=white,minimum width=7.8mm,inner xsep=2.2pt},
+ authconcat/.style={draw,circle,inner sep=0pt,minimum size=4.5mm,fill=white},
+ authcompare/.style={draw,diamond,aspect=.94,inner sep=.5pt,minimum height=6.3mm,align=center},
+ authcloud/.style={documentarycloud,inner xsep=3pt,inner ysep=3.0pt},
+ authlock/.pic={
+   \draw[line width=.56pt] (-.115,.07)--(-.115,.20) arc[start angle=180,end angle=0,radius=.115]--(.115,.07);
+   \draw[fill=black!30] (-.20,-.20) rectangle (.20,.09);
+   \fill[black!75] (0,-.032) circle (.038); \draw (0,-.031)--(0,-.107);
+ },
+ authdiagram/.style={x=7.75mm,y=6.50mm,font=\fontsize{7.75bp}{8.9bp}\selectfont,line width=.49pt,>=stealth}
+}
+\newcommand{\BookAuthCloudOutline}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \path[draw,fill=white] (-2.05,0) .. controls (-2.31,.38) and (-1.97,.71) .. (-1.49,.59)
+    .. controls (-1.49,.91) and (-.89,.95) .. (-.62,.73)
+    .. controls (-.29,.97) and (.27,.97) .. (.59,.73)
+    .. controls (.95,1.01) and (1.45,.91) .. (1.59,.59)
+    .. controls (1.95,.69) and (2.20,.37) .. (2.05,0)
+    .. controls (2.31,-.38) and (1.98,-.67) .. (1.52,-.55)
+    .. controls (1.48,-.89) and (.91,-.95) .. (.58,-.69)
+    .. controls (.21,-.94) and (-.26,-.94) .. (-.64,-.70)
+    .. controls (-1.03,-.94) and (-1.47,-.86) .. (-1.59,-.54)
+    .. controls (-1.94,-.69) and (-2.19,-.36) .. (-2.05,0) -- cycle;
+  \node[align=center,inner sep=0pt] at (0,0) {#3};
+  \end{scope}%
+}

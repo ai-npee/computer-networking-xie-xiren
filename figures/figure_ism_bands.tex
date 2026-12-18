@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.7bp}{11bp}\selectfont]
+\node[anchor=east] at (0,19) {频带};\node[anchor=east] at (0,94) {频率};
+\foreach \a/\b/\name/\leftf/\rightf in {24/72/26/{902\\MHz}/{928\\MHz},116/187/83.5/{2.4\\GHz}/{2.4835\\GHz},271/371/125/{5.725\\GHz}/{5.850\\GHz}}{
+ \draw[fill=black!14] (\a,29) rectangle (\b,83);
+ \draw (\a-13,29)--(\b+13,29) (\a-13,83)--(\b+13,83);
+ \draw[<->] (\a,24)--(\b,24);
+ \node[align=center] at ({(\a+\b)/2},10) {\name\\MHz};
+ \node[align=center,anchor=north] at (\a,92) {\leftf};
+ \node[align=center,anchor=north] at (\b,92) {\rightf};
+}
+\foreach \x in {94,231}{\node at (\x,29) {\(\cdots\)};\node at (\x,83) {\(\cdots\)};}
+\end{tikzpicture}

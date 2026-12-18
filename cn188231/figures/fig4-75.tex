@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.25bp}{10bp}\selectfont]
+\fill[black!8] (31,43) rectangle (163,8);
+\fill[black!8] (31,45) rectangle (163,99);
+\fill[black!8] (31,101) rectangle (163,139);
+\node at (97,129){与网络控制应用程序的通信};
+\node at (97,91){网络范围分布式和健壮的状态管理};
+\node at (97,33){与数据层面中受控设备的通信};
+\node[align=center,anchor=east] at (28,122){到网络控制\\应用程序层\\的接口};
+\node[align=center,anchor=east] at (28,74){网络范围的\\状态管理层};
+\node[align=center,anchor=east] at (28,26){通信层};
+\foreach \x/\y/\w/\n in {
+ 53/113/34/网络图,94/113/44/{REST风格\\的API},151/113/27/Intent,
+ 75/79/25/统计,125/79/27/流表,53/57/38/{链路状态\\信息},
+ 91/57/29/{主机\\信息},146/57/33/{交换机\\信息},
+ 69/20/44/OpenFlow,128/20/32/SNMP}
+ \node[cnbox,minimum width=\w bp,inner sep=1.5bp] at (\x,\y){\n};
+\foreach \x/\y in {127/113,101/79,116/57,102/20}\node at (\x,\y){\(\cdots\)};
+\draw[dotted] (29,146)--(177,146) (29,2)--(177,2);
+\foreach \y in {146,2}{\begin{scope}[shift={(97,\y)}]
+ \draw[fill=white,line width=.5bp] (0,8.3)--(-4,4)--(-1.55,4)--(-1.55,-4)--(-4,-4)--(0,-8.3)--(4,-4)--(1.55,-4)--(1.55,4)--(4,4)--cycle;
+\end{scope}}
+\node[anchor=west] at (182,146){北向 API};\node[anchor=west] at (182,2){南向 API};
+\node[align=center] (cn) at (187,73){SDN\\控制器};
+\draw[cnflow] (180,85)--(180,144);\draw[cnflow] (179,58)--(179,4);
+\end{tikzpicture}

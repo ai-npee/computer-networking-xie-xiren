@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=.95cm,y=.92cm,line width=.43pt,font=\fontsize{8.3bp}{10bp}\selectfont]
+  \node[above,inner sep=1pt] at (0,3.41) {根};
+  \fill (0,3.41) circle (2.6pt);
+  \tikzset{bush/.pic={\draw (0,.4)--(-.28,.13) (0,.4)--(0,.10) (0,.4)--(.28,.13);}}
+  \foreach \x/\word/\sprig in {-4.33/aero/1,-2.36/com/0,-1.35/net/1,-.42/org/1,.54/edu/1,1.50/gov/1,3.0/cn/0,4.03/uk/1}{
+    \node[inner sep=1pt] at (\x,2.58) {\word};
+    \draw (0,3.41)--(\x,2.79);
+    \ifnum\sprig=1 \pic at (\x,2.05) {bush};\fi
+  }
+  \foreach \x in {-3.30,2.22,4.85}{\node at (\x,2.58) {\(\bullet\bullet\bullet\)};}
+  \foreach \x/\word/\sprig in {-3.83/cctv/0,-1.95/ibm/1,-.96/huawei/1}{
+    \node[inner sep=1pt] at (\x,1.49) {\word};
+    \draw (-2.36,2.37)--(\x,1.67);
+    \ifnum\sprig=1 \pic at (\x,.97) {bush};\fi
+  }
+  \node at (-2.83,1.48) {\(\bullet\bullet\bullet\)};
+  \foreach \x/\word/\sprig in {1.77/bj/1,3.20/edu/0,4.53/com/1}{
+    \node[inner sep=1pt] at (\x,1.49) {\word};
+    \draw (3.0,2.37)--(\x,1.67);
+    \ifnum\sprig=1 \pic at (\x,.97) {bush};\fi
+  }
+  \node at (2.51,1.48) {\(\bullet\bullet\bullet\)};
+  \node[inner sep=1pt] at (-4.76,.18) {mail}; \node[inner sep=1pt] at (-2.91,.18) {www};
+  \draw (-3.83,1.29)--(-4.68,.39) (-3.83,1.29)--(-2.98,.39);
+  \node at (-3.84,.18) {\(\bullet\bullet\bullet\)};
+  \node[inner sep=1pt] at (2.04,.18) {tsinghua}; \node[inner sep=1pt] at (4.51,.18) {pku};
+  \draw (3.20,1.31)--(2.08,.42) (3.20,1.31)--(4.47,.42);
+  \node at (3.39,.18) {\(\bullet\bullet\bullet\)};
+  \node[inner sep=1pt] at (.94,-1.14) {mail}; \node[inner sep=1pt] at (3.19,-1.14) {www};
+  \draw (2.04,-.04)--(1.03,-.92) (2.04,-.04)--(3.11,-.92);
+  \node at (2.10,-1.14) {\(\bullet\bullet\bullet\)};
+  \foreach \y/\word in {2.58/顶级域名,1.49/二级域名,.18/三级域名,-1.14/四级域名}
+    \node[anchor=west] at (-7.10,\y) {\word};
+\end{tikzpicture}

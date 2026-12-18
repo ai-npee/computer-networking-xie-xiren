@@ -1,0 +1,20 @@
+\begin{ProofVector}[x=1bp,y=1bp]{站A经DIFS后发DATA；短间隔SIFS后站B发ACK。DATA至ACK结束期间信道忙，其他站的NAV保持等待；随后进入DIFS与争用窗口CW。}
+\ProofLane{A}{72}{-5}{205}
+\ProofLane{B}{46}{-5}{205}
+\ProofLane{}{15}{-5}{205}
+\ProofFrame{DATA}{25}{102}{72}{15}
+\ProofFrame{ACK}{115}{134}{46}{14}
+\ProofFrame{NAV}{25}{134}{15}{14}
+\draw[->] (8,72)--(8,90);
+\ProofDuration{DIFS}{8}{25}{85}
+\ProofDuration{SIFS}{102}{115}{85}
+\ProofDuration{DIFS}{134}{152}{85}
+\ProofSlots{152}{195}{72}{10}{18}
+\ProofDuration{CW}{152}{195}{64}
+\node[above,inner sep=.7pt] at (172,82) {争用期};
+\foreach \x/\lab in {25/{$t_0$},102/{$t_1$},115/{$t_2$}}{\node[below,inner sep=1.2pt] at (\x,72) {\lab};}
+\draw[densely dashed] (25,70)--(25,8) (115,68)--(115,46) (134,86)--(134,8);
+\ProofDuration{信道忙}{25}{134}{39}
+\draw[<->] (25,7)--(134,7);
+\node[below,inner sep=1pt] at (80,7) {其他站在此期间不得发送};
+\end{ProofVector}

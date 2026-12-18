@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.021cm,y=-.021cm,font=\fontsize{8.3bp}{10bp}\selectfont]
+\path[fill=black!9] (100,53)--(525,53)--(606,106)--(466,106)--(383,53)--(410,106)--(270,106)--(245,53)--(205,106)--(60,106)--cycle;
+\node[draw,minimum width=89mm,minimum height=6.5mm,fill=white] at (312,37) {101001110101100\enspace\(\cdots\cdots\cdots\)\enspace001010011101000};
+\draw[<->,thin] (101,12)--node[fill=white,inner sep=2pt]{报文}(520,12);
+\draw[dotted] (101,52)--(62,91) (237,51)--(205,106) (237,51)--(256,106) (385,51)--(409,106) (385,51)--(472,106) (525,51)--(615,106);
+\foreach \x in {17,218,419}{
+  \draw[fill=white] (\x,106) rectangle ++(190,36);
+  \draw (\x+47,106)--(\x+47,142);
+  \node at (\x+23,124) {首部};
+  \node at (\x+119,124) {数\enspace 据};
+  \draw[<->,thin] (\x,157)--node[fill=white,inner sep=3pt]{分组}(\x+190,157);
+}
+\node at (17,72) {发送在前};\draw[->] (17,82)--(17,105);
+\end{tikzpicture}

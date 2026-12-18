@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.94cm,y=.89cm,font=\fontsize{8.1bp}{10bp}\selectfont,>=stealth,line width=.43pt]
+  \tikzset{serverLabel/.style={align=center,fill=white,inner sep=2pt,minimum width=2.28cm,minimum height=.44cm}}
+  \draw[densely dotted] (-6.7,2.06)--(6.72,2.06) (-6.7,.90)--(6.72,.90) (-3.83,-2.39)--(-3.83,3.14);
+  \node[anchor=west] at (-6.47,2.65) {根域名服务器};
+  \node[anchor=west] at (-6.47,1.50) {顶级域名服务器};
+  \node[anchor=west] at (-6.47,-.62) {权限域名服务器};
+  \node[serverLabel] (rootn) at (.42,2.68) {根域名服务器};
+  \node[serverLabel] (orga) at (-2.30,1.50) {org 域名服务器};
+  \node[serverLabel] (comm) at (.42,1.50) {com 域名服务器};
+  \node[serverLabel] (educ) at (3.14,1.50) {edu 域名服务器};
+  \node at (5.61,1.50) {\(\bullet\bullet\bullet\)};
+  \draw (rootn.south)--(orga.north) (rootn.south)--(comm.north) (rootn.south)--(educ.north);
+  \foreach \id in {rootn,orga,comm,educ}
+    \draw (\id.south west)--(\id.south east)--(\id.north east);
+  \foreach \x in {-2.30,.42,3.14}
+    \draw (\x,1.24)--({\x-.42},.96) (\x,1.24)--({\x-.10},.96) (\x,1.24)--({\x+.12},.96) (\x,1.24)--({\x+.46},.96);
+  \draw[densely dashed,gray,rounded corners=7pt] (-1.64,-2.39) rectangle (2.05,.59);
+  \node[serverLabel] (abc) at (.02,-.14) {abc.com\\域名服务器};
+  \node[serverLabel] (y) at (.02,-1.65) {y.abc.com\\域名服务器};
+  \draw (comm.south)--(abc.north) (abc.south)--(y.north);
+  \foreach \id in {abc,y}
+    \draw (\id.south west)--(\id.south east)--(\id.north east);
+  \node[align=left,anchor=west] (desc) at (3.32,-.49) {abc 公司有两个\\权限域名服务器};
+  \draw[->] (desc.west)--(abc.east);
+  \draw[->] ([yshift=-6pt]desc.west)--(y.east);
+\end{tikzpicture}

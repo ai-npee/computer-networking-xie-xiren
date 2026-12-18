@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=.30cm,y=.43cm,font=\fontsize{7.75bp}{9.4bp}\selectfont]
+\foreach \a/\b/\y/\lab in {
+0/4/6/{版 本},4/8/6/{首部长度},8/16/6/{区分服务},16/32/6/{总 长 度},
+0/16/5/{标 识},16/19.2/5/{标志},19.2/32/5/{片 偏 移},
+0/8/4/{生存时间},8/16/4/{协 议},16/32/4/{首 部 检 验 和},
+0/32/3/{源 地 址},0/32/2/{目 的 地 址},
+0/24/1/{可 选 字 段 （长 度 可 变）},24/32/1/{填 充}}{
+\draw (\a,\y) rectangle (\b,{\y+1});
+\node at ({(\a+\b)/2},{\y+.5}) {\lab};
+}
+\draw[line width=.7pt] (0,2) rectangle (32,7);
+\draw[fill=black!9] (0,-.55) rectangle (32,1);
+\node at (16,.21) {数\hspace{1em}据\hspace{1em}部\hspace{1em}分};
+\foreach \a/\b/\n in {0/4/4,4/8/4,8/16/8,16/32/16}{
+ \draw[<->] (\a,7.50)--(\b,7.50) node[midway,fill=white,inner sep=1.7pt] {\n};
+ \draw (\a,7.15)--(\a,7.86);
+}
+\draw (32,7.15)--(32,7.86);
+\node at (-1.1,7.51) {位};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] (-.38,2.03)--(-.38,6.98);
+\node[align=center] at (-2.94,4.62) {固定部分\\(20 字节)};
+\draw[decorate,decoration={brace,mirror,amplitude=3.8pt}] (-5.05,1.05)--(-5.05,6.98);
+\node[align=center] at (-6.12,4.13) {首\\部};
+\node at (-3.04,1.52) {可变部分};
+\draw (4.45,-2.77) rectangle (10.55,-1.66);
+\draw[fill=black!9] (10.55,-2.77) rectangle (26.63,-1.66);
+\node at (7.50,-2.20) {首 部};\node at (18.61,-2.20) {数\hspace{1em}据\hspace{1em}部\hspace{1em}分};
+\draw[<->] (4.45,-3.39)--(26.63,-3.39) node[midway,fill=white] {IP 数据报};
+\draw[-latex,line width=.7pt] (4.45,-4.10)--(4.45,-2.83);
+\node[anchor=east] at (4.08,-3.72) {发送在前};
+\end{tikzpicture}

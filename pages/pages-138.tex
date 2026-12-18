@@ -1,0 +1,29 @@
+改有关字段的值。\bookfigref{fig_ipv4_fragmentation_example}给出分片后得出的结果（请注意片偏移的数值）。
+\begin{BookFigure}{数据报的分片举例}{fig_ipv4_fragmentation_example}
+\bookinput{figures/chapter-four-21}
+\end{BookFigure}
+\begin{BookParagraph}
+\booktableref{tab_ipv4_fragment_header_values}是本例中数据报首部与分片有关的字段中的数值，其中标识字段的值是任意给定的（12345）。具有相同标识的数据报片在目的站就可无误地重装成原来的数据报。
+\end{BookParagraph}
+\begin{BookTable}{IP 数据报首部中与分片有关的字段中的数值}{tab_ipv4_fragment_header_values}
+\fontsize{8.1bp}{11bp}\selectfont
+\begin{tabular}{|c|c|c|c|c|c|}
+\cline{2-6}
+\multicolumn{1}{c|}{}&\textbf{总长度}&\textbf{标识}&\textbf{MF}&\textbf{DF}&\textbf{片偏移}\\\hline
+原始数据报&3820&12345&0&0&0\\\hline
+数据报片 1&1420&12345&1&0&0\\\hline
+数据报片 2&1420&12345&1&0&175\\\hline
+数据报片 3&1020&12345&0&0&350\\\hline
+\end{tabular}
+\end{BookTable}
+\begin{BookParagraph}
+现在假定数据报片 2 经过某个网络时还需要再进行分片，即划分为数据报片 2-1（携带数据 800 字节）和数据报片 2-2（携带数据 600 字节）。那么这两个数据报片的总长度、标识、MF、DF 和片偏移分别为：820, 12345, 1, 0, 175；620, 12345, 1, 0, 275。
+\end{BookParagraph}
+\end{BookExample}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{生存时间}\quad 占 8 位，生存时间字段常用的英文缩写是 TTL (Time To Live)，表明这是数据报在网络中的\textbf{寿命}。由发出数据报的源点设置这个字段。其目的是防止无法交付的数据报无限制地在互联网中兜圈子（例如从路由器 \(\mathrm R_1\) 转发到 \(\mathrm R_2\)，再转发到 \(\mathrm R_3\)，然后又转发到 \(\mathrm R_1\)），因而白白消耗网络资源。最初的设计以秒作为 TTL 值的单位。每经过一个路由器时，就把 TTL 减去数据报在路由器所消耗掉的一段时间。若数据报在路由器消耗的时间小于 1 秒，就把 TTL 值减 1。当 TTL 值减为零时，就丢弃这个数据报。\par
+然而随着技术的进步，路由器处理数据报所需的时间不断在缩短，一般都远远小于 1 秒，后来就把 TTL 字段的\textbf{功能}改为“\textbf{跳数限制}”（\textbf{但名称不变}）。路由器在每次转发数据报之前就把 TTL 值减 1。若 TTL 值减小到零，就丢弃这个数据报，不再转发。因此，现在 TTL 的单位不再是秒，而是\textbf{跳数}。TTL 的意义是指明数据报在互联网中至多可经过多少个路由器。显然，数据报能在互联网中经过的路由器的最大数值是 255。若把 TTL 的初始值设置为 1，就表示这个数据报只能在本局域网中传送。因为这个数据报一传送到局域网上的某个路由器，在被转发之前 TTL 值就减小到零，所以会被这个路由器丢弃。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{协议}\quad 占 8 位，协议字段指出此数据报携带的数据使用何种协议，以便使目的主机的 IP 层知道应将数据部分上交给哪个协议进行处理。

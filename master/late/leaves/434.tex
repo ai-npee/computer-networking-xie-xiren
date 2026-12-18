@@ -1,0 +1,26 @@
+% Physical 445; original printed 434.
+\noindent 这时，UE 发送的 IP 分组已经被封装在一个新的 IP 分组\ProofStepNumber{❷}里面，在隧道中传输（eNB$\to$S-GW）。IP 分组\ProofStepNumber{❷}的目的地址 IP$_{\rm D}$ = S-GW，源地址 IP$_{\rm S}$ = eNB。
+
+S-GW 收到 IP 分组后，用同样的方法解封，并再次封装成在 GTP-U 隧道中传送的另一个新的 IP 分组\ProofStepNumber{❸}（S-GW$\to$P-GW），把另一个 GTP 隧道端点标识符 TEID$_2$ 写入 GTP 首部。IP 分组\ProofStepNumber{❸}的目的地址 IP$_{\rm D}$ = P-GW，源地址 IP$_{\rm S}$ = S-GW。
+
+我们知道，eNB 和 S-GW 之间以及在 S-GW 和 P-GW 之间，都会有很多 IP 数据报封装在各自的 GTP 隧道中传输。因此，为了标识不同的隧道，对应每一个 UE 发往某个目的地址的隧道，必须分配一个 GTP 隧道端点标识符 TEID。这也就是说，给每一个 UE 分配一个不同的隧道。接着，这个 UE 发往同一目的地址的所有 IP 数据报，都封装在这个隧道中传输。对不同的 UE 发送的 IP 数据报，会分配到不同的 GTP 隧道端点标识符 TEID，因而在各自不同的隧道中传送。
+
+最后，P-GW 把从 GTP-U 隧道收到的 IP 分组解封，得到 UE 发送的 IP 分组，就转发到互联网的百度网站。
+
+为什么 LTE 要使用协议 GTP 把 UE 的 IP 分组再封装到 GTP 隧道中传输呢？这是因为 LTE 蜂窝移动通信系统中，用户设备 UE 所关联的基站 eNB，在 UE 漫游时会经常改变。这就是说，同一个 UE 在不同时间可能使用不同的 eNB 或不同的 S-GW。这就使得核心网分组交换域中的 P-GW/GGSN 和 S-GW/SGSN，无法根据 UE 的 IP 地址，用传统的路由选择协议，把 IP 分组转发到 UE。但我们知道，在 LTE 网络中，所有的 eNB, S-GW 和 P-GW 的地理位置都是固定不变的，因而可以让核心网 EPC 只负责核心网内部的路由选择。由于采用了 GTP 隧道方式，UE 发送到互联网的 IP 分组，核心网将其封装为新的 IP 分组，在隧道中传送到 P-GW。以后再由 P-GW 转发给互联网中的其他路由器。同理，从互联网发送给 UE 的 IP 分组，一律先转发到 P-GW，由 P-GW 负责确定从哪个隧道转发到 S-GW 和 eNB，最后再从 eNB 转发到目的 UE。实际上，GTP 隧道早在 2G 的 GSM 引入 GPRS 时就已经使用了。我们为了节省篇幅，就只在讨论 LTE 时才进行介绍。
+
+不难看出，从一个 UE 发送到百度服务器的往返 IP 分组，共通过 4 段隧道，两个上行隧道，两个下行隧道。一共要在 GTP 首部中使用 4 个不同的 GTP 隧道端点标识符 TEID。
+\begin{ProofContinuedItems}{1}
+\begin{BookRunInItem}{}百度服务器向用户设备 UE 发送数据。\end{BookRunInItem}
+\end{ProofContinuedItems}
+百度服务器并不知道 UE 的空口状态，而只知道 UE 的 IP 地址。百度服务器以 UE 的 IP 地址为目的地址，构成 IP 分组发送出去。互联网中的路由器根据 IP 分组的目的地址，能够找到 UE 所驻留的 P-GW（因为 UE 的 IP 地址是 P-GW 分配的，因此互联网中的路由器可以根据 UE 的 IP 地址找到 P-GW）。
+
+P-GW 通过 UE 的 IP 地址就能通过对应的 GTP-U 隧道，把 IP 分组封装为 GTP-U 分组，在隧道中转发给 S-GW。再往后就有两种情况：
+\begin{ProofScenarioItems}
+\item S-GW 和 eNB 之间的 GTP-U 隧道存在。
+
+这时，S-GW 把 GTP-U 分组通过隧道发送给 eNB。eNB 把 GTP-U 分组解封，在空口链路上采用 PDCP/RLC/MAC/PHY 层封装，把数据发送给 UE。
+\item SGW 和 eNB 之间的 GTP-U 隧道不存在。
+
+现在 UE 处于空口空闲状态。这种情况要复杂些，因为 LTE 中的所有基站 eNB 都不知道 UE 在什么地方。因此，S-GW 只好先把收到的 IP 分组暂时缓存，并触发移动性管理实体 MME 进行寻呼 UE（有时称为唤醒 UE）。那么，MME 怎样才能寻呼到 UE 呢？
+\end{ProofScenarioItems}

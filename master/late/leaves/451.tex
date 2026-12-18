@@ -1,0 +1,24 @@
+% Physical 462; original printed 451.
+\begin{ProofAnswer}{4-45}{ans:4-45}网络掩码是 255.255.255.224。网络前缀长度是 27，网络后缀长度是 5。网络前缀是 167.199.170.64/27。\end{ProofAnswer}
+\begin{ProofAnswer}{4-46}{ans:4-46}地址块的首地址：\quad 10100111\quad 11000111\quad 10101010\quad 01000000\par 地址块的末地址：\quad 10100111\quad 11000111\quad 10101010\quad 01011111\par 地址数：32\end{ProofAnswer}
+\begin{ProofAnswer}{4-47}{ans:4-47}分配给子网 $\mathrm{N}_1$（/25）的首地址是 14.24.74.0，末地址是 14.24.74.127。\par 分配给子网 $\mathrm{N}_2$（/26）的首地址是 14.24.74.128，末地址是 14.24.74.191。\par 分配给子网 $\mathrm{N}_3$（/28）首地址是 14.24.74.192，末地址是 14.24.74.207。\end{ProofAnswer}
+\begin{ProofAnswer}{4-48}{ans:4-48}(1) 路由器 R 的路由表\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\renewcommand{\arraystretch}{1.1}\begin{tabular}{|p{77bp}|p{104bp}|}\hline
+\multicolumn{1}{|c|}{\textbf{网络前缀}}&\multicolumn{1}{c|}{\textbf{下一跳}}\\\hline
+145.13.0.0/18&直接交付，接口 m0\\\hline
+145.13.64.0/18&直接交付，接口 m1\\\hline
+145.13.128.0/18&直接交付，接口 m2\\\hline
+145.13.192.0/18&直接交付，接口 m3\\\hline
+0.0.0.0/0&默认路由器，接口 m4\\\hline
+\end{tabular}\end{BookUnnumberedTable}
+\begin{ProofAnswerContinuation}(2) 收到的分组从路由器的接口 m2 转发。\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{4-49}{ans:4-49}根据最长前缀匹配准则，应当选择路由 3。\end{ProofAnswer}
+\begin{ProofAnswer}{4-50}{ans:4-50}最长前缀匹配准则是没有问题的，问题出在主机 H 的 IP 地址。\par 请注意，网络 11.1.2.0/24 是网络 11.0.0.0/8 的一个子网，而 IP 地址 11.1.2.3 正是子网 11.1.2.0/24 中的一个合法 IP 地址。网络 11.0.0.0/8 在分配本网络的主机号时，不允许重复使用子网 11.1.2.0/24 中的任何一个地址。因此，网络 11.0.0.0/8 给它的一台主机分配 IP 地址 11.1.2.3 是不能允许的。这样做就和网络 11.1.2.0/24 中的 IP 地址 11.1.2.3 重复，因而引起了地址上的混乱。\end{ProofAnswer}
+\begin{ProofAnswer}{4-51}{ans:4-51}(1) 200.56.168.0/21 $=$ \underline{\textbf{11001000 00111000 10101}}000 00000000\par 上面有下画线的粗体数字表示网络前缀。\par (2) 这个 CIDR 地址块包含 8 个 C 类地址块。\end{ProofAnswer}
+\begin{ProofAnswer}{4-52}{ans:4-52}对首部的处理更简单。数据链路层已经将有差错的帧丢弃了，因此网络层可省去这一步骤。但可能遇到数据链路层检测不出来的差错（此概率极小）。\end{ProofAnswer}
+\begin{ProofAnswer}{4-53}{ans:4-53}在 IP 数据报传送的路径上所有路由器都不需要这一字段的信息，只有目的主机才需要协议字段。在 IPv6 使用“下一个首部”字段完成 IPv4 中的“协议”字段的功能。\end{ProofAnswer}
+\begin{ProofAnswer}{4-55}{ans:4-55}分片与重装是非常耗时的操作。IPv6 把这一功能从路由器中删除，并移到网络边缘的主机中，就可以大大加快网络中 IP 数据报的转发速度。\end{ProofAnswer}
+\begin{ProofAnswer}{4-56}{ans:4-56}IPv6 的地址空间共有 $2^{128}$ 个地址，或 $3.4 \times 10^{38}$。\par 1 秒分配 $10^{18}$ 个地址，可分配 $1.08\times10^{13}$ 年。大约是宇宙年龄的 1000 倍。地址空间的利用不会是均匀的，但即使只利用整个地址空间的 1/1000，那也是不可能用完的。\end{ProofAnswer}
+\begin{ProofAnswer}{4-57}{ans:4-57}(1) \quad ::F53:6382:AB00:67DB:BB27:7332\par (2) \quad ::4D:ABCD\par (3) \quad ::AF36:7328:0:87AA:398\par (4) \quad 2819:AF::35:CB2:B271\end{ProofAnswer}
+\begin{ProofAnswer}{4-58}{ans:4-58}(1) \quad 0000:0000:0000:0000:0000:0000:0000:0000\end{ProofAnswer}

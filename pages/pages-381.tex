@@ -1,0 +1,41 @@
+只要我们拨通了电话，那么电信公司就能保证让用户享受满意的通话质量。
+\end{BookParagraph}
+\begin{BookParagraph}
+经验证明，在电话交谈中，端到端的时延不应超过 250 ms，否则交谈者就会感到不自然。陆地公用电话网的时延一般只有 50～70 ms。但经过同步卫星的电话端到端时延就超过 250 ms，一般人都不太适应经过卫星传送的过长的时延。IP 电话的时延有时会超过 250 ms，因此 IP 电话必须努力减小端到端的时延。当通信线路产生回声时，则容许的端到端时延就更小些（有时甚至只容许几十毫秒的时延）。
+\end{BookParagraph}
+\begin{BookParagraph}
+IP 电话端到端时延是由以下几个因素造成的：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}话音信号进行模数转换要产生时延。\end{BookRunInItem}
+\begin{BookRunInItem}{}已经数字化的话音比特流要积累到一定的数量才能够装配成一个话音分组，这也会产生时延。\end{BookRunInItem}
+\begin{BookRunInItem}{}话音分组的发送需要时间，此时间等于话音分组长度与通信线路的数据率之比。\end{BookRunInItem}
+\begin{BookRunInItem}{}话音分组在互联网中经过许多路由器的存储转发时延。\end{BookRunInItem}
+\begin{BookRunInItem}{}话音分组到达接收端在缓存中暂存所引起的时延。\end{BookRunInItem}
+\begin{BookRunInItem}{}将话音分组还原成模拟话音信号的数模转换也要产生一定的时延。\end{BookRunInItem}
+\begin{BookRunInItem}{}话音信号在通信线路上的传播时延。\end{BookRunInItem}
+\begin{BookRunInItem}{}由终端设备的硬件和操作系统产生的接入时延。由 IP 电话网关引起的接入时延约为 20～40 ms，而用户 PC 声卡引起的接入时延为 20～180 ms。有的调制解调器（如 V.34）还会再增加 20～40 ms 的时延（由于进行数字信号处理、均衡等）。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+话音信号在通信线路上的传播时延一般都很小（卫星通信除外），通常可不予考虑。当采用高速光纤主干网时，上述的第三项时延也不大。
+\end{BookParagraph}
+\begin{BookParagraph}
+第一、第二和第六项时延取决于话音编码的方法。很明显，在保证话音质量的前提下，话音信号的数码率应尽可能低些。为了能够在世界范围提供 IP 电话服务，话音编码就必须采用统一的国际标准。ITU-T 已制定出不少话音质量不错的低速率话音编码的标准。目前适合 IP 电话使用的 ITU-T 标准主要有以下两种：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}G.729\quad 话音速率为 8 kbit/s 的\textbf{共轭结构代数码激励线性预测} CS-ACELP (Conjugate-Structure Algebraic-Code-Excited Linear Prediction) \textbf{声码器}。\end{BookRunInItem}
+\begin{BookRunInItem}{}G.723.1\quad 话音速率为 5.3/6.3 kbit/s 的\textbf{线性预测编码} LPC (Linear Prediction Coding)\textbf{声码器}。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+这两种标准的比较见\booktableref{tab_rtp_codec_compare}。
+\end{BookParagraph}
+\begin{BookTable}{G.729 和 G.723.1 的主要性能比较}{tab_rtp_codec_compare}
+\begin{BookCodecComparison}
+标准 & 比特率（kbit/s） & 帧大小（ms） & 处理时延（ms） & 帧长（字节） & 数字信号处理 MIPS \\\hline
+G.729 & 8 & 10 & 10 & 10 & 20 \\\hline
+G.723.1 & 5.3/6.3 & 30 & 30 & 20/24 & 16 \\\hline
+\end{BookCodecComparison}
+\end{BookTable}
+\begin{BookParagraph}
+表中的比特率是输入为 64 kbit/s 标准 PCM 信号时在编码器输出的数据率。帧大小是压缩到每一个分组中的话音信号时间长度。处理时间是对一个帧运行编码算法所需的时间。帧长是一个已编码的帧的字节数（不包括首部）。数字信号处理 MIPS（每秒百万指令）是用数字信号处理芯片实现编码所需的最小处理机速率（以每秒百万指令为单位）。如使用 PC 的通用处理机，则所需的处理机 MIPS 还要高些。不难看出，G.723.1 标准虽然可得到更低的数据率，但其时延也更大些。
+\end{BookParagraph}

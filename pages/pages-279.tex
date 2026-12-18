@@ -1,0 +1,31 @@
+支持 HTTP/1.1。但 HTTP/2 是向后兼容的。当使用 HTTP/2 的客户向服务器发出请求时，如果服务器仍然使用 HTTP/1.1，那么服务器仍然可以收到请求报文。在发回响应后，客户就改用 HTTP/1.1 与服务器进行交互。
+\end{BookParagraph}
+\begin{BookRunInHeading}{代理服务器}{head_www_http_proxy}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{代理服务器}(proxy server)是一种网络实体，它又称为\textbf{万维网高速缓存}(Web cache)。代理服务器把最近的一些请求和响应暂存在本地磁盘中。当新请求到达时，若代理服务器发现这个请求与暂时存放的请求相同，就返回暂存的响应，而不需要按 URL 的地址再次去互联网访问该资源。代理服务器可在客户端或服务器端工作，也可在中间系统上工作。下面我们用例子说明它的作用。
+\end{BookParagraph}
+\begin{BookParagraph}
+设\bookfigref[a]{fig_http_proxy}是校园网不使用代理服务器的情况。这时，校园网中所有的计算机都通过 2 Mbit/s 专线链路（\(\mathrm R_1\)-\(\mathrm R_2\)）与互联网上的源点服务器建立 TCP 连接。因而校园网各计算机访问互联网的通信量往往会使这条 2 Mbit/s 的链路过载，使得时延大大增加。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[b]{fig_http_proxy}是校园网使用代理服务器的情况。这时，访问互联网的过程是这样的：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_http_proxy_client_request}
+校园网的计算机中的浏览器向互联网的服务器请求服务时，就先和校园网的代理服务器建立 TCP 连接，并向代理服务器发出 HTTP 请求报文（见\bookfigref[b]{fig_http_proxy}中的\bookplotref{point_http_proxy_one}）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_proxy_cache_hit}
+若代理服务器已经存放了所请求的对象，代理服务器就把这个对象放入 HTTP 响应报文中返回给计算机的浏览器。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_proxy_cache_miss}
+否则，代理服务器就代表发出请求的用户浏览器，与互联网上的\textbf{源点服务器}(origin server)建立 TCP 连接（如\bookfigref[b]{fig_http_proxy}中的\bookplotref{point_http_proxy_two}所示），并发送 HTTP 请求报文。
+\end{BookRunInItem}
+\begin{BookFigure}{代理服务器的作用}{fig_http_proxy}
+\input{figures/figure_http_proxy}
+\end{BookFigure}
+\begin{BookRunInItem}{item_http_proxy_origin_reply}
+源点服务器把所请求的对象放在 HTTP 响应报文中返回给校园网的代理服务器。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_proxy_store_reply}
+代理服务器收到这个对象后，先复制在自己的本地存储器中（留待以后用），然后再把这个对象放在 HTTP 响应报文中，通过已建立的 TCP 连接（见\bookfigref[b]{fig_http_proxy}中的\bookplotref{point_http_proxy_one}），返回%

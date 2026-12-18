@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.029cm,y=-.029cm,font=\fontsize{8.35bp}{10.5bp}\selectfont,line width=.44pt,>=stealth]
+\draw[fill=black!6] (174,6) rectangle (323,26);\node at (248.5,16) {IP 数据报};
+\node[anchor=west] at (360,16) {IP 层};
+\foreach \a/\b/\h/\w in {50/94/目的地址/6,94/140/源地址/6,140/174/类型/2,174/323/{数\quad 据}/{46～1500},323/351/FCS/4}{
+ \draw (\a,49) rectangle (\b,71);
+ \node at ({(\a+\b)/2},60) {\h};
+ \ifnum\a=174 \node[anchor=west,inner sep=.55pt] at (258,41) {\w};\else \node at ({(\a+\b)/2},41) {\w};\fi
+}
+\node[anchor=east] at (46,41) {字节};\node[anchor=west] at (360,60) {MAC 层};
+\draw[fill=white] (244,26)--(253,26)--(253,48)--(256,48)--(248,58)--(240,48)--(244,48)--cycle;
+\draw[dashed,black!70] (50,84)--(392,84) (352,35)--(393,35) (50,70)--(50,94) (351,71)--(351,94);
+\draw[fill=black!10] (50,95) rectangle (351,118);\draw (2,95) rectangle (50,118);
+\node at (26,106) {8 字节};\node at (200,106) {以太网 MAC 帧};\node[anchor=west] at (360,106) {物理层};
+\draw[fill=white] (197,71)--(204,71)--(204,92)--(207,92)--(200,102)--(193,92)--(197,92)--cycle;
+\node[draw,rounded corners=1pt,inner sep=1.7pt] (i) at (6,83) {插入};
+\draw[->] (i.south east)--(18,101);
+\draw[dashed] (2,118)--(-12,142) (50,118)--(178,142);
+\draw (-12,142) rectangle (178,161);\draw (141,142)--(141,161);
+\node[font=\ttfamily\fontsize{6.9bp}{8bp}\selectfont,inner sep=.35pt] at (62,151.5) {10101010101010 \(\cdots\) 101010101010};
+\node[font=\ttfamily\fontsize{6.9bp}{8bp}\selectfont,inner sep=.35pt] at (159,151.5) {10101011};
+\node at (62,134) {7 字节};\node at (159,134) {1 字节};
+\node at (62,170) {前同步码};\node[align=center] at (159,175) {帧开始\\定界符};
+\draw[<-] (-27,151.5)--(-12,151.5);\node[align=center] at (-24,169) {发\\送};
+\end{tikzpicture}

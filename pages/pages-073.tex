@@ -1,0 +1,36 @@
+的方法是使用\textbf{网络适配器}（既有硬件，也包括软件）来实现这些协议。一般的适配器都包括了数据链路层和物理层这两层的功能。
+\end{BookParagraph}
+\begin{BookParagraph}
+也有人采用另外的术语。这就是把链路分为物理链路和逻辑链路。物理链路就是上面所说的链路，而逻辑链路就是上面的数据链路，是物理链路加上必要的通信协议。
+\end{BookParagraph}
+\begin{BookParagraph}
+早期的数据通信协议曾叫作通信\textbf{规程}(procedure)。因此在数据链路层，规程和协议是同义语。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面再介绍点对点信道的数据链路层的协议数据单元——\textbf{帧}。
+\end{BookParagraph}
+\begin{BookParagraph}
+数据链路层把网络层交下来的数据构成\textbf{帧}发送到链路上，以及把接收到的\textbf{帧}中的数据取出并上交给网络层。在互联网中，网络层协议数据单元就是 IP 数据报（或简称为\textbf{数据报、分组}或\textbf{包}）。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了把主要精力放在点对点信道的数据链路层协议上，可以采用如\bookfigref[a]{fig_p2p_datalink}所示的三层模型。在这种三层模型中，不管在哪一段链路上的通信（主机和路由器之间或两个路由器之间），我们都看成是节点和节点的通信（如图中的节点 A 和节点 B），而每个节点只有下三层——网络层、数据链路层和物理层。
+\end{BookParagraph}
+\begin{BookFigure}{使用点对点信道的数据链路层}{fig_p2p_datalink}
+\input{figures/figure_p2p_datalink}
+\end{BookFigure}
+\begin{BookParagraph}
+点对点信道的数据链路层在进行通信时的主要步骤如下：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}节点 A 的数据链路层把网络层交下来的 IP 数据报添加首部和尾部封装成帧。\end{BookRunInItem}
+\begin{BookRunInItem}{}节点 A 把封装好的帧发送给节点 B 的数据链路层。\end{BookRunInItem}
+\begin{BookRunInItem}{}若节点 B 的数据链路层收到的帧无差错，则从收到的帧中提取出 IP 数据报交给上面的网络层；否则丢弃这个帧。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+数据链路层不必考虑物理层如何实现比特传输的细节。我们甚至还可以更简单地设想\textbf{好像是}沿着两个数据链路层之间的水平方向把帧直接发送到对方，如\bookfigref[b]{fig_p2p_datalink}所示。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{三个基本问题}{sub_datalink_three_issues}
+\begin{BookParagraph}
+数据链路层协议有许多种，但有三个基本问题则是共同的。这三个基本问题是：\textbf{封装成帧、透明传输和差错检测}。下面分别讨论这三个基本问题。
+\end{BookParagraph}

@@ -1,0 +1,28 @@
+802.1Q \textbf{标签类型}。VLAN 标签的后两个字节中，前面 4 位实际上并没有什么作用，这里不讨论，后面的 12 位是该虚拟局域网 \textbf{VLAN 标识符 VID} (VLAN ID)，它唯一地标志了 802.1Q 帧属于哪一个 VLAN。12 位的 VID 可识别 4096 个不同的 VLAN。插入 VLAN 标签后，802.1Q 帧最后的帧检验序列 FCS 必须重新计算。
+\end{BookParagraph}
+\begin{BookParagraph}
+当数据链路层检测到 MAC 帧的源地址字段后面的两个字节的值是 0x8100 时，就知道现在插入了 4 字节的 VLAN 标签。由于用于 VLAN 的以太网帧的首部增加了 4 个字节，因此以太网的最大帧长从原来的 1518 字节（1500 字节的数据加上 18 字节的首部和尾部）变为 1522 字节。
+\end{BookParagraph}
+\begin{BookParagraph}
+这样的 802.1Q 帧在什么地方使用呢？我们可以用\bookfigref{fig_vlan_switches}给出的简单例子来说明。交换机\#1 连接了 7 台计算机，组成了一个局域网（一个广播域）。现在把局域网划分为两个虚拟局域网 VLAN-10 和 VLAN-20。这里的 10 和 20 是虚拟局域网的编号，由交换机管理员设定。这个编号就是\bookfigref{fig_vlan_tag}中的 VID 字段的值。
+\end{BookParagraph}
+\begin{BookFigure}{利用以太网交换机构成虚拟局域网}{fig_vlan_switches}
+\input{figures/figure_vlan_switches}
+\end{BookFigure}
+\begin{BookParagraph}
+现在我们有了两个较小的广播域。每台计算机都是通过\textbf{接入链路}(access link)连接到以太网交换机的。管理员划分虚拟局域网的方法有多种。例如，按交换机的端口划分，或按 MAC 地址划分。每台主机并不知道自己的 VID 值（但交换机必须知道这些信息）。这些主机通过接入链路发送到交换机的帧都是标准的以太网帧。
+\end{BookParagraph}
+\begin{BookParagraph}
+在一个用多个交换机连接起来的较大的局域网中，可以灵活地划分虚拟局域网，不受地理位置的限制。一个虚拟局域网的范围可以跨越不同的交换机。当然，所使用的交换机必须要能够识别和处理虚拟局域网。在\bookfigref{fig_vlan_switches}中，在另外一层楼的交换机\#2 连接了 5 台计算机，并与交换机\#1 相连接。交换机\#2 中的两台计算机加入到 VLAN-10，而另外 3 台加入到 VLAN-20。这两个虚拟局域网虽然都跨越了两个交换机，但都各自是一个广播域。
+\end{BookParagraph}
+\begin{BookParagraph}
+连接两个交换机端口之间的链路称为\textbf{汇聚链路}(trunk link)或\textbf{干线链路}。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在假定 A 向 B 发送帧。由于交换机\#1 能够根据帧首部的目的 MAC 地址，识别 B 属于本交换机管理的 VLAN-10，因此就像在普通以太网中那样直接进行帧的转发，不需要使用 VLAN 标签。这是最简单的情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在假定 A 向 E 发送帧。交换机\#1 查到 E 并没有连接到本交换机，因此必须从汇聚链路把帧转发到交换机\#2，但在转发之前，要插入 VLAN 标签。不插入 VLAN 标签，交换机\#2 就不知道应把帧转发给哪一个 VLAN。因此在汇聚链路传送的帧是 802.1Q 帧。交换机\#2 在向 E 转发帧之前，要拿走已插入的 VLAN 标签，因此 E 收到的帧就是 A 发送的标准以太网帧，而不是 802.1Q 帧。\bookfigref{fig_vlan_switches}说明了这种情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果 A 向 C 发送帧，情况又怎样呢？这种情况就复杂些了，因为这是在不同网络之间的通信。虽然 A 和 C 都连接到同一个交换机，但它们已经处在不同的网络中（VLAN-10 和 %

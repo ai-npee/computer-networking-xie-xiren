@@ -1,0 +1,20 @@
+\begin{BookFigure}{用报文鉴别码 MAC 鉴别报文}{fig_auth_mac}
+\input{figures/figure_auth_mac}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref{fig_auth_mac} 所示的鉴别过程并没有执行加密算法，只是在计算散列值时在报文后面拼接了密钥，因此这种鉴别报文的方法消耗的计算资源很少，但却能有效地保护报文的完整性。
+\end{BookParagraph}
+\begin{BookParagraph}
+在许多有关鉴别的文献中，常常看到在 MAC 前面加上一个 H 的写法，即\textbf{ HMAC} (Hashed MAC)。MAC 与 HMAC 的区别如\bookfigref{fig_auth_hmac} 所示[PETE12，第 646 页]。前面\bookfigref{fig_auth_mac} 所示的 MAC 实际上就是 HMAC。计算 HMAC 是规定把密钥 \(K\) 拼接在明文后面，然后使用密码散列算法对其进行运算，得出的散列值就是 HMAC。但在计算 MAC 时则不一定这样做。首先，密钥 \(K\) 不一定非要拼接在明文的后面，只要把密钥 \(K\) 作为一个计算 MAC 的参数即可。其次，还有多种计算 MAC 的算法，不一定非要使用严格的密码散列算法。在 RFC 2104 中，对各种不同情况下 HMAC 的计算方法都有着详细的规定。但在本书中，为了方便，对 MAC 和 HMAC 可视为同义词。
+\end{BookParagraph}
+\begin{BookFigure}{MAC 与 HMAC 的区别}{fig_auth_hmac}
+\input{figures/figure_auth_hmac}
+\end{BookFigure}
+\begin{BookParagraph}
+上述这种鉴别报文的方法还有一些问题有待解决。例如，采用怎样安全有效的方法来分发通信双方共享的密钥 \(K\)？另一种可行的方法是采用公钥系统。我们用\bookfigref{fig_auth_signed_digest} 来说明。
+\end{BookParagraph}
+\begin{BookFigure}{使用已签名的报文鉴别码对报文鉴别}{fig_auth_signed_digest}
+\input{figures/figure_auth_signed_digest}
+\end{BookFigure}
+\begin{BookParagraph}
+用户 A 对报文 \(X\) 进行散列运算，得出固定长度的散列 \(H(X)\)。用自己的私钥对 \(H(X)\) 进行 \(D\) 运算（也可以说成是用私钥进行加密），得出\textbf{已经签名的但非固定长度的报文鉴别码 MAC}。%

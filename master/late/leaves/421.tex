@@ -1,0 +1,22 @@
+% Physical 432; original printed 421.
+\begin{ProofAddressList}{AP$_2\to$B 的 802.11 帧首部}
+\item 接收地址（即目的地址）是站点 B 的地址 MAC$_{\mathrm B}$。
+\item 发送地址是 AP$_2$ 的地址 BSSID$_2$。
+\item 源地址（不是发送地址）是路由器 R 接口 2 的地址 MAC$_{\mathrm{R\text{-}2}}$。
+\end{ProofAddressList}
+\begin{BookRunInHeading}{序号控制字段、持续期字段和帧控制字段}{topic:mac-control-fields}\end{BookRunInHeading}
+下面再介绍 802.11 数据帧中其他的一些字段。
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{序号控制字段}占 16 位，其中\textbf{序号子字段}占 12 位（从 0 开始，每发送一个新帧就加 1，到 4095 后再回到 0），\textbf{分片子字段}占 4 位（不分片则保持为 0。如分片，则帧的序号子字段保持不变，而分片子字段从 0 开始，每个分片加 1，最多到 15）。重传的帧的序号和分片子字段的值都不变。序号控制的作用是使接收方能够区分开是新传送的帧还是因出现差错而重传的帧。这和运输层讨论的序号的概念是相似的。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{持续期字段}占 16 位。在 9.1.3 小节第 4 部分“\bookreftext{topic:channel-reservation}{对信道进行预约}”中已经讲过 CSMA/CA 协议允许发送数据的站点预约信道一段时间（见前面的\bookfigref{fig:9-10}的例子），并把这个时间写入到持续期字段中。这个字段有多种用途（这里不对这些用途进行详细的说明），只有最高位为 0 时才表示持续期。这样，持续期不能超过 $2^{15}-1=32767$，单位是微秒。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{帧控制字段}共分为 11 个子字段。下面介绍其中较为重要的几个。\end{BookRunInItem}
+\end{BookItems}
+协议版本字段现在是 0。
+
+\textbf{类型字段}和\textbf{子类型字段}用来区分帧的功能。上面已经讲过，802.11 帧共有三种类型：\textbf{控制帧、数据帧}和\textbf{管理帧}，而每一种帧又分为若干种子类型。例如，控制帧有 RTS, CTS 和 ACK 等几种不同的子类型。控制帧的几种常用的帧格式如\bookfigref[b]{fig:9-11}和\bookfigref[c]{fig:9-11}所示。
+
+\textbf{更多分片字段}置为 1 时表明这个帧属于一个帧的多个分片之一。我们知道，无线信道的通信质量是较差的。因此无线局域网的数据帧不宜太长。当帧长为 $n$ 而误比特率 $p=10^{-4}$ 时，正确收到这个帧的概率 $P=(1-p)^n$。若 $n=12144$ bit（相当于 1518 字节长的以太网帧），则算出这时 $P=0.2969$，即正确收到这样的帧的概率还不到 30\%。因此，为了提高传输效率，在信道质量较差时，需要把一个较长的帧划分为许多较短的分片。这时可以在一次使用 RTS 和 CTS 帧预约信道后连续发送这些分片。当然这仍然要使用停止等待协议，即发送一个分片，等收到确认后再发送下一个分片，不过后面的分片都不需要用 RTS 和 CTS 帧重新预约信道（如\bookfigref{fig:9-13}所示）。
+\begin{BookFigure}{分片的发送}{fig:9-13}
+\input{master/late/figures/9-13}
+\end{BookFigure}
+\textbf{功率管理字段}只有 1 位，用来指示移动站的功率管理模式。我们知道，移动站的功率是其非常宝贵的资源。移动站在活跃状态时（即发送或接收信息）需要消耗功率，而在关机%

@@ -1,0 +1,27 @@
+\begin{BookFigure}{系统调用使用顺序的例子}{fig_socket_sequence}
+\input{figures/figure_socket_sequence}
+\end{BookFigure}
+\begin{BookParagraph}
+UDP 服务器由于只提供无连接服务，因此不使用 \texttt{listen} 和 \texttt{accept} 系统调用。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{P2P 应用}{sec_application_p2p}
+\begin{BookParagraph}
+我们在第 1 章的 \BookOutsideSection{sec_internet_edge}{1.3.1} 节中已经简单地介绍了 P2P 应用的概念。现在我们将进一步讨论 P2P 应用的若干工作原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+P2P 应用就是指具有 P2P 体系结构的网络应用。所谓 P2P 体系结构就是在这样的网络应用中，没有（或只有极少数的）固定的服务器，而绝大多数的交互都是使用对等方式（P2P 方式）进行的。
+\end{BookParagraph}
+\begin{BookParagraph}
+P2P 应用的范围很广，例如，文件分发、实时音频或视频会议、数据库系统、网络服务支持（如 P2P 打车软件、P2P 理财等）。限于篇幅，下面只介绍最常用的 P2P 文件分发的工作原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+P2P 文件分发不需要使用集中式的媒体服务器，而所有的音频/视频文件都是在普通的互联网用户之间传输的。这其实是相当于有很多（有时达到上百万个）分散在各地的媒体服务器（由普通用户的计算机充当这种媒体服务器）向其他用户提供所要下载的音频/视频文件。这种 P2P 文件分发方式解决了集中式媒体服务器可能出现的瓶颈问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+目前在互联网流量中，P2P 工作方式下的文件分发已占据了最大的份额，比万维网应用所占的比例大得多。因此单纯从流量的角度看，P2P 文件分发应当是互联网上最重要的应用。现在 P2P 文件分发不仅传送音频文件 MP3，而且还传送视频文件（10～1000 MB，或更大）、各种软件和图像文件。
+\end{BookParagraph}
+\begin{BookSubsection}{具有集中目录服务器的 P2P 工作方式}{sec_p2p_central}
+\begin{BookParagraph}
+最早使用 P2P 工作方式的是 Napster。这个名称来自 1999 年美国东北大学的新生 Shawn Fanning 所写的一个叫作 Napster 的软件。利用这个软件就可通过互联网免费下载各种 MP3%

@@ -1,0 +1,32 @@
+\begin{BookParagraph}
+我们可以用\bookfigref{fig_link_pipe} 的示意图来表示时延带宽积。这是一个代表链路的圆柱形管道，管道的长度是链路的传播时延（请注意，现在以\textbf{时间}作为单位来表示链路长度），而管道的截面积是链路的带宽。因此时延带宽积就表示这个管道的体积，表示这样的链路可容纳多少个比特。例如，设某段链路的传播时延为 20 ms，带宽为 10 Mbit/s，算出
+\[
+\text{时延带宽积}=20\times10^{-3}\times10\times10^6=2\times10^5\ \text{bit}
+\]
+这就表明，若发送端连续发送数据，则在发送的第一个比特即将到达终点时，发送端就已经发送了 20 万个比特，而这 20 万个比特都正在链路上向前移动。因此，链路的时延带宽积又称为\textbf{以比特为单位的链路长度}。
+\end{BookParagraph}
+\begin{BookFigure}{链路像一条空心管道}{fig_link_pipe}
+\input{figures/figure_link_pipe}
+\end{BookFigure}
+\begin{BookParagraph}
+不难看出，管道中的比特数表示从发送端发出但尚未到达接收端的比特数。对于一条正在传送数据的链路，只有在代表链路的管道都充满比特时，链路才得到最充分的利用。
+\end{BookParagraph}
+\begin{BookRunInHeading}{往返时间 RTT}{head_rtt}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在计算机网络中，\textbf{往返时间} RTT (Round-Trip Time)也是一个重要的性能指标。这是因为在许多情况下，互联网上的信息不仅仅单方向传输而是双向交互的。因此，我们有时很需要知道双向交互一次所需的时间。例如，A 向 B 发送数据。如果数据长度是 100 MB，发送速率是 100 Mbit/s，那么
+\[
+\text{发送时间}=\frac{\text{数据长度}}{\text{发送速率}}=\frac{100\times2^{20}\times8}{100\times10^6}\approx 8.39\ \text{s}
+\]
+假定 B 正确收完 100 MB 的数据后，就立即向 A 发送确认。再假定 A 只有在收到 B 的确认信息后，才能继续向 B 发送数据。显然，这就要等待一个往返时间 RTT（这里假定确认信息很短，可忽略 B 发送确认的发送时延）。如果 RTT = 2s，那么可以算出 A 向 B 发送数据的有效数据率。
+\[
+\text{有效数据率}=\frac{\text{数据长度}}{\text{发送时间}+\text{RTT}}=\frac{100\times2^{20}\times8}{8.39+2}\approx 80.7\times10^6\ \text{bit/s}\approx80.7\text{Mbit/s}
+\]
+比原来的数据率 100 Mbit/s 小不少。
+\end{BookParagraph}
+\begin{BookParagraph}
+在互联网中，往返时间还包括各中间节点的处理时延、排队时延以及转发数据时的发送时延。当使用卫星通信时，往返时间 RTT 相对较长，是很重要的一个性能指标。
+\end{BookParagraph}
+\begin{BookParagraph}
+顺便指出，在计算机网络的文献中，也有把 RTT 称为\textbf{往返时延}(Round-Trip Time delay)的，强调发送方至少要经过这样多的时间，才能知道自己所发送的数据是否被对方接收了。还有的文献把带宽时延积定义为带宽与 RTT 的乘积。这样定义的数值就比前面\eqref{eq_delay_bandwidth_product}式定义的数值大了一倍。这样定义的带宽时延积表示，如果发送方以最高发送速率连续发送数据，而接收方一收到数据就立即发送对收到数据的确认，那么发送方在收到这个确认时，已经发出去的数据量就是按这种定义的带宽时延积。
+\end{BookParagraph}

@@ -1,0 +1,50 @@
+\begin{BookRunInItem}{}
+\textbf{跳数限制}(hop limit)\quad 占 8 位。用来防止数据报在网络中无限期地存在。和 IPv4 的生存时间字段相似。源点在每个数据报发出时即设定某个跳数限制（最大为 255 跳）。每个路由器在转发数据报时，要先把跳数限制字段中的值减 1。当跳数限制的值为零时，就要把这个数据报丢弃。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{源地址}\quad 占 128 位。是数据报的发送端的 IP 地址。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{目的地址}\quad 占 128 位。是数据报的接收端的 IP 地址。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+下面我们简单介绍一下 IPv6 的扩展首部。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 RFC 8200 中定义了以下六种扩展首部：\begin{BookInlineItems}\bookinlineitem 逐跳选项；\bookinlineitem 路由选择；\bookinlineitem 分片；\bookinlineitem 鉴别；\bookinlineitem 封装安全有效载荷；\bookinlineitem 目的站选项。\end{BookInlineItems}
+\end{BookParagraph}
+\begin{BookParagraph}
+每一个扩展首部都由若干个字段组成，它们的长度也各不同。但所有扩展首部的第一个字段都是 8 位的“下一个首部”字段。此字段的值指出了在该扩展首部后面的扩展首部是什么。当使用多个扩展首部时，应按以上的先后顺序出现。高层首部总是放在最后面。
+\end{BookParagraph}
+\begin{BookParagraph}
+大家知道，IPv4 的数据报若在其首部中使用了选项，则在数据报转发路径中的每一个路由器，都必须检查首部中的所有选项，看是否与本路由器相关。这必然要花费相当的时间。IPv6 把原来 IPv4 首部中选项的功能都放在扩展首部中。IPv6 数据报若使用了扩展首部，则其基本首部的“下一个首部”字段会指出，在“有效载荷”字段中使用了何种扩展首部。而所有扩展首部的第一个字段都是“下一个首部”，用来指出在后面还有何种扩展首部。这就使得路由器能够迅速判断待转发的 IPv6 数据报有无需要本路由器处理的选项。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{IPv6 的地址}{sec_ipv6_addressing}
+\begin{BookParagraph}
+一般来讲，一个 IPv6 数据报的目的地址可以是以下三种基本类型地址之一：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{单播}(unicast)\quad 单播就是传统的点对点通信。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{多播}(multicast)\quad 多播是一点对多点的通信，数据报发送到一组计算机中的每一个。IPv6 没有采用广播的术语，而是将广播看作多播的一个特例。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{任播}(anycast)\quad 这是 IPv6 增加的一种类型。任播的终点是一组计算机，但数据报只交付其中的一个，通常是按照路由算法得出的距离最近的一个。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+IPv6 把实现 IPv6 的主机和路由器均称为\textbf{节点}。由于一个节点可能会使用多条链路与其他的一些节点相连，因此一个节点可能有多个与链路相连的接口。这样，IPv6 给节点的\textbf{每一个接口}（请注意，\textbf{不是给某个节点}）指派一个 IPv6 地址。一个具有多个接口的节点可以有多个单播地址，而其中任何一个地址都可当作到达该节点的目的地址。不过有时为了方便，若不会引起误解，也常说某个节点的 IPv6 地址，而把某个接口省略掉。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 IPv6 中，每个地址占 128 位，地址空间大于 \(3.4\times10^{38}\)。如果整个地球表面（包括陆地和水面）都覆盖着计算机，那么 IPv6 允许每平方米拥有 \(7\times10^{23}\) 个 IP 地址。如果地址分配速率是每微秒分配 100 万个地址，则需要 \(10^{19}\) 年的时间才能将所有可能的地址分配完毕。可见在想象到的将来，IPv6 的地址空间是不可能用完的。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了体会一下 IPv6 的地址有多大，可以看一下目前已经分配出去的最大的地址块。法国电信 France Telecom 和德国电信 Deutsche Telekom 各分配到一个/19 地址块，相当于各有 \(35\times10^{12}\) 个地址，远远大于全部的 IPv4 地址（IPv4 地址还不到 \(4.3\times10^{9}\) 个）。
+\end{BookParagraph}
+\begin{BookParagraph}
+巨大的地址范围还必须使维护互联网的人易于阅读和操纵这些地址。IPv4 所用的点分十进制记法现在也不够方便了。例如，一个用点分十进制记法的 128 位的地址为：
+\end{BookParagraph}

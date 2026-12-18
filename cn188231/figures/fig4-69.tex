@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10bp}\selectfont]
+\shade[top color=black!52,bottom color=white] (0,39)--(242,39)--(87,16)--(45,16)--cycle;
+\node[anchor=east] at (2,57){位};
+\foreach \x/\w/\n/\s in {0/150/20/{标　签　值},150/23/3/试验,173/9/1/S,182/60/8/{生存时间 TTL}}{
+  \draw[fill=white] (\x,39) rectangle ++(\w,14);
+  \node at ({\x+\w/2},46){\s};
+  \node at ({\x+\w/2},58){\n};}
+\foreach \x/\w/\s in {16/29/帧首部,45/42/{MPLS 首部},87/33/{IP 首部},120/119/{IP　数　据　部　分},239/32/帧尾部}{
+  \draw[fill=white] (\x,2) rectangle ++(\w,14);
+  \node at ({\x+\w/2},9){\s};}
+\node[anchor=east] at (15,10){以太网帧};
+\draw[cnflow] (16,-10)--(16,1);\node[below] at (16,-9){发送在前};
+\draw[thin] (87,1)--(87,-11) (239,1)--(239,-11);
+\node[fill=white,inner sep=2bp] (d) at (162,-5){IP 数据报};
+\draw[cnflow] (d.west)--(88,-5); \draw[cnflow] (d.east)--(238,-5);
+\end{tikzpicture}

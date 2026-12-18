@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.8bp}{11bp}\selectfont]
+\foreach \label/\mark/\y in {A/{\(\bullet\)}/14,B/{\(\blacksquare\)}/47,C/{\(\star\)}/80}{
+ \node[draw,circle,inner sep=2.1pt] (lt) at (16,\y) {\(\mathrm{\label}_1\)};
+ \node[draw,circle,inner sep=2.1pt] (rt) at (444,\y) {\(\mathrm{\label}_2\)};
+ \draw (lt.east)--(rt.west);
+ \draw[->,thin] (168,\y-9)--(299,\y-9);
+ \node at (39,\y-7) {\mark};\node at (228,\y-16) {\mark};\node at (418,\y-7) {\mark};
+}
+\node at (230,115) {(a) 使用单独的信道};
+\node[draw,ellipse,fill=white,inner sep=4pt] (mux) at (86,178) {复用};
+\node[draw,ellipse,fill=white,inner sep=4pt] (demux) at (367,178) {分用};
+\foreach \label/\mark/\y in {A/{\(\bullet\)}/152,B/{\(\blacksquare\)}/178,C/{\(\star\)}/204}{
+ \node[draw,circle,inner sep=2.1pt] (lt) at (16,\y) {\(\mathrm{\label}_1\)};
+ \node[draw,circle,inner sep=2.1pt] (rt) at (444,\y) {\(\mathrm{\label}_2\)};
+ \draw[->,thin] (lt.east)--node[pos=.55,above]{\mark}(mux.west);
+ \draw[->,thin] (demux.east)--node[pos=.55,above]{\mark}(rt.west);
+}
+\draw[very thick] (mux.east)--(demux.west);
+\draw[->,thick] (160,169)--node[above]{\((\bullet+\blacksquare+\star)\)}(302,169);
+\node at (229,192) {共享信道};
+\node at (230,246) {(b) 利用复用技术使用共享信道};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+式中的极限传输速率低不少。这是因为在实际信道中，信号还要受到其他一些损伤，如各种脉冲干扰和在传输中产生的失真等。这些因素在香农公式的推导过程中并未考虑。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\ifdefined\BookEndAfterChannelCapacity\expandafter\endinput\fi
+\begin{BookSection}{物理层下面的传输媒体}{sec_transmission_media}
+\begin{BookParagraph}
+\textbf{传输媒体}也称为传输介质或传输媒介，它就是数据传输系统中在发送器和接收器之间的物理通路。传输媒体可分为两大类，即\textbf{导引型传输媒体}和\textbf{非导引型传输媒体}（这里的“导引型”的英文就是 guided，也可译为“导向传输媒体”）。在导引型传输媒体中，电磁波被导引沿着固体媒体（铜线或光纤）传播；而非导引型传输媒体就是指自由空间，在非导引型传输媒体中电磁波的传输常称为无线传输。\bookfigref{fig_electromagnetic_spectrum} 是电信领域使用的电磁波的频谱。
+\end{BookParagraph}
+\begin{BookFigure}{电信领域使用的电磁波的频谱}{fig_electromagnetic_spectrum}
+\input{figures/figure_electromagnetic_spectrum}
+\end{BookFigure}
+\begin{BookSubsection}{导引型传输媒体}{sub_guided_media}
+\begin{BookRunInHeading}{双绞线}{head_twisted_pair}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+双绞线也称为双扭线，是最古老但又是最常用的传输媒体。把两根互相绝缘的铜导线并排放在一起，然后用规则的方法\textbf{绞合}(twist)起来就构成了双绞线。绞合可减少对相邻导线的电磁干扰。使用双绞线最多的地方就是到处都有的电话系统。几乎所有的电话都用双绞线连接到电话交换机。这段从用户电话机到交换机的双绞线称为\textbf{用户线}或\textbf{用户环路}(subscriber loop)。通常将一定数量的双绞线捆成电缆，在其外面包上护套。现在的以太网（主流的计算机局域网）基本上也是使用各种类型的双绞线电缆进行连接的。
+\end{BookParagraph}
+\begin{BookParagraph}
+在电话系统中使用的双绞线，其通信距离一般为几公里。如果使用较粗的导线，则传输距离也可以达到十几公里。距离太长时就要加放大器以便将衰减了的信号放大到合适的数值（对于模拟传输），或者加上中继器以便对失真了的数字信号进行整形（对于数字传输）。导线越粗，其通信距离就越远，但价格也越高。
+\end{BookParagraph}
+\begin{BookParagraph}
+当局域网问世后，人们就研究怎样把原来用于传送话音信号的双绞线用来传送计算机网络中的高速数据。在传送高速数据的情况下，为了提高双绞线抗电磁干扰的能力以及减少电缆内不同双绞线对之间的串扰，可以采用增加双绞线的绞合度以及增加电磁屏蔽的方法。于是在市场上就陆续出现了多种不同类型的双绞线，可以使用在各种不同的情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{无屏蔽双绞线 UTP} (Unshielded Twisted Pair)（如\bookfigref[a]{fig_twisted_pair}所示）的价格较便宜。当数据%

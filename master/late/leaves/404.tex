@@ -1,0 +1,18 @@
+% Physical 415, original printed 404.
+\begin{BookFigure}{\hyperref[ex:8-34]{习题 8-34} 的图}{fig:8-29}
+\input{master/late/figures/8-29}
+\end{BookFigure}
+\begin{BookExercise}{ex:8-35}
+有一个 RTP 会话包括四个用户，他们都和同一个多播地址进行通信：发送和接收分组。每个用户发送视频的速率是 100 kbit/s。
+\begin{ProofExerciseParts}
+\item RTCP 的通信量将被限制在多少(kbit/s)？
+\item 每一个用户能够分配到的 RTCP 带宽是多少？
+\end{ProofExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex:8-36}
+在\bookreftext{fig_media_tcp_pipeline}{图 8-7}中，客户机的应用程序缓存容量为 100 Mbit。假定只要当应用程序缓存没有存满数据，TCP 接收缓存就要向应用程序缓存传送视频数据，并且数据率是 2 Mbit/s，而播放器从应用程序缓存读取数据的速率是 3 Mbit/s。当应用程序缓存所存储的数据达到 30 Mbit 时，播放器就开始从应用程序缓存中读取数据，开始播放视频。
+\begin{ProofExerciseParts}
+\item 播放器播放多少时间后就暂停了（无数据可读取了）？暂停多久后才能继续播放？
+\item 现在把假定条件改变一个，即把 TCP 接收缓存向应用程序缓存传送视频数据的数据率改为 4 Mbit/s。试计算从 TCP 接收缓存向应用程序缓存传送数据开始，然后播放器播放视频，到应用程序缓存存满了数据为止，总共花费多少时间？
+\end{ProofExerciseParts}
+\end{BookExercise}

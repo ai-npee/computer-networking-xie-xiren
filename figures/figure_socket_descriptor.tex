@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.9cm,y=.63cm,font=\fontsize{7.4bp}{8.8bp}\selectfont,line width=.50pt,>=stealth]
+  \draw (-6.1,-.40) rectangle (6.10,5.90);
+  \node[below,inner sep=2pt] at (0,5.90) {操作系统};
+  \node[align=center] at (-3.40,4.80) {套接字描述符表\\（每一个进程一个描述符表）};
+  \node at (3.73,4.66) {套接字的数据结构};
+  \draw (-5.35,.51) rectangle (-1.45,4.40);
+  \foreach \i in {0,...,4}{
+     \draw (-5.35,{4.40-.53*(1+\i)})--(-1.45,{4.40-.53*(1+\i)});
+     \node[anchor=east,inner sep=1.6pt] at (-5.35,{4.135-.53*\i}) {\i:};
+     \fill (-3.47,{4.135-.53*\i}) circle (2.55pt);
+   }
+  \foreach \i in {0,...,3}{
+      \draw[->] (-3.47,{4.135-.53*\i})--(-1.08,{4.135-.53*\i});}
+  \node at (-3.41,1.12) {\(\vdots\)};
+  \draw[->] (-3.47,2.015)--(-1.39,2.015)
+    ..controls (1.02,2.015) and (-.72,4.13)..(1.74,4.13);
+  \draw (1.74,.10) rectangle (5.66,4.45);
+  \fill[black!8] (1.75,1.36) rectangle (5.65,3.42);
+  \foreach \i/\tag in {0/协议族：\texttt{PF\_INET},1/服务：\texttt{SOCK\_STREAM},2/本地 IP 地址：,
+    3/远地 IP 地址：,4/本地端口：,5/远地端口：}{
+    \draw (1.74,{4.45-.515*(\i+1)})--(5.66,{4.45-.515*(\i+1)});
+    \node[anchor=west,inner sep=1.65pt] at (1.74,{4.19-.515*\i}) {\tag};
+  }
+  \node at (3.69,.60) {\(\vdots\)};
+\end{tikzpicture}

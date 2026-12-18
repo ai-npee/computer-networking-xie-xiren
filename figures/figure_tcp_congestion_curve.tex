@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1.10cm,y=.95cm,font=\fontsize{8.1bp}{10bp}\selectfont,line width=.47pt,>=stealth]
+  \draw[->] (0,0)--(7.31,0) node[above left] {提供的负载};
+  \draw[->] (0,0)--(0,3.52) node[above right,inner sep=1pt] {吞吐量};
+  \node[below left,inner sep=1pt] at (0,0) {0};
+  \draw[semithick] (0,0)--(3.19,3.03)--(6.80,3.03);
+  \node[above] at (4.85,3.04) {理想的拥塞控制};
+  \draw[semithick] (0,0)..controls (2.57,1.76) and (3.73,2.33)..(6.80,2.40);
+  \node (actual) at (4.23,2.66) {实际的拥塞控制};
+  \draw (actual.south west)--(4.13,2.10);
+  \draw[semithick] (0,0)..controls (1.97,1.67) and (2.30,2.10)..(3.19,1.95)
+    ..controls (3.90,1.88) and (4.42,1.05)..(4.62,0);
+  \node[right] (noc) at (4.80,1.65) {无拥塞控制};
+  \draw (noc.west)--(4.12,1.32);
+  \node[right] (dead) at (5.20,1.07) {死锁};
+  \draw[->] (dead.south west)--(4.62,0);
+  \draw[dashed,gray] (1.63,1.43)--(1.63,-.41) (3.19,1.95)--(3.19,-.41);
+  \draw (4.62,0)--(4.62,-.44);
+  \draw[<->] (1.63,-.37)--(3.19,-.37);
+  \draw[<->] (3.19,-.37)--(4.62,-.37);
+  \node[fill=white,inner sep=1.5pt,align=center] at (2.40,-.37) {轻度\\拥塞};
+  \node[fill=white,inner sep=1.5pt] at (3.91,-.37) {拥塞};
+\end{tikzpicture}

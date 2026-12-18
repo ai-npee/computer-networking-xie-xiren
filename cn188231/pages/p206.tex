@@ -1,0 +1,33 @@
+% PDF physical 217; printed 206.
+\cnStartFragmentPage{206}
+\begin{cnQuestions}
+\cnQCont 现在 B 收到从 C 发来的路由信息（这两列分别表示“目的网络”和“距离”）：
+\begin{cnFreeTable}{@{}l@{\hspace{35bp}}r@{}}
+$\mathrm N_2$&4\\
+$\mathrm N_3$&8\\
+$\mathrm N_6$&4\\
+$\mathrm N_8$&3\\
+$\mathrm N_9$&5\\
+\end{cnFreeTable}
+\noindent 试求出路由器 B 更新后的路由表（详细说明每一个步骤）。
+\cnQ 网络如图\,\ref{fig:cn-q438} 所示。假定 $\mathrm{AS}_1$ 和 $\mathrm{AS}_4$ 运行程序 RIP，$\mathrm{AS}_2$ 和 $\mathrm{AS}_3$ 运行程序 OSPF。AS 之间运行程序 eBGP 和 iBGP。目前先假定在 $\mathrm{AS}_2$ 和 $\mathrm{AS}_4$ 之间没有物理连接（图中的虚线表示这个假定）。
+\begin{cnFigure}{习题 \cnRef{q:cn-4-38}{4-38} 的图}{fig:cn-q438}\input{cn188231/figures/fig4-79}\end{cnFigure}
+\cnPart 路由器 $\mathrm{R}_{3c}$ 使用哪一个协议知道前缀 X（X 在 $\mathrm{AS}_4$ 中）？
+\cnPart 路由器 $\mathrm{R}_{3a}$ 使用哪一个协议知道前缀 X？
+\cnPart 路由器 $\mathrm{R}_{1c}$ 使用哪一个协议知道前缀 X？
+\cnPart 路由器 $\mathrm{R}_{1d}$ 使用哪一个协议知道前缀 X？
+\cnQ 网络\hyperref[q:cn-4-38]{同上题}。路由器 $\mathrm{R}_{1d}$ 知道前缀 X，并将前缀 X 写入转发表。
+\cnPart 试问路由器 $\mathrm{R}_{1d}$ 应当从接口 1 还是接口 2 转发分组呢？请简述理由。
+\cnPart 现假定 $\mathrm{AS}_2$ 和 $\mathrm{AS}_4$ 之间有物理连接，即图中的虚线变成了实线。假定路由器 $\mathrm{R}_{1d}$ 知道到达前缀 X 可以经过 $\mathrm{AS}_2$，但也可以经过 $\mathrm{AS}_3$。试问路由器 $\mathrm{R}_{1d}$ 应当从接口 1 还是接口 2 转发分组呢？请简述理由。
+\cnPart 现假定有另一个 $\mathrm{AS}_5$ 处在 $\mathrm{AS}_2$ 和 $\mathrm{AS}_4$ 之间（图中的虚线之间未画出 $\mathrm{AS}_5$）。假定路由器 $\mathrm{R}_{1d}$ 知道到达前缀 X 可以经过路由[$\mathrm{AS}_2\ \mathrm{AS}_5\ \mathrm{AS}_4$]，但也可以经过路由[$\mathrm{AS}_3\ \mathrm{AS}_4$]。试问路由器 $\mathrm{R}_{1d}$ 应当从接口 1 还是接口 2 转发分组呢？请简述理由。
+\cnQ IGMP 协议的要点是什么？隧道技术在多播中是怎样使用的？
+\cnQ 什么是 VPN？VPN 有什么特点和优缺点？VPN 有几种类别？
+\cnQ 什么是 NAT？NAPT 有哪些特点？NAT 的优点和缺点有哪些？
+\cnQ 试把下列 IPv4 地址从二进制记法转换为点分十进制记法。
+\cnPart 10000001 00001011 00001011 11101111
+\cnPart 11000001 10000011 00011011 11111111
+\cnPart 11100111 11011011 10001011 01101111
+\cnPart 11111001 10011011 11111011 00001111
+\cnQ 假设一段地址的首地址为 146.102.29.0，末地址为 146.102.32.255，求这个地址段的
+\end{cnQuestions}
+\cnEndFragmentPage

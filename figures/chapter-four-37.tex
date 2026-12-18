@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=.49cm,font=\fontsize{8.1bp}{9.9bp}\selectfont]
+\foreach \x/\n in {-3.82/4,.14/6}{
+ \draw[black!60,fill=black!3] (\x,0) rectangle ++(3.54,2.11);
+ \node[font=\bfseries] at (\x+1.77,1.01) {IPv\n};
+ \node[below] at (\x+1.77,-.05) {版本 \n{} 中的网络层};
+}
+\node[draw,inner sep=2pt] at (-3.28,1.68) {ICMP};
+\node[draw,inner sep=2pt] at (-2.41,1.68) {IGMP};
+\node[draw,inner sep=2pt] at (-.68,.26) {ARP};
+\node[draw,inner sep=2pt] at (1.08,1.68) {ICMPv6};
+\end{tikzpicture}

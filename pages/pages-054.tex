@@ -1,0 +1,39 @@
+\begin{BookItems}
+\begin{BookRunInItem}{item_snr_ber_tradeoff}
+对于给定的调制方式和数据率，\textbf{信噪比越大，误码率就越低}。这个结论的得出是符合直觉的。当我们在嘈杂的餐厅用餐时，同桌的人可能听不清你说的话。提高嗓门会使说话的效果好些，但太大声说话也会影响周围顾客正常用餐。手机的情况也相似。若提高手机的发射功率，固然可以提高信噪比，但这必将缩短电池的使用时间。若增大电池的体积和重量，又会使手机携带不方便。过大的发射功率，还会干扰临近手机的正常通信，或影响人体健康。可见，如何提高信噪比需要综合考虑。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_ber_modulation}
+对于同样的信噪比，具有更高数据率的调制技术的误码率也更高。例如，当信噪比为 10 dB 时，若采用 1 Mbit/s 数据率的二进制相移键控 BPSK 调制技术，则误码率小于 \(10^{-7}\)。但若采用 4 Mbit/s 数据率的正交振幅调制 16QAM，则误码率为 \(10^{-1}\)，已经无法使用了。又如，当信噪比为 20 dB 时，若采用 4 Mbit/s 数据率的正交振幅调制 16QAM，则误码率小于 \(10^{-7}\)。但若采用 1 Mbit/s 数据率的二进制相移键控 BPSK，则误码率变得非常小，从图中的曲线已无法查到其数值。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_adaptive_modulation}
+如果移动用户在进行通信时还在不断改变自己的地理位置，就会引起无线信道特性的改变，因而信噪比和误码率都会发生变化。因此，用户的移动设备的物理层应当有一定的自适应能力，可以根据所处的环境特性选择最合适的调制和编码技术，以便在保证容许的误码率的条件下，获得尽可能高的数据传输速率。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为实现远距离通信必须在一条微波通信信道的两个终端之间建立若干个中继站。中继站把前一站送来的信号经过放大后再发送到下一站，这种通信方式称为\textbf{“微波接力”}。大多数长途电话业务使用 4 GHz～6 GHz 的频率范围。
+\end{BookParagraph}
+\begin{BookParagraph}
+微波接力通信可传输电话、电报、图像、数据等信息。其主要特点是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_relay_capacity}微波波段频率很高，其频段范围也很宽，因此其通信信道的容量很大。\end{BookRunInItem}
+\begin{BookRunInItem}{item_relay_noise}因为工业干扰和天电干扰的主要频谱成分比微波频率低得多，对微波通信的危害比对短波和米波（即甚高频）通信小得多，因而微波传输质量较高。\end{BookRunInItem}
+\begin{BookRunInItem}{item_relay_installation}与相同容量和长度的电缆载波通信比较，微波接力通信建设投资少，见效快，易于跨越山区、江河。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+当然，微波接力通信也存在如下的一些缺点：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_relay_los}相邻站之间必须直视（常称为视距 LOS (Line Of Sight)），不能有障碍物。有时一个天线发射出的信号也会分成几条略有差别的路径到达接收天线，因而造成失真。\end{BookRunInItem}
+\begin{BookRunInItem}{item_relay_weather}微波的传播有时也会受到恶劣气候的影响。\end{BookRunInItem}
+\begin{BookRunInItem}{item_relay_privacy}与电缆通信系统比较，微波通信的隐蔽性和保密性较差。\end{BookRunInItem}
+\begin{BookRunInItem}{item_relay_maintenance}对大量中继站的使用和维护要耗费较多的人力和物力。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+常用的卫星通信方法是在地球站之间利用位于约 3 万 6 千公里高空的人造同步地球卫星作为中继器的一种微波接力通信。对地静止通信卫星就是在太空的无人值守的微波通信的中继站。可见卫星通信的主要优缺点大体上应当和地面微波通信差不多。
+\end{BookParagraph}
+\begin{BookParagraph}
+卫星通信的最大特点是通信距离远，且通信费用与通信距离无关。同步地球卫星发射出的电磁波能辐射到地球上的通信覆盖区的跨度达 1 万 8 千多公里，面积约占全球的三分之一。只要在地球赤道上空的同步轨道上，等距离地放置 3 颗相隔 120 度的卫星，就能基本上实现全球的通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+和微波接力通信相似，卫星通信的频带很宽，通信容量很大，信号所受到的干扰也较小，通信比较稳定。为了避免产生干扰，卫星之间相隔如果不小于 2 度，那么整个赤道上空%

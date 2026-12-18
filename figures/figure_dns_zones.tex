@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=.91cm,y=.91cm,font=\fontsize{8bp}{10bp}\selectfont,>=stealth,line width=.45pt]
+  \tikzset{branch/.pic={
+    \draw (0,0)--(-.24,-.20) (0,0)--(0,-.23) (0,0)--(.24,-.20);
+  },zone/.style={draw,ellipse,fill=white,inner sep=1.25pt,minimum width=.72cm,minimum height=.32cm}}
+  \foreach \shift/\split in {0/0,6.40/1}{
+    \begin{scope}[xshift=\shift cm]
+      \BookDNSPanel
+      \node[fill=black!8,inner sep=1.4pt] at (0,3.27) {根};
+      \foreach \x/\lab in {-1.77/org,0/com,1.77/edu}{
+        \draw (0,3.05)--(\x,2.63);
+        \node[fill=black!6,inner sep=1.4pt] at (\x,2.30) {\lab};
+        \pic at (\x,2.07) {branch};
+      }
+      \draw[densely dashed,gray,rounded corners=8pt] (-2.75,1.53) rectangle (2.74,-1.58);
+      \node[anchor=west,inner sep=1.4pt] at (-2.53,1.22) {域 abc.com};
+      \ifnum\split=0
+        \path[draw=gray,fill=black!12,smooth] (0,1.26)
+          .. controls (-.72,.75) and (-2.79,-.87) .. (-2.30,-1.11)
+          .. controls (-1.95,-1.40) and (1.80,-1.31) .. (2.26,-1.10)
+          .. controls (2.65,-.74) and (1.04,1.50) .. (.22,1.28)--cycle;
+      \else
+        \path[draw=gray,fill=black!12] (0,1.26)
+          .. controls (-.72,.75) and (-2.79,-.87) .. (-2.30,-1.11)
+          .. controls (-1.95,-1.40) and (.32,-1.30) .. (.75,-1.11)
+          .. controls (1.24,-.87) and (-.60,-.24) .. (.20,.94)
+          .. controls (.42,1.29) and (.24,1.41) .. (0,1.26)--cycle;
+        \path[draw=gray,fill=black!12] (.71,.73)
+          .. controls (1.46,.61) and (2.56,-.76) .. (2.15,-1.12)
+          .. controls (1.62,-1.42) and (1.10,-1.20) .. (1.11,-.94)
+          .. controls (1.13,-.63) and (.19,.08) .. (.40,.47)--cycle;
+        \node[anchor=east,inner sep=1pt] at (2.65,.59) {区 y.abc.com};
+        \draw[->] (2.06,.46)--(1.67,-.20);
+      \fi
+      \node[anchor=west,inner sep=1.4pt] at (-2.53,.64) {区 abc.com};
+      \draw[->] (-1.99,.48)--(-1.55,.02);
+      \node[zone] (domain) at (0,.96) {abc};
+      \node[zone] (x) at (-.65,.06) {x};
+      \node[zone] (y) at (.94,.06) {y};
+      \node[zone] (u) at (-1.82,-.96) {u};
+      \node[zone] (v) at (-.90,-.96) {v};
+      \node[zone] (w) at (.23,-.96) {w};
+      \node[zone] (t) at (1.65,-.96) {t};
+      \draw (0,2.07)--(domain.north) (domain.south)--(x.north) (domain.south)--(y.north);
+      \draw (x.south)--(u.north) (x.south)--(v.north) (x.south)--(w.north) (y.south)--(t.north);
+      \node[below] at (0,-1.60) {\BookDNSPanelName};
+    \end{scope}
+  }
+\end{tikzpicture}

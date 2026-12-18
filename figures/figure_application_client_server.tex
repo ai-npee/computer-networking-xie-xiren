@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.5bp}{11bp}\selectfont]
+\foreach \x/\host/\proc in {40/主机 A/客户,355/主机 B/服务器}{
+ \begin{scope}[xshift={.022cm*\x}]
+ \node at (41,8) {\host};\draw (0,24) rectangle (82,190);\node at (41,40) {应用层};
+ \node[draw,ellipse,minimum width=14mm,minimum height=5.9mm] at (41,65) {\proc};
+ \foreach \y in {88,113,137,164}{\draw (0,\y)--(82,\y);}
+ \foreach \y/\t in {101/运输层,125/网络层,151/数据链路层,177/物理层}{\node at (41,\y) {\t};}
+ \end{scope}
+}
+\draw[->,densely dashed] (122,61)--node[above]{❶ 发起连接建立请求}(355,61);
+\draw[<-,densely dashed] (122,73)--node[below]{❷ 接受连接建立请求}(355,73);
+\draw[rounded corners=8pt,thick] (81,190)--(81,214)--(396,214)--(396,190);
+\node[draw,cloud,cloud puffs=14,cloud puff arc=116,minimum width=29mm,minimum height=15mm,fill=white] at (242,214) {互联网};
+\end{tikzpicture}

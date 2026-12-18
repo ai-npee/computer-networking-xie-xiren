@@ -1,0 +1,45 @@
+% PDF physical 208, original printed 197. Generic routing, balancing and defensive filter examples.
+\cnStartFragmentPage{197}
+\begin{cnFlowTable}{}
+IP 源地址 = 10.3.*.*；IP 目的地址 = 10.2.*.* & 转发(3)\\
+…… & ……\\
+\end{cnFlowTable}
+\begin{cnContinuation}
+这里使用了通配符*。例如，地址 10.3.*.*，表明这样的地址将匹配前 16 位为 10.3 的任何地址。“转发(3)”表明分组转发出去端口是交换机编号为 3 的端口。
+\end{cnContinuation}
+交换机 $\mathrm{S}_1$ 的流表项（这里和后面都省略了计数器字段）是：
+\begin{cnFlowTable}{}
+入端口 = 1；IP 源地址 = 10.3.*.*；IP 目的地址 = 10.2.*.* & 转发(4)\\
+…… & ……\\
+\end{cnFlowTable}
+\begin{cnContinuation}
+和 $\mathrm{S}_3$ 的流表项相比，这里多了“入端口 = 1”。表明“匹配”仅限于从编号 1 的端口进入交换机 $\mathrm{S}_1$ 的分组。
+\end{cnContinuation}
+交换机 $\mathrm{S}_2$ 的流表项是：
+\begin{cnFlowTable}{}
+IP 源地址 = 10.3.*.*；IP 目的地址 = 10.2.0.3 & 转发(3)\\
+IP 源地址 = 10.3.*.*；IP 目的地址 = 10.2.0.4 & 转发(4)\\
+…… & ……\\
+\end{cnFlowTable}
+\begin{cnMinor}{负载均衡的例子}
+在图\,\ref{fig:cn-openflow-match-network} 中，为了均衡链路 $\mathrm{S}_2$-$\mathrm{S}_1$ 和链路 $\mathrm{S}_3$-$\mathrm{S}_1$ 的通信量，我们规定：凡是从 $\mathrm{H}_3$ 发往主机 10.1.*.* 的分组，其转发路径应为 $\mathrm{S}_2$→$\mathrm{S}_1$。但凡是从 $\mathrm{H}_4$ 发往主机 10.1.*.* 的分组，其转发路径应为 $\mathrm{S}_2$→$\mathrm{S}_3$→$\mathrm{S}_1$。显然，采用基于 IP 目的地址的转发方法，是不能实现这种负载的均衡的。但在本例中，只要在交换机 $\mathrm{S}_2$ 的流表项中设置好合适的匹配项目即可。
+
+交换机 $\mathrm{S}_2$ 的流表项是：
+\begin{cnFlowTable}{}
+入端口 = 3；IP 目的地址 = 10.1.*.* & 转发(2)\\
+入端口 = 4；IP 目的地址 = 10.1.*.* & 转发(1)\\
+…… & ……\\
+\end{cnFlowTable}
+\end{cnMinor}
+\begin{cnMinor}{防火墙的例子}
+假定我们在交换机 $\mathrm{S}_2$ 中设置了防火墙，此防火墙的作用是仅仅接收来自与交换机 $\mathrm{S}_3$ 相连的主机所发送的分组（不管是从哪一个端口进来的）。根据这样的规定可得出下列内容。
+
+交换机 $\mathrm{S}_2$ 的流表项是：
+\begin{cnFlowTable}{}
+IP 源地址 = 10.3.*.*；IP 目的地址 = 10.2.0.3 & 转发(3)\\
+IP 源地址 = 10.3.*.*；IP 目的地址 = 10.2.0.4 & 转发(4)\\
+…… & ……\\
+\end{cnFlowTable}
+虽然上面举出的例子非常简单，但已经可以看出这种广义转发的多样性和灵活性。广义转发的优点是显而易见的。
+\end{cnMinor}
+\cnEndFragmentPage

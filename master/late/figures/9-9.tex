@@ -1,0 +1,10 @@
+\begin{ProofVector}[x=1bp,y=1bp]{站A独自发送连续数据。首次等待DIFS后发送；两次后续发送前都先等DIFS再经过争用窗口CW。}
+\ProofLane{A}{24}{0}{269}
+\draw[->] (7,24)--(7,40);
+\foreach \a/\b in {24/71,111/181,222/262}{\ProofFrame{占用信道}{\a}{\b}{24}{13}}
+\foreach \a/\b in {7/24,71/88,181/199}{\ProofDuration{DIFS}{\a}{\b}{39}}
+\ProofSlots{88}{111}{24}{10}{12}\ProofSlots{199}{222}{24}{10}{12}
+\node[above] at (99.5,34) {CW};\node[above] at (210,34) {CW};
+\foreach \x in {7,24,88,199}{\draw[->] (\x,10)--(\x,23);}
+\foreach \x/\lab in {-5/{要发送\\数据},31/{不争用\\信道},88/{争用\\信道},199/{争用\\信道}}{\node[align=center,below,inner sep=.2pt] at (\x,9) {\lab};}
+\end{ProofVector}

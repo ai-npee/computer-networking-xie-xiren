@@ -1,0 +1,18 @@
+% Original diagram symbols, editable TikZ strokes.
+\tikzset{chapter four pc/.pic={
+ \draw[fill=black!9,line width=.45pt] (-.23,0) rectangle (.23,.30);
+ \draw[fill=white,line width=.32pt] (-.17,.045) rectangle (.17,.25);
+ \draw[line width=.45pt] (0,0)--(0,-.075);
+ \draw[fill=black!16,line width=.45pt] (-.30,-.075)--(.30,-.075)--(.26,-.14)--(-.27,-.14)--cycle;
+},chapter four router/.pic={
+ \filldraw[fill=black!35,line width=.35pt] (-.36,-.045) arc[start angle=180,end angle=360,x radius=.36,y radius=.107] --(.36,.02)--(-.36,.02)--cycle;
+ \draw[fill=black!12,line width=.42pt] (0,.035) ellipse[x radius=.36,y radius=.112];
+ \draw[white,line width=.65pt,->] (-.19,.04)--(-.045,.055);
+ \draw[white,line width=.65pt,->] (.19,.04)--(.045,.028);
+ \draw[white,line width=.65pt,->] (0,.061)--(.128,.107);
+ \draw[white,line width=.65pt,->] (0,.03)--(-.128,-.028);
+},chapter four switch/.pic={
+ \draw[fill=black!25,line width=.4pt] (-.29,-.08) --(.23,-.08)--(.37,.06)--(.36,.135)--(-.17,.135)--(-.30,.006)--cycle;
+ \draw[fill=black!11,line width=.4pt] (-.29,.006) --(.23,.006)--(.37,.135)--(-.17,.135)--cycle;
+ \foreach \x in {-.20,-.11,-.02,.07,.16} \draw[line width=.35pt] (\x,-.03)--++(.055,0);
+}}

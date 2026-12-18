@@ -1,0 +1,49 @@
+\begin{BookContinuedTable}
+\begin{BookMIMETypeMatrix}
+\BookMailRow{model（模型）& vrml& 3D 模型}
+\BookMailRow{application（应用）& octet-stream, pdf, javascript, zip& 不同应用程序产生的数据}
+\BookMailRow{message（报文）& http, rfc822& 封装的报文}
+\BookMailRow{multipart（多部分）& mixed, alternative, parallel, digest& 多种类型的组合}
+\end{BookMIMETypeMatrix}
+\end{BookContinuedTable}
+\begin{BookParagraph}
+MIME 的内容类型中的 multipart 是很有用的，因为它使邮件增加了相当大的灵活性。MIME 标准为 multipart 定义了四种可能的子类型，每个子类型都提供重要功能。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+mixed 子类型允许单个报文含有多个相互独立的子报文，每个子报文可有自己的类型和编码。mixed 子类型报文使用户能够在单个报文中附上文本、图形和声音，或者用额外数据段发送一个备忘录，类似商业信笺含有的附件。在 mixed 后面还要用到一个关键字，即 Boundary=，此关键字定义了分隔报文各部分所用的字符串（由邮件系统定义），只要在邮件的内容中不会出现这样的字符串即可。当某一行以两个连字符“\BookMimeDashes”开始，后面紧跟上述的字符串，就表示下面开始了另一个子报文。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+alternative 子类型允许单个报文含有同一数据的多种表示。当给多个使用不同硬件和软件系统的收件人发送备忘录时，这种类型的 multipart 报文就很有用。例如，用户可同时用普通的 ASCII 文本和格式化的形式发送文本，从而允许拥有图形功能的计算机用户在查看图形时选择格式化的形式。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+parallel 子类型允许单个报文含有可同时显示的各个子部分（例如，图像和声音子部分必须一起播放）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+digest 子类型允许单个报文含有一组其他报文（如从讨论中收集电子邮件报文）。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+下面显示了一个 MIME 邮件，它包含有一个简单解释的文本和含有非文本信息的照片。邮件中第一部分的注解说明第二部分含有一张照片。
+\end{BookParagraph}
+\begin{BookMimeSpecimen}
+\BookMimeLine{From: xiexiren@tsinghua.org.cn}
+\BookMimeLine{To: xyz@163.com}
+\BookMimeLine{MIME-Version: 1.0}
+\BookMimeLine{Content-Type: multipart/mixed; boundary=qwertyuiop}
+\BookMimeBlank
+\BookMimeLine{\BookMimeDashes qwertyuiop}
+\BookMimeLine{XYZ:}
+\BookMimeLine{\hspace{2em}你要的图片在此邮件中，收到后请回信。}
+\BookMimeLine{\hspace{18em}谢希仁}
+\BookMimeLine{\BookMimeDashes qwertyuiop}
+\BookMimeLine{Content-Type: image/gif}
+\BookMimeLine{Content-Transfer-Encoding: base64}
+\BookMimeLine{\hspace{3.5em}...data for the image (图像的数据)...}
+\BookMimeLine{\BookMimeDashes qwertyuiop\BookMimeDashes}
+\end{BookMimeSpecimen}
+\begin{BookParagraph}
+上面最后一行表示 boundary 的字符串后面还有两个连字符“\BookMimeDashes”，表示整个 multipart 的结束。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}

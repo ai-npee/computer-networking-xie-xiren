@@ -1,0 +1,20 @@
+% Physical 467; original printed 456.
+\begin{ProofAnswerContinuation}
+(6) 第 70 报文段在 $\mathrm{RTT}=7$ 发送出。\par
+(7) 拥塞窗口 cwnd 和门限 ssthresh 应设置为 8 的一半，即 4。
+\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{5-40}{ans:5-40}例如，当 IP 数据报在传输过程中需要分片，但其中的一个数据报片未能及时到达终点，而终点组装 IP 数据报已超时，因而只能丢弃该数据报；IP 数据报已经到达终点，但终点的缓存没有足够的空间存放此数据报；数据报在转发过程中经过一个局域网的网桥，但网桥在转发该数据报的帧时没有足够的差错空间而只好丢弃。\end{ProofAnswer}
+\begin{ProofAnswer}{5-42}{ans:5-42}如果 B 不再发送数据了，是可以把两个报文段合并成为一个，即只发送 FIN $+$ ACK 报文段。但如果 B 还有数据要发送，而且要发送一段时间，那就不行，因为 A 迟迟收不到确认，就会以为刚才发送的 FIN 报文段丢失了，就超时重传这个 FIN 报文段，浪费网络资源。\end{ProofAnswer}
+\begin{ProofAnswer}{5-43}{ans:5-43}当 A 和 B 都作为客户，同时主动打开 TCP 连接。这时每一方的状态变迁都是：\par
+CLOSED $\to$ SYN-SENT $\to$ SYN-RCVD $\to$ ESTABLISHED\end{ProofAnswer}
+\begin{ProofAnswer}{5-47}{ans:5-47}发送窗口的两种不同情况分别如\bookfigref[a]{fig:a-10}和(b)所示。根据此图，很容易证明本题。\end{ProofAnswer}
+\input{master/late/figures/a-10}
+\begin{ProofAnswer}{5-48}{ans:5-48}8.704 kbit/s\end{ProofAnswer}
+\begin{ProofAnswer}{5-49}{ans:5-49}(1) 52100\quad (2) 13\quad (3) 28 字节\quad (4) 20 字节\quad (5) 分组是从客户到服务器\quad (6) Daytime\end{ProofAnswer}
+\begin{ProofAnswer}{5-51}{ans:5-51}(1) 置为全 0\quad (2) 全 0\quad (3) 全 1\end{ProofAnswer}
+\begin{ProofAnswer}{5-52}{ans:5-52}UDP 用户数据报的检验和既检验 UDP 用户数据报的首部又检验整个的 UDP 用户数据报的数据部分，而 IP 数据报的检验和仅仅检验 IP 数据报的首部。UDP 用户数据报的检验和还增加了伪首部，即还检验了下面的 IP 数据报的源 IP 地址和目的 IP 地址。\end{ProofAnswer}
+\begin{ProofAnswer}{5-53}{ans:5-53}UDP 的最小长度是 8 字节，最短 IP 数据报的长度是 28 字节。\end{ProofAnswer}
+\begin{ProofAnswer}{5-54}{ans:5-54}0.667\end{ProofAnswer}
+\begin{ProofAnswer}{5-55}{ans:5-55}0.364\end{ProofAnswer}
+\begin{ProofAnswer}{5-56}{ans:5-56}0.222\end{ProofAnswer}
+\begin{ProofAnswer}{5-58}{ans:5-58}4 秒\end{ProofAnswer}

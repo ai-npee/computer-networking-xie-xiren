@@ -1,0 +1,47 @@
+\begin{BookRunInItem}{}
+若给出散列值 \(H(X)\)，则\textbf{无人能找出}输入报文 \(X\)。也就是说，散列函数是一种\textbf{单向函数}(one-way function)，即逆向变换是不可能的（如\bookfigref{fig_auth_hash_oneway} 所示）。
+\end{BookRunInItem}
+\begin{BookFigure}{密码散列函数是单向的}{fig_auth_hash_oneway}
+\input{figures/figure_auth_hash_oneway}
+\end{BookFigure}
+\begin{BookParagraph}
+上述特点的另一种表述方法是：
+\end{BookParagraph}
+\begin{BookParagraph}
+若已知 \(X\) 和 \(H(X)\)，则没有人能够找到 \(Y\) (\(Y\ne X\))，使得 \(H(Y)=H(X)\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+但下面我们要讲到，关于这方面的研究，后来已有了一些新的进展。
+\end{BookParagraph}
+\begin{BookRunInItem}{}
+好的密码散列函数还具有这样一些特性：散列函数输出的每一个比特，都与输入的每一个比特有关；哪怕仅改动输入的一个比特，输出也会相差极大；散列函数的运算包括许多非线性运算。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+通过许多学者的不断努力，已经设计出一些实用的密码散列函数（或称为散列算法），其中最出名的就是 MD5 和 SHA-1。MD 就是 Message Digest 的缩写，意思是\textbf{报文摘要}。MD5 是报文摘要的第 5 个版本。
+\end{BookParagraph}
+\begin{BookParagraph}
+报文摘要算法 MD5 公布于 RFC 1321（1991 年），并获得了非常广泛的应用。MD5 的设计者 Rivest 曾提出一个猜想，即根据给定的 MD5 报文摘要代码，要找出一个与原来报文有相同报文摘要的另一报文，其难度在计算上几乎是不可能的。但在 2004 年，中国学者王小云\booknote{王小云，女，1966 年出生，山东大学和清华大学教授，中国科学院院士，主要研究领域为密码学和信息安全学。}发表了轰动世界的密码学论文，证明可以用系统的方法找出一对报文，这对报文具有相同的 MD5 报文摘要[W-WANG]，而这仅需 15 分钟，或不到 1 小时。于是，MD5 的安全性就产生了动摇。随后，又有许多学者开发了对 MD5 实际的攻击。于是 MD5 最终被另一种叫作\textbf{安全散列算法 SHA} (Secure Hash Algorithm)的标准所取代。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面仍以 MD5 为例来介绍报文摘要。这主要是考虑到目前新的散列函数（如 SHA-2）是从 MD5 发展而来的。对于有兴趣研究散列函数的读者，MD5 是个很好的出发点。
+\end{BookParagraph}
+\begin{BookParagraph}
+MD5 算法的大致过程如下：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+先把任意长的报文按模 \(2^{64}\) 计算其余数（64 位），追加在报文的后面。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+在报文和余数之间填充 1～512 位，使得填充后的总长度是 512 的整数倍。填充的首位是 1，后面都是 0。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+把追加和填充后的报文分割为许多 512 位的数据块，每个 512 位的报文数据再分成 4 个 128 位的数据块依次送到不同的散列函数进行 4 轮计算。每一轮又都按 32 位的小数据块进行复杂的运算。一直到最后计算出 MD5 报文摘要代码（128 位）。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+这样得出的 MD5 报文摘要代码中的每一位都与原来报文中的每一位有关。由此可见，像 MD5 这样的密码散列函数实际上已是个相当复杂的算法，而不是简单的函数了。
+\end{BookParagraph}
+\begin{BookParagraph}
+SHA-1 是由美国标准与技术协会 NIST 提出的一个散列算法系列。SHA-1 和 MD5 相似，%

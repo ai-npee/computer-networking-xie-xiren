@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.95cm,y=.68cm,>=stealth,font=\fontsize{8.1bp}{9.6bp}\selectfont,
+  mailbox/.style={draw,fill=white,minimum width=12.5mm,minimum height=5mm,inner sep=0pt,line width=.45pt},
+  mailuser/.style={mailbox,minimum width=10.5mm,minimum height=4.45mm}]
+  \node[mailuser] (luser) at (-3,3.40) {用户};
+  \node[mailbox] (lmime) at (-3,1.90) {MIME};
+  \node[mailbox] (lsmtp) at (-3,0) {SMTP};
+  \node[mailuser] (ruser) at (3,3.40) {用户};
+  \node[mailbox] (rmime) at (3,1.90) {MIME};
+  \node[mailbox] (rsmtp) at (3,0) {SMTP};
+  \draw[<->] (luser.south)--(lmime.north) node[midway,right,inner sep=2pt] {非 ASCII 码};
+  \draw[<->] (ruser.south)--(rmime.north) node[midway,left,inner sep=2pt] {非 ASCII 码};
+  \draw[<->] (lmime.south)--(lsmtp.north) node[midway,right,inner sep=2pt] {7 位 ASCII 码};
+  \draw[<->] (rmime.south)--(rsmtp.north) node[midway,left,inner sep=2pt] {7 位 ASCII 码};
+  \draw[<->] (lsmtp.east)--(rsmtp.west) node[midway,above,inner sep=2pt] {7 位 ASCII 码};
+\end{tikzpicture}

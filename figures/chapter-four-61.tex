@@ -1,0 +1,17 @@
+\input{figures/chapter-four-symbols}
+\begin{tikzpicture}[x=.96cm,y=.62cm,font=\fontsize{7.7bp}{9.3bp}\selectfont]
+\draw[dashed,black!55] (-.40,1.45) ellipse[x radius=1.26cm,y radius=.52cm];
+\draw[dashed,black!55,rotate around={-36:(-2.45,.25)}] (-2.45,.25) ellipse[x radius=1.28cm,y radius=.73cm];
+\draw[dashed,black!55] (2.24,.04) ellipse[x radius=2.36cm,y radius=.83cm];
+\draw (-.68,.67)--(-.68,1.43)--(.24,1.41) (-.68,.67)--(-1.70,.71)--(-2.95,.49) (-1.70,.71)--(-1.76,-.03)
+ (-.68,.67)--(1.75,.68)--(2.99,.24) (1.75,.68)--(2.47,-.49) (1.75,.68)--(1.51,-.30) (1.75,.68)--(.44,-.31);
+\pic at (-.68,.67){chapter four router};\node[above left] at (-.64,.75) {R};
+\foreach \x/\y in {-.68/1.43,-1.70/.71,1.75/.68} \pic at (\x,\y){chapter four switch};
+\foreach \x/\y/\n in {.24/1.42/A,-2.95/.49/G,-1.76/-.03/F,.44/-.31/B,1.51/-.30/C,2.47/-.49/D,2.99/.24/E}{
+ \pic at (\x,\y){chapter four pc};\node[above left,inner sep=1pt] at (\x-.11,\y+.09) {\n};
+}
+\node at (-1.14,1.54) {\(\mathrm N_1\)};\node at (2.07,.84) {\(\mathrm N_2\)};\node at (-1.85,1.00) {\(\mathrm N_3\)};
+\node[align=center] (m1) at (2.43,1.68) {多播组 \(\mathrm M_1\)\\(A, B, C)};
+\node[align=center] (m2) at (4.21,1.51) {多播组 \(\mathrm M_2\)\\(D, E, F)};
+\draw[->] (m1.west)--(1.14,1.08);\draw[->] (m2.south)--(3.32,.52);
+\end{tikzpicture}

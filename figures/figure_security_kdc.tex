@@ -1,0 +1,35 @@
+\begin{tikzpicture}[kdsequence]
+ \pic[scale=.66] at (-7.78,5.62) {doccomputer};
+ \pic[scale=.66] at (7.52,5.62) {doccomputer};
+ \pic[scale=.76] at (.05,5.83) {docserver};
+ \node[left,inner sep=2.7pt] at (-8.02,5.78) {A};
+ \node[right,inner sep=2.0pt] at (7.78,5.78) {B};
+ \node[align=center,left,inner sep=3pt] at (-.43,6.30) {密钥分配中心\\KDC};
+ \path[fill=black!17] (.29,6.37)--(2.14,7.04)--(2.14,3.56)--(.29,5.64)--cycle;
+ \draw[fill=white] (2.05,3.65) rectangle (5.42,7.09);
+ \node at (3.73,6.74) {用户专用主密钥};
+ \draw[fill=white] (2.37,3.85) rectangle (5.06,6.44);
+ \draw (3.37,3.86)--(3.37,6.43);
+ \foreach \y in {5.84,5.39,4.91}{\draw (2.37,\y)--(5.06,\y);}
+ \node at (2.89,6.13) {用户}; \node at (4.22,6.13) {主密钥};
+ \node at (2.89,5.61) {A}; \node at (4.22,5.61) {\(K_{\mathrm A}\)};
+ \node at (2.89,5.17) {B}; \node at (4.22,5.17) {\(K_{\mathrm B}\)};
+ \node at (2.89,4.38) {\(\vdots\)}; \node at (4.22,4.38) {\(\vdots\)};
+ \draw[->] (-7.78,5.24)--(-7.78,.48);
+ \draw[->] (.08,5.35)--(.08,2.62);
+ \draw[->] (7.52,5.23)--(7.52,.47);
+ \draw[->] (-7.78,4.62)--(.08,4.62) node[kdpkt,midway] {A, B};
+ \draw[->] (.08,3.13)--(-7.78,3.13);
+ \draw[->] (-7.78,1.02)--(7.52,1.02);
+ \node[kdstep] at (-7.46,4.91) {1}; \node[kdstep] at (-.34,3.42) {2}; \node[kdstep] at (-7.46,1.31) {3};
+ \draw[kdbundle] (-5.63,2.40) rectangle (-1.42,3.91);
+ \node at (-4.70,2.83) {\(K_{\mathrm{AB}}\),};
+ \node[kdpkt,inner xsep=2.0pt] at (-2.76,2.88) {A, B, \(K_{\mathrm{AB}}\)};
+ \pic[scale=.91] at (-5.69,3.82) {authlock};
+ \pic[scale=.82] at (-3.68,3.25) {authlock};
+ \node[left,inner sep=2pt] at (-5.82,3.85) {\(K_{\mathrm A}\)};
+ \node[left,inner sep=2pt] at (-3.81,3.28) {\(K_{\mathrm B}\)};
+ \node[kdpkt,inner xsep=3pt] at (-.50,1.02) {A, B, \(K_{\mathrm{AB}}\)};
+ \pic[scale=.86] at (-1.66,1.40) {authlock}; \node[left,inner sep=2pt] at (-1.79,1.42) {\(K_{\mathrm B}\)};
+ \node[left,inner sep=2pt] at (-7.91,.89) {时间};
+\end{tikzpicture}

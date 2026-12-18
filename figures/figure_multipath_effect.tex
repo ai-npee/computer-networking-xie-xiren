@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.8bp}{11bp}\selectfont]
+\draw[thick] (24,139)--(36,82)--(47,139)--cycle;
+\draw (26,130)--(44,124)--(30,118)--(43,112)--(31,108)--(40,102)--(33,95)--(37,89);
+\foreach \a in {2,6,10}{\draw[thin] (36-\a,80) arc[start angle=185,end angle=260,x radius=\a,y radius=3];\draw[thin] (36+\a,80) arc[start angle=-5,end angle=-80,x radius=\a,y radius=3];}
+\node at (36,151) {基站};
+\draw[fill=white,thick] (384,172) rectangle (402,207);
+\draw (387,175) rectangle (398,185) (389,172)--(389,162);
+\foreach \y in {190,195,200}{\foreach \x in {389,393,397}{\fill (\x,\y) circle[radius=.85];}}
+\node at (365,195) {手机};
+\foreach \n/\x/\y in {top/224/25,right/354/95,mid/207/124,bottom/175/196}{\node[draw,minimum width=14mm,minimum height=5mm] (\n) at (\x,\y){障碍物};}
+\draw[->] (42,91)--node[above,sloped]{❸}(top.south);
+\draw[->] (top.south)--node[above,sloped]{❹}(right.west);
+\draw[->] (right.west)--node[above,sloped]{❺}(mid.east);
+\draw[->] (mid.east)--node[above,sloped]{❻}(382,164);
+\draw[->] (42,91)--node[below,sloped]{❶}(bottom.north);
+\draw[->] (bottom.north)--node[below,sloped]{❷}(383,164);
+\draw[densely dashed] (43,89)--(383,163);
+\node[font=\bfseries] at (268,142) {×};
+\end{tikzpicture}

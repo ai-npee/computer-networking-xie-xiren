@@ -1,0 +1,22 @@
+\begin{tikzpicture}[rtpfig,x=7.4mm]
+ \draw[fill=white] (-7.11,.31) rectangle (6.79,3.78);
+ \foreach \y in {1.50,2.32,3.03}{\draw (-7.11,\y)--(6.79,\y);}
+ \foreach \x in {-6.23,-5.80,-5.36,-3.63,-3.19,-.15}{\draw (\x,3.03)--(\x,3.78);}
+ \foreach \x/\t in {-6.68/版本,-6.02/P,-5.58/X,-4.50/参与源数,-3.40/M,-1.70/有效载荷类型,3.34/{序\qquad 号}}{\node at (\x,3.40){\t};}
+ \foreach \x/\t in {-7.43/位,-6.87/0,-6.44/1,-5.54/3,-3.40/8,-.04/16,6.54/31}{\node[above,inner sep=1.2pt] at (\x,3.79){\t};}
+ \node at (-.17,2.69){时\qquad 间\qquad 戳};
+ \node at (-.17,1.94){同\quad 步\quad 源\quad 标\quad 识\quad 符 (SSRC)};
+ \node[align=center] at (-.17,.89){参\quad 与\quad 源\quad 标\quad 识\quad 符 (CSRC) [0..15]\\\(\cdots\)};
+ \draw (6.79,3.78)--(8.13,3.78) (6.79,1.50)--(8.13,1.50);
+ \draw[<->] (7.74,3.78)--(7.74,1.50) node[midway,fill=white,inner sep=1.05pt]{12 字节};
+ \path[fill=black!9] (-7.11,.31)--(6.79,.31)--(.71,-.82)--(-2.15,-.82)--cycle;
+ \draw[fill=white] (-5.68,-1.72) rectangle (6.12,-.82);
+ \foreach \x in {-4.18,-2.15,.71}{\draw (\x,-1.72)--(\x,-.82);}
+ \foreach \x/\t in {-4.93/IP 首部,-3.16/UDP 首部,-.72/RTP 首部,3.43/RTP 数据部分（应用层数据）}{\node at (\x,-1.28){\t};}
+ \draw[<-] (-5.68,-1.28)--(-6.82,-1.28) node[midway,above,inner sep=1.2pt]{发送};
+ \draw (-2.15,-1.72)--(-2.15,-2.37) (-4.18,-1.72)--(-4.18,-2.94)
+  (-5.68,-1.72)--(-5.68,-3.53) (6.12,-1.72)--(6.12,-3.53);
+ \BookRTPSpan{-2.15}{6.12}{-2.23}{RTP 分组}
+ \BookRTPSpan{-4.18}{6.12}{-2.80}{UDP 用户数据报}
+ \BookRTPSpan{-5.68}{6.12}{-3.39}{IP 数据报}
+\end{tikzpicture}

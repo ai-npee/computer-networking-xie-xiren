@@ -1,0 +1,27 @@
+\begin{ProofVector}[x=1bp,y=1bp]{多个基站Node-B由RNC控制，左侧是UTRAN无线接入网；右侧核心网分别提供话音电路交换和分组数据交换。}
+\ProofTowerCluster{0}{0}{rnc}
+\ProofCoreLegend{-3}{111}{用户设备 UE}{基站 Node-B}
+\node at (86,100) {无线网络系统};
+\node[align=center,inner sep=.6pt] at (109,74) {无线网络\\控制器};
+\draw[<->] (-7,2)--node[fill=white,inner sep=1pt]{WCDMA, HSPA} (123,2);
+\draw[<->] (-7,-13)--node[fill=white,inner sep=1pt]{无线接入网 UTRAN} (134,-13);
+\draw[densely dotted,rounded corners=12bp] (146,-15) rectangle (280,116);
+\draw[rounded corners=12bp] (149,60) rectangle (277,112);
+\draw[rounded corners=12bp] (149,0) rectangle (277,57);
+\ProofRouter{msc}{179,82}{MSC}
+\ProofRouter{gmsc}{245,82}{GMSC}
+\node[align=center] at (179,103) {移动\\交换中心};
+\node[align=center] at (245,103) {网关移动\\交换中心};
+\ProofRouter{sgsn}{179,37}{SGSN}
+\ProofRouter{ggsn}{245,37}{GGSN}
+\node[align=center] at (179,20) {GPRS 服务\\支持节点};
+\node[align=center] at (245,20) {网关 GPRS\\支持节点};
+\node at (210,66) {电路交换域（话音通信）};
+\node at (215,6) {分组交换域（数据通信）};
+\node at (213,-9) {核心网};
+\draw[->] (rnc)--node[above,sloped,inner sep=.6pt]{话音} (msc);\draw (msc)--(gmsc);
+\draw[->] (rnc)--node[below,sloped,inner sep=.2pt]{数据} (sgsn);\draw (sgsn)--(ggsn);
+\ProofCloud{pstn}{315,87}{公用电话网}
+\ProofCloud{wan}{315,39}{互联网}
+\draw (gmsc)--(pstn) (ggsn)--(wan);
+\end{ProofVector}

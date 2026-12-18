@@ -1,0 +1,44 @@
+\begin{BookOpeningFigure}{划分层次举例}{fig_layering_example}
+\input{figures/figure_layering_example}
+\end{BookOpeningFigure}
+\begin{BookParagraph}
+但是，我们并不想让文件传送模块完成全部工作的细节，这样会使文件传送模块过于复杂。可以再设立一个通信服务模块，用来保证文件和文件传送命令可靠地在两个系统之间交换。这就是我们要做的第二类工作。也就是说，让位于上面的文件传送模块利用下面的通信服务模块所提供的服务。我们还可以看出，如果将位于上面的文件传送模块换成电子邮件模块，那么电子邮件模块同样可以利用在它下面的通信服务模块所提供的可靠通信的服务。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们要做的第三类工作可以是再构造一个网络接入模块，让这个模块负责做与网络接口细节有关的工作，并向上层提供服务，使上面的通信服务模块能够完成可靠通信的任务。
+\end{BookParagraph}
+\begin{BookParagraph}
+从上述的简单例子可以更好地理解分层能带来很多好处，如：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_layer_independent}
+\textbf{各层之间是独立的}。某一层并不需要知道它的下一层是如何实现的，而仅仅需要知道该层通过层间的接口（即界面）所提供的服务。由于每一层只实现一种相对独立的功能，因而可将一个难以处理的复杂问题分解为若干个较容易处理的更小一些的问题。这样，整个问题的复杂程度就下降了。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_layer_flexible}
+\textbf{灵活性好}。当任何一层发生变化时（例如由于技术的变化），只要层间接口关系保持不变，那么在这层以上或以下各层均不受影响。此外，对某一层提供的服务还可进行修改。当不再需要某层提供的服务时，甚至可以将这层取消。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_layer_separable}
+\textbf{结构上可分割开}。各层都可以采用最合适的技术来实现。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_layer_maintainable}
+\textbf{易于实现和维护}。这种结构使得实现和调试一个庞大而又复杂的系统变得更加容易，因为整个系统已被分解为若干个相对独立的子系统。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_layer_standards}
+\textbf{能促进标准化工作}。因为每一层的功能及其所提供的服务都已有了精确的说明。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+分层时应注意使每一层的功能非常明确。若层数太少，就会使每一层的协议太复杂；但层数太多又会在描述和综合各层功能的系统工程任务时遇到较多的困难。通常各层所要完成的功能主要有以下一些（可以包括一种，也可以包括多种）：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookCircledItem}{item_layer_errors}\textbf{差错控制}\quad 使相应层次对等方的通信更加可靠。\end{BookCircledItem}
+\begin{BookCircledItem}{item_layer_flow}\textbf{流量控制}\quad 发送端的发送速率必须使接收端来得及接收，不要太快。\end{BookCircledItem}
+\begin{BookCircledItem}{item_layer_segmentation}\textbf{分段和重装}\quad 发送端将要发送的数据块划分为更小的单位，在接收端将其还原。\end{BookCircledItem}
+\begin{BookCircledItem}{item_layer_multiplex}\textbf{复用和分用}\quad 发送端几个高层会话复用一条低层的连接，在接收端再进行分用。\end{BookCircledItem}
+\begin{BookCircledItem}{item_layer_connections}\textbf{连接建立和释放}\quad 交换数据前先建立一条逻辑连接，数据传送结束后释放连接。\end{BookCircledItem}
+\end{BookItems}
+\begin{BookParagraph}
+分层当然也有一些缺点，例如，有些功能会在不同的层次中重复出现，因而产生额外开销。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{计算机网络的各层及其协议的集合}就是网络的\textbf{体系结构}(architecture)。换种说法，\textbf{计算机网络的体系结构就是这个计算机网络及其构件所应完成的功能的精确定义}[GREE82]。需%

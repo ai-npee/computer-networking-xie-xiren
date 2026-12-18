@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=.96cm,y=.85cm,font=\fontsize{8.1bp}{10bp}\selectfont,>=stealth,line width=.47pt]
+  \tikzset{site/.pic={
+    \path[draw,fill=white,line width=.75pt] (-.38,.45)--(-.38,1.69)--(.13,1.69)
+      --(.49,1.29)--(.49,.45)--cycle;
+    \draw (.14,1.69)--(.14,1.28)--(.49,1.28);
+    \foreach \y in {.65,.87,1.09,1.30,1.51}{\draw (-.28,\y)--(.17,\y);}
+    \path[draw,fill=black!10] (-.25,-.10)--(.41,-.10)--(.45,.47)--(-.25,.47)--cycle;
+    \path[draw,fill=black!16] (-.31,-.25)--(.47,-.25)--(.43,-.10)--(-.26,-.10)--cycle;
+  }, webpagepoint/.style={font=\fontsize{8.1bp}{10bp}\selectfont,inner sep=.65pt,fill=white}}
+  \pic at (-2.59,1.47) {site};
+  \pic at (2.27,1.50) {site};
+  \pic at (.34,-1.52) {site};
+  \pic at (5.05,-1.43) {site};
+  \node[below] at (-2.58,1.13) {万维网站点 A};
+  \node[below] at (2.40,1.15) {万维网站点 B};
+  \node[below] at (.36,-1.93) {万维网站点 D};
+  \node[below] at (5.20,-1.91) {万维网站点 C};
+  \draw[->,densely dotted,semithick] (-2.32,2.67)--(1.89,3.00)
+     node[midway,above,sloped,inner sep=1pt] {链接到};
+  \draw[->,densely dotted,semithick] (-2.32,2.47)--(4.69,-.56)
+     node[pos=.31,above,sloped,inner sep=1pt] {链接到};
+  \draw[->,densely dotted,semithick] (2.01,2.69)--(.13,.08)
+     node[pos=.45,above,sloped,inner sep=1pt] {链接到};
+  \draw[->,densely dotted,semithick] (2.29,2.46)--(4.69,-.12)
+     node[pos=.5,above,sloped,inner sep=1pt] {链接到};
+  \draw[->,densely dotted,semithick] (.11,-.32)--(-2.33,2.38)
+     node[pos=.47,above,sloped,inner sep=1pt] {链接到};
+  \draw[->,densely dotted,semithick] (.00,-.80)--(-.40,-1.64)
+     node[pos=.76,left,inner sep=1pt] {链接到};
+  \path[draw,fill=black!10] (-.70,-1.69) arc (180:360:.29cm and .07cm)
+    --(-.12,-1.84) arc (0:-180:.29cm and .07cm)--cycle;
+  \draw[fill=white] (-.41,-1.69) ellipse (.29cm and .07cm);
+  \node[webpagepoint] at (-2.37,2.67) {\BookPlotPoint{point_web_link_a_one}};
+  \node[webpagepoint] at (-2.32,2.43) {\BookPlotPoint{point_web_link_a_two}};
+  \node[webpagepoint] at (1.99,2.72) {\BookPlotPoint{point_web_link_b_three}};
+  \node[webpagepoint] at (2.25,2.43) {\BookPlotPoint{point_web_link_b_four}};
+  \node[webpagepoint] at (.08,-.34) {\BookPlotPoint{point_web_link_d_five}};
+  \node[webpagepoint] at (.00,-.80) {\BookPlotPoint{point_web_link_d_six}};
+\end{tikzpicture}

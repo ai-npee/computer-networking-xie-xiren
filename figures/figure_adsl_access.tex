@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.027cm,y=-.027cm,font=\fontsize{8.2bp}{10bp}\selectfont,line width=.4pt,>=stealth]
+\path[draw,fill=black!7] (12,84)
+  ..controls (3,74) and (10,59)..(24,57) ..controls (27,44) and (42,42)..(53,49)
+  ..controls (68,44) and (76,55)..(78,62) ..controls (98,59) and (104,74)..(95,86)
+  ..controls (103,104) and (80,114)..(62,111) ..controls (44,116) and (32,111)..(28,107)
+  ..controls (13,111) and (4,97)..cycle;
+\node at (53,82) {区域宽带网};
+\draw[thick,->] (48,55)--(45,39)--(41,44)--(34,25);\node[anchor=south] at (34,25) {至 ISP};
+\draw[rounded corners=11pt,dashed,fill=black!4] (107,38) rectangle (197,128);
+\node at (150,29) {端局或远端站};
+\filldraw[fill=black!23] (119,53)--(134,44)--(148,44)--(143,53)--(143,108)--(119,108)--cycle;
+\draw (143,108)--(148,101)--(148,44);
+\foreach \j in {61,77,94}{\draw[fill=black!60] (122,\j-2) rectangle (129,\j+2);
+ \node[draw,fill=white,minimum width=11.4mm,inner sep=1.6pt] at (166,\j) {ATU-C};\draw (184,\j)--(190,\j)--(190,76) --(198,76);}
+\draw[<->] (111,116)--(194,116);\node[fill=black!4,inner sep=1pt] at (151,116) {DSLAM};
+\draw[thick] (96,82)--(119,82);
+\path[draw,fill=black!14] (260,73)--(310,28)--(362,72)--(362,108)--(260,108)--cycle;
+\path[draw,fill=black!34] (252,75)--(310,24)--(371,72)--(362,79)--(310,36)--(260,82)--cycle;
+\path[draw,fill=black!30] (362,79)--(371,72)--(371,99)--(362,108)--cycle;
+\filldraw[fill=black!45] (351,49) rectangle (356,65);
+\foreach \x in {202,269}{\draw[fill=black!65] (\x-3,72) rectangle (\x+3,80);}
+\node[align=center] at (227,39) {电话\\分离器};\draw (217,49)--(204,71) (238,49)--(267,72);
+\draw[thick] (205,76)--(223,76)--(221,78)--(247,78)--(245,76)--(266,76);
+\node[anchor=south] at (235,73) {用户线};
+\draw[thick,->] (202,81)--(216,96)--(217,91)--(236,115);\node[anchor=north] at (231,118) {至本地电话局};
+\draw (272,76)--(277,76) (269,80)--(269,91);
+\node[draw,fill=white,minimum width=12mm,inner sep=1.5pt] at (298,76) {ATU-R};
+\draw (320,76)--(330,76)--(330,88);
+\draw[fill=black!28] (322,88) rectangle (338,100);\draw[fill=white] (324,90) rectangle (336,97);
+\draw (330,100)--(330,104) (324,104)--(338,104);
+\draw[fill=black!25,rounded corners=2pt] (261,91) rectangle (275,101);
+\draw[rounded corners=1pt] (260,94)--(260,91)--(276,91)--(276,95);
+\node at (308,118) {居民家庭};
+\draw[<-] (106,9)--(179,9);\draw[->] (282,9)--(366,9);
+\node at (230,9) {基于 ADSL 的接入网};
+\end{tikzpicture}

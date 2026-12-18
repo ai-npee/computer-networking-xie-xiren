@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.022cm,y=-.019cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\foreach \start/\title in {52/电路交换,233/报文交换,413/分组交换}{
+  \begin{scope}[xshift={.022cm*\start}]
+  \node at (57,8) {\title};
+  \foreach \d/\label in {0/A,37/B,74/C,111/D}{\draw (\d,17)--(\d,253);\node at (\d,264) {\label};}
+  \end{scope}
+}
+\draw[->,thick] (52,25)--(89,30);\draw[->,thick] (89,41)--(126,46);\draw[->,thick] (126,57)--(163,62);\draw[->,thick] (163,81)--(52,98);
+\path[draw,fill=black!9,fill opacity=.52] (52,98)--(163,113)--(163,174)--(52,156)--cycle;
+\node at (99,131) {报文};\draw[->,thick] (88,146)--(126,153);\draw[->,thick] (52,164)--(89,171);\draw[->,thick] (89,178)--(126,184);\draw[->,thick] (126,190)--(163,197);
+\foreach \a/\b/\name in {25/97/连接建立,99/155/数据传送,156/198/连接释放}{\draw[<->,thin] (45,\a)--node[left]{\name}(45,\b);}
+\draw[->] (197,39)--(197,216) node[below] {\(t\)};
+\foreach \a/\b in {233/21,270/101,307/180}{
+  \path[draw,fill=black!8] (\a,\b)--++(37,5)--++(0,60)--++(-37,-5)--cycle;
+  \node[align=center] at (\a+17,\b+28) {报\\文};
+  \draw[->] (\a+9,\b+49)--++(20,5);
+}
+\foreach \col in {0,1,2}{
+ \foreach \packet in {1,2,3,4}{
+   \pgfmathsetmacro\xx{413+37*\col}
+   \pgfmathsetmacro\yy{17+24*\col+18*(\packet-1)}
+   \path[draw,fill=black!7] (\xx,\yy)--++(37,6)--++(0,17)--++(-37,-6)--cycle;
+   \node at (\xx+11,\yy+9) {\(\mathrm{P}_{\packet}\)};
+   \draw[->] (\xx+19,\yy+10)--++(13,3);
+ }
+}
+\draw[rounded corners=8pt] (17,273) rectangle (534,354);
+\node[align=center] at (40,289) {数据传送\\的特点};
+\node at (119,295) {比特流直达终点};
+\draw[->,line width=2.8pt,black!45] (65,307)--(162,307);
+\foreach \a in {65,101,137,173,225,261,297,333,407,443,479,515}{\draw[fill=black!12] (\a-4,319) rectangle ++(8,8);}
+\foreach \x in {69,105,141,229,265,301,411,447,483}{\draw (\x,323)--++(28,0);}
+\foreach \x in {225,261,297}{\draw[->] (\x,317) to[out=66,in=116] node[above,pos=.52]{报文}(\x+36,317);}
+\foreach \x in {407,443,479}{\draw[->] (\x,317) to[out=66,in=116] node[above,pos=.52]{分组}(\x+36,317);}
+\foreach \x in {261,297,443,479}{\node[align=center] at (\x,340) {存储\\转发};}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\begin{BookSNMPCodePair}[.33]
+\BookSNMPPairLine{06 09 01 03 06 01 02 01 07 01 00}{OBJECT IDENTIFIER 类型，长度 \(\mathrm{09}_{16}\)，udpInDatagrams}
+\BookSNMPPairLine{05 00}{NULL 类型，长度 \(\mathrm{00}_{16}\)}
+\end{BookSNMPCodePair}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{应用进程跨越网络的通信}{sec_application_sockets}
+\begin{BookParagraph}
+在这以前我们已经讨论了互联网使用的几种常用的应用层协议，这些应用协议使广大用户可以更加方便地利用互联网的资源。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在的问题是：如果我们还有一些特定的应用需要互联网的支持，但这些应用又不能直接使用已经标准化的互联网应用协议，那么我们应当做哪些工作？要回答这个问题，实际上就是要了解下面要介绍的\textbf{系统调用}和\textbf{应用编程接口}。这些问题需要一门专门的课程来学习，我们在这里只能给出一些初步的概念。
+\end{BookParagraph}
+\begin{BookSubsection}{系统调用和应用编程接口}{sec_socket_api}
+\begin{BookParagraph}
+大多数操作系统使用\textbf{系统调用}(system call)的机制在应用程序和操作系统之间传递控制权。对程序员来说，系统调用和一般程序设计中的函数调用非常相似，只是系统调用是将控制权传递给了操作系统。\bookfigref{fig_socket_syscall_layer} 说明了多个应用进程使用系统调用的机制。
+\end{BookParagraph}
+\begin{BookFigure}{多个应用进程使用系统调用的机制}{fig_socket_syscall_layer}
+\input{figures/figure_socket_syscall_layer}
+\end{BookFigure}
+\begin{BookParagraph}
+当某个应用进程启动系统调用时，控制权就从应用进程传递给了系统调用接口。此接口再把控制权传递给计算机的操作系统。操作系统把这个调用转给某个内部过程，并执行所请求的操作。内部过程一旦执行完毕，控制权就又通过系统调用接口返回给应用进程。总之，只要应用进程需要从操作系统获得服务，就要把控制权传递给操作系统，操作系统在执行必要的操作后把控制权返还给应用进程。因此，系统调用接口实际上就是应用进程的控制权和操作系统的控制权进行转换的一个接口。由于应用程序在使用系统调用之前要编写一些程序，特别是需要设置系统调用中的许多参数，因此这种系统调用接口又称为\textbf{应用编程接口 API} (Application Programming Interface)。API 从\textbf{程序设计的角度}定义了许多标准的系统调用函数。应用进程只要使用标准的系统调用函数就可得到操作系统的服务。因此从程序设计的角度看，也可以把 API 看成是应用程序和操作系统之间的接口。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在 TCP/IP 协议软件已驻留在操作系统中。由于 TCP/IP 协议族被设计成能运行在多种操作系统的环境中，因此 TCP/IP 标准没有规定应用程序与 TCP/IP 协议软件如何接口的细节，而是允许系统设计者能够选择有关 API 的具体实现细节。目前，只有几种可供应用程序使用 TCP/IP 的应用编程接口 API。这里最著名的就是美国加利福尼亚大学伯克利分校为 Berkeley UNIX 操作系统定义的一种 API，它又称为\textbf{套接字接口}(socket interface)（或\textbf{插口接口}）。微软公司在其操作系统中采用了\textbf{套接字接口} API，形成了一个稍有不同的 API，并称%

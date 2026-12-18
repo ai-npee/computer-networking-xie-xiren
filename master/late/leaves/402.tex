@@ -1,0 +1,70 @@
+% Physical 413, original printed 402.
+\begin{BookExercise}{ex:8-02}
+端到端时延与时延抖动有什么区别？产生时延抖动的原因是什么？为什么说在传送音频/视频数据时对时延和时延抖动都有较高的要求？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-03}
+目前有哪几种方案改造互联网，使互联网能够适合于传送音频/视频数据？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-04}
+实时数据和等时的数据是一样的意思吗？为什么说互联网是不等时的？实时数据都有哪些特点？试说明播放时延的作用。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-05}
+流式存储音频/视频、流式实况音频/视频和交互式音频/视频都有什么区别？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-06}
+媒体播放器和媒体服务器的功能是什么？请用例子说明。媒体服务器为什么又称为流式服务器？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-07}
+实时流式协议 RTSP 的功能是什么？为什么说它是个带外协议？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-08}
+狭义的 IP 电话和广义的 IP 电话都有哪些区别？IP 电话都有哪些连接方式？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-09}
+IP 电话的通话质量与哪些因素有关？影响 IP 电话话音质量的主要因素有哪些？为什么 IP 电话的通话质量是不确定的？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-10}
+为什么 RTP 协议同时具有运输层和应用层的特点？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-11}
+RTP 协议能否提供应用分组的可靠传输？请说明理由。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-12}
+在 RTP 分组的首部中为什么要使用序号、时间戳和标记？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-13}
+RTCP 协议使用在什么场合？RTCP 使用的五种分组各有何主要特点？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-14}
+IP 电话的两个主要信令标准各有何特点？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-15}
+携带实时音频信号的固定长度分组序列发送到互联网。每隔 10 ms 发送一个分组。前 10 个分组通过网络的时延分别是 45 ms, 50 ms, 53 ms, 46 ms, 30 ms, 40 ms, 46 ms, 49 ms, 55 ms 和 51 ms。
+\begin{ProofExerciseParts}
+\item 用图表示出这些分组发出时间和到达时间。
+\item 若在接收端还原时的端到端时延为 75 ms，试求出每一个分组在接收端缓存中应增加的时延。
+\item 画出接收端缓存中的分组数与时间的关系。
+\end{ProofExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex:8-16}
+话音信号的采样速率为 8000 Hz。每隔 10 ms 将已编码的话音采样装配成话音分组。每一个话音分组在发送之前要加上一个时间戳。假定时间戳是从一个时钟得到的，该时钟每隔 $\Delta$ 秒将计数器加 1。试问能否将 $\Delta$ 取为 9 ms？如果行，请说明理由。如果不行，你认为 $\Delta$ 应取为多少？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-17}
+在传送音频/视频数据时，接收端的缓存空间的上限由什么因素决定？实时数据流的数据率和时延抖动对缓存空间上限的确定有何影响？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-18}
+什么是服务质量 QoS？为什么说“互联网根本没有服务质量可言”？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-19}
+在讨论服务质量时，管制、调度、呼叫接纳各表示什么意思？
+\end{BookExercise}
+\begin{BookExercise}{ex:8-20}
+试比较先进先出(FIFO)排队、公平排队(FQ)和加权公平排队(WFQ)的优缺点。
+\end{BookExercise}
+\begin{BookExercise}{ex:8-21}
+假定有一个支持三种类别的缓存运行加权公平排队 WFQ 的调度策略，并假定这三种类别的权重分别是 0.5、0.25 和 0.25。如果是采用循环调度，那么这三个类别接受服务的顺序是 123123123…。
+\begin{ProofExerciseParts}
+\item 如果每种类别在缓存中都有大量的分组，试问这三种类别的分组可能以何种顺序接受服务？
+\item 如果第 1 类和第 3 类在缓存中有大量的分组，但缓存中没有第 2 类的分组，试问这两类分组可能以何种顺序接受服务？
+\end{ProofExerciseParts}
+\end{BookExercise}

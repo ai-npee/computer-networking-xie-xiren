@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.7bp}{10bp}\selectfont]
+\foreach \host/\x in {1/25,2/374}{
+  \begin{scope}[xshift={.022cm*\x}]
+  \path[draw,fill=black!5] (0,25)--(9,16)--(125,16)--(125,172)--(116,181)--(0,181)--cycle;
+  \draw[fill=white] (0,25) rectangle (116,181);
+  \draw (116,25)--(125,16) (0,74)--(116,74)--(125,65) (0,129)--(116,129)--(125,120);
+  \node at (62,3) {主机 \host};
+  \node at (58,51) {文件传送模块};\node at (58,101) {通信服务模块};\node at (58,156) {网络接入模块};
+  \end{scope}
+}
+\draw[<->,dashed] (149,47)--node[above]{文件及文件传送命令}(374,47);
+\draw[<->,dashed] (149,99)--node[above]{与通信有关的报文}(374,99);
+\draw[thick] (149,158)--(374,158);
+\node[draw,fill=white,cloud,cloud puffs=11,cloud puff arc=115,aspect=1.65,minimum width=22mm,minimum height=13mm] at (258,153) {通信网络};
+\node[align=center] at (167,135) {网络\\接口};
+\node[align=center] at (355,135) {网络\\接口};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[qosfig,x=7.45mm,y=5.24mm]
+ \draw (-5.82,.04) rectangle (.58,2.91);
+ \draw[densely dashed] (-3.65,.06)--(-3.65,2.90);
+ \node[below left,inner sep=2.1pt] at (.58,2.90){调节器};
+ \node[qosbox] (cls) at (-4.77,.78){分类器};
+ \node[qosbox] (mark) at (-2.56,.78){标记器};
+ \node[qosbox] (shape) at (-.50,.78){整形器};
+ \node[qosbox] (meter) at (-2.56,2.12){测定器};
+ \draw[qosflow] (-7.13,.78)--(cls.west) (cls.east)--(mark.west)
+     (mark.east)--(shape.west) (shape.east)--(1.77,.78);
+ \node[above,inner sep=1.9pt] at (-6.72,.78){分组入};
+ \node[above,inner sep=1.9pt] at (1.45,.78){分组出};
+ \draw[qosflow] (cls.north)|-(meter.west) (meter.south)--(mark.north)
+    (meter.east)-|(shape.north);
+ \draw[qosflow] (shape.south)--(-.50,-.22);
+ \node[below,inner sep=1.0pt] at (-.50,-.24){丢弃};
+ \draw[densely dashed] (-5.82,.04)--(-2.55,-1.28) (.58,.04)--(-2.55,-1.28);
+ \pic[scale=.70] at (-4.95,-1.34){doccomputer};
+ \pic[scale=.70] at (7.05,-1.34){doccomputer};
+ \draw (-4.56,-1.32)--(6.65,-1.32);
+ \foreach \x in {-2.55,-.11,1.89,3.91,5.85}{\pic[scale=.86] at (\x,-1.30){qosrouter};}
+ \draw[densely dashed] (1.88,-1.34) ellipse[x radius=3.03,y radius=1.04];
+ \node[below,align=center,inner sep=1.6pt] at (-2.55,-1.58){边界路由器\\（入口）};
+ \node[below,fill=white,inner sep=1.0pt] at (1.88,-1.88){内部路由器};
+ \node[below,align=center,inner sep=1.6pt] at (5.85,-1.58){边界路由器\\（出口）};
+ \node[qosbox,rounded corners=3pt] (rule) at (5.11,1.30){根据 DS 值\\进行转发};
+ \draw[qosflow] (rule.south west)--(2.89,-.40);
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Source physical 235; printed 224.
+\cnStartFragmentPage{224}
+\begin{cnFigure}{停止等待协议的信道利用率太低}{fig:cn-stop-and-wait-utilization}\input{cn188231/figures/fig5-10}\end{cnFigure}
+
+假定 A 发送分组需要的时间是 \({T}_{\mathrm D}\)。显然，\({T}_{\mathrm D}\) 等于分组长度除以数据率。再假定分组正确到达 B 后，B 处理分组的时间可以忽略不计，同时立即发回确认。假定 B 发送确认分组需要时间 \({T}_{\mathrm A}\)。如果 A 处理确认分组的时间也可以忽略不计，那么 A 在经过时间 \(({T}_{\mathrm D}+\mathrm{RTT}+{T}_{\mathrm A})\)后就可以再发送下一个分组，这里的 RTT 是往返时间。因为仅仅是在时间 \({T}_{\mathrm D}\) 内才用来传送有用的数据（包括分组的首部），因此信道的利用率 \(U\) 可用下式计算：
+\begin{equation}\label{eq:cn-stop-and-wait-utilization}
+ U=\frac{{T}_{\mathrm D}}{{T}_{\mathrm D}+\mathrm{RTT}+{T}_{\mathrm A}}
+\end{equation}
+
+请注意，更细致的计算还可以在上式分子的时间 \({T}_{\mathrm D}\) 内扣除传送控制信息（如首部）所花费的时间。但在进行粗略计算时，用近似的式\eqref{eq:cn-stop-and-wait-utilization}就可以了。
+
+我们知道，式\eqref{eq:cn-stop-and-wait-utilization}中的往返时间 RTT 取决于所使用的信道。例如，假定 1200 km 的信道的往返时间 RTT = 20 ms，分组长度是 1200 bit，发送速率是 1 Mbit/s。若忽略处理时间和 \({T}_{\mathrm A}\)（\({T}_{\mathrm A}\) 一般都远小于 \({T}_{\mathrm D}\)），则可算出信道的利用率 \(U=5.66\%\)。但若把发送速率提高到 10 Mbit/s，则 \(U=5.96\times10^{-3}\)。信道在绝大多数时间内都是空闲的。
+
+从图\,\ref{fig:cn-stop-and-wait-utilization} 还可看出，当往返时间 RTT 远大于分组发送时间 \({T}_{\mathrm D}\) 时，信道的利用率就会非常低。还应注意的是，图\,\ref{fig:cn-stop-and-wait-utilization} 并没有考虑出现差错后的分组重传。若出现重传，则对传送有用的数据信息来说，信道的利用率就还要降低。
+
+为了提高传输效率，发送方可以不使用低效率的停止等待协议，而是采用\textbf{流水线传输}（如图\,\ref{fig:cn-pipeline-utilization} 所示）。流水线传输就是发送方可连续发送多个分组，不必每发完一个分组就停顿下来等待对方的确认。这样可使信道上一直有数据在不间断地传送。显然，这种传输方式可以获得很高的信道利用率。
+\begin{cnFigure}{流水线传输可提高信道利用率}{fig:cn-pipeline-utilization}\input{cn188231/figures/fig5-11}\end{cnFigure}
+
+当使用流水线传输时，就要使用下面介绍的\textbf{连续 ARQ 协议}和\textbf{滑动窗口协议}。
+\cnRestoreMasterLeading\end{BookSubsection}\begin{BookSubsection}{连续 ARQ 协议}{sec:cn-continuous-arq}\cnApplyFragmentLeading
+滑动窗口协议比较复杂，是 TCP 协议的精髓所在。这里先给出连续 ARQ 协议最基本的概念，但不涉及许多细节问题。详细的滑动窗口协议将在后面的\,\ref{sec:cn-tcp-reliability}\,节中讨论。
+
+图\,\ref{fig:cn-continuous-arq}(a)表示发送方维持的\textbf{发送窗口}，它的意义是：位于发送窗口内的 5 个分组都可
+\cnEndFragmentPage

@@ -1,0 +1,21 @@
+钥属实，则 C 可以用其私钥分别对 A 和 B 的公钥进行签名，为这两个公钥进行担保。当 A 得到一个经 C 签名的 B 的公钥时，可以用已确认的 C 的公钥对 B 的公钥进行鉴别。不过，用户发布其公钥的最常见的方式还是把公钥发布在他们的个人网页上，或仅仅通过电子邮件进行分发。
+\end{BookParagraph}
+\begin{BookParagraph}
+PGP 很难被攻破。因此在目前可以认为 PGP 是足够安全的。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{系统安全：防火墙与入侵检测}{sec_security_firewall_ids}
+\begin{BookParagraph}
+恶意用户或软件通过网络对计算机系统的入侵或攻击已成为当今计算机安全最严重的威胁之一。用户入侵包括利用系统漏洞进行未授权登录，或者授权用户非法获取更高级别权限。软件入侵方式包括通过网络传播病毒、蠕虫和特洛伊木马。此外还包括阻止合法用户正常使用服务的拒绝服务攻击，等等。而前面讨论的所有安全机制都不能有效解决以上安全问题。例如，加密技术不能阻止植入了“特洛伊木马”的计算机系统通过网络向攻击者泄漏秘密信息。
+\end{BookParagraph}
+\begin{BookSubsection}{防火墙}{sec_security_firewall}
+\begin{BookParagraph}
+\textbf{防火墙}(firewall)作为一种访问控制技术，通过严格控制进出网络边界的分组，禁止任何不必要的通信，从而减少潜在入侵的发生，尽可能降低这类安全威胁所带来的安全风险。由于防火墙不可能阻止所有入侵行为，作为系统防御的第二道防线，\textbf{入侵检测系统} IDS (Intrusion Detection System)通过对进入网络的分组进行深度分析与检测发现疑似入侵行为的网络活动，并进行报警以便进一步采取相应措施。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{防火墙}是一种特殊编程的路由器，安装在一个网点和网络的其余部分之间，目的是实施访问控制策略。这个访问控制策略是由使用防火墙的单位自行制定的。这种安全策略应当最适合本单位的需要。\bookfigref{fig_security_firewall} 指出防火墙位于互联网和内部网络之间。互联网这边是防火墙的外面，而内部网络这边是防火墙的里面。一般都把防火墙里面的网络称为\textbf{“可信的网络”} (trusted network)\booknote{2004 年 11 月，联合国总部建立了“互联网治理工作组 WGIG (Working Group on Internet Governance)”，来解决互联网的诚信和安全问题。我国在 2006 年 2 月颁布的《国家中长期科学和技术发展规划纲要（2006—2020 年）》中，提出以发展高可信网络为重点。现在高可信网络已成为研究热点。}，而把防火墙外面的网络称为\textbf{“不可信的网络”} (untrusted network)。
+\end{BookParagraph}
+\begin{BookFigure}{防火墙在互连网络中的位置}{fig_security_firewall}
+\input{figures/figure_security_firewall}
+\end{BookFigure}

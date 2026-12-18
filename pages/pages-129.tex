@@ -1,0 +1,24 @@
+\begin{BookFigure}{CIDR 地址块划分举例}{fig_cidr_allocation}
+\bookinput{figures/chapter-four-13}
+\end{BookFigure}
+\begin{BookRunInHeading}{IP 地址的特点}{topic_ip_address_features}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+IP 地址具有以下一些重要特点。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+每一个 IP 地址都由网络前缀和主机号两部分组成。从这个意义上说，IP 地址是一种\textbf{分等级的地址结构}。分两个等级的好处是：第一，IP 地址管理机构在分配 IP 地址时\textbf{只分配网络前缀}（第一级），而剩下的主机号（第二级）则由得到该网络前缀的单位自行分配。这样就方便了 IP 地址的管理；第二，路由器\textbf{根据目的主机所连接的网络前缀}（即地址块）\textbf{来转发分组}（而不考虑目的主机号），这样就可以使转发表中的项目数大幅度减少，从而\textbf{减少转发表所占的存储空间，缩短查找转发表的时间}。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+实际上 IP 地址是标志一台主机（或路由器）和一条链路的\textbf{接口}。当一台主机同时连接到两个网络上时，该主机就必须同时具有两个相应的 IP 地址，其网络前缀必须是不同的。这种主机称为\textbf{多归属主机}(multihomed host)。由于一个路由器至少应当连接到两个网络，因此一个路由器至少应当有两个不同的 IP 地址。这好比一个建筑正好处在北京路和上海路的交叉口上，那么这个建筑就可以拥有两个门牌号码。例如，北京路 4 号和上海路 37 号。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+按照互联网的观点，一个网络（或子网）是指具有相同网络前缀的主机的集合，因此，\textbf{用转发器或交换机连接起来的若干个局域网仍为一个网络}，因为这些局域网都具有同样的网络前缀。具有不同网络前缀的局域网必须使用路由器进行互连。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+在 IP 地址中，所有分配到网络前缀的网络（不管是范围很小的局域网，还是可能覆盖很大地理范围的广域网）都是\textbf{平等的}。所谓平等，是指互联网同等对待每一个 IP 地址。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+\bookfigref{fig_interfaces_have_ip_addresses}画出了三个局域网（\(\mathrm{LAN}_1\)、\(\mathrm{LAN}_2\) 和 \(\mathrm{LAN}_3\)）通过三个路由器（\(\mathrm R_1\)、\(\mathrm R_2\) 和 \(\mathrm R_3\)）互连构成的一个互连网络。其中局域网 \(\mathrm{LAN}_2\) 是由两个网段通过以太网交换机互连的。图中的小圆圈表示需要有一个 IP 地址。这是为了强调，\textbf{IP 地址是标志一个主机连接在网络上的接口}。如果我们把某条连接线断开，那么相应的 IP 地址也就不存在了。但通常为了方便，这%

@@ -1,0 +1,50 @@
+口的大小取决于网络的拥塞程度，并且动态地在变化。发送方让自己的发送窗口取为拥塞窗口和接收方的接收窗口中较小的一个。
+\item TCP 的拥塞控制采用了四种算法，即慢开始、拥塞避免、快重传和快恢复。在网络层，也可以使路由器采用适当的分组丢弃策略（如主动队列管理 AQM），以减少网络拥塞的发生。
+\item 运输连接有三个阶段，即：连接建立、数据传送和连接释放。
+\item 主动发起 TCP 连接建立的应用进程叫作客户，而被动等待连接建立的应用进程叫作服务器。TCP 的连接建立采用三报文握手机制。服务器要确认客户的连接请求，然后客户要对服务器的确认进行确认。
+\item TCP 的连接释放采用四报文握手机制。任何一方都可以在数据传送结束后发出连接释放的通知，待对方确认后就进入半关闭状态。当另一方也没有数据再发送时，则发送连接释放通知，对方确认后就完全关闭了 TCP 连接。
+\end{itemize}
+\end{BookParagraph}
+\end{BookChapterSummary}
+\begin{BookExercises}{exercise_tcp_collection}
+\begin{BookExercise}{ex_transport_role}
+试说明运输层在协议栈中的地位和作用。运输层的通信和网络层的通信有什么重要的区别？为什么运输层是必不可少的？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_network_service}
+网络层提供数据报或虚电路服务对上面的运输层有何影响？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_tcp_over_ip}
+当应用程序使用面向连接的 TCP 和无连接的 IP 时，这种传输是面向连接的还是无连接的？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_multiplexing}
+试画图解释运输层的复用。画图说明许多个运输用户复用到一条运输连接上，而这条运输连接又复用到 IP 数据报上。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_choice}
+试举例说明有些应用程序愿意采用不可靠的 UDP，而不愿意采用可靠的 TCP。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_error}
+接收方收到有差错的 UDP 用户数据报时应如何处理？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_reliability}
+如果应用程序愿意使用 UDP 完成可靠传输，这可能吗？请说明理由。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_message_vs_stream}
+为什么说 UDP 是面向报文的，而 TCP 是面向字节流的？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_port_groups}
+端口的作用是什么？为什么端口号要划分为三种？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_pseudo_header}
+试说明运输层中伪首部的作用。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_skip_udp}
+某个应用进程使用运输层的用户数据报 UDP，然后继续向下交给 IP 层后，又封装成 IP 数据报。既然都是数据报，是否可以跳过 UDP 而直接交给 IP 层？哪些功能 UDP 提供了但 IP 没有提供？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_ip_frag_retry}
+一个应用程序用 UDP，到了 IP 层把数据报再划分为 4 个数据报片发送出去。结果前两个数据报片丢失，后两个到达目的站。过了一段时间应用程序重传 UDP，而 IP 层仍然划分为 4 个数据报片来传送。结果这次前两个到达目的站而后两个丢失。试问：在目的站能否将这两次传输的 4 个数据报片组装成为完整的数据报？假定目的站第一次收到的后两个数据报片仍然保存在目的站的缓存中。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_frag_ethernet}
+一个 UDP 用户数据报的数据字段为 8192 字节。在链路层要使用以太网来传送。试问应当划分为几个 IP 数据报片？说明每一个 IP 数据报片的数据字段长度和片偏移字段的值。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_hex_small}
+一个 UDP 用户数据报的首部的十六进制表示是：06 32 00 45 00 1C E2 17。试求源端口、目的端口、用户数据报的总长度、数据部分长度。这个用户数据报是从客户发%

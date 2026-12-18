@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.7bp}{10bp}\selectfont]
+\foreach \j/\t in {0/{数据链路层},1/{MPLS 首部},2/{网络层}} {
+ \draw (0,14*\j) rectangle ++(62,14);
+ \node at (31,{14*(\j+.5)}){\t};
+}
+\draw[cnheavy] (79,21)--(63,21);
+\node[anchor=west,inner sep=.8bp] at (79,21){插入};
+\end{tikzpicture}

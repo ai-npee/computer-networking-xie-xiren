@@ -1,0 +1,12 @@
+% Physical 438; original printed 427.
+8 个时隙，使每个通话的用户占用一个 TDM 帧中的一个特定时隙。在每个蜂窝内可以从 $125\times 8$ 个频道中合理地挑选出一些频道，就可以使相隔一定距离的蜂窝能够重复使用相同频率的频道。在移动通信系统中，“上行”是指从移动站到基站，而“下行”是指从基站到移动站。
+
+如\bookfigref{fig:9-17}所示，GSM 包括\textbf{基站子系统}和\textbf{网络子系统}（常称为\textbf{核心网}）。基站子系统包括几十个\textbf{基站}和一个\textbf{基站控制器 BSC} (Base Station Controller)。基站控制器 BSC 为本基站子系统中的几十个基站服务。当本基站系统中的移动用户和基站进行通信时，基站控制器 BSC 要负责为其分配无线信道，确定移动用户所在的小区，并当移动用户在本基站子系统内漫游时进行信道的切换。
+
+核心网包括\textbf{移动交换中心 MSC} (Mobile Switching Center)和\textbf{网关移动交换中心 GMSC} (Gateway Mobile Switching Center)。MSC 的重要任务是负责用户的授权和账单（即确定是否允许一个移动设备接入到这个蜂窝网络中），用户呼叫连接的建立和释放，以及当用户移动在不同的基站子系统之间漫游时的信道切换。通常一个移动交换中心 MSC 可以管理 5 个基站控制器 BSC，而移动通信运营商可以建立很多的 MSC，然后通过网关移动交换中心 GMSC，连接到公用电话网或其他移动通信网。GSM 的数据率仅为 9.6 kbit/s，要连接到互联网浏览网页是很不合适的。不过 GSM 可通过其信令系统提供字数不多的短信服务。
+
+在\bookfigref{fig:9-17}中，我们省略了相当复杂的信令系统的构件。我们使用手机通话之前的拨号，就是靠信令系统来准确找到被叫用户的。整个蜂窝移动通信系统的管理和维护都要依靠复杂的信令系统。
+\begin{BookRunInHeading}{数据通信被引入移动通信系统}{topic:gprs}\end{BookRunInHeading}
+GSM 初期以提供话音为主，在中后期为了满足移动数据通信需求，引入\textbf{通用分组无线服务 GPRS} (General Packet Radio Service)（俗称 2.5G）和\textbf{增强型数据速率 GSM 演进 EDGE} (Enhanced Data rate for GSM Evolution)（俗称 2.75G）系统，除了在空口调制方式由高斯最小频移键控 GMSK (Gaussian Minimum Shift Keying)提高到 8PSK 外，网元方面引入了\textbf{分组控制单元 PCU} (Packet Control Unit)。PCU 通常和 BSC 集成在一起，负责处理有关数据通信的业务。PCU 根据用户数据业务的突发性质，动态地分配空口资源给用户，提高了空口资源的利用率，提供的最大速率为 171.2 kbit/s（GPRS）和 384 kbit/s（EDGE）。
+
+引入 GPRS 后的核心网由两个不同性质的域组成，即\textbf{电路交换域}和\textbf{分组交换域}（如\bookfigref{fig:9-18}所示）。电路交换域就是原来 GSM 的核心网部分，而分组交换域则包括\textbf{服务 GPRS 支持节点 SGSN} (Serving GPRS Support Node)和\textbf{网关 GPRS 支持节点 GGSN} (Gateway GPRS Support Node)。\textbf{电路交换域负责话音通信，而分组交换域负责数据通信}。SGSN 把基站控制器发来的 IP 数据报发到 GGSN，同时把 GGSN 发来的 IP 数据报转发到基站控制器。SGSN 还要和蜂窝话音核心网的移动交换中心 MSC 交互，以便完成用户的授权、通信的切换，以及维护移动节点的位置信息等功能。GGSN 具有网络接入控制功能，把多个 SGSN 连接起来后接入到互联网。因此 GGSN 又称为 GPRS 路由器，它选择哪些分组可进入 GPRS 网络，以保证 GPRS 网络的安全。

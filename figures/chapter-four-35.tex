@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=.63cm,font=\fontsize{7.8bp}{9.6bp}\selectfont]
+\draw (-2.12,0) rectangle (2.12,2.88);
+\foreach \y in {.83,1.61,2.26} \draw (-2.12,\y)--(2.12,\y);
+\draw (0,.83)--(0,1.61);
+\foreach \x/\y/\l in {-1.08/2.57/应用层,-1.08/1.94/运输层,-1.08/1.20/IPv4,1.06/1.20/IPv6,-1.23/.42/链路层和以下} \node at (\x,\y) {\l};
+\draw[-latex] (-.34,-.46)--(-.34,2.61);
+\draw[-latex] (.34,-.46)--(.34,2.61);
+\draw[-latex] (-.34,-.46)--(-1.95,-.46);\draw[-latex] (.34,-.46)--(1.98,-.46);
+\node[anchor=east] at (-1.99,-.46) {到 IPv4 系统};
+\node[anchor=west] at (2.02,-.46) {到 IPv6 系统};
+\draw[black!55] (-1.99,.96)--(-.10,.96)--(-.10,1.44) (.12,.96)--(1.99,.96)--(1.99,1.44);
+\end{tikzpicture}

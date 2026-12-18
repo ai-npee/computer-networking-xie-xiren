@@ -1,0 +1,37 @@
+\begin{tikzpicture}[tlsdrawing,y=5.25mm]
+ \coordinate (a) at (-3.55,0); \coordinate (b) at (3.43,0);
+ \path[fill=black!8] (-8.43,-.59) rectangle (7.68,4.02);
+ \pic[scale=.65] at (-3.55,5.53) {doccomputer};
+ \pic[scale=.67] at (3.43,5.39) {docserver};
+ \node[above,inner sep=2.1pt] at (-3.55,5.98) {客户 A};
+ \node[above,inner sep=2.1pt] at (3.43,6.14) {服务器 B};
+ \draw[->] (-3.55,5.10)--(-3.55,-2.35);
+ \draw[->] (3.43,5.04)--(3.43,-2.35);
+ \node[below,inner sep=.55pt] at (-3.41,-2.28) {\(t\)};
+ \node[below,inner sep=.55pt] at (3.57,-2.28) {\(t\)};
+ \draw[<->,semithick] (-3.55,4.37)--(3.43,4.37) node[midway,above,inner sep=1.4pt]{双方已建立了 TCP 连接};
+ \draw[->,semithick] (-3.55,3.42)--(3.43,3.42) node[tlsbox,midway]{A 选定的加密算法};
+ \draw[->,semithick] (3.43,2.14)--(-3.55,2.14) node[tlsbox,midway]{B 确认的加密算法\\B 的数字证书};
+ \draw[->,semithick] (-3.55,.71)--(3.43,.71)
+   node[tlsbox,pos=.60,inner xsep=2.5pt] {用 B 的公钥加密 \(\mathrm{PK}_{\mathrm B}(\mathrm{MS})\)};
+ \node[below right,inner sep=1pt] at (-3.36,.64) {\(\mathrm{PK}_{\mathrm B}\)};
+ \node[left,inner sep=2pt] at (-3.81,3.42) {协商加密算法};
+ \node[right,inner sep=2pt] at (3.56,2.64) {协商加密算法};
+ \node[tlsmark] at (-3.20,3.72) {1};
+ \node[tlsmark] at (3.09,2.38) {2};
+ \node[tlsmark] at (-6.58,2.22) {3};
+ \node[align=left] at (-5.15,2.04) {用 CA 的公钥\\鉴别 B 的证书};
+ \node[tlsmark] at (-6.49,.77) {4};
+ \node at (-5.03,.77) {产生主密钥 MS};
+ \node[tlsmark] at (-3.20,1.01) {5};
+ \node[tlsmark] at (3.81,.90) {6};
+ \node[align=left,right,inner sep=1.6pt] at (4.01,.68) {用 B 的私钥解密\\\(\mathrm{SK}_{\mathrm B}(\mathrm{PK}_{\mathrm B}(\mathrm{MS}))=\mathrm{MS}\)};
+ \node[tlsmark] at (-6.55,-.26) {7};
+ \node[left,inner sep=2.1pt] at (-3.67,-.26) {生成会话密钥};
+ \node[tlsmark] at (3.76,-.26) {8};
+ \node[right,inner sep=1.3pt] at (3.99,-.26) {生成会话密钥};
+ \draw[<->] (-7.66,-.59)--(-7.66,4.01) node[midway,fill=black!8,inner sep=1.2pt] {握手协议};
+ \draw[<->] (-7.66,-2.29)--(-7.66,-.64) node[midway,fill=white,inner sep=1.2pt] {记录协议};
+ \draw[fill=white] (-3.55,-1.52)--(-3.15,-1.05)--(-3.15,-1.24)--(3.03,-1.24)--(3.03,-1.05)--(3.43,-1.52)--(3.03,-1.95)--(3.03,-1.77)--(-3.15,-1.77)--(-3.15,-1.95)--cycle;
+ \node at (-.18,-1.51) {数据传输（保密，完整性）};
+\end{tikzpicture}

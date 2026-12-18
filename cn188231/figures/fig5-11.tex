@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8.8bp}{10.6bp}\selectfont]
+\path[pattern=north east lines,pattern color=black!27] (8,8)--(175,8)--(235,58)--(62,58)--cycle;
+\draw[cnflow] (0,8) -- (260,8) node[right] {\(t\)};
+\draw[cnflow] (0,58) -- (260,58) node[right] {\(t\)};
+\node[left] at (0,8){A};\node[left] at (0,58){B};
+\foreach \j in {0,...,13}{\draw[thin] ({8+13*\j},8)--({62+13*\j},58);}
+\foreach \j in {0,...,10}{
+ \draw[cnflow,line width=.89bp] ({72+13*\j},58)--({125+13*\j},9);}
+\node[rotate=40,anchor=south] at (26,27){分组};
+\draw[cnflow] (34,36)--(45,45);
+\node[rotate=-37,fill=white,inner sep=.6bp] at (88,36){确认};
+\draw[cnflow] (99,29)--(107,22);
+\end{tikzpicture}

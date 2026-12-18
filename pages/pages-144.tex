@@ -1,0 +1,36 @@
+\begin{BookItems}
+\begin{BookRunInItem}{item_path_packet_dest}
+从收到的分组的首部提取目的主机的 IP 地址 \(D\)（即目的地址）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_path_host_route}
+若查找到有特定主机路由（目的地址为 \(D\)），就按照这条路由的下一跳转发分组；否则从转发表中下一行（也就是前缀最长的一行）开始检查，执行\bookreftext{item_path_mask_match}{(3)}。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_path_mask_match}
+把这一行的子网掩码与目的地址 \(D\) 按位进行 AND 运算。\par
+若运算结果与本行的前缀匹配，则查找结束，按照“下一跳”所指出的进行处理（或直接交付本网络上的目的主机，或通过指定接口发送到下一跳路由器）。\par
+否则，若转发表还有下一行，则对下一行进行检查，重新执行\bookreftext{item_path_mask_match}{(3)}。\par
+\hspace{3em}否则，执行\bookreftext{item_path_default_route}{(4)}。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_path_default_route}
+若转发表中有一个默认路由，则按照指明的接口，把分组传送到指明的默认路由器；否则，报告转发分组出错。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+可以用一个简单的比喻来说明查找转发表和转发分组的过程。例如，从家门口开车到机场，但没有地图，不知道应当走哪条路线。好在每一个道路岔口都有一个警察可以询问。因此，每到一个岔口（相当于到了一个路由器），就问：“到机场应当朝哪个方向走？”（相当于查找转发表）。该警察并不告诉你去机场的详细路径。他仅仅指出到机场途经的下一个警察位置的方向。其回答可能是：“向左转方向走。”你左转到了下一个岔口，再询问警察，回答可能是：“直行。”这样，每到一个岔口，就询问下一步走的方向。这样，在没有地图的情况下，我们最终也可以到达目的地——机场。
+\end{BookParagraph}
+\begin{BookParagraph}
+顺便指出，在过去使用分类地址时，不存在最长前缀匹配的问题。在转发表中，不会出现目的地址和转发表中的两行或两行以上的网络地址匹配的情况。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{使用二叉线索查找转发表}{sec_forwarding_binary_trie}
+\begin{BookParagraph}
+使用 CIDR 后，由于不知道目的网络的前缀，使转发表的查找过程变得更加复杂了。当转发表的项目数很大时，怎样设法缩短转发表的查找时间就成为一个非常重要的问题。例如，连接路由器的线路的速率为 10 Gbit/s，而分组的平均长度为 2000 bit，那么路由器就应当平均每秒钟能够处理 500 万个分组（常记为 5 Mpps）。或者说，路由器处理一个分组的平均时间只有 200 ns（\(1\ \mathrm{ns}=10^{-9}\ \mathrm s\)）。因此，查找每一个路由所需的时间是非常短的。可见在转发表中必须使用很好的数据结构和先进的快速查找算法，这一直是人们积极研究的热门课题。
+\end{BookParagraph}
+\begin{BookParagraph}
+对无分类编址的转发表的最简单的查找算法就是对所有可能的前缀进行循环查找，从最长的前缀开始查找。例如，给定一个目的地址。对每一个可能的网络前缀，进行目的地址和子网掩码的按位 AND 运算，得出一个网络前缀，然后逐行查找转发表中的网络前缀。所找到的最长匹配就对应于要查找的路由。
+\end{BookParagraph}
+\begin{BookParagraph}
+这种最简单的算法的明显缺点就是查找的次数太多。最坏的情况是转发表中没有这个路由。在这种情况下，算法仍要进行 32 次（第 1 次用 32 位的前缀查找转发表中所有的行，第 2 次用 31 位的前缀查找所有的行，这样一直查找下去）。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了进行更加有效的查找，通常是把无分类编址的转发表存放在一种层次的\textbf{数据结构}中，然后自上而下地按层次进行查找。这里最常用的就是\textbf{二叉线索}(binary trie)\booknote{线索(trie)来自 \bookword{\itshape retrieval}（检索），读音与“try”相同。}，它是一种%

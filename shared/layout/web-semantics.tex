@@ -1,0 +1,13 @@
+% Contained layouts for original URL formulae and HTTP syntax examples.
+\makeatletter
+\@ifundefined{BookWebPanel}{%
+  \newcounter{bookwebpanel}[figure]
+  \newcommand{\BookWebPanel}{\stepcounter{bookwebpanel}}
+  \newcommand{\BookWebPanelName}{(\alph{bookwebpanel})}
+}{}
+\@ifundefined{BookProtocolExample}{%
+  \newenvironment{BookProtocolExample}[1][.51]{\par\smallskip\noindent\begin{tabular}{@{}p{#1\linewidth}@{\hspace{.02\linewidth}}p{\dimexpr.95\linewidth-#1\linewidth\relax}@{}}}{\end{tabular}\par\smallskip}
+  \newcommand{\BookProtocolLine}[2]{\texttt{#1}&#2\\}
+}{}
+\makeatother
+\providecommand{\BookPlotEcho}[1]{\ifcsname r@#1\endcsname\BookPlotMark{\getrefnumber{#1}}\else??\fi}

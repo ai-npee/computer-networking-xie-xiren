@@ -1,0 +1,48 @@
+给请求该对象的浏览器。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+我们注意到，代理服务器有时是作为服务器（当接受浏览器的 HTTP 请求时），但有时却作为客户（当向互联网上的源点服务器发送 HTTP 请求时）。
+\end{BookParagraph}
+\begin{BookParagraph}
+在使用代理服务器的情况下，由于有相当大一部分通信量局限在校园网的内部，因此，2 Mbit/s 专线链路（\(\mathrm R_1\)-\(\mathrm R_2\)）上的通信量大大减少，因而减小了访问互联网的时延。
+\end{BookParagraph}
+\begin{BookParagraph}
+以代理服务器方式构成的\textbf{内容分发网络} CDN (Content Distribution Network)在互联网应用中起到了很大的作用。最先使用 CDN 技术的是美国的 Akamai（阿卡迈）公司。Akamai 公司现在是全球最大的 CDN 平台，是全球能够提供最大规模分发在线视频的服务商。目前 Akamai 公司拥有 24 万台服务器，3900 个位置节点，使全球的用户可以就近下载视频、音频节目，或进行其他业务联系，而用户甚至根本不知道已经使用了 Akamai 提供的服务。现在 Akamai 与全球多家电信运营商建立了深度合作关系，所提供的通信流量高达每秒 40 TB，业务遍及 137 个国家和地区。
+\end{BookParagraph}
+\begin{BookRunInHeading}{HTTP 的报文结构}{head_www_http_message_structure}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+HTTP 有两类报文：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_http_request_message}
+请求报文——从客户向服务器发送请求报文，如\bookfigref[a]{fig_http_message_parts}所示。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_response_message}
+响应报文——从服务器到客户的回答，如\bookfigref[b]{fig_http_message_parts}所示。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookFigure}{HTTP 的报文结构}{fig_http_message_parts}
+\input{figures/figure_http_message_parts}
+\end{BookFigure}
+\begin{BookParagraph}
+由于 HTTP 是\textbf{面向文本的}，因此在报文中的每一个字段都是一些 ASCII 码串，因而各个字段的长度都是不确定的。
+\end{BookParagraph}
+\begin{BookParagraph}
+HTTP 请求报文和响应报文都是由三个部分组成的。可以看出，这两种报文格式的区别就是开始行不同。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_http_message_initial_line}
+\textbf{开始行}，用于区分是请求报文还是响应报文。在请求报文中的开始行叫作\textbf{请求行}(Request-Line)，而在响应报文中的开始行叫作\textbf{状态行}(Status-Line)。在开始行的三个字段之间都以空格分隔开，最后的“CR”和“LF”分别代表“回车”和“换行”。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_message_header_lines}
+\textbf{首部行}，用来说明浏览器、服务器或报文主体的一些信息。首部可以有好几行，但也可以不使用。在每一个首部行中都有首部字段名和它的值，每一行在结束的地方都要有“回车”和“换行”。整个首部行结束时，还有一空行将首部行和后面的实体主体分开。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_http_message_body}
+\textbf{实体主体}(entity body)，在请求报文中一般都不用这个字段，而在响应报文中也可能没有这个字段。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+下面先介绍 HTTP 请求报文的一些主要特点。
+\end{BookParagraph}

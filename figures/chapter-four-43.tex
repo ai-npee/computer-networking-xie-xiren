@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1.18cm,y=.57cm,font=\fontsize{7.9bp}{9.7bp}\selectfont]
+\fill[black!14] (-1.15,2.02) rectangle (3.90,2.39);
+\draw[fill=white] (-1.15,2.35) rectangle (3.90,3.19);
+\draw (.76,2.35)--(.76,3.19);
+\node at (-.22,2.76) {OSPF 分组首部};
+\node at (2.29,2.76) {类型 1 至类型 5 的 OSPF 分组};
+\draw (-2.96,.75) rectangle (3.90,1.65);
+\draw (-1.15,.75)--(-1.15,1.65);
+\node at (-2.055,1.21) {IP数据报首部};
+\draw[<->] (-1.15,1.20)--(3.90,1.20) node[midway,fill=white] {OSPF 分组};
+\draw[double,->] (-2.96,1.20)--(-3.46,1.20);
+\draw[double,->] (1.36,2.34)--(1.36,1.66);
+\draw[<->] (-2.96,.40)--(3.90,.40) node[midway,fill=white] {IP 数据报};
+\draw[black!55] (-2.96,.19)--(-2.96,.75) (3.90,.19)--(3.90,.75);
+\end{tikzpicture}

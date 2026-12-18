@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.023cm,y=-.023cm,font=\fontsize{8.3bp}{10bp}\selectfont,thick]
+\input{figures/figure_network_endpoint_symbols}
+\draw[densely dotted,line width=.55pt] (180,106) ellipse (123 and 87);
+\node[draw,thin] at (179,36) {网络边缘};
+\node at (179,132) {网络核心};
+\draw (94,87)--(119,102) (138,51)--(145,71) (224,55)--(214,72) (249,112)--(267,112) (109,146)--(123,137) (147,173)--(152,151) (217,169)--(207,153);
+\pic at (94,79) {bookendpoint};\pic at (138,48) {bookendpoint};\pic at (224,49) {bookendpoint};
+\pic at (107,144) {bookendpoint};\pic at (147,168) {bookendpoint};\pic at (221,169) {bookendpoint};\pic at (270,110) {bookserver};
+\node[above] at (99,72) {A};\node[above] at (267,96) {B};
+\node at (96,98) {客户};\node at (268,136) {服务器};
+\node at (64,38) {运行客户程序};\draw[thin] (72,44)--(91,67);
+\node at (319,77) {运行服务器程序};\draw[thin] (307,82)--(279,107);
+\draw[->,dotted,very thick] (104,74)--node[above,sloped]{❶ 请求服务}(257,97);
+\draw[<-,dotted,very thick] (103,82)--node[below,sloped]{❷ 得到服务}(258,105);
+\end{tikzpicture}

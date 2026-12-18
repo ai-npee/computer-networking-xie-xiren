@@ -1,0 +1,35 @@
+则设置初始拥塞窗口 \(\mathrm{cwnd}=3\times\mathrm{SMSS}\) 字节，且\textbf{不得超过} 3 个报文段。
+\end{BookCondition}
+\begin{BookCondition}{若 \(\mathrm{SMSS}\leqslant1095\) 字节，}
+则设置初始拥塞窗口 \(\mathrm{cwnd}=4\times\mathrm{SMSS}\) 字节，且\textbf{不得超过} 4 个报文段。
+\end{BookCondition}
+\end{BookConditionList}
+\begin{BookParagraph}
+可见这个规定就是限制初始拥塞窗口的字节数。
+\end{BookParagraph}
+\begin{BookParagraph}
+慢开始规定，在每收到一个\textbf{对新的报文段的确认}后，可以把拥塞窗口增加最多一个 SMSS 的数值。更具体些，就是
+\end{BookParagraph}
+\begin{BookEquation}{eq_tcp_increase_per_ack}
+\text{拥塞窗口 cwnd 每次的增加量}=\min(N,\mathrm{SMSS})
+\end{BookEquation}
+\begin{BookParagraph}
+其中 \(N\) 是原先未被确认的、但现在被刚收到的确认报文段所确认的字节数。不难看出，当 \(N<\mathrm{SMSS}\) 时，拥塞窗口每次的增加量要小于 SMSS。
+\end{BookParagraph}
+\begin{BookParagraph}
+用这样的方法逐步增大发送方的拥塞窗口 cwnd，可以使分组注入到网络的速率更加合理。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面用例子说明慢开始算法的原理。请注意，虽然实际上 TCP 用字节数作为窗口大小的单位。但为叙述方便起见，我们\textbf{用报文段的个数作为窗口大小的单位}，这样可以使用较小的数字来阐明拥塞控制的原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+在一开始发送方先设置 \(\mathrm{cwnd}=1\)，发送第一个报文段，接收方收到后就发送确认。慢开始算法规定，发送方每收到一个\textbf{对新报文段的确认}（对重传的确认不算在内），就把发送方的拥塞窗口加 1。因此，经过一个往返时延 RTT 后，发送方就增大拥塞窗口，使 \(\mathrm{cwnd}=2\)，即发送方现在可连续发送两个报文段。接收方收到这两个报文段后，先后发回两个确认。现在发送方收到两个确认，根据慢开始算法，拥塞窗口就应当加 2，使拥塞窗口从 \(\mathrm{cwnd}=2\) 增加到 \(\mathrm{cwnd}=4\)，即可连续发送 4 个报文段。发送方收到这 4 个确认后，就可以把拥塞窗口再加 4，使 \(\mathrm{cwnd}=8\)（如\bookfigref{fig_tcp_slow_start}所示）。显然，发送方并不是要在所有的确认都收齐了之后才调整其拥塞窗口，而是收到一个确认就调整一下拥塞窗口，抓紧时间发送报文段。但这样的细节不是我们现在所要研究的，我们想知道的只是拥塞窗口的大致增长趋势。
+\end{BookParagraph}
+\begin{BookFigure}{发送方每收到 1 个确认就把拥塞窗口加 1}{fig_tcp_slow_start}
+\input{figures/figure_tcp_slow_start}
+\end{BookFigure}
+\begin{BookParagraph}
+由此可见，慢开始的“慢”并不是指 cwnd 的增长速率慢，而是指在 TCP 开始发送报文段时，只发送一个报文段，即设置 \(\mathrm{cwnd}=1\)，目的是试探一下网络的拥塞情况，然后视情况再逐渐增大 cwnd。这当然比一开始设置大的 cwnd 值，一下子把许多报文段迅速注入到网络要“\textbf{慢得多}”。这对防止出现网络拥塞是一个非常好的方法。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了防止拥塞窗口 cwnd 增长过大引起网络拥塞，还需要设置一个\textbf{慢开始门限} ssthresh 状态变量（可以把门限 ssthresh 的数值设置大些，例如达到发送窗口的最大容许值）。慢开%

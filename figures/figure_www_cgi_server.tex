@@ -1,0 +1,33 @@
+\begin{tikzpicture}[docsuite]
+  \pic at (-3.20,2.62) {doccomputer};
+  \pic at (2.88,2.58) {docserver};
+  \node[above,align=center] at (-3.20,3.38) {万维网\\客户端};
+  \node[above] at (2.85,4.0) {万维网服务器};
+  \node[documentarycloud] at (-.22,2.47) {};
+  \node[above] at (-.23,3.16) {互联网};
+  \node[docprocess] (bc) at (-2.91,2.35) {};
+  \node[docprocess] (sr) at (2.49,2.35) {};
+  \draw[densely dashed] (bc.east)--(sr.west) node[midway,above,inner sep=1pt] {HTTP};
+  \draw[<-] (bc.north east)--(-2.28,2.93) node[right,align=left] {浏览器\\程序};
+  \draw[<-] (sr.north west)--(1.83,2.92) node[left,align=right] {服务器\\程序};
+  \node[docprocess] (cg) at (3.12,1.91) {CGI};
+  \draw (sr.east)--(cg.west);
+  \pic at (4.44,2.68) {docdatabase};
+  \node[above,inner sep=1pt] at (4.44,3.05) {数据库};
+  \draw (cg.east)--(4.14,2.43);
+  \pic at (4.43,.14) {docpaper};
+  \foreach \y in {-.005,.13,.27}{\draw (4.19,\y)--(4.59,\y);}
+  \draw[->] (cg.south east)--(4.17,.72);
+  \draw (-3.26,1.28)--(-3.26,-.72) (2.68,1.28)--(2.68,-.72);
+  \draw[densely dashed,->] (-3.26,.80)--(2.68,.80);
+  \node[above right,inner sep=1pt] at (-3.26,.80) {\BookPlotPoint{fig_cgi_request}\strut 请求文档};
+  \node[anchor=west] at (3.61,1.12) {\BookPlotPoint{fig_cgi_create}\strut CGI 程序创建动态文档};
+  \node[doctrineplate,anchor=west] (rq) at (-1.61,.80) {HTTP 请求报文};
+  \draw[->,line width=.65pt] (rq.east)--(.79,.80);
+  \draw[densely dashed,<-] (-3.26,-.28)--(2.68,-.28);
+  \node[doctrineplate,anchor=east] (rp) at (.38,-.28) {HTTP 响应报文};
+  \draw[->,line width=.65pt] (rp.west)--(-2.69,-.28);
+  \pic at (.86,-.26) {docpaper};
+  \foreach \y in {-.20,-.02}{\draw (.63,\y)--(1.04,\y);}
+  \node[above right,inner sep=1pt] at (1.22,-.28) {\BookPlotPoint{fig_cgi_respond}\strut 响应动态文档};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% Physical 435; original printed 424. Continuation outside this proof.
+备（固定的、便携的或移动的）之间的无线通信，其主要特点是通信距离短（10～80 m），传输数据速率低，并且成本低廉。
+
+ZigBee 的另一个特点是功耗非常低。在工作时，信号的收发时间很短；而在非工作时，ZigBee 节点处于休眠状态（处于这种状态的时间一般都远远大于工作时间）。这就使得 ZigBee 节点非常省电，其节点的电池工作时间可以长达 6 个月到 2 年左右。对于某些工作时间和总时间（工作时间+休眠时间）之比小于 1\%的情况，电池的寿命甚至可以超过 10 年。
+
+ZigBee 网络容量大。一个 ZigBee 的网络最多包括有 255 个节点，其中一个是\textbf{主设备}(Master)，其余则是\textbf{从设备}(Slave)。若是通过\textbf{网络协调器}(Network Coordinator)，整个网络最多可以支持超过 64000 个节点。
+
+ZigBee 标准是在 IEEE 802.15.4 标准基础上发展而来的。因此，所有 ZigBee 产品也是 802.15.4 产品。虽然人们常常把 ZigBee 和 802.15.4 作为同义词，但它们之间是有区别的。\bookfigref{fig:9-15}是 ZigBee 的协议栈。可以看出，IEEE 802.15.4 只是定义了 ZigBee 协议栈的最低的两层（物理层和 MAC 层），而上面的两层（网络层和应用层）则是由 ZigBee 联盟\booknote{ZigBee 联盟成立于 2001 年 8 月，是由专门开发用于能源、住宅、商业和工业应用的无线解决方案的企业组成的全球企业团体。截止到 2007 年 4 月，ZigBee 联盟的成员已超过 220 个。}定义的[W-ZigBee]。在一些文献中可以见到“ZigBee/802.15.4”的写法，这就表示 ZigBee 标准是由两个不同的组织制定的。
+\begin{BookFigure}{ZigBee 的协议栈}{fig:9-15}
+\input{master/late/figures/9-15}
+\end{BookFigure}
+IEEE 802.15.4 的物理层定义了\booktableref{tab:9-3}所示的三个频段（都是免费开放的）。
+\begin{BookTable}{IEEE 802.15.4 物理层使用的三个频段}{tab:9-3}
+\input{master/late/tables/9-3}
+\end{BookTable}
+在 MAC 层，主要沿用 802.11 无线局域网标准的 CSMA/CA 协议。这就是在传输之前会先检查信道是否空闲，若信道空闲，则开始进行数据传输；若没有收到确认，则执行退避算法重传。
+
+在网络层，ZigBee 可采用星形和网状拓扑，或两者的组合（如\bookfigref{fig:9-16} 所示）。一个 ZigBee 网络最多可以有 255 个节点。ZigBee 的节点按功能的强弱可划分为两大类，即\textbf{全功能设备 FFD} (Full-Function Device)和\textbf{精简功能设备 RFD} (Reduced-Function Device)。RFD 节点是 ZigBee 网络中数量最多的\textbf{端设备}（\bookfigref{fig:9-16} 中的 9 个黑色小圆点），它的电路简单，存储容量较小，因而成本较低。FFD 节点具备\textbf{控制器}(Controller)的功能，能够提供数据交换，%

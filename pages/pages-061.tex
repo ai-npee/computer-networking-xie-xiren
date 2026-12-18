@@ -1,0 +1,29 @@
+\begin{BookEquation}{eq_cdma_self}
+\boldsymbol S\boldsymbol\cdot\boldsymbol S
+=\frac{1}{m}\sum_{i=1}^{m}S_iS_i
+=\frac{1}{m}\sum_{i=1}^{m}S_i^2
+=\frac{1}{m}\sum_{i=1}^{m}(\pm1)^2=1
+\end{BookEquation}
+而一个码片向量和该码片反码的向量的规格化内积值是 \(-1\)。这从\eqref{eq_cdma_self}式可以很清楚地看出，因为求和的各项都变成了\(-1\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在假定在一个 CDMA 系统中有很多站都在相互通信，每一个站所发送的是数据比特和本站的码片序列的乘积，因而是本站的码片序列（相当于发送比特 1）和该码片序列的二进制反码（相当于发送比特 0）的组合序列，或什么也不发送（相当于没有数据发送）。我们还假定所有的站所发送的码片序列都是同步的，即所有的码片序列都在同一个时刻开始。利用\textbf{全球定位系统 GPS} 就不难做到这点。
+\end{BookParagraph}
+\begin{BookParagraph}
+现假定有一个 X 站要接收 S 站发送的数据。X 站就必须知道 S 站所特有的码片序列。X 站使用它得到的码片向量 \(\boldsymbol S\) 与接收到的未知信号进行求内积的运算。X 站接收到的信号是各个站发送的码片序列之和。根据上面的公式\eqref{eq_cdma_orthogonal}和\eqref{eq_cdma_self}，再根据叠加原理（假定各种信号经过信道到达接收端是叠加的关系），那么求内积得到的结果是：所有其他站的信号都被过滤掉（其内积的相关项都是 0），而只剩下 S 站发送的信号。当 S 站发送比特 1 时，在 X 站计算内积的结果是\(+1\)，当 S 站发送比特 0 时，内积的结果是\(-1\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_cdma_chips} 是 CDMA 的工作原理。设 S 站要发送的数据是 1 1 0 三个码元。再设 CDMA 将每一个码元扩展为 8 个码片，而 S 站选择的码片序列为\((-1\,{-1}\,{-1}\,{+1}\,{+1}\,{-1}\,{+1}\,{+1})\)。S 站发送的扩频信号为 \(\boldsymbol S_x\)。我们应当注意到，S 站发送的扩频信号 \(\boldsymbol S_x\) 中，只包含互为反码的两种码片序列。T 站选择的码片序列为\((-1\,{-1}\,{+1}\,{-1}\,{+1}\,{+1}\,{+1}\,{-1})\)，T 站也发送 1 1 0 三个码元，而 T 站的扩频信号为 \(\boldsymbol T_x\)。因所有的站都使用相同的频率，因此每一个站都能够收到所有的站发送的扩频信号。对于我们的例子，所有的站收到的都是叠加的信号 \(\boldsymbol S_x+\boldsymbol T_x\)。
+\end{BookParagraph}
+\begin{BookFigure}{CDMA 的工作原理}{fig_cdma_chips}
+\input{figures/figure_cdma_chips}
+\end{BookFigure}
+\begin{BookParagraph}
+当接收站打算收 S 站发送的信号时，就用 S 站的码片序列与收到的信号求规格化内积。这相当于分别计算 \(\boldsymbol S\boldsymbol\cdot\boldsymbol S_x\) 和 \(\boldsymbol S\boldsymbol\cdot\boldsymbol T_x\)。显然，\(\boldsymbol S\boldsymbol\cdot\boldsymbol S_x\) 就是 S 站发送的数据比特，因为在计算规格化内积时，按\eqref{eq_cdma_orthogonal}式相加的各项，或者都是\(+1\)，或者都是\(-1\)；而 \(\boldsymbol S\boldsymbol\cdot\boldsymbol T_x\) 一定是零，因为相加的 8 项中的\(+1\)和\(-1\)各占一半，因此总和一定是零。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\ifdefined\BookEndAfterMultiplexing\expandafter\endinput\fi
+\begin{BookSection}{数字传输系统}{sec_digital_transmission}
+\begin{BookParagraph}
+在早期电话网中，从市话局到用户电话机的用户线采用最廉价的双绞线电缆，而长途干线采用的是频分复用 FDM 的模拟传输方式。由于数字通信与模拟通信相比，无论是传输质量上还是经济上都有明显的优势，目前，长途干线大都采用时分复用 PCM 的数字传输方式。因此，现在的模拟线路基本上只剩下从用户电话机到市话交换机之间的这一段几公里%

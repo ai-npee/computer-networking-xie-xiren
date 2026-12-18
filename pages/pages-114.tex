@@ -1,0 +1,31 @@
+\begin{BookExercise}{ch3_ex30}
+在\bookfigref{fig_ch3_ex30}中，某学院的以太网交换机有三个端口分别和学院三个系的以太网相连，另外三个端口分别和电子邮件服务器、万维网服务器以及一个连接互联网的路由器相连。图中的 A, B 和 C 都是 100 Mbit/s 以太网交换机。假定所有的链路的速率都是 100 Mbit/s，并且图中的 9 台主机中的任何一个都可以和任何一个服务器或主机通信。试计算这 9 台主机和两个服务器产生的总的吞吐量的最大值。为什么？
+\begin{BookFigure}{习题 \ref{ch3_ex30} 的图}{fig_ch3_ex30}
+\input{figures/figure_ch3_ex30}
+\end{BookFigure}
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex31}
+假定\bookfigref{fig_ch3_ex30}中的所有链路的速率仍然为 100 Mbit/s，但三个系的以太网交换机都换成为 100 Mbit/s 的集线器。试计算这 9 台主机和两个服务器产生的总的吞吐量的最大值。为什么？
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex32}
+假定\bookfigref{fig_ch3_ex30}中的所有链路的速率仍然为 100 Mbit/s，但所有的以太网交换机都换成为 100 Mbit/s 的集线器。试计算这 9 台主机和两个服务器产生的总的吞吐量的最大值。为什么？
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex33}
+在\bookfigref{fig_ch3_ex33}中，以太网交换机有 6 个端口，分别接到 5 台主机和一个路由器。
+\begin{BookFigure}{习题 \ref{ch3_ex33} 的图}{fig_ch3_ex33}
+\input{figures/figure_ch3_ex33}
+\end{BookFigure}
+在下面表中的“动作”一栏中，表示先后发送了 4 个帧。假定在开始时，以太网交换机的交换表是空的。试把该表中其他的栏目都填写完。
+\begin{BookUnnumberedTable}
+\begin{tabular}{|p{.216\textwidth}|p{.214\textwidth}|p{.265\textwidth}|p{.17\textwidth}|}
+\hline
+\centering\textbf{动作} & \centering\textbf{交换表的状态} & \centering\textbf{向哪些端口转发帧} & \centering\arraybackslash\textbf{说明}\\\hline
+A 发送帧给 D &&&\\\hline
+D 发送帧给 A &&&\\\hline
+E 发送帧给 A &&&\\\hline
+A 发送帧给 E &&&\\\hline
+\end{tabular}
+\end{BookUnnumberedTable}
+\end{BookExercise}
+\end{BookExercises}
+\end{BookChapter}

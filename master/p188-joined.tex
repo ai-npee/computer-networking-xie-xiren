@@ -1,0 +1,18 @@
+% PDF physical 199, original printed 188.
+\cnStartJoinedFragmentPage{188}们感到好像就是使用公司内部的本地网络。\end{BookParagraph}\cnApplyFragmentLeading
+关于 VPN 隧道的保密问题，在后面的\,\cnRef{sec_security_network_ipsec}{7.5.1}\,节还有进一步的论述。
+\cnRestoreMasterLeading\ifcnFragmentJoinBefore\end{BookSubsection}\fi\begin{BookSubsection}{网络地址转换}{sec:cn-address-translation}\cnApplyFragmentLeading
+\begin{cnAside}[.82]
+下面讨论另一种情况，就是在专用网内部的一些主机本来已经分配到了本地 IP 地址（即仅在本专用网内使用的专用地址），但现在又想和互联网上的主机通信（并不需要加密），那么应当采取什么措施呢？
+\cnNextAside[.145]{\cnVideoMark}
+\end{cnAside}
+最简单的办法就是设法再申请一些全球 IP 地址。但这在很多情况下是不容易做到的。目前使用得最多的方法是采用网络地址转换。
+
+\textbf{网络地址转换 NAT}（\textbf{Network Address Translation}）方法是在 1994 年提出的。这种方法需要在专用网连接到互联网的路由器上安装 NAT 软件。装有 NAT 软件的路由器叫作 NAT 路由器，它至少有一个有效的外部全球 IP 地址。这样，所有使用本地地址的主机在和外界通信时，都要在 NAT 路由器上将其本地地址转换成全球 IP 地址，才能和互联网连接。
+
+图\,\ref{fig:cn-nat-router} 给出了 NAT 路由器的工作原理。在图中，专用网 192.168.0.0 内所有主机的 IP 地址都是本地 IP 地址 192.168.x.x。NAT 路由器至少要有一个全球 IP 地址，才能和互联网相连。在本例中，NAT 路由器的全球 IP 地址是 172.38.1.5（当然，NAT 路由器可以有多个全球 IP 地址）。
+\begin{cnFigure}{NAT 路由器的工作原理}{fig:cn-nat-router}\scalebox{.96}{\input{cn188231/figures/fig4-65}}\end{cnFigure}
+NAT 路由器收到从专用网内部的主机 A 发往互联网上主机 B 的 IP 数据报\cnDarkCircle{1}：源地址 S = 192.168.0.3，而目的地址 D = 213.18.2.4。NAT 路由器通过内部的 NAT 转换表，把专用网的 IP 地址 192.168.0.3，转换为全球 IP 地址 172.38.1.5 后，改写到数据报的首部中作为新的源地址，然后把新的数据报\cnDarkCircle{2}转发出去。主机 B 收到 IP 数据报\cnDarkCircle{2}后，返回应答\cnDarkCircle{3}，B 发送的 IP 数据报的源地址就是自己的地址：S = 213.18.2.4，目的地址就是刚才收到的数据报的源地址，因此现在 D = 172.38.1.5。请注意，B 并不知道 A 的专用地址 192.168.0.3。实际上，即使知道了，也不能使用，因为互联网上的路由器不能转发目的地址是任何专用地址的 IP 数据报。当 NAT 路由器收到 B 发来的 IP 数据报\cnDarkCircle{3}时，还要进行一次 IP 地址的转换。通过 NAT 转换表，把收到的 IP 数据报使用的目的地址 D = 172.38.1.5 转换为专用网内部的目的地址 D = 192.168.0.3（即主机 A 真正的本地 IP 地址），变成了数据报\cnDarkCircle{4}，然后发送到 A。
+
+由此可见，当 NAT 路由器具有 $n$ 个全球 IP 地址时，专用网内最多可以同时有 $n$ 台主机接入到互联网。这样就可以使专用网内较多数量的主机，轮流使用 NAT 路由器有限数量的
+\cnEndFragmentPage

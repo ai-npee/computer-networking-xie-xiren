@@ -1,0 +1,29 @@
+% Physical 458; original printed 447.
+\begin{ProofAnswer}{3-19}{ans:3-19}从网络负载轻重、灵活性以及网络效率等方面进行比较。\par 网络上的负荷较轻时，CSMA/CD 协议很灵活。但网络负荷很重时，TDM 的效率就很高。\end{ProofAnswer}
+\begin{ProofAnswer}{3-20}{ans:3-20}最短帧长为 10000 bit，或 1250 字节。\end{ProofAnswer}
+\begin{ProofAnswer}{3-21}{ans:3-21}“比特时间”换算成“微秒”必须先知道数据率是多少。如数据率是 10 Mbit/s，则 100 比特时间等于 $10\,\mu\mathrm{s}$。\end{ProofAnswer}
+\begin{ProofAnswer}{3-22}{ans:3-22}对于 10 Mbit/s 的以太网，等待时间是 5.12 ms。\par 对于 100 Mbit/s 的以太网，等待时间是 $512\,\mu\mathrm{s}$。\end{ProofAnswer}
+\begin{ProofAnswer}{3-23}{ans:3-23}实际的以太网各站发送数据的时刻是随机的，而以太网的极限信道利用率的得出是假定以太网使用了特殊的调度方法（已经不再是 CSMA/CD 了），使各站点的发送不发生碰撞。\end{ProofAnswer}
+\begin{ProofAnswer}{3-24}{ans:3-24}设在 $t=0$ 时 A 开始发送。在 $t=576$ 比特时间，如无碰撞，则 A 应当发送完毕。\par $t=225$ 比特时间，B 就检测出 A 的信号。只要 B 在 $t=224$ 比特时间之前发送数据，A 在发送完毕之前就一定能检测到碰撞，因此 A 不能把自己的数据发送完毕。\par 如果 A 在发送完毕之前并没有检测到碰撞，那么就能够肯定 A 所发送的帧不会和 B 发送的帧发生碰撞（当然也不会和其他站点发生碰撞）。\end{ProofAnswer}
+\begin{ProofAnswer}{3-25}{ans:3-25}$t=0$ 时，A 和 B 开始发送数据。\par $t=225$ 比特时间，A 和 B 都检测到碰撞。\par $t=273$ 比特时间，A 和 B 结束干扰信号的传输。\par $t=594$ 比特时间，A 开始发送。\par $t=785$ 比特时间，B 再次检测信道。如空闲，则 B 将在 881 比特时间发送数据。\par A 重传的数据在 819 比特时间到达 B，B 先检测到信道忙，因此 B 在预定的 881 比特时间不发送数据。\end{ProofAnswer}
+\begin{ProofAnswer}{3-26}{ans:3-26}提示：将第 $i$ 次重传失败的概率记为 $P_i$，显然
+\begin{ProofMath}P_i=(0.5)^k,\quad k=\min[i,\,10]\end{ProofMath}
+故第 1 次重传失败的概率 $P_1=0.5$，\par
+第 2 次重传失败的概率 $P_2=0.25$，\par
+第 3 次重传失败的概率 $P_3=0.125$。\par
+$P$[传送 $i$ 次才成功]\par
+$=P$[第 1 次传送失败] $P$[第 2 次传送失败]$\cdots P$[第 $i-1$ 次传送失败] $P$[第 $i$ 次传送成功]\par
+求\{$P$[传送 $i$ 次才成功]\}的统计平均值，得出平均重传次数为 1.637。
+\end{ProofAnswer}
+\begin{ProofAnswer}{3-27}{ans:3-27}(1) 10 个站共享 10 Mbit/s。 (2) 10 个站共享 100 Mbit/s。 (3) 每一个站独占 \mbox{10 Mbit/s}。\end{ProofAnswer}
+\begin{ProofAnswer}{3-30}{ans:3-30}最大吞吐量为 1100 Mbit/s。三个系各有一台主机分别访问两个服务器和通过路由器上网。其他主机在系内通信。\end{ProofAnswer}
+\begin{ProofAnswer}{3-31}{ans:3-31}最大吞吐量为 500 Mbit/s。每个系是一个碰撞域。\end{ProofAnswer}
+\begin{ProofAnswer}{3-32}{ans:3-32}最大吞吐量为 100 Mbit/s。整个系统是一个碰撞域。\end{ProofAnswer}
+\begin{ProofAnswer}{3-33}{ans:3-33}\mbox{}\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\renewcommand{\arraystretch}{1.14}\begin{tabular}{|p{58bp}|p{89bp}|p{90bp}|p{52bp}|}\hline
+\multicolumn{1}{|c|}{\textbf{动作}}&\multicolumn{1}{c|}{\textbf{交换表的状态}}&\multicolumn{1}{c|}{\textbf{向哪些接口转发帧}}&\multicolumn{1}{c|}{\textbf{说明}}\\\hline
+A 发送帧给 D&写入(A, 1)&略&略\\\hline
+D 发送帧给 A&写入(D, 4)&略&略\\\hline
+\end{tabular}
+\end{BookUnnumberedTable}

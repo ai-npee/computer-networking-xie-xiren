@@ -1,0 +1,40 @@
+\begin{BookFigure}{自治系统和内部网关协议、外部网关协议}{fig_routing_autonomous_systems}
+\bookinput{figures/chapter-four-39}
+\end{BookFigure}
+\begin{BookParagraph}
+这里我们要指出两点：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+互联网的早期 RFC 文档中未使用“路由器”而是使用“网关”这一名词。但是在后来的 RFC 文档中又改用“路由器”这一名词，因此有的书把原来的 IGP 和 EGP 分别改为 IRP（内部路由器协议）和 ERP（外部路由器协议）。为了方便读者查阅 RFC 文档，本书仍使用 RFC 原先使用的名字 IGP 和 EGP。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+RFC 采用的名词 IGP 和 EGP 是\textbf{协议类别}的名称。但 RFC 在使用名词 EGP 时出现了一点混乱，因为最早的一个外部网关协议的\textbf{协议名字}正好也是 EGP [RFC 827]。后来发现该 RFC 提出的 EGP 有不少缺点，就设计了一种更好的外部网关协议，叫作\textbf{边界网关协议 BGP} (Border Gateway Protocol)，用来取代旧的 RFC 827 外部网关协议 EGP。实际上，旧协议 EGP 和新协议 BGP 都属于外部网关协议 EGP 这一类别。因此在遇到名词 EGP 时，应弄清它是指旧协议 EGP（即 RFC 827）还是指外部网关协议 EGP 这个类别。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+总之，使用分层次的路由选择方法，可将互联网的路由选择协议划分为：
+\end{BookParagraph}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+\item \textbf{内部网关协议} IGP：具体的协议有多种，如 RIP 和 OSPF 等。
+\item \textbf{外部网关协议} EGP：目前使用的协议是 BGP-4。
+\end{itemize}
+\begin{BookParagraph}
+对于比较大的自治系统，还可将所有的网络再进行一次划分。例如，可以构筑一个链路速率较高的主干网和许多速率较低的区域网。每个区域网通过路由器连接到主干网。当在一个区域内找不到目的站时，就通过路由器经过主干网到达另一个区域网，或者通过边界路由器到别的自治系统中去查找。下面对这两类协议分别进行介绍。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{内部网关协议 RIP}{sec_rip}
+\begin{BookRunInHeading}{协议 RIP 的工作原理}{topic_rip_basic}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+RIP (Routing Information Protocol)是内部网关协议 IGP 中最先得到广泛使用的协议[RFC 1058]，它的中文译名是路由信息协议。RIP 是一种分布式的\textbf{基于距离向量的路由选择协议}，是互联网的标准协议，其最大优点就是简单。
+\end{BookParagraph}
+\begin{BookParagraph}
+RIP 协议要求网络中的每一个路由器都要维护从它自己到其他每一个目的网络的距离记录（因此，这是一组\textbf{距离}，即“\textbf{距离向量}”）。协议 RIP 将“\textbf{距离}”定义如下：
+\end{BookParagraph}
+\begin{BookParagraph}
+从一路由器到直接连接的网络的距离定义为 1。从一主机到非直接连接的网络的距离定义为所经过的路由器数加 1。“加 1”是因为到达目的网络后就进行直接交付（不需要再经过路由器），而到直接连接的网络的距离已经定义为 1。
+\end{BookParagraph}
+\begin{BookParagraph}
+协议 RIP 的“距离”\booknote{这里的“距离”实际上指的是“最短距离”，但为方便起见往往省略“最短”二字。}也称为“\textbf{跳数}”(hop count)，并且每经过一个网络，跳数就加 1。RIP 认为好的路由就是它通过的网络数目少，即“距离短”。RIP 允许一条路径最多只能包含 15 个网络。因此“距离”等于 16 时即相当于不可达。可见 \textbf{RIP 只适用于小型互联网}。
+\end{BookParagraph}

@@ -1,0 +1,78 @@
+\begin{tikzpicture}[x=.95cm,y=.71cm,line width=.44pt,font=\fontsize{7.8bp}{9.2bp}\selectfont,>=stealth]
+  \tikzset{
+    browser/.pic={\draw[fill=black!8] (-.26,0) rectangle (.26,.38);
+      \draw[fill=white] (-.22,.04) rectangle (.22,.34);
+      \draw[fill=black!15] (-.26,0)--(-.34,-.11)--(.34,-.11)--(.25,0)--cycle;},
+    server/.pic={\filldraw[fill=black!14] (-.22,0) rectangle (.20,.67);
+      \filldraw[fill=black!23] (.20,0)--(.34,.13)--(.34,.80)--(.20,.67)--cycle;
+      \draw (-.13,.40)--(.11,.40) (-.13,.24)--(.11,.24);},
+    router/.pic={\draw[fill=black!26] (0,0) ellipse (.32cm and .135cm);
+      \draw (-.18,-.02)--(.16,.07) (-.16,.07)--(.18,-.02);}
+  }
+  \newcommand{\WebProxyBackbone}{%
+    \path[draw,fill=black!4] (-4.50,.19)
+     .. controls (-4.83,1.05) and (-3.45,1.31) .. (-2.92,1.30)
+     .. controls (-2.24,1.53) and (-1.82,1.33) .. (-1.38,.93)
+     .. controls (-.78,1.19) and (-.25,.70) .. (-.56,.22)
+     .. controls (-.50,-.51) and (-1.46,-.95) .. (-1.98,-.70)
+     .. controls (-2.52,-1.21) and (-3.14,-.98) .. (-3.53,-.78)
+     .. controls (-4.14,-.98) and (-4.83,-.48) .. (-4.50,.19)--cycle;
+    \node at (-1.50,1.35) {校园网};
+    \node[anchor=west] at (-4.42,.56) {浏览器};
+    \pic at (-3.20,1.72) {browser};\pic at (-3.18,.94) {browser};
+    \pic at (-4.12,-.02) {browser};\pic at (-3.45,-.72) {browser};
+    \path[fill=black!19,draw] (-1.88,.23)--(-1.63,.58)--(-1.07,.58)--(-.99,.24)--cycle;
+    \pic at (0,.27) {router};\pic at (3.85,.27) {router};
+    \node[above] at (.28,.45) {\(\mathrm R_1\)};\node[above] at (3.53,.45) {\(\mathrm R_2\)};
+    \node[above] at (2.29,.40) {2 Mbit/s};
+    \path[draw,fill=white] (4.20,.04)
+      ..controls(3.97,.36)and(4.26,.69)..(4.58,.60)
+      ..controls(4.50,.93)and(4.90,1.03)..(5.10,.81)
+      ..controls(5.31,1.13)and(5.67,.98)..(5.70,.73)
+      ..controls(6.08,.77)and(6.36,.53)..(6.07,.34)
+      ..controls(6.35,.08)and(6.12,-.22)..(5.84,-.21)
+      ..controls(5.79,-.54)and(5.28,-.52)..(5.11,-.32)
+      ..controls(4.80,-.55)and(4.49,-.39)..(4.46,-.20)
+      ..controls(4.04,-.22)and(3.93,-.01)..(4.20,.04)--cycle;
+    \node at (5.12,.15) {互联网};
+    \pic at (6.24,1.56) {server}; \pic at (6.62,.64) {server};\pic at (6.58,-.40) {server};\pic at (6.15,-1.23) {server};
+    \node[above] at (5.40,1.92) {源点服务器};
+    \draw (5.83,.65)--(6.26,1.55) (6.06,.43)--(6.62,.72) (6.03,.02)--(6.56,-.17) (5.65,-.33)--(6.16,-1.03);
+  }
+  \begin{scope}
+    \BookWebPanel
+    \WebProxyBackbone
+    \draw[->,line width=1.33pt] (.30,.23)--(3.66,.23)..controls(4.60,.22)and(5.24,.71)..(6.24,1.65);
+    \draw[<-] (.34,.39)--(3.68,.39)..controls(4.69,.40)and(5.24,.78)..(6.21,1.76);
+    \draw[->] (-3.08,1.66)--(-.35,.34) (-3.04,.91)--(-.35,.28)
+      (-3.80,-.04)--(-.30,.30) (-3.20,-.71)--(-.30,.19);
+    \draw[<-] (-3.07,1.76)--(-.30,.39) (-3.03,.98)--(-.31,.37)
+      (-3.81,-.11)--(-.30,.23) (-3.19,-.79)--(-.31,.10);
+    \node[draw,rounded corners=3pt,fill=white,align=center] (a) at (2.40,1.78) {这条链路通信量\\过大，时延增加};
+    \draw[->,semithick] (a.south west)--(.66,.45);
+    \node[below] at (1.90,-1.32) {\BookWebPanelName 不使用代理服务器};
+  \end{scope}
+  \begin{scope}[yshift=-3.92cm]
+    \BookWebPanel
+    \WebProxyBackbone
+    \pic at (-1.13,-.81) {server};
+    \node[align=left,right,inner sep=1pt] at (-.55,-1.16) {校园网的\\代理服务器};
+    \draw[->] (-3.02,1.72)--(-1.07,-.17) (-3.02,.97)--(-1.17,-.21)
+      (-3.79,-.06)--(-1.26,-.32) (-3.11,-.75)--(-1.27,-.68);
+    \draw[<-] (-3.03,1.80)--(-.94,-.12) (-3.01,1.05)--(-1.04,-.14)
+      (-3.78,-.13)--(-1.26,-.43) (-3.11,-.86)--(-1.28,-.76);
+    \draw[->] (-.98,-.36)--(-.29,.31) (.27,.23)--(3.64,.23)
+      ..controls(4.54,.24)and(5.25,.65)..(6.24,1.65);
+    \draw[<-] (-.94,-.46)--(-.25,.21) (.31,.40)--(3.64,.40)
+      ..controls(4.54,.40)and(5.25,.72)..(6.24,1.73);
+    \node[fill=white,inner sep=.7pt] at (-2.27,.73) {\BookPlotPoint{point_http_proxy_one}};
+    \node[fill=white,inner sep=.7pt] at (-.66,-.08) {\BookPlotPoint{point_http_proxy_two}};
+    \node[fill=white,inner sep=.7pt] at (-2.26,.18) {\BookPlotEcho{point_http_proxy_one}};
+    \node[fill=white,inner sep=.7pt] at (-3.09,-.24) {\BookPlotEcho{point_http_proxy_one}};
+    \node[fill=white,inner sep=.7pt] at (-2.43,-.92) {\BookPlotEcho{point_http_proxy_one}};
+    \node[fill=white,inner sep=.7pt] at (2.43,.02) {\BookPlotEcho{point_http_proxy_two}};
+    \node[draw,rounded corners=3pt,fill=white,align=center] (a) at (2.40,1.78) {这条链路通信量\\减少，时延不大};
+    \draw[->,semithick] (a.south west)--(.66,.45);
+    \node[below] at (1.90,-1.49) {\BookWebPanelName 使用代理服务器};
+  \end{scope}
+\end{tikzpicture}

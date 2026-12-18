@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=10mm,y=7.4mm,>=stealth,font=\fontsize{7.6bp}{8.6bp}\selectfont,line width=.46pt]
+  \draw[line width=1pt] (-5.5,0)--(-.66,0);
+  \draw (-4.60,0)--(-4.60,.38) (-3.56,0)--(-3.56,-.48) (-1.11,0)--(-1.11,-.47);
+  \pic[scale=.65] at (-4.60,.57) {doccomputer};
+  \pic[scale=.65] at (-3.56,-.90) {doccomputer};
+  \pic[scale=.65] at (-1.11,-.90) {doccomputer};
+  \node[align=center,above] at (-4.60,1.11) {主机 A};
+  \node[align=center,below] at (-1.11,-1.27) {DHCP 中继代理};
+  \node[doctrineplate] (cast) at (-2.73,.55) {DHCPDISCOVER};
+  \draw[->,line width=.65pt] (cast.east)--(-.86,.55);
+  \node[above,inner sep=1pt] at (cast.north) {广播};
+  \node[doctrineplate] (uni) at (.59,-.64) {DHCPDISCOVER};
+  \draw[->,line width=.65pt] (uni.east)--(2.31,-.64);
+  \node[above,inner sep=1pt] at (uni.north) {单播};
+  \node[documentarycloud,inner xsep=3pt,inner ysep=2.1pt] (net) at (3.25,-1.02) {其他网络};
+  \pic[scale=.7] at (5.23,-.99) {docserver};
+  \node[above] at (5.27,.13) {DHCP 服务器};
+  \draw (-.71,-1.05)--(net.west) (net.east)--(4.84,-1.04);
+\end{tikzpicture}

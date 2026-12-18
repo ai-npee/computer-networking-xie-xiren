@@ -1,0 +1,17 @@
+在转发表中直接使用 MAC 地址，那就会带来更多的麻烦，甚至无法找到对方的机器。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面用具体例子来说明分组的转发过程。
+\end{BookParagraph}
+\begin{BookExample}{ex_ipv4_destination_forwarding}
+\bookfigref{fig_ipv4_forwarding_subnets}中有三个子网通过两个路由器互连在一起。主机 \(\mathrm H_1\) 发送出一个分组，其目的地址是 128.1.2.132。现在源主机是 \(\mathrm H_1\) 而目的主机是 \(\mathrm H_2\)。试讨论分组怎样从源主机传送到目的主机。
+\begin{BookFigure}{源主机 \(\mathrm H_1\) 向目的地址 \(\mathrm H_2\) 发送分组}{fig_ipv4_forwarding_subnets}
+\bookinput{figures/chapter-four-23}
+\end{BookFigure}
+\begin{BookSolution}
+主机 \(\mathrm H_1\) 首先必须确定：目的主机是否连接在本网络上？如果是，那么问题很简单，就直接交付，根本不需要利用路由器；如果不是，就间接交付，把分组发送给连接在本网络上的路由器，以后要做的事情都由这个路由器来处理。\par
+主机 \(\mathrm H_1\) 先把要发送的分组的目的地址和本网络 \(\mathrm N_1\) 的子网掩码按位进行 AND 运算，得出运算结果。如果运算结果等于本网络 \(\mathrm N_1\) 的前缀，就表明目的主机连接在本网络上；否则，就必须把分组发送到路由器 \(\mathrm R_1\)，由路由器 \(\mathrm R_1\) 完成后续的任务。\par
+由于采用了 CIDR 记法，转发表中给出的都是网络前缀，而没有明显给出子网掩码。其实只要细心观察斜线后面的数字，就可知道相应的子网掩码。例如，/26 的子网掩码就是点分十进制的 255.255.255.192。现在，要发送的分组的目的地址是 128.1.2.132，本网络的掩码是 26 个 1，后面有 6 个 0。如\bookfigref[a]{fig_ipv4_forwarding_and}所示，按位 AND 运算的结果是 128.1.2.128，不等于本网络 \(\mathrm N_1\) 的前缀。这说明目的主机没有连接在本网络上。源主机 \(\mathrm H_1\) 必须把分组发送给路由器 \(\mathrm R_1\)，让路由器 \(\mathrm R_1\) 根据其转发表来处理这个分组。
+\begin{BookFigure}{目的地址和本网络的子网掩码按位进行 AND 运算}{fig_ipv4_forwarding_and}
+\bookinput{figures/chapter-four-24}
+\end{BookFigure}

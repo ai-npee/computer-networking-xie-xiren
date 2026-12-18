@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.034cm,y=-.034cm,font=\fontsize{8.25bp}{10.55bp}\selectfont,line width=.45pt,>=stealth]
+\node at (22,28) {源主机 \(\mathrm H_1\)};
+\node at (310,28) {\(\mathrm H_2\) 目的主机};
+\foreach \x [count=\i] in {80,116,152,188,224}{\node[inner sep=1pt] at (\x,28) {\(\mathrm R_\i\)};}
+\foreach \a/\b in {46/70,89/107,125/143,161/179,197/215,233/257}{
+ \draw[->,thick] (\a,28)--(\b,28);
+ \draw[->,black!55] (\a,22) to[out=68,in=112] (\b,23);
+ \node at ({(\a+\b)/2},9) {跳};
+}
+\node at (133,54) {间接交付};\node at (246,54) {直接交付};
+\foreach \x in {62,99,134,169,206}{\draw[->] (133,50)--(\x,33);}
+\draw[->] (246,49)--(246,33);
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=.60cm,font=\fontsize{7.7bp}{8.9bp}\selectfont]
+\foreach \x/\who/\ck/\result in {0/发送端/全 0/检验和,6.66/接收端/16 位/结果}{
+ \node at (\x,5.99) {\who};
+ \foreach \y/\lab/\v in {5.42/字 1/16 位,4.83/字 2/16 位,4.00/检验和/\ck,3.15/{字 \(n\)}/16 位,2.25/{反码算术\\运算求和}/16 位,.86/\result/16 位}{
+  \node[align=center,anchor=east] at (\x-.49,\y) {\lab};
+  \node[draw,fill=white,minimum width=1.5cm,minimum height=.29cm] at (\x+.34,\y) {\v};
+ }
+ \node at (\x+.34,4.43) {\(\vdots\)};\node at (\x+.34,3.56) {\(\vdots\)};
+ \draw[decorate,decoration={brace,mirror,amplitude=3.5pt}] (\x-1.51,2.92)--(\x-1.51,5.63);
+ \draw (\x-1.55,2.75)--(\x+1.58,2.75);
+ \draw[double,->] (\x+.34,1.96)--(\x+.34,1.15);
+ \node[anchor=east] at (\x+.21,1.56) {取反码};
+}
+\node[align=center] at (-1.91,4.17) {数\\据\\报\\首\\部};
+\draw[fill=white] (2.04,-1.16) rectangle (4.03,1.32);
+\draw (2.04,.31)--(4.03,.31) (2.04,.52)--(4.03,.52) (2.04,.75)--(4.03,.75) (2.04,.94)--(4.03,.94) (2.04,1.14)--(4.03,1.14);
+\draw (2.95,.31)--(2.95,.52) (2.99,.75)--(2.99,1.14) (2.37,1.14)--(2.37,1.32);
+\node at (3.03,1.60) {IP 数据报};
+\node at (3.03,-.40) {数据部分};
+\draw[-latex,thick] (1.10,.86)--(3.47,.86);
+\draw[-latex,thick] (4.02,.83) -- (4.40,.83) -- (4.40,4.15) -- (5.08,4.15);
+\node[anchor=east] at (1.74,-.40) {数据部分不参与检验和的计算};
+\draw[->] (1.74,-.40)--(2.25,-.40);
+\draw[double,->] (7,.59)--(7,-.18);
+\node[draw,align=left,inner sep=3pt] at (7,-.74) {若结果为 0，则保留；\\否则，丢弃该数据报};
+\end{tikzpicture}

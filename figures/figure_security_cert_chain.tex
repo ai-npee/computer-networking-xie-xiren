@@ -1,0 +1,50 @@
+\begin{tikzpicture}[kdsequence,x=7.85mm,y=5.8mm,font=\fontsize{7.35bp}{8.7bp}\selectfont]
+ \node[kdcert,minimum width=11mm] (root) at (-5.63,4.12) {根 CA};
+ \node[kdcert,minimum width=13mm] (ca1) at (-6.94,2.79) {中间 \(\mathrm{CA}_1\)};
+ \node[kdcert,minimum width=13mm] (ca2) at (-4.23,2.79) {中间 \(\mathrm{CA}_2\)};
+ \node[kdcert] (a1) at (-7.92,1.11) {\(\mathrm{CA}_1\)};
+ \node[kdcert] (a2) at (-6.51,1.11) {\(\mathrm{CA}_2\)};
+ \node[kdcert] (a3) at (-5.15,1.11) {\(\mathrm{CA}_3\)};
+ \node[kdcert,minimum width=5mm] (e) at (-3.67,1.11) {E};
+ \foreach \n/\x in {A/-8.48,B/-7.40,C/-6.32,D/-5.15}
+   {\node[kdcert,minimum width=5mm] (usr\n) at (\x,-.06) {\n};}
+ \draw[->] (root.south west)--(ca1.north) (root.south east)--(ca2.north)
+  (ca1.south west)--(a1.north) (ca1.south east)--(a2.north)
+  (ca2.south west)--(a3.north) (ca2.south east)--(e.north)
+  (a1.south west)--(usrA.north) (a1.south east)--(usrB.north)
+  (a2.south)--(usrC.north) (a3.south)--(usrD.north);
+ \node at (-5.79,-.70) {(a)};
+
+ \tikzset{kdplaintext/.style={kdfield,draw=none,fill=none,font=\fontsize{6.9bp}{8.0bp}\selectfont}}
+ \draw[kdbundle] (-2.53,1.85) rectangle (.27,4.05);
+ \node[above] at (-1.13,4.05) {根证书};
+ \node[kdplaintext,minimum width=20mm] (rt) at (-2.43,3.72) {根 CA};
+ \node[kdplaintext,minimum width=20mm] (rk) at (-2.43,3.25) {根 CA 的公钥};
+ \node[kdplaintext,minimum width=20mm] (rs) at (-2.43,2.38) {根 CA 签名};
+
+ \draw[kdbundle] (1.13,1.16) rectangle (4.41,3.29);
+ \node[above] at (2.77,3.29) {中间 \(\mathrm{CA}_2\) 的证书};
+ \node[kdplaintext,minimum width=24mm] (it) at (1.23,2.96) {中间 \(\mathrm{CA}_2\)};
+ \node[kdplaintext,minimum width=24mm] (ik) at (1.23,2.54) {中间 \(\mathrm{CA}_2\) 的公钥};
+ \node[kdplaintext,minimum width=24mm] (ii) at (1.23,2.12) {根 CA 签发};
+ \node[kdplaintext,minimum width=24mm] (is) at (1.23,1.48) {根 CA 签名};
+
+ \draw[kdbundle] (5.48,.02) rectangle (8.42,2.29);
+ \node[above] at (6.95,2.29) {用户 E 的证书};
+ \node[kdplaintext,minimum width=21mm] (et) at (5.57,1.96) {用户名：E};
+ \node[kdplaintext,minimum width=21mm] (ek) at (5.57,1.54) {E 的公钥};
+ \node[kdplaintext,minimum width=21mm] (ei) at (5.57,1.12) {中间 \(\mathrm{CA}_2\) 签发};
+ \node[kdplaintext,minimum width=21mm] (es) at (5.57,.42) {中间 \(\mathrm{CA}_2\) 签名};
+ \foreach \y in {3.48,2.83}{\draw[kdthin] (-2.53,\y)--(.27,\y);}
+ \foreach \y in {2.75,2.33,1.80}{\draw[kdthin] (1.13,\y)--(4.41,\y);}
+ \foreach \y in {1.75,1.33,.77}{\draw[kdthin] (5.48,\y)--(8.42,\y);}
+ \draw[->] (ii.west)--(.80,2.12)--(.80,3.72)--(rt.east);
+ \draw[->] (rk.east)--(.49,3.25)--(.49,1.48)--(is.west);
+ \draw[->] (ei.west)--(5.15,1.12)--(5.15,2.96)--(it.east);
+ \draw[->] (ik.east)--(4.80,2.54)--(4.80,.42)--(es.west);
+ \node[above,inner sep=2.4pt] at (.92,3.69) {签发者};
+ \node[below,inner sep=.8pt] at (.74,1.47) {验证};
+ \node[above,inner sep=2.4pt] at (5.19,2.96) {签发者};
+ \node[below,inner sep=.8pt] at (5.14,.41) {验证};
+ \node at (2.02,-.68) {(b)};
+\end{tikzpicture}

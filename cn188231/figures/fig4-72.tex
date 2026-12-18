@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{7.8bp}{9.3bp}\selectfont]
+\shade[top color=black!23,bottom color=white] (104,68)--(222,68)--(282,39)--(36,39)--cycle;
+\foreach \y/\a/\b/\c in {101/{首部字段值}/计数器/动作,89/{首部字段值}/计数器/动作,79/{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)},69/{首部字段值}/计数器/动作}{
+ \draw[fill=white] (99,\y) rectangle ++(44,11);
+ \draw[fill=white] (143,\y) rectangle ++(37,11);
+ \draw[fill=white] (180,\y) rectangle ++(38,11);
+ \node at (121,{\y+5.5}){\a};\node at (161.5,{\y+5.5}){\b};\node at (199,{\y+5.5}){\c};
+}
+\draw (98,111) .. controls (94,111) and (95,99) .. (94,94)
+ .. controls (94,92) and (93,91) .. (92,91)
+ .. controls (96,90) and (93,71) .. (98,69);
+\node[fill=black!7,inner sep=1.5bp] at (82,90){流表};
+\foreach \x/\w/\name in {31/78/以太网,109/41/VLAN,150/110/IP,260/65/{TCP/UDP}}{
+ \draw[fill=white] (\x,26) rectangle ++(\w,13); \node at ({\x+\w/2},32.5){\name};
+}
+\draw[fill=white] (5,13) rectangle (31,39);\node at (18,26){入端口};
+\foreach \x/\w/\name in {
+31/24/源地址,55/34/目的地址,89/20/类型,
+109/12/ID,121/29/优先级,150/25/源地址,175/34/目的地址,209/18/协议,227/33/服务类型,
+260/32/源端口,292/33/目的端口}{
+ \draw[fill=white] (\x,13) rectangle ++(\w,13); \node at ({\x+\w/2},19.6){\name};
+}
+\node[fill=black!7,align=center,inner sep=2bp] at (-12,25){匹配\\字段};
+\draw[line width=.7bp] (5,13) rectangle (325,39);
+\foreach \a/\b/\n in {31/150/链路层,150/260/网络层,260/325/运输层}{
+ \node[inner sep=1.8bp] (t) at ({(\a+\b)/2},5){\n};
+ \draw[cnflow] (t.west)--(\a,5); \draw[cnflow] (t.east)--(\b,5);
+}
+\end{tikzpicture}

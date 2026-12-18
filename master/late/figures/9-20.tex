@@ -1,0 +1,25 @@
+\begin{ProofVector}[x=1bp,y=1bp]{LTE体系结构。用户设备经空口连接E-UTRAN的eNB，eNB间有X2接口。演进分组核心网EPC上方为信令控制层面的MME和HSS，下方为用户数据层面的S-GW和P-GW，P-GW连接互联网。}
+\ProofPhone{up}{8,93}\ProofPhone{down}{8,51}\ProofCar{vehicle}{8,45}
+\ProofTower{a}{67,79}{1.16}\ProofTower{b}{52,36}{1.12}\ProofTower{c}{99,52}{1.04}
+\node at (7,124) {UE};\node at (78,124) {E-UTRAN};
+\node[align=center] at (23,80) {空\\中\\接\\口};
+\foreach \q/\n in {a/{eNB},b/{eNB},c/{eNB}}{\node[anchor=west,inner sep=.3pt] at ([xshift=5bp]\q) {\n};}
+\draw[densely dashed,<->] (up)--(a) (down)--(b);
+\draw[<->] (a)--(b) (a)--(c) (b)--(c);
+\tikzset{epcnode/.style={draw,fill=white,minimum width=34bp,minimum height=31bp,inner sep=.5pt}}
+\foreach \n/\x/\y/\content in {mme/162/100/MME,hss/219/100/HSS,sgw/162/57/{S-GW},pgw/219/57/{P-GW}}{\node[epcnode] (\n) at (\x,\y) {\content};}
+\node at (190,127) {EPC（全 IP）};
+\node[anchor=west,align=left] at (237,90) {控制\\层面};\node[anchor=west,align=left] at (237,64) {用户\\层面};
+\draw[densely dashed] (mme)--(hss) (mme)--(sgw) (a) -| (121,109) -- (mme.west) (c) -| (135,87) -- (mme.west) (b) -| (129,94) -- (mme.west);
+\draw (a) |- ([yshift=6bp]sgw.west) (b) |- ([yshift=-4bp]sgw.west) (c) -- (sgw.west) (sgw)--(pgw);
+\ProofCloud{wan}{303,56}{互联网}
+\draw (pgw)--(wan);
+\draw (258,96) rectangle (328,129);
+\foreach \y/\lab in {122/信令,112/数据,102/{X2接口}}{\node[anchor=west,inner sep=.3pt] at (261,\y) {\lab};}
+\draw[densely dashed] (282,122)--(322,122);
+\draw (282,112)--(322,112);
+\draw[<->] (290,102)--(322,102);
+\foreach \a/\b/\lab in {-6/28/{用户\\设备},30/128/{演进的\\无线接入网络},129/253/{演进的\\分组核心网络}}{
+ \draw[<->] (\a,20)--(\b,20);\node[align=center,fill=white,inner sep=.5pt] at ({(\a+\b)/2},20) {\lab};
+ \draw (\a,14)--(\a,26) (\b,14)--(\b,26);}
+\end{ProofVector}

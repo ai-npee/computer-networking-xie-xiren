@@ -1,0 +1,20 @@
+汇聚到一个 IP 协议中。这种很像沙漏计时器形状的 TCP/IP 协议族表明：IP 层可以支持多种运输层协议（虽然这里只画出了最主要的两种），而不同的运输层协议上面又可以有多种应用层协议（所谓的 everything over IP），同时 IP 协议也可以在多种类型的网络上运行（所谓的 IP over everything）。正因为如此，互联网才会发展到今天的这种全球规模。从\bookfigref{fig_tcp_ip_hourglass} 不难看出 IP 协议在互联网中的核心作用。
+\end{BookParagraph}
+\begin{BookFigure}{沙漏计时器形状的 TCP/IP 协议族示意}{fig_tcp_ip_hourglass}
+\input{figures/figure_tcp_ip_hourglass}
+\end{BookFigure}
+\begin{BookParagraph}
+实际上，\bookfigref{fig_tcp_ip_hourglass} 还反映出互联网的一个十分重要的设计理念，这就是网络的核心部分越简单越好，把一切复杂的部分让网络的边缘部分去实现。
+\end{BookParagraph}
+\begin{BookExample}{ex_client_server_stack}
+利用协议栈的概念，说明在互联网中常用的客户-服务器工作方式。
+\begin{BookSolution}
+\bookfigref{fig_application_client_server} 中的主机 A 和主机 B 都各有自己的协议栈。主机 A 中的应用进程（即客户进程）的位置在最高的应用层。这个客户进程向主机 B 应用层的服务器进程发出请求，请求建立连接（图中的❶）。然后，主机 B 中的服务器进程接受 A 的客户进程发来的请求（图中的❷）。所有这些通信，实际上都需要使用下面各层所提供的服务。但若仅仅考虑客户进程和服务器进程的交互，则可把它们之间的交互看成是\bookfigref{fig_application_client_server} 中的水平虚线所示的那样。
+\end{BookSolution}
+\end{BookExample}
+\begin{BookFigure}{在应用层的客户进程和服务器进程的交互}{fig_application_client_server}
+\input{figures/figure_application_client_server}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref{fig_application_two_servers} 画出了三台主机的协议栈。主机 C 的应用层中同时有两个服务器进程在通信。服务器 1 在和主机 A 中的客户 1 通信，而服务器 2 在和主机 B 中的客户 2 通信。有的服务器进程可以同时向几百个或更多的客户进程提供服务。
+\end{BookParagraph}

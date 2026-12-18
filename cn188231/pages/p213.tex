@@ -1,0 +1,40 @@
+% Source physical 224; printed 213.
+\cnStartFragmentPage{213}
+\begin{cnContinuation}
+力服务），但这种逻辑通信信道就相当于一条\textbf{全双工的可靠信道}。但当运输层采用\textbf{无连接的 UDP 协议}时，这种逻辑通信信道仍然是一条\textbf{不可靠信道}。
+\end{cnContinuation}
+\cnRestoreMasterLeading\end{BookSubsection}\begin{BookSubsection}{运输层的两个主要协议}{sec:cn-transport-two-protocols}\cnApplyFragmentLeading
+TCP/IP 运输层的两个主要协议都是互联网的正式标准，即：
+\begin{cnPoints}
+\cnPoint \textbf{用户数据报协议 UDP}（User Datagram Protocol）[RFC 768, STD6]
+\cnPoint \textbf{传输控制协议 TCP}（Transmission Control Protocol）[RFC 793, STD7]
+\end{cnPoints}
+图\,\ref{fig:cn-transport-udp-tcp} 给出了这两种协议在协议栈中的位置。
+\begin{cnFigure}{TCP/IP 体系中的运输层协议}{fig:cn-transport-udp-tcp}\input{cn188231/figures/fig5-2}\end{cnFigure}
+按照 OSI 的术语，两个对等运输实体在通信时传送的数据单位叫作\textbf{运输协议数据单元 TPDU}（Transport Protocol Data Unit）。但在 TCP/IP 体系中，则根据所使用的协议是 TCP 或 UDP，分别称之为 \textbf{TCP 报文段}（segment）或 \textbf{UDP 用户数据报}。
+
+UDP 在传送数据之前不需要先建立连接。远地主机的运输层在收到 UDP 报文后，不需要给出任何确认。虽然 UDP 不提供可靠交付，但由于 UDP 非常简单，在某些情况下 UDP 是一种最有效的工作方式。
+
+TCP 则\textbf{提供面向连接的服务}。在传送数据之前必须先建立连接，数据传送结束后要释放连接。TCP 不提供广播或多播服务。由于 TCP 要提供可靠的、面向连接的运输服务，因此不可避免地增加了许多的开销，如确认、流量控制、计时器以及连接管理等。这不仅使协议数据单元的首部增大很多，还要占用许多的处理机资源。
+
+表\,\ref{tab:cn-transport-applications} 给出了一些应用和应用层协议主要使用的运输层协议（UDP 或 TCP）。
+\begin{cnSmallTable}{使用 UDP 或 TCP 协议的各种应用和应用层协议}{tab:cn-transport-applications}
+\begin{tabular}{|p{67bp}|p{110bp}|>{\centering\arraybackslash}p{44bp}|}
+\hline
+\multicolumn{1}{|c|}{应用} & \multicolumn{1}{c|}{应用层协议} & 运输层协议\\\hline
+名字转换&DNS（域名系统）&UDP\\\hline
+文件传送&TFTP（简单文件传送协议）&UDP\\\hline
+路由选择协议&RIP（路由信息协议）&UDP\\\hline
+IP 地址配置&DHCP（动态主机配置协议）&UDP\\\hline
+网络管理&SNMP（简单网络管理协议）&UDP\\\hline
+远程文件服务器&NFS（网络文件系统）&UDP\\\hline
+IP 电话&专用协议&UDP\\\hline
+流式多媒体通信&专用协议&UDP\\\hline
+多播&IGMP（网际组管理协议）&UDP\\\hline
+电子邮件&SMTP（简单邮件传送协议）&TCP\\\hline
+远程终端接入&TELNET（远程终端协议）&TCP\\\hline
+万维网&HTTP（超文本传送协议）&TCP\\\hline
+文件传送&FTP（文件传送协议）&TCP\\\hline
+\end{tabular}
+\end{cnSmallTable}
+\cnEndFragmentPage

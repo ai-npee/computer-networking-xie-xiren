@@ -1,0 +1,32 @@
+放是每一次面向连接的通信中必不可少的过程。因此，运输连接就有三个阶段，即：\textbf{连接建立}、\textbf{数据传送}和\textbf{连接释放}。运输连接的管理就是使运输连接的建立和释放都能正常地进行。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 TCP 连接建立过程中要解决以下三个问题：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_tcp_handshake_peer}
+要使每一方能够确知对方的存在。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tcp_handshake_options}
+要允许双方协商一些参数（如最大窗口值、是否使用窗口扩大选项和时间戳选项以及服务质量等）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tcp_handshake_resources}
+能够对运输实体资源（如缓存大小、连接表中的项目等）进行分配。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+TCP 连接的建立采用客户服务器方式。主动发起连接建立的应用进程叫作\textbf{客户}(client)，而被动等待连接建立的应用进程叫作\textbf{服务器}(server)。
+\end{BookParagraph}
+\begin{BookSubsection}{TCP 的连接建立}{sec_tcp_connection_start}
+\begin{BookParagraph}
+TCP 建立连接的过程叫作握手，握手需要在客户和服务器之间交换三个 TCP 报文段。\bookfigref{fig_tcp_connection_start}画出了三报文握手\booknote{三报文握手是本教材首次采用的译名。在 RFC 793（TCP 标准的文档）中使用的名称是 three way handshake，但这个名称很难译为准确的中文。例如，以前本教材曾采用“三次握手”这个广为流行的译名。其实这是在\textbf{一次握手}过程中交换了三个报文，而并不是进行了三次握手（这有点像两个人见面进行一次握手时，他们的手上下摇晃了三次，但这并非进行了三次握手）。最近再次重新阅读了 RFC 793 文档，发现有这样的表述：“three way (three message) handshake”。可见采用“三报文握手”这样的译名，在意思的表达上应当是比较准确的。请注意，handshake 使用的是单数而不是复数，表明只是\textbf{一次握手}。}建立 TCP 连接的过程。
+\end{BookParagraph}
+\begin{BookFigure}{用三报文握手建立 TCP 连接}{fig_tcp_connection_start}
+\input{figures/figure_tcp_connection_start}
+\end{BookFigure}
+\begin{BookParagraph}
+假定主机 A 运行的是 TCP 客户程序，而 B 运行 TCP 服务器程序。最初两端的 TCP 进程都处于 CLOSED（关闭）状态。图中在主机下面的方框分别是 TCP 进程所处的状态。请注意，在本例中，A \textbf{主动打开连接}，而 B \textbf{被动打开连接}。
+\end{BookParagraph}
+\begin{BookParagraph}
+一开始，B 的 TCP 服务器进程先创建\textbf{传输控制块} TCB\booknote{\textbf{传输控制块} TCB (Transmission Control Block)存储了每一个连接中的一些重要信息，如：TCP 连接表、指向发送和接收缓存的指针、指向重传队列的指针、当前的发送和接收序号，等等。}，准备接受客户进程的连接请求。然后服务器进程就处于 LISTEN（收听）状态，等待客户的连接请求。如有，即做出响应。
+\end{BookParagraph}

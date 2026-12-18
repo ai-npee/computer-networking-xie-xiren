@@ -1,0 +1,191 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{networklegacy188231}[2026/12/18 semantic fragment bridge for networkbook]
+\RequirePackage{refcount,tabularx,etoolbox,bookmark}
+\makeatletter
+\@ifclassloaded{networkbook}{}{\PackageError{networklegacy188231}{Requires networkbook.cls}{Load the master class, not a standalone preview class.}}
+% Source-page anchors are from the master. A new page is enforced by default
+% to make the section proof compare one-to-one. No counters or fonts changed.
+\newif\ifcnFragmentKeepPageBreaks
+\cnFragmentKeepPageBreakstrue
+\newif\ifcnFragmentJoinBefore
+\newif\ifcnFragmentJoinAfter
+\newlength\cnFragmentMasterLeading
+\newcommand\cnCaptureMasterLeading{\global\cnFragmentMasterLeading=\baselineskip}
+\newcommand\cnRestoreMasterLeading{\setlength{\baselineskip}{\cnFragmentMasterLeading}}
+\newcommand\cnDefineFit[4]{%
+ \csdef{cnlead@#1}{#2}%
+ \csdef{cnenlarge@#1}{#3}%
+ \csdef{cnscale@#1}{#4}%
+}
+% Only visibly overflowing pages need local leading or figure fit.
+% The master typeface, font size, canvas and header/footer are untouched.
+\cnDefineFit{188}{14.86bp}{8bp}{.97}
+\cnDefineFit{193}{14.90bp}{8bp}{.97}
+\cnDefineFit{195}{15.12bp}{8bp}{1}
+\cnDefineFit{198}{15.02bp}{8bp}{.97}
+\cnDefineFit{200}{14.90bp}{8bp}{1}
+\cnDefineFit{204}{14.82bp}{8bp}{.93}
+\cnDefineFit{215}{14.84bp}{8bp}{1}
+\cnDefineFit{219}{14.78bp}{8bp}{.95}
+\cnDefineFit{225}{15.00bp}{8bp}{.98}
+\cnDefineFit{230}{14.78bp}{8bp}{.94}
+\newcommand\cnApplyFragmentLeading{%
+ \cnRestoreMasterLeading%
+ \ifcnFragmentKeepPageBreaks%
+  \ifcsdef{cnlead@\cnFragmentPageValue}{\setlength{\baselineskip}{\csuse{cnlead@\cnFragmentPageValue}}}{}%
+ \fi%
+}
+\newcommand\cnStartFragmentPage[1]{%
+ \ifcnFragmentKeepPageBreaks\clearpage\else\par\fi%
+ \gdef\cnFragmentPageValue{#1}%
+ \cnApplyFragmentLeading%
+ \ifcnFragmentKeepPageBreaks\ifcsdef{cnenlarge@#1}{\enlargethispage{\csuse{cnenlarge@#1}}}{}\fi%
+ \booksourcepage{#1}%
+}
+\newcommand\cnEndFragmentPage{\par\cnRestoreMasterLeading}
+\newcommand\cnFigureFactor{\ifcnFragmentKeepPageBreaks\ifcsname cnscale@\cnFragmentPageValue\endcsname\csname cnscale@\cnFragmentPageValue\endcsname\else1\fi\else1\fi}
+\newcommand\cnPageHeadingTrim[1]{\ifcnFragmentKeepPageBreaks\vspace{-#1}\fi}
+
+\newenvironment{cnMinor}[1]{\begin{BookTopic}#1\end{BookTopic}\par\nobreak\smallskip}{\par}
+\newcommand\cnRef[2]{\bookreftext{#1}{#2}}
+\newcommand\cnRefText[3]{\bookreftext{#1}{#2#3}}
+% Aliases do not add a second anchor: they point at the genuine label
+% loaded from the previous compile pass. Pending destinations stay plain.
+\newcommand\CnLegacyAlias[2]{\AtBeginDocument{%
+ \ifcsundef{r@#1}{\ifcsdef{r@#2}{\csletcs{r@#1}{r@#2}}{}}{}}}
+\CnLegacyAlias{sec:cn-data-control}{sub_network_planes}
+\CnLegacyAlias{sec:cn-ipv6-header}{sec_ipv6_base_header}
+\CnLegacyAlias{sec:cn-icmp-applications}{sec_icmp_examples}
+\CnLegacyAlias{sec:cn-vpn-security}{sec_security_symmetric_distribution}
+\CnLegacyAlias{sec:cn-secure-channel}{sec_security_transport_tls}
+\CnLegacyAlias{sec:cn-firewall}{sec_security_firewall}
+\CnLegacyAlias{sec:cn-socket-details}{sec_application_sockets}
+\CnLegacyAlias{sec:cn-tcp-rto}{sec_tcp_retransmission_timeout}
+\CnLegacyAlias{sec:cn-tcp-sack}{sec_tcp_sack}
+\CnLegacyAlias{sec:cn-tcp-congestion}{sec_tcp_congestion_control}
+\CnLegacyAlias{sec:cn-tcp-connection-management}{sec_tcp_connection_management}
+\CnLegacyAlias{fig:cn-tcp-window-full}{fig_tcp_send_window_full}
+\CnLegacyAlias{sec_tcp_connection_socket}{sec:cn-tcp-connections}
+\CnLegacyAlias{eq_tcp_socket}{eq:cn-socket}
+\CnLegacyAlias{fig_tcp_stream_service}{fig:cn-tcp-stream}
+\CnLegacyAlias{fig_tcp_arq_stop_wait}{fig:cn-stop-and-wait}
+\CnLegacyAlias{fig_transport_udp_checksum}{fig:cn-udp-checksum}
+\CnLegacyAlias{sec_tcp_header}{sec:cn-tcp-header}
+\makeatother
+\NewDocumentEnvironment{cnFigure}{m m +b}{\begin{BookFigure}{#1}{#2}\edef\cnLocalFigureFactor{\cnFigureFactor}\ifdefstring{\cnLocalFigureFactor}{1}{#3}{\scalebox{\cnFigureFactor}{#3}}\end{BookFigure}}{}
+\NewDocumentEnvironment{cnTable}{m m m +b}{\begin{BookTable}{#1}{#2}
+ \begingroup\fontsize{8.15bp}{11bp}\selectfont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.16}
+ \begin{tabularx}{.99\linewidth}{#3}\hline #4\hline\end{tabularx}\par\endgroup\end{BookTable}}{}
+\NewDocumentEnvironment{cnSmallTable}{m m +b}{\begin{BookTable}{#1}{#2}
+ \begingroup\fontsize{8.2bp}{11.5bp}\selectfont\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{5bp}
+ #3\par\endgroup\end{BookTable}}{}
+
+\usetikzlibrary{arrows.meta,shapes.symbols,shapes.geometric,calc,positioning,patterns,decorations.pathreplacing}
+\newfontfamily\cnCircledFace[Path=fonts/]{DejaVuSans.ttf}
+\newcommand\cnSingleCircle[1]{{\cnCircledFace\ifcase#1\or①\or②\or③\or④\or⑤\or⑥\or⑦\or⑧\or⑨\fi}}
+\newcommand\cnDarkCircle[1]{{\cnCircledFace\ifcase#1\or❶\or❷\or❸\or❹\or❺\or❻\fi}}
+\newcounter{cnpoint}
+\newenvironment{cnPoints}[1][0]{\par\begingroup\setcounter{cnpoint}{#1}}{\par\endgroup}
+\newcommand\cnPoint{\par\stepcounter{cnpoint}\indent(\arabic{cnpoint})\enspace\ignorespaces}
+\newenvironment{cnContinuation}{\par\noindent\ignorespaces}{\par}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{N}{>{\hsize=.84\hsize\linewidth=\hsize\centering\arraybackslash}X}
+\newcolumntype{V}{>{\hsize=1.05333\hsize\linewidth=\hsize\centering\arraybackslash}X}
+\newcolumntype{K}{>{\hsize=1.05333\hsize\linewidth=\hsize\centering\arraybackslash}X}
+\NewDocumentEnvironment{cnInlineTable}{m +b}{\par\addvspace{2bp}{\centering\fontsize{8.4bp}{12bp}\selectfont\renewcommand\arraystretch{1.23}\setlength{\tabcolsep}{10bp}\begin{tabular}{#1}\hline #2\hline\end{tabular}\par}\addvspace{2.5bp}}{}
+\newenvironment{cnAside}[1][.80]{\par\noindent\begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength{\parindent}{2em}}{\end{minipage}\par}
+\newcommand\cnNextAside[2][.17]{\end{minipage}\hfill\begin{minipage}[t]{#1\linewidth}\vspace{0pt}#2}
+\newcommand\cnVideoMark{\par\centering{\fontsize{7.1bp}{9.5bp}\selectfont 扫一扫\par\vspace{2bp}\fbox{\parbox[c][29bp][c]{40bp}{\centering \mbox{原书二维码}\\未重建}}\par\vspace{2bp}视频讲解\par}}
+\tikzset{cnflow/.style={-{Stealth[length=4.3bp,width=3.2bp]},line width=.65bp},cnheavy/.style={-{Stealth[length=5bp,width=4.5bp]},line width=1.25bp},
+cnboth/.style={{Stealth[length=4bp,width=3bp]}-{Stealth[length=4bp,width=3bp]},line width=.65bp},cnbox/.style={draw,align=center,inner sep=3bp,minimum width=20bp,fill=white},cnpacket/.style={draw,thin,minimum width=22bp,minimum height=5.8bp,inner sep=0pt,fill=white},
+cnrouter/.pic={
+ \draw[fill=black!44] (0,0) ellipse (9bp and 3.7bp);
+ \draw[fill=white!73!black] (0,.8bp) ellipse (8.9bp and 2bp);
+ \draw[white,line width=.47bp,-stealth] (-5.7bp,.8bp)--(5.5bp,.8bp);
+ \draw[white,line width=.47bp,stealth-] (-2.7bp,2.2bp)--(2.4bp,-.8bp);},
+cnlsr/.pic={
+ \path[fill=black!72] (-6.5bp,-5bp) rectangle (6.5bp,5bp);
+ \draw[fill=black!72] (0,-4.8bp) ellipse (6.5bp and 2bp);
+ \draw[fill=black!42] (0,5bp) ellipse (6.5bp and 2bp);
+ \draw[white,line width=.55bp,stealth-stealth] (-4.5bp,2.4bp)--(4.7bp,-3.1bp);
+ \draw[white,line width=.55bp,stealth-stealth] (-4.5bp,-3.1bp)--(4.7bp,2.4bp);},
+cnhost/.pic={
+ \draw[fill=black!12,line width=.5bp] (-6bp,0) rectangle (6bp,8bp);
+ \draw[fill=white,line width=.3bp] (-4.5bp,1.3bp) rectangle (4.5bp,6.6bp);
+ \draw[fill=black!25] (-2bp,-2bp) rectangle (2bp,0);
+ \draw[fill=black!14] (-6bp,-3.3bp)--(6bp,-3.3bp)--(7.5bp,-4.6bp)--(-7.5bp,-4.6bp)--cycle;}}
+\NewDocumentEnvironment{cnFlowTable}{m +b}{\par\addvspace{3.6bp}{\centering\fontsize{8.4bp}{11.8bp}\selectfont\renewcommand\arraystretch{1.12}\setlength{\tabcolsep}{4.8bp}\begin{tabularx}{.66\linewidth}{|>{\raggedright\arraybackslash}X|p{35bp}|}\hline
+\multicolumn{1}{|c|}{\textbf{匹配}} & \multicolumn{1}{c|}{\textbf{动作}}\\\hline
+ #2\hline\end{tabularx}\par}\addvspace{4bp}}{}
+\newenvironment{cnSummary}{\begin{list}{\textbullet}
+{\setlength{\leftmargin}{4.25em}\setlength{\labelwidth}{.75em}\setlength{\labelsep}{.70em}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}}{\end{list}}
+\newenvironment{cnSummaryResume}{\begin{cnSummary}\item[]\ignorespaces}{\end{cnSummary}}
+\newcounter{cnqpart}[bookexercise]
+\newenvironment{cnQuestions}{\begin{list}{}
+ {\setlength{\leftmargin}{3.08em}\setlength{\labelwidth}{2.6em}\setlength{\labelsep}{.48em}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}}{\end{list}}
+\newcommand\cnQ{\refstepcounter{bookexercise}\item[\hfill\textbf{\thebookexercise}]\label{q:cn-\thebookexercise}\ignorespaces}
+\newcommand\cnQCont{\item[]\ignorespaces}
+\newcommand\cnPart{\par\stepcounter{cnqpart}\noindent(\arabic{cnqpart})\enspace\ignorespaces}
+\newenvironment{cnAnswerLines}{\par\ignorespaces}{\par}
+\newcommand\cnAnswerLine{\par\noindent\ignorespaces}
+\newenvironment{cnQCols}[1][.75]{\par\noindent\begin{minipage}[t]{#1\linewidth}\vspace{0pt}}{\end{minipage}\par}
+\newcommand\cnQColsNext[1][.22]{\end{minipage}\hfill\begin{minipage}[t]{#1\linewidth}\vspace{0pt}}
+\NewDocumentEnvironment{cnQTable}{m m m +b}{\begin{BookTable}{#1}{#2}\fontsize{8.2bp}{11.2bp}\selectfont#4\par\end{BookTable}}{}
+
+\NewDocumentEnvironment{cnForwardRange}{+b}{\par\addvspace{2bp}{\centering\fontsize{8.35bp}{11bp}\selectfont\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{|p{226bp}|>{\centering\arraybackslash}p{48bp}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{目的地址范围}} & \textbf{转发接口}\\\hline
+#1\hline
+\end{tabular}\par}\addvspace{2bp}}{}
+\newenvironment{cnQRules}{\begin{list}{\textbullet}
+ {\setlength{\leftmargin}{2em}\setlength{\labelwidth}{.8em}\setlength{\labelsep}{.62em}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}}{\end{list}}
+\NewDocumentEnvironment{cnFreeTable}{O{63bp} m +b}{\par\addvspace{2bp}{\centering\noindent\resizebox*{!}{#1}{\begin{tabular}{#2}#3\end{tabular}}\par}\addvspace{2bp}}{}
+\newcommand\cnHost[1]{$\mathrm H_{#1}$}
+\newcommand\cnProc[1]{$\mathrm P_{#1}$}
+\newcommand\cnApp[1]{$\mathrm{AP}_{#1}$}
+\newcommand\cnMsg[1]{$\mathrm M_{#1}$}
+\newcommand\cnDocIcon{\draw[fill=white,line width=.60bp] (0,0)--(8,0)--(8,10)--(5,13)--(0,13)--cycle;
+ \draw[thin] (5,13)--(5,10)--(8,10);
+ \foreach \j in {2,4,6,8.5}{\draw[thin] (1,\j)--(7,\j);}}
+\tikzset{cnoutline/.style={draw,align=center,inner sep=2.5bp,fill=white,minimum width=16bp},
+ cnpacketarrow/.style={cnflow,line width=1.03bp,draw=black!55}}
+
+\newcommand\cnByteRow[4]{\begin{scope}[shift={(#1,#2)}]
+ \foreach \n[count=\k from 0] in {#4}{\draw[fill=white] ({#3*\k},0) rectangle ++(#3,11);\node at ({#3*(\k+.5)},5.5){\n};}
+ \end{scope}}
+\newcommand\cnTimeline[1]{
+ \draw[cnflow] (0,#1)--(0,14);
+ \draw[cnflow] (52,#1)--(52,14);
+ \node[above] at (0,#1){A};\node[above] at (52,#1){B};
+ \node[below right,inner sep=.3bp] at (0,15){\(t\)};
+ \node[below right,inner sep=.3bp] at (52,15){\(t\)};
+}
+\newcommand\cnWaitMark[2]{
+ \draw[cnboth] (-5,#1)--(-5,#2);
+ \draw[thin] (-8,#1)--(-1,#1) (-8,#2)--(-1,#2);
+ \pgfmathsetmacro{\cnmid}{(#1+#2)/2}
+ \draw[fill=white] (-5,\cnmid) circle[radius=4.4bp];
+ \draw[thin] (-5,\cnmid)--++(0,2.4) (-5,\cnmid)--++(2.1,0);
+}
+\newenvironment{cnRemember}{\par\addvspace{2.8bp}\noindent\begingroup\setlength{\fboxsep}{3.2bp}\begin{lrbox}{\cnRuleBox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\centering}{\end{minipage}\end{lrbox}\fbox{\usebox{\cnRuleBox}}\par\endgroup\addvspace{3.3bp}}
+\newsavebox\cnRuleBox
+\newenvironment{cnFieldList}[1]{\begin{cnPoints}[#1]}{\end{cnPoints}}
+\newcommand\cnField[2]{\cnPoint\textbf{#1}\quad #2\ignorespaces}
+\newcommand\cnPointer[1]{\ensuremath{\mathrm P_{#1}}}
+\newcommand\cnFullBay[4]{\fill[black!9] ({(#2-26)*10.2},#1-4.6) rectangle ({(#3-25)*10.2-1.8},#1+14);
+ \draw[black!62,thin] ({(#2-26)*10.2},#1-4.6)--({(#3-25)*10.2-1.8},#1-4.6)
+ --({(#3-25)*10.2-1.8},#1+14); \node[anchor=north,font=\fontsize{8bp}{10bp}\selectfont] at ({((#2+#3)/2-25.6)*10.2},#1-6){#4};}
+\newcommand\cnSeqStrip[5]{\foreach \j in {26,...,56}{\pgfmathsetmacro\xx{(\j-26)*10.2}
+ \pgfmathtruncatemacro\done{\j <= #2}
+ \ifnum\done=1\relax \draw[line width=.84bp,fill=white] (\xx,#1) rectangle ++(8.5,10);%
+ \else
+ \pgfmathtruncatemacro\marked{(\j >= #3 && \j <= #4) || \j==#5}
+ \ifnum\marked=1\relax\draw[fill=black!43,thin] (\xx,#1) rectangle ++(8.5,10);%
+ \else\draw[fill=white,thin] (\xx,#1) rectangle ++(8.5,10);\fi
+ \fi
+ \node[inner sep=0pt,font=\fontsize{6.0bp}{7.2bp}\selectfont] at (\xx+4.25,#1+5){\j};}}
+\newcommand\cnWinPtr[3]{\draw[cnheavy] ({(#1-26)*10.2+3.7},#2-15) -- ++(0,15);
+ \node[anchor=north,inner sep=.6bp] at ({(#1-26)*10.2+3.7},#2-16){#3};}
+\newcommand\cnWinSpan[4]{\draw[cnboth] ({(#1-26)*10.2},#3) -- node[fill=white,inner sep=2.2bp]{#4} ({(#2-25)*10.2-1.8},#3);}
+\endinput

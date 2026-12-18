@@ -1,0 +1,8 @@
+% Redaction is explicit and visually distinct from transcribed source.
+\newenvironment{BookSafetyNote}{\par\smallskip\begingroup\leftskip=1.5em\rightskip=1.5em%
+  \noindent\textbf{【安全注记】}\ignorespaces}{\par\endgroup\smallskip}
+\newenvironment{BookCryptoDisplay}{\begin{equation*}}{\end{equation*}}
+\tikzset{booksecuritykey/.pic={
+  \draw[line width=.58pt] (0,.08) circle (.095);
+  \draw (0,-.015)--(0,-.40) (0,-.29)--(.095,-.29) (0,-.36)--(.075,-.36);
+}}

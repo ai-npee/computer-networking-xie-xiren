@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.117cm,y=-.62cm,font=\fontsize{8.45bp}{10bp}\selectfont]
+\draw[thick] (0,0)--(0,6)--(40,6);
+\foreach \x in {0,10,20,30,40}{\draw (\x,6)--(\x,6.10);\node[below] at (\x,6.10){\x};}
+\foreach \y in {0,...,6}{\pgfmathtruncatemacro\e{\y+1}\draw (-.65,\y)--(0,\y);\node[left] at (-.65,\y){\(10^{-\e}\)};}
+\node[align=center] at (-7.7,2.55) {误\\码\\率};
+\node at (20,6.78) {信噪比(dB)};
+\draw[very thick] (0,.70) .. controls (4.2,1.30) and (6.6,2.64) .. (8.8,6);
+\draw[solid,black!58] (9.1,0) .. controls (14.2,1.55) and (16.4,3.30) .. (18.8,6);
+\draw[dashed,black!64] (23.4,0) .. controls (27.2,1.10) and (29.4,3.40) .. (31.1,6);
+\node[anchor=west,align=left,inner sep=1.5pt] at (5.5,1.48) {BPSK\\1 Mbit/s};
+\node[anchor=west,align=left,inner sep=1.5pt] at (14.1,.49) {16QAM\\4 Mbit/s};
+\node[anchor=west,align=left,inner sep=1.5pt] at (27.1,.49) {256QAM\\8 Mbit/s};
+\end{tikzpicture}

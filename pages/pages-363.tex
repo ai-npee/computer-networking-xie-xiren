@@ -1,0 +1,56 @@
+它只是把现有的一些加密算法（如 RSA 公钥加密算法或 MD5 报文摘要算法）综合在一起而已。由于包括源程序的整个软件包可以从互联网免费下载[W-PGP]，因此 PGP 在 MS-DOS/Windows 以及 UNIX 等平台上得到了广泛的应用。现在 PGP 的网站以每个月百万页的规模，为一百多个国家的用户提供服务。
+\end{BookParagraph}
+\begin{BookParagraph}
+后来 PGP 公司与 Zimmermann 同意 IETF 制定 PGP 的公开互联网标准 OpenPGP。2007 年 IETF 发布了 OpenPGP 的建议标准[RFC 4880]。
+\end{BookParagraph}
+\begin{BookParagraph}
+PGP 的工作原理并不复杂。它提供电子邮件的安全性、发送方鉴别和报文完整性。
+\end{BookParagraph}
+\begin{BookParagraph}
+假定 A 向 B 发送电子邮件明文 \(X\)，现在用 PGP 进行加密。A 有三个密钥：自己的私钥 \(\mathrm{SK}_{\mathrm A}\)、B 的公钥 \(\mathrm{PK}_{\mathrm B}\) 和自己生成的一次性密钥 \(K\)。B 有两个密钥：自己的私钥 \(\mathrm{SK}_{\mathrm B}\) 和 A 的公钥 \(\mathrm{PK}_{\mathrm A}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+A 需要做以下几件事（如\bookfigref{fig_pgp_sender} 所示）。
+\end{BookParagraph}
+\begin{BookFigure}{在发送方 A 的 PGP 处理过程}{fig_pgp_sender}
+\input{figures/figure_pgp_sender}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookKeyStep}{key_pgp_sign}
+用 A 的私钥 \(\mathrm{SK}_{\mathrm A}\) 对明文邮件 \(X\) 进行签名。把签名拼接在明文邮件 \(X\) 后面。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_pgp_once}
+利用随机数 A 生成一次性密钥 \(K\)（共享的对称密钥）。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_pgp_email}
+用 A 生成的一次性密钥 \(K\) 对已签名的邮件加密。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_pgp_key}
+用 B 的公钥 \(\mathrm{PK}_{\mathrm B}\) 对 A 生成的一次性密钥 \(K\) 进行加密。
+\end{BookKeyStep}
+\begin{BookKeyStep}{key_pgp_pack}
+把已加密的一次性密钥和已加密的签名邮件，拼接在一起发送给 B。
+\end{BookKeyStep}
+\end{BookItems}
+\begin{BookParagraph}
+请注意，\bookfigref{fig_pgp_sender} 中三个“加密”的作用是不同的。第一次加密是用 A 的私钥 \(\mathrm{SK}_{\mathrm A}\) 对明文邮件的报文摘要进行加密，即进行数字签名，目的是保证邮件的完整性。第二次加密是用 A 生成的一次性密钥 \(K\) 对已签名的邮件加密，目的是保证邮件的机密性。第三次加密是用 B 的公钥 \(\mathrm{PK}_{\mathrm B}\) 对 A 的一次性密钥 \(K\) 加密，目的是保证对称密钥 \(K\) 的机密性。
+\end{BookParagraph}
+\begin{BookParagraph}
+B 收到 A 发送来的报文后要做以下几件事（建议读者自行画出相应的图，这里从略）：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+在文档 RFC 4880 中，对加密邮件的各种格式（如仅加密但不鉴别，或仅鉴别但不加密，或加密加上鉴别），均有详细的规定。因此 B 可以根据邮件的种类，准确地把已加密的一次性密钥和已加密的签名报文分离开。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+用 B 私钥 \(\mathrm{SK}_{\mathrm B}\) 解出一次性密钥 \(K\)（这是对称密钥，加密和解密都需要各使用一次）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+用导出的一次性密钥 \(K\) 对加密的签名邮件进行解密，分离出明文邮件 \(X\) 和 A 的数字签名。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+用 B 手中的 A 的公钥 \(\mathrm{PK}_{\mathrm A}\) 对 A 的数字签名进行解密。然后即可接着验证邮件的完整性，具体的做法与前面\bookreftext{fig_auth_signed_digest}{图 7-9} 所述的相似，这里不再重复。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+在 PGP 中，发件方和收件方是如何获得对方的公钥呢？当然，最安全的办法是双方面对面直接交换公钥，但在大多数情况下这并不现实。因此可以通过认证中心 CA 签发的证书来验证公钥持有者的合法身份。然而在 PGP 中不要求使用 CA，而是允许用一种第三方签署的方式来解决该问题。例如，如果用户 A 和用户 B 分别和第三方 C 已经确认对方拥有的公

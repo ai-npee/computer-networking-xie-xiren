@@ -1,0 +1,37 @@
+% Physical 461; original printed 450.
+\begin{ProofAnswer}{4-29}{ans:4-29}前缀(4)和这两个地址都匹配。\end{ProofAnswer}
+\begin{ProofAnswer}{4-30}{ans:4-30}(1) /2； (2) /4； (3) /11； (4) /30。\end{ProofAnswer}
+\begin{ProofAnswer}{4-31}{ans:4-31}最小地址是 140.120.80.0/20。\par 最大地址是 140.120.85.255/20。\par 地址数是 4096。相当于 16 个 C 类地址。\end{ProofAnswer}
+\begin{ProofAnswer}{4-32}{ans:4-32}最小地址是 190.87.140.200/29。\par 最大地址是 140.120.85.255/29。\par 地址数是 8。相当于 1/32 个 C 类地址。\end{ProofAnswer}
+\begin{ProofAnswer}{4-33}{ans:4-33}(1) 每个子网前缀 28 位。\par
+(2) 每个子网的地址中有 4 位留给主机用，因此共有 16 个地址。\par
+(3) 四个子网的地址块以及每个子网分配给主机的最小地址和最大地址是：
+\begin{ProofAnswerItems}
+\item 第一个地址块 136.23.12.64/28，可分配给主机使用的\par
+\hspace*{2em}最小地址：136.23.12.65\par
+\hspace*{2em}最大地址：136.23.12.78
+\item 第二个地址块 136.23.12.80/28，可分配给主机使用的\par
+\hspace*{2em}最小地址：136.23.12.81\par
+\hspace*{2em}最大地址：136.23.12.94
+\item 第三个地址块 136.23.12.96/28，可分配给主机使用的\par
+\hspace*{2em}最小地址：136.23.12.97\par
+\hspace*{2em}最大地址：136.23.12.110
+\item 第四个地址块 136.23.12.112/28，可分配给主机使用的\par
+\hspace*{2em}最小地址：136.23.12.113\par
+\hspace*{2em}最大地址：136.23.12.126
+\end{ProofAnswerItems}
+\end{ProofAnswer}
+\begin{ProofAnswer}{4-36}{ans:4-36}RIP 只和邻站交换信息，UDP 虽不保证可靠交付，但 UDP 开销小，可以满足 RIP 的要求。OSPF 使用可靠的洪泛法，并直接使用 IP，好处是灵活性好和开销更小。BGP 需要交换整个的路由表（在开始时）和更新信息，TCP 提供可靠交付以减少带宽的消耗。\par RIP 使用不保证可靠交付的 UDP，因此必须不断地（周期性地）和邻站交换信息才能使路由信息及时得到更新。但 BGP 使用保证可靠交付的 TCP，因此不需要这样做。\end{ProofAnswer}
+\begin{ProofAnswer}{4-37}{ans:4-37}路由器 B 更新后的路由表如下：
+\begin{ProofAnswerTabulation}{@{}p{19bp}p{27bp}p{71bp}l@{}}
+$\mathrm{N}_1$&7&A&无新信息，不改变。\\
+$\mathrm{N}_2$&5&C&相同的下一跳，更新。\\
+$\mathrm{N}_3$&9&C&新的项目，添加进来。\\
+$\mathrm{N}_6$&5&C&不同的下一跳，距离更短，更新。\\
+$\mathrm{N}_8$&4&E&不同的下一跳，距离一样，不改变。\\
+$\mathrm{N}_9$&4&F&不同的下一跳，距离更大，不改变。\\
+\end{ProofAnswerTabulation}\end{ProofAnswer}
+\begin{ProofAnswer}{4-38}{ans:4-38}(1) eBGP (2) iBGP (3) eBGP (4) iBGP\end{ProofAnswer}
+\begin{ProofAnswer}{4-39}{ans:4-39}(1) 从接口 1 转发。 (2) 从接口 2 转发。 (3) 从接口 1 转发。\end{ProofAnswer}
+\begin{ProofAnswer}{4-43}{ans:4-43}(1) 129.11.11.239\quad (2) 193.131.27.255\quad (3) 231.219.139.111\quad (4) 249.155.251.15\end{ProofAnswer}
+\begin{ProofAnswer}{4-44}{ans:4-44}1024\end{ProofAnswer}

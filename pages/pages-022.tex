@@ -1,0 +1,32 @@
+\begin{BookParagraph}
+在“带宽”的上述两种表述中，前者为\textbf{频域}称谓，而后者为\textbf{时域}称谓，其本质是相同的。也就是说，一条通信链路的“带宽”越宽，其所能传输的“最高数据率”也越高。
+\end{BookParagraph}
+\begin{BookRunInHeading}{吞吐量}{head_throughput}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{吞吐量}(throughput)表示在单位时间内通过某个网络（或信道、接口）的实际数据量。吞吐量更经常地用于对现实世界中的网络的一种测量，以便知道实际上到底有多少数据量能够通过网络。显然，吞吐量受网络带宽或网络额定速率的限制。例如，对于一个 1 Gbit/s 的以太网，就是说其额定速率是 1 Gbit/s，那么这个数值也是该以太网的吞吐量的绝对上限值。因此，对 1 Gbit/s 的以太网，其实际的吞吐量可能只有 100 Mbit/s，甚至更低，并没有达到其额定速率。请注意，有时吞吐量还可用每秒传送的字节数或帧数来表示。
+\end{BookParagraph}
+\begin{BookParagraph}
+接入到互联网的主机的实际吞吐量，取决于互联网的具体情况。假定主机 A 和服务器 B 接入到互联网的链路速率分别是 100 Mbit/s 和 1 Gbit/s。如果互联网的各链路的容量都足够大，那么当 A 和 B 交换数据时，其吞吐量显然应当是 100 Mbit/s。这是因为，尽管服务器 B 能够以超过 100 Mbit/s 的速率发送数据，但主机 A 最高只能以 100 Mbit/s 的速率接收数据。现在假定有 100 个用户同时连接到服务器 B（例如，同时观看服务器 B 发送的视频节目）。在这种情况下，服务器 B 连接到互联网的链路容量被 100 个用户平分，每个用户平均只能分到 10 Mbit/s 的带宽。这时，主机 A 连接到服务器 B 的吞吐量就只有 10 Mbit/s 了。
+\end{BookParagraph}
+\begin{BookParagraph}
+最糟糕的情况就是如果互联网的某处发生了严重的拥塞，则可能导致主机 A 暂时收不到服务器发来的视频数据，因而使主机 A 的吞吐量下降到零！主机 A 的用户或许会想，我已经向运营商的 ISP 交了速率为 100 Mbit/s 的宽带接入费用，怎么现在不能保证这个速率呢？其实你交的宽带费用，只是保证了从你家里到运营商 ISP 的某个路由器之间的数据传输速率。再往后的速率就取决于整个互联网的流量分布了，这是任何单个用户都无法控制的。了解这一点，对理解互联网的吞吐量是有帮助的。
+\end{BookParagraph}
+\begin{BookRunInHeading}{时延}{head_network_delay}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{时延}(delay 或 latency)是指数据（一个报文或分组，甚至比特）从网络（或链路）的一端传送到另一端所需的时间。时延是个很重要的性能指标，它有时也称为\textbf{延迟}或\textbf{迟延}。
+\end{BookParagraph}
+\begin{BookParagraph}
+需要注意的是，网络中的时延是由以下几个不同的部分组成的：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_transmission_delay}
+\textbf{发送时延}\quad \textbf{发送时延}(transmission delay)\textbf{是主机或路由器发送数据帧所需要的时间}，也就是从发送数据帧的第一个比特算起，到该帧的最后一个比特发送完毕所需的时间。因此发送时延也叫作\textbf{传输时延}（我们尽量不采用传输时延这个名词，因为它很容易和下面要讲到的传播时延弄混）。发送时延的计算公式是：
+\begin{BookEquation}{eq_transmission_delay}
+\text{发送时延}=\frac{\text{数据帧长度(bit)}}{\text{发送速率(bit/s)}}
+\end{BookEquation}
+由此可见，对于一定的网络，发送时延并非固定不变，而是与发送的帧长（单位是比特）成正比，与发送速率成反比。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_propagation_delay}
+\textbf{传播时延}\quad \textbf{传播时延}(propagation delay){\bfseries 是电磁波在信道中传播一定的距离需要花%

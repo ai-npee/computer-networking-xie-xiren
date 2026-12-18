@@ -1,0 +1,22 @@
+端）。流量控制所要做的就是抑制发送端发送数据的速率，以便接收端来得及接收。
+\end{BookParagraph}
+\begin{BookParagraph}
+可以用一个简单例子说明这种区别。设某个光纤网络的链路传输速率为 1000 Gbit/s，有一台巨型计算机向一个个人电脑以 1 Gbit/s 的速率传送文件。显然，网络本身的带宽是足够大的，因而不存在产生拥塞的问题。但流量控制却是必需的，因为巨型计算机必须经常停下来，以便个人电脑来得及接收。
+\end{BookParagraph}
+\begin{BookParagraph}
+但如果有另一个网络，其链路传输速率为 1 Mbit/s，而有 1000 台大型计算机连接在这个网络上。假定其中的 500 台计算机分别向其余的 500 台计算机以 100 kbit/s 的速率发送文件。那么现在的问题已不是接收端的大型计算机是否来得及接收，而是整个网络的输入负载是否超过网络所能承受的。
+\end{BookParagraph}
+\begin{BookParagraph}
+拥塞控制和流量控制之所以常常被弄混，是因为某些拥塞控制算法是向发送端发送控制报文，并告诉发送端，网络已出现麻烦，必须放慢发送速率。这点又和流量控制是很相似的。
+\end{BookParagraph}
+\begin{BookParagraph}
+流量控制和拥塞控制的区别可以用\bookfigref{fig_tcp_water_analogy}的简单比喻来说明。图中表示一水龙头通过管道向一个水桶放水。\bookfigref{fig_tcp_water_analogy}(a)表示水桶太小，来不及接收注入水桶的水。这时只好请求管水龙头的人把水龙头拧小些，以减缓放水的速率。这就相当于流量控制。\bookfigref{fig_tcp_water_analogy}(b)表示虽然水桶足够大，但管道中有很狭窄的地方，使得管道不通畅，水流被堵塞。这种情况被反馈到管水龙头的人，请求把水龙头拧小些，以减缓放水的速率，为的是减缓水管的堵塞状态。这就相当于拥塞控制。请注意，同样是把水龙头拧小些，但目的是很不一样的。
+\end{BookParagraph}
+\begin{BookFigure}{流量控制和拥塞控制的比喻（本图取自[TANE11]图 6-22，特此致谢）}{fig_tcp_water_analogy}
+\input{figures/figure_tcp_water_analogy}
+\end{BookFigure}
+\begin{BookParagraph}
+进行拥塞控制需要付出代价。这首先需要获得网络内部流量分布的信息。在实施拥塞控制时，还需要在节点之间交换信息和各种命令，以便选择控制的策略和实施控制。这样就产生了额外开销。拥塞控制有时需要将一些资源（如缓存、带宽等）分配给个别用户（或一些类别的用户）单独使用，这样就使得网络资源不能更好地实现共享。十分明显，在设计拥塞控制策略时，必须全面衡量得失。
+\end{BookParagraph}
+\begin{BookParagraph}
+在\bookfigref{fig_tcp_congestion_curve}中的横坐标是\textbf{提供的负载}(offered load)，代表单位时间内输入给网络的分组数目。因此提供的负载也称为\textbf{输入负载}或\textbf{网络负载}。纵坐标是\textbf{吞吐量}(throughput)，代表单位时间内从网络输出的分组数目。具有理想拥塞控制的网络，在吞吐量饱和之前，网络吞吐量应等于提供的负载，故吞吐量曲线是 45°的斜线。但当提供的负载超过某一限度时，由于网%

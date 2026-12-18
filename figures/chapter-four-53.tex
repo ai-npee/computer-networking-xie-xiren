@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=.60cm,font=\fontsize{7.75bp}{9.4bp}\selectfont]
+\foreach \y/\l/\m/\head/\body in {2.75/-1.38/.43/{BGP 报文首部}/{BGP 报文主体部分},1.57/-2.62/-1.38/{TCP 首部}/{BGP 报文},.39/-3.86/-2.62/{IP 首部}/{TCP 报文}}{
+ \fill[black!13] (\l,\y-.15) rectangle (5.27,\y+.13);
+ \draw[fill=white] (\l,\y) rectangle (5.27,\y+.58);
+ \draw (\m,\y)--(\m,\y+.58);
+ \node at ({(\l+\m)/2},{\y+.29}) {\head};
+ \node at ({(\m+5.27)/2},{\y+.29}) {\body};
+}
+\draw[double,->] (1.68,2.75)--(1.68,2.16) (1.44,1.57)--(1.44,.98) (-3.86,.68)--(-4.39,.68);
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+数据结构中有许多参数要填写。\bookfigref{fig_socket_descriptor} 中已填写好的参数是协议族（\texttt{PF\_INET}，表示使用 Internet 的 TCP/IP 协议族）和服务（\texttt{SOCK\_STREAM}，表示使用流式服务，也就是使用 TCP 服务）。在刚刚创建一个新的套接字时，有灰色背景的四个项目（本地和远地 IP 地址，本地和远地端口）都是未填写的，因此它和任何机器中的应用进程暂时都还没有联系。
+\end{BookParagraph}
+\begin{BookFigure}{调用 socket 创建套接字}{fig_socket_descriptor}
+\input{figures/figure_socket_descriptor}
+\end{BookFigure}
+\begin{BookParagraph}
+这里要特别强调一下，在第 5 章 \BookOutsideSection{sec_tcp_connection_socket}{5.3.2} 节的最后，我们曾指出，同一个名词 socket 可表示多种不同的意思。在本节讨论 \texttt{socket} 系统调用时，套接字 socket 已不仅仅是 RFC 793 所定义的如公式\BookOutsideEquation{eq_tcp_socket}{5-1}所示的那样，而是如\bookfigref{fig_socket_descriptor} 右边所示的套接字的数据结构。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{几种常用的系统调用}{sec_socket_calls}
+\begin{BookParagraph}
+下面我们以使用 TCP 的服务为例介绍几种常用的系统调用。
+\end{BookParagraph}
+\begin{BookRunInHeading}{连接建立阶段}{head_socket_connect}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+当套接字被创建后，它的端口号和 IP 地址都是空的，因此应用进程要调用 \texttt{bind}（绑定）来指明套接字的本地地址（本地端口号和本地 IP 地址）。在服务器端调用 \texttt{bind} 时就是把熟知端口号和本地 IP 地址填写到已创建的套接字中。这就叫作把本地地址\textbf{绑定}到套接字。在客户端也可以不调用 \texttt{bind}，这时由操作系统内核自动分配一个动态端口号（通信结束后由系统收回）。
+\end{BookParagraph}
+\begin{BookParagraph}
+服务器在调用 \texttt{bind} 后，还必须调用 \texttt{listen}（收听）把套接字设置为\textbf{被动}方式，以便随时接受客户的服务请求。UDP 服务器由于只提供无连接服务，不使用 \texttt{listen} 系统调用。
+\end{BookParagraph}
+\begin{BookParagraph}
+服务器紧接着就调用 \texttt{accept}（接受），以便把远地客户进程发来的连接请求提取出来。系统调用 \texttt{accept} 的一个变量就是要指明是从哪一个套接字发起的连接。
+\end{BookParagraph}
+\begin{BookParagraph}
+调用 \texttt{accept} 要完成的动作较多。这是因为一个服务器必须能够同时处理多个连接。这样的服务器常称为\textbf{并发方式}(concurrent)工作的服务器。可以有多种方法实现这种并发方式。\bookfigref{fig_socket_concurrent_server} 所示的是一种实现方法。
+\end{BookParagraph}
+\begin{BookParagraph}
+主服务器进程 M（就是通常所说的服务器进程）一调用 \texttt{accept}，就为每一个新的连接请求创建一个新的套接字，并把这个新创建的套接字的标识符返回给发起连接的客户方。与此同时，主服务器进程还要创建一个从属服务器进程（如\bookfigref{fig_socket_concurrent_server} 中的 \(S_1\)）来处理新建立的连接。这样，从属服务器进程用这个新创建的套接字和客户进程建立连接，而主服务器进%

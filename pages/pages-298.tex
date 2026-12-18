@@ -1,0 +1,39 @@
+\begin{BookParagraph}
+为了解决上述问题，2008 年 10 月颁布的草案标准 RFC 5321 对 SMTP 进行了扩充，成为\textbf{扩充的 SMTP} (Extended SMTP)，记为 ESMTP。RFC 5321 在许多命令中增加了扩展的参数。新增加的功能有：客户端的鉴别，服务器接受二进制报文，服务器接受分块传送的大报文，发送前先检查报文的大小，使用安全传输 TLS（见下一章 \BookOutsideSection{sec_tls_transport}{7.6.2} 节），以及使用国际化地址等。考虑到现在的许多 SMTP 邮件服务器可能还没有升级到 ESMTP，因此特规定使用 ESMTP 的客户端在准备传送报文时，不是发送 HELO 而是发送 EHLO 报文。如果 EHLO 报文被对方服务器端拒绝，就表明对方仍然是一个标准的 SMTP 邮件服务器（不使用扩展的参数），因而就要按照原来使用的 SMTP 参数进行邮件的传送。如果 EHLO 报文被接受了，那么客户端就可以使用 ESMTP 扩展的参数传送报文了。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{电子邮件的信息格式}{sec_mail_message_format}
+\begin{BookParagraph}
+一个电子邮件分为\textbf{信封}和\textbf{内容}两大部分。在草案标准 RFC 5322 文档中只规定了邮件内容中的\textbf{首部}(header)格式，而对邮件的\textbf{主体}(body)部分则让用户自由撰写。用户写好首部后，邮件系统自动地将信封所需的信息提取出来并写在信封上。所以用户不需要填写电子邮件信封上的信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+邮件内容首部包括一些关键字，后面加上冒号。最重要的关键字是：To 和 Subject。
+\end{BookParagraph}
+\begin{BookParagraph}
+“To:”后面填入一个或多个收件人的电子邮件地址。在电子邮件软件中，用户把经常通信的对象姓名和电子邮件地址写到\textbf{地址簿}(address book)中。当撰写邮件时，只需打开地址簿，点击收件人名字，收件人的电子邮件地址就会自动地填入到合适的位置上。
+\end{BookParagraph}
+\begin{BookParagraph}
+“Subject:”是邮件的\textbf{主题}。它反映了邮件的主要内容。主题类似于文件系统的文件名，便于用户查找邮件。
+\end{BookParagraph}
+\begin{BookParagraph}
+邮件首部还有一项是\textbf{抄送}“Cc:”。这两个字符来自“Carbon copy”，意思是留下一个\textbf{“复写副本”}。这是借用旧的名词，表示应给某某人发送一个邮件副本。
+\end{BookParagraph}
+\begin{BookParagraph}
+有些邮件系统允许用户使用关键字 Bcc (Blind carbon copy)来实现\textbf{盲复写副本}。这是使发件人能够把邮件的副本送给某人，但不希望此事为收件人知道。Bcc 又称为\textbf{暗送}。
+\end{BookParagraph}
+\begin{BookParagraph}
+首部关键字还有“From”和“Date”，表示\textbf{发件人的电子邮件地址}和\textbf{发信日期}。这两项一般都由邮件系统自动填入。
+\end{BookParagraph}
+\begin{BookParagraph}
+另一个关键字是“Reply-To”，即对方回信所用的地址。这个地址可以与发件人发信时所用的地址不同。例如有时到外地借用他人的邮箱给自己的朋友发送邮件，但仍希望对方将回信发送到自己的邮箱。这一项可以事先设置好，不需要在每次写信时进行设置。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{邮件读取协议 POP3 和 IMAP}{sec_mail_retrieval}
+\begin{BookParagraph}
+现在常用的邮件读取协议有两个，即邮局协议第 3 个版本 POP3 和\textbf{网际报文存取协议 IMAP} (Internet Message Access Protocol)。现分别讨论如下。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{邮局协议 POP} 是一个非常简单、但功能有限的邮件读取协议。邮局协议 POP 最初公布于 1984 年。经过几次更新，现在使用的是 1996 年的版本 POP3 [RFC 1939，STD53]，大多数的 ISP 都支持 POP3。
+\end{BookParagraph}
+\begin{BookParagraph}
+POP3 也使用客户服务器的工作方式。在接收邮件的用户计算机中的用户代理必须运行 POP3 客户程序，而在收件人所连接的 ISP 的邮件服务器中则运行 POP3 服务器程序。当然，这个 ISP 的邮件服务器还必须运行 SMTP 服务器程序，以便接收发送方邮件服务器的 SMTP%

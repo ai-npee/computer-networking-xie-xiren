@@ -1,0 +1,25 @@
+% Physical 460; original printed 449.
+\begin{ProofAnswer}{4-25}{ans:4-25}分配网络前缀时应先分配地址数较多的前缀。题目没有说 $\mathrm{LAN}_1$ 上有几台主机，但至少需要三个地址给三个路由器使用。本题的解答有很多种，下面给出两种不同的答案：\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\renewcommand{\arraystretch}{1.12}\begin{tabular}{|p{29bp}|p{88bp}|p{88bp}|}\hline
+&\multicolumn{1}{c|}{\textbf{第一组答案}}&\multicolumn{1}{c|}{\textbf{第二组答案}}\\\hline
+$\mathrm{LAN}_1$&30.138.119.192/29&30.138.118.192/27\\\hline
+$\mathrm{LAN}_2$&30.138.119.0/25&30.138.118.0/25\\\hline
+$\mathrm{LAN}_3$&30.138.118.0/24&30.138.119.0/24\\\hline
+$\mathrm{LAN}_4$&30.138.119.200/29&30.138.118.224/27\\\hline
+$\mathrm{LAN}_5$&30.138.119.128/26&30.138.118.128/27\\\hline
+\end{tabular}
+\end{BookUnnumberedTable}
+\begin{ProofAnswerContinuation}
+第一组和第二组答案分别用\bookfigref[a]{fig:a-4}和\hyperref[fig:a-4b]{(b)}表示。这样可看得清楚些。图中注明有 LAN 的三角形表示在三角形顶点下面所有的 IP 地址都包含在此局域网的网络前缀中。
+\end{ProofAnswerContinuation}
+\input{master/late/figures/a-4}
+\begin{ProofAnswer}{4-26}{ans:4-26}本题的解答有很多种，下面给出其中的一种答案（先选择需求较大的网络前缀）：\par
+$\mathrm{LAN}_1$：192.77.33.0/26。\par
+$\mathrm{LAN}_3$：192.77.33.64/27；$\mathrm{LAN}_6$：192.77.33.96/27；$\mathrm{LAN}_7$：192.77.33.128/27；\par
+\hspace*{2.8em}$\mathrm{LAN}_8$：192.77.33.160/27。\par
+$\mathrm{LAN}_2$：192.77.33.192/28；$\mathrm{LAN}_4$：192.77.33.208/28。\par
+$\mathrm{LAN}_5$：192.77.33.224/29（考虑到以太网上可能还要再接几台主机，故留有余地）。\par
+$\mathrm{WAN}_1$：192.77.33.232/30；$\mathrm{WAN}_2$：192.77.33.236/30；$\mathrm{WAN}_3$：192.77.33.240/30。\end{ProofAnswer}
+\begin{ProofAnswer}{4-27}{ans:4-27}观察地址的第二个字节 0x32 $=$ 00100000，前缀 12 位，说明第二字节的前 4 位在前缀中。给出的四个地址的第二字节的前 4 位分别为：0010, 0100, 0011 和 0100。因此只有(1) 是匹配的。\end{ProofAnswer}
+\begin{ProofAnswer}{4-28}{ans:4-28}前缀(1)和地址 2.52.90.140 匹配。\end{ProofAnswer}

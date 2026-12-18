@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.023cm,y=-.023cm,font=\fontsize{8.3bp}{10bp}\selectfont,thick]
+\input{figures/figure_network_endpoint_symbols}
+\draw[densely dotted,line width=.55pt] (180,107) ellipse (125 and 88);
+\node at (181,33) {网络边缘};\node at (184,126) {网络核心};
+\draw (91,88)--(120,95) (134,48)--(149,69) (233,49)--(222,66) (265,105)--(279,105) (109,151)--(124,140) (151,170)--(155,146) (228,169)--(218,150);
+\pic at (91,79) {bookendpoint};\pic at (134,47) {bookendpoint};\pic at (234,47) {bookendpoint};
+\pic at (109,150) {bookendpoint};\pic at (151,172) {bookendpoint};\pic at (230,172) {bookendpoint};\pic at (280,105) {bookserver};
+\node[above] at (134,37) {E};\node[above] at (234,37) {C};\node[left] at (100,145) {F};\node[left] at (221,166) {D};
+\node at (63,34) {运行 P2P 程序};\draw[thin] (101,38)--(128,48);
+\node at (288,29) {运行 P2P 程序};\draw[thin] (266,34)--(240,46);
+\node at (57,171) {运行 P2P 程序};\draw[thin] (75,171)--(100,157);
+\node at (323,170) {运行 P2P 程序};\draw[thin] (287,170)--(239,170);
+\draw[<->,dashed,very thick] (133,46)--(110,146);
+\draw[<->,dashed,very thick] (232,46)--(119,150);
+\draw[<->,dashed,very thick] (232,49)--(230,159);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.026cm,y=-.026cm,font=\fontsize{8.4bp}{10bp}\selectfont,line width=.37pt,>=stealth]
+\draw[->] (30,115)--(320,115) node[anchor=west] {频率 (kHz)};\draw[->] (30,115)--(30,23) node[anchor=east,below left=-1bp] {频谱};
+\draw (30,47).. controls (41,48) and (45,72) ..(45,115);
+\node at (62,33) {传统电话};\draw[->] (52,38)--(39,57);
+\foreach \a in {100,106,112,130,136,142,158,164,170,176,182,188,194,200,218,227,236,245,255,265,275,285,295}
+  \draw (\a,115) .. controls (\a+1,46) and (\a+5,19)..(\a+7,115);
+\node[fill=white,inner sep=0pt] at (123,65) {\(\cdots\)};\node[fill=white,inner sep=0pt] at (211,65) {\(\cdots\)};
+\draw (100,43) to[out=-90,in=180] (107,39)--(141,39) to[out=0,in=-90] (149,43);
+\draw (155,43) to[out=-90,in=180] (162,39)--(295,39) to[out=0,in=-90] (302,43);
+\node at (123,30) {上行信道};\node at (228,30) {下行信道};
+\draw[<-] (100,13)--(146,13);\draw[->] (242,13)--(302,13);\node at (194,13) {ADSL 的数字业务};
+\foreach \x/\n in {27/0,46/4,100/{\(\sim40\)},157/{\(\sim138\)},302/{\(\sim1100\)}}{\node at (\x,125) {\n};}
+\end{tikzpicture}

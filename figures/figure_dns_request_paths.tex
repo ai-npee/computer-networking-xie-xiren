@@ -1,0 +1,68 @@
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\fontsize{7.7bp}{9.2bp}\selectfont,line width=.45pt,>=stealth]
+  \tikzset{serverunit/.pic={
+    \path[draw,fill=black!13] (-.26,-.48)--(.27,-.48)--(.27,.54)--(-.26,.54)--cycle;
+    \path[draw,fill=black!17] (-.26,.54)--(-.45,.65)--(-.45,-.32)--(-.26,-.48)--cycle;
+    \path[draw,fill=black!7] (-.45,.65)--(.12,.65)--(.27,.54)--(-.26,.54)--cycle;
+    \draw (-.16,-.13)--(.17,-.13) (-.16,.08)--(.17,.08);
+    \fill (.04,.31) rectangle (.16,.39);
+  }, clientunit/.pic={
+    \draw[fill=black!13] (-.22,-.16) rectangle (.22,-.09);
+    \draw[fill=black!19] (-.20,-.09)--(-.15,.015)--(.15,.015)--(.20,-.09)--cycle;
+    \draw[fill=white] (-.15,.015) rectangle (.15,.26);
+  }, stepnum/.style={inner sep=.35pt,fill=white,font=\fontsize{8bp}{10bp}\selectfont}}
+  \newcommand{\DNSNodes}{%
+    \draw[densely dashed,gray] (-.60,1.63) rectangle (3.70,5.56);
+    \pic at (0,4.80) {serverunit};\pic at (3.10,4.80) {serverunit};
+    \pic at (0,2.25) {serverunit};\pic at (3.10,2.25) {serverunit};
+    \pic at (0,-.96) {clientunit};
+    \node[align=center,above,inner ysep=.8pt] at (-.08,5.74) {根域名服务器};
+    \node[align=center,above,inner ysep=.8pt] at (3.11,5.54) {顶级域名服务器\\dns.com};
+    \node[align=center,below,inner ysep=1pt] at (-.01,1.53) {本地域名服务器\\dns.xyz.com};
+    \node[align=center,below,inner ysep=1pt] at (3.12,1.53) {权限域名服务\\dns.abc.com};
+    \node[align=center,below,inner ysep=1pt] at (0,-1.17) {m.xyz.com};
+    \node[align=center,left] at (-.38,-.22) {递归\\查询};
+    \node[draw,align=center,anchor=west,inner sep=1.4pt] at (.32,-.22) {y.abc.com 的 IP 地址};
+    \draw[->] (-.16,-.66)--(-.16,.69);
+    \draw[->] (.045,.69)--(.045,-.66);
+  }
+  \begin{scope}
+    \BookDNSPanel
+    \DNSNodes
+    \node at (1.58,5.30) {迭代查询};
+    \draw[->] (-.16,2.93)--(-.16,4.29);
+    \draw[->] (.055,4.29)--(.055,2.93);
+    \draw[->] (.37,2.77)--(2.67,4.36);
+    \draw[->] (2.88,4.31)--(.38,2.59);
+    \draw[->] (.36,2.35)--(2.68,2.35);
+    \draw[->] (2.68,2.14)--(.36,2.14);
+    \node[stepnum] at (-.46,-.63) {\BookDNSDiagramStep{point_dns_iter_one}};
+    \node[stepnum] at (-.43,3.40) {\BookDNSDiagramStep{point_dns_iter_two}};
+    \node[stepnum] at (.27,4.05) {\BookDNSDiagramStep{point_dns_iter_three}};
+    \node[stepnum] at (.40,3.46) {\BookDNSDiagramStep{point_dns_iter_four}};
+    \node[stepnum] at (2.82,3.97) {\BookDNSDiagramStep{point_dns_iter_five}};
+    \node[stepnum] at (.73,2.55) {\BookDNSDiagramStep{point_dns_iter_six}};
+    \node[stepnum] at (2.49,1.91) {\BookDNSDiagramStep{point_dns_iter_seven}};
+    \node[stepnum] at (.22,.57) {\BookDNSDiagramStep{point_dns_iter_eight}};
+    \node[below] at (1.41,-1.76) {\BookDNSPanelName 本地域名服务器采用迭代查询};
+  \end{scope}
+  \begin{scope}[xshift=6.12cm]
+    \BookDNSPanel
+    \DNSNodes
+    \node at (1.58,5.30) {递归查询};
+    \draw[->] (-.16,2.93)--(-.16,4.29);
+    \draw[->] (.055,4.29)--(.055,2.93);
+    \draw[->] (.37,4.87)--(2.67,4.87);
+    \draw[->] (2.67,4.63)--(.37,4.63);
+    \draw[->] (3.18,4.29)--(3.18,2.93);
+    \draw[->] (2.95,2.93)--(2.95,4.29);
+    \node[stepnum] at (-.46,-.63) {\BookDNSDiagramStep{point_dns_rec_one}};
+    \node[stepnum] at (-.43,3.40) {\BookDNSDiagramStep{point_dns_rec_two}};
+    \node[stepnum] at (.54,5.09) {\BookDNSDiagramStep{point_dns_rec_three}};
+    \node[stepnum] at (3.41,3.99) {\BookDNSDiagramStep{point_dns_rec_four}};
+    \node[stepnum] at (2.69,3.31) {\BookDNSDiagramStep{point_dns_rec_five}};
+    \node[stepnum] at (2.50,4.37) {\BookDNSDiagramStep{point_dns_rec_six}};
+    \node[stepnum] at (.25,4.05) {\BookDNSDiagramStep{point_dns_rec_seven}};
+    \node[stepnum] at (.22,.57) {\BookDNSDiagramStep{point_dns_rec_eight}};
+    \node[below] at (1.41,-1.76) {\BookDNSPanelName 本地域名服务器采用递归查询};
+  \end{scope}
+\end{tikzpicture}

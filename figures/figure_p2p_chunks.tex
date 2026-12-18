@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.91cm,y=.61cm,>=stealth,line width=.46pt,font=\fontsize{8bp}{9.0bp}\selectfont]
+  \newcommand{\drawsegmentbox}[3]{%
+    \foreach \shade[count=\i from 0] in {#3}{\fill[black!\shade] ({#1+.34*\i},#2) rectangle ++(.34,.48);}
+    \draw (#1,#2) rectangle ++(2.72,.48);}
+  \drawsegmentbox{-4.8}{.18}{0,2,14,1,8,2,19,0}
+  \drawsegmentbox{-1.36}{1.85}{9,14,0,17,2,5,23,2}
+  \drawsegmentbox{1.78}{.18}{0,15,5,2,19,3,13,4}
+  \drawsegmentbox{-1.50}{-1.21}{1,14,2,14,0,18,5,11}
+  \node[left] at (-4.80,.40) {对等方 A};
+  \node[above] at (0,2.37) {对等方 B};
+  \node[right] at (4.50,.41) {对等方 C};
+  \node[left] at (-1.50,-.98) {对等方 D};
+  \draw[->] (-1.56,1.92)--(-3.41,.77);
+  \draw[->] (1.52,1.94)--(3.07,.77);
+  \draw[->] (0,1.66)--(0,-.63);
+  \draw[->] (1.60,.42)--(-1.92,.42);
+  \draw[->] (-1.63,-.77)--(-3.39,.00);
+  \draw[->] (.75,-.60)--(2.56,.03);
+  \draw[->] (3.02,.10)--(1.36,-.67);
+  \node[above] at (4.59,2.35) {图例：};
+  \draw[black!15] (3.30,1.10) rectangle (5.80,2.29);
+  \fill[black!13] (3.59,1.75) rectangle ++(.23,.33);
+  \node[anchor=west] at (4.04,1.90) {数据块};
+  \draw[->] (3.47,1.41)--(3.94,1.41);
+  \node[anchor=west] at (4.04,1.41) {数据块传送};
+\end{tikzpicture}

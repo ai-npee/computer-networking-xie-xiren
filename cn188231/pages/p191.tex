@@ -1,0 +1,21 @@
+% PDF physical 202, original printed 191.
+\cnStartFragmentPage{191}
+\begin{cnFigure}{MPLS 协议的基本原理}{fig:cn-mpls-flow}\input{cn188231/figures/fig4-66}\end{cnFigure}
+图\,\ref{fig:cn-mpls-flow} 中给出了 MPLS 的基本工作过程，解释如下：
+\begin{cnPoints}
+\cnPoint MPLS 域中的各 LSR 使用专门的\textbf{标签分配协议 LDP}（Label Distribution Protocol）交换报文，并找出和特定标签相对应的路径，即\textbf{标签交换路径 LSP}（Label Switched Path）。例如在图中的路径 A→B→C→D。各 LSR 根据这些路径构造出转发表。这个过程和路由器构造自己的路由表相似[RFC 3031]，限于篇幅，这里不讨论转发表构造的详细步骤。但应注意的是，MPLS 是面向连接的，因为在标签交换路径 LSP 上的第一个 LSR 就根据 IP 数据报的初始标签确定了整个的标签交换路径，就像一条虚连接一样。
+
+\cnPoint 当一个 IP 数据报进入到 MPLS 域时，MPLS 入口节点（ingress node）就给它打上标签（后面我们就会知道，这实际上是插入一个 MPLS 首部），并按照转发表把它转发给下一个 LSR。以后的所有 LSR 都按照标签进行转发。
+
+给 IP 数据报打标签的过程叫作\textbf{分类}（classification）。严格的\textbf{第三层（网络层）分类}只使用了 IP 首部中的字段，如源 IP 地址和目的 IP 地址等。大多数运营商实现了\textbf{第四层（运输层）分类}（除了要检查 IP 首部外，运输层还要检查 TCP 或 UDP 首部中的协议端口号），而有些运营商则实现了\textbf{第五层（应用层）分类}（更进一步地检查数据报的内部并考虑其有效载荷）。
+
+\cnPoint 由于在全网内统一分配全局标签数值是非常困难的，因此\textbf{一个标签仅仅在两个标签交换路由器 LSR 之间才有意义}。分组每经过一个 LSR，LSR 就要做两件事：一是转发，二是更换新的标签，即把\textbf{入标签}更换成为\textbf{出标签}。这就叫作\textbf{标签对换}（label swapping）\footnote{注：这里使用[RFC 3031]中的标准词汇。“对换”和“交换”的意思相近，但“对换”更强调两个标签互相对换（把入标签更换为出标签）。虽然 MPLS 中的 LS 是表示“标签交换”，但标签交换路由器 LSR 实现的功能是“标签对换”。}。做这两件事所需的数据都已清楚地写在转发表中。例如，图\,\ref{fig:cn-mpls-flow} 中的标签交换路由器 B 从入接口 0 收到一个入标签为 3 的 IP 数据报，查找了如下的转发表：
+\end{cnPoints}
+\begin{cnInlineTable}{|c|c|c|c|}
+\textbf{入接口}&\textbf{入标签}&\textbf{出接口}&\textbf{出标签}\\\hline
+0&3&1&1\\
+\end{cnInlineTable}
+标签交换路由器 B 就知道应当把该 IP 数据报从出接口 1 转发出去，同时把标签对换为 1。
+
+当 IP 数据报进入下一个 LSR 时，这时的入标签就是刚才得到的出标签。因此，标签交换路由器 C 接着在转发该 IP 数据报时，又把入标签 1 对换为出标签 2。
+\cnEndFragmentPage

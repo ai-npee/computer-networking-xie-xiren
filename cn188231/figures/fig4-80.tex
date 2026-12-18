@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.25bp}{9.8bp}\selectfont]
+\draw[dotted,fill=black!5,rounded corners=24bp] (111,0) rectangle (328,163);
+\node at (220,173){网络 145.13.0.0/16};
+\foreach \poly/\x/\y/\name/\sub/\host/\hx/\hy/\dx in {
+ a/126/127/1/0/145.13.0.1/139/138/65,
+ b/249/116/2/64/145.13.64.1/265/126/57,
+ c/241/61/3/128/145.13.128.1/255/46/66,
+ d/125/53/4/192/145.13.192.1/145/36/71}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[dotted,fill=white] (-9,16) .. controls (-25,-3) and (-13,-26) .. (12,-29)
+ .. controls (47,-36) and (70,-19) .. (77,-1)
+ .. controls (88,25) and (62,29) .. (33,29)
+ .. controls (12,26) and (1,24) .. (-9,16);
+ \draw[line width=1bp] (5,0)--(\dx,0);
+ \node at (38,-7){$\mathrm{N}_{\name}$ 145.13.\sub.0/18};
+ \end{scope}
+ \pic[scale=.79,transform shape] at (\hx,\hy){cnhost};
+ \ifnum\name<3\relax
+  \draw (\hx,\hy-4)--(\hx,\y);\node[anchor=south west,inner sep=1bp] at (\hx+6,\hy+6){\host};
+ \else
+  \draw (\hx,\hy+8)--(\hx,\y);\node[anchor=north,inner sep=1bp] at (\hx,\hy-5){\host};
+ \fi
+ \node at (\hx+22,\hy){\(\cdots\)};
+}
+\node[cloud,draw,cloud puffs=12,aspect=1.5,minimum width=48bp,minimum height=27bp] (web) at (27,85){互联网};
+\coordinate (r) at (106,84);
+\draw (web.east)--(r);
+\draw (106,89)--(118,109)--(147,109)--(147,127);
+\draw (108,87)--(301,87)--(301,116);
+\draw (109,80)--(247,76)--(247,61);
+\draw (111,79)--(115,66)--(132,66)--(132,53);
+\pic[scale=1.25,transform shape] at (r){cnrouter};
+\node at (98,97){R};
+\foreach \x/\y/\t in {88/90/m4,124/103/m0,131/91/m1,124/82/m2,123/72/m3}
+ \node[fill=white,inner sep=.6bp] at (\x,\y){\t};
+\end{tikzpicture}

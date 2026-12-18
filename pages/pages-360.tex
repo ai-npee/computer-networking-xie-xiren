@@ -1,0 +1,34 @@
+\begin{BookParagraph}
+我们先介绍协议 TLS 的握手阶段。握手阶段要验证服务器是安全可信的，同时生成在后面的会话阶段所需的共享密钥，以保证双方交换的数据的私密性和完整性。这里要提醒读者，在刚开始执行协议 TLS 时，通信双方的信道是不安全的。因此要弄清：(1) 双方怎样通过不安全的信道得到会话时所需的共享密钥。这里没有采用密钥分发中心 KDC 来分配密钥，而是采用自己生成共享密钥的方法。(2) 用什么方法保证所传送数据的机密性与完整性。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{协商加密算法}\quad \bookkeynumber{1}客户 A 向服务器 B 发送自己选定的加密算法（包括密钥交换算法）。\bookkeynumber{2}服务器 B 从中确认自己所支持的算法，同时把自己的 CA 数字证书发送给 A。这里要说明一下，从 TLS 1.0 更新到 1.1 和 1.2 版本时，每一次更新都增加了当时认为是更加安全可靠的加密算法。为了协议的向后兼容，对老版本中的不太安全的数十种算法也都保留下来了。这就造成协商过程非常耗时，需要花费 2 倍 RTT 的时间（通常记为 2-RTT）。因此最新的 TLS 1.3 版本把陈旧的很多种算法统统取消（例如 MD5、SHA-1、DES、3DES 等），只留下几种最安全的算法。客户不是把自己所有的加密算法都告诉服务器，供服务器来挑选，而是猜测服务器可能愿意使用什么加密算法，把自己选定的加密算法直接发送给服务器，让服务器来确认。这就把“协商”时间缩短为 1-RTT。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{服务器鉴别}\quad \bookkeynumber{3}客户 A 用数字证书中 CA 的公钥对数字证书进行验证鉴别。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{生成主密钥}\quad \bookkeynumber{4}客户 A 按照双方确定的密钥交换算法生成\textbf{主密钥 MS} (Master Secret)。\bookkeynumber{5}客户 A 用 B 的公钥 \(\mathrm{PK}_{\mathrm B}\) 对主密钥 MS 加密，得出加密的主密钥 \(\mathrm{PK}_{\mathrm B}(\mathrm{MS})\)，发送给服务器 B。请注意，在有关 TLS 的文档中，密钥一词使用的是 Secret，而不是 Key。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+服务器 B 用自己的私钥把主密钥解密出来：\(\mathrm{SK}_{\mathrm B}(\mathrm{PK}_{\mathrm B}(\mathrm{MS}))=\mathrm{MS}\)。这样，客户 A 和服务器 B 都拥有了为后面的数据传输使用的\textbf{共同的主密钥 MS}。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+为了使双方的通信更加安全，客户 A 和服务器 B 最好使用不同的密钥。于是主密钥被分割成 4 个不同的密钥，这就是\bookfigref{fig_tls_session} 中的 \bookkeynumber{7} 和 \bookkeynumber{8}：\textbf{生成会话密钥}。在这以后，每一方都拥有这样 4 个密钥（请注意，这些都是\textbf{对称密钥}，即加密和解密用的是同一个密钥）：
+\begin{BookCertificateFields}
+\item 客户 A 发送数据时使用的会话密钥 \(K_{\mathrm A}\)
+\item 客户 A 发送数据时使用的 MAC 密钥 \(M_{\mathrm A}\)
+\item 服务器 B 发送数据时使用的会话密钥 \(K_{\mathrm B}\)
+\item 服务器 B 发送数据时使用的 MAC 密钥 \(M_{\mathrm B}\)
+\end{BookCertificateFields}
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+会话密钥不使用非对称密钥，因为对称密钥的运行速度快得多（相差 3 个数量级）。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面讨论协议 TLS 的会话阶段。会话阶段要保证传送数据的机密性和完整性。
+\end{BookParagraph}
+\begin{BookParagraph}
+客户或服务器在发送数据时，都把长的数据划分为较小的数据块，叫作\textbf{记录}(record)。然后对每一个记录进行鉴别运算和加密运算。为了防止入侵者截取传输中的记录，或颠倒记录的前后顺序，TLS 的记录协议对每一个记录按发送顺序赋予序号，把每一方发送的第一个记录作为 0 号记录。发送下一个记录时序号就加 1，但序号最大值不得超过 \(2^{64}-1\)，且不允许序号绕回。然而此序号并非写在记录之中，而是\textbf{在进行散列运算时，把序号包含进去}。例如，当客户 A 向服务器 B 发送一个明文记录时，客户 A 先把 MAC 密钥 \(M_{\mathrm A}\) \textbf{和该记录当前的序号}一起拼接在此明文记录之后，然后进行散列运算，得出 MAC。再把得出的 MAC 和明文记录拼接起来，用会话密钥 \(K_{\mathrm A}\) 进行加密，发送给服务器 B。B 使用\textbf{同样的会话密钥} \(K_{\mathrm A}\) 进行解密，然后分离出明文记录和 MAC。B 再把\textbf{同样的 MAC 密钥} \(M_{\mathrm A}\) \textbf{和该记录应有的序号}拼接在此明文记录之后，进行散列运算，看得出的结果与前面得出的 MAC 值是否一致，以鉴别收到的明文记录的完整性（内容和顺序均无误）。上述对记录加密的方法称为 AEAD

@@ -1,0 +1,22 @@
+% PDF physical 203, original printed 192.
+\cnStartFragmentPage{192}
+\begin{cnPoints}[3]
+\cnPoint 当 IP 数据报离开 MPLS 域时，MPLS 出口节点（egress node）就把 MPLS 的标签去除，把 IP 数据报交付非 MPLS 的主机或路由器，以后就按照普通的转发方法进行转发。
+\end{cnPoints}
+上述的这种“由入口 LSR 确定进入 MPLS 域以后的转发路径”称为\textbf{显式路由选择}（explicit routing），它和互联网中通常使用的“每一个路由器逐跳进行路由选择”有着很大的区别。
+
+下面再讨论 MPLS 中的几个重要概念。
+\begin{cnMinor}{2.\ 转发等价类 FEC}
+MPLS 有个很重要的概念就是\textbf{转发等价类 FEC}（Forwarding Equivalence Class）。所谓“转发等价类”就是路由器\textbf{按照同样方式对待}的 IP 数据报的集合。这里“按照同样方式对待”表示从同样接口转发到同样的下一跳地址，并且具有同样服务类别和同样丢弃优先级等。FEC 的例子是：
+\begin{cnPoints}
+\cnPoint 目的 IP 地址与某一个特定 IP 地址的前缀匹配的 IP 数据报（这就相当于普通的 IP 路由器）；
+\cnPoint 所有源地址与目的地址都相同的 IP 数据报；
+\cnPoint 具有某种服务质量需求的 IP 数据报。
+\end{cnPoints}
+总之，划分 FEC 的方法不受什么限制，这都由网络管理员来控制，因此非常灵活。入口节点并不是给每一个 IP 数据报指派一个不同的标签，而是将属于同样 FEC 的 IP 数据报都指派同样的标签。FEC 和标签是一一对应的关系。
+
+图\,\ref{fig:cn-fec-balance} 给出一个把 FEC 用于负载均衡的例子。图\,\ref{fig:cn-fec-balance}(a) 的主机 $\mathrm{H}_1$ 和 $\mathrm{H}_2$ 分别向 $\mathrm{H}_3$ 和 $\mathrm{H}_4$ 发送大量数据。路由器 A 和 C 是数据传输必须经过的。但传统的路由选择协议只能选择最短路径 A→B→C，这就可能导致这段最短路径过载。
+\begin{cnFigure}{FEC 用于负载均衡}{fig:cn-fec-balance}\input{cn188231/figures/fig4-67}\end{cnFigure}
+图\,\ref{fig:cn-fec-balance}(b) 表示在 MPLS 的情况下，入口节点 A 可设置两种 FEC：“源地址为 $\mathrm{H}_1$ 而目的地址为 $\mathrm{H}_3$”和“源地址为 $\mathrm{H}_2$ 而目的地址为 $\mathrm{H}_4$”，把前一种 FEC 的路径设置为 $\mathrm{H}_1$→A→B→C→$\mathrm{H}_3$，而后一种的路径设置为 $\mathrm{H}_2$→A→D→E→C→$\mathrm{H}_4$。这样可使网络的负载较为均衡。网络管理员采用自定义的 FEC 就可以更好地管理网络的资源。这种均衡网络负载的做法也称为\textbf{流量工程 TE}（\textbf{Traffic Engineering}）\footnote{注：流量工程是对网络上的通信量进行测量、建模和控制，使网络运行的性能得到最优化。}或\textbf{通信量工程}。
+\end{cnMinor}
+\cnEndFragmentPage

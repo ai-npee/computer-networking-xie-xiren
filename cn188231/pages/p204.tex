@@ -1,0 +1,39 @@
+% PDF physical 215; printed 204.
+\cnStartFragmentPage{204}
+\begin{cnQuestions}
+\cnQCont
+(2) 128.96.40.12\par
+\noindent(3) 128.96.40.151\par
+\noindent(4) 192.4.153.17\par
+\noindent(5) 192.4.153.90\par
+\noindent 试分别计算其下一跳。
+\cnQ 某单位分配到一个地址块 129.250/16。该单位有 4000 台机器，平均分布在 16 个不同的地点。试给每一个地点分配一个地址块，并算出每个地址块中 IP 地址的最小值和最大值。
+\cnQ 一个数据报长度为 4000 字节（固定首部长度）。现在经过一个网络传送，但此网络能够传送的最大数据长度为 1500 字节。试问应当划分为几个短些的数据报片？各数据报片的数据字段长度、片偏移字段和 MF 标志应为何数值？
+\cnQ 写出互联网的 IP 层查找路由的算法。
+\cnQ 有如下的 4 个/24 地址块，试进行最大可能的聚合。
+\begin{cnAnswerLines}
+\cnAnswerLine 212.56.132.0/24
+\cnAnswerLine 212.56.133.0/24
+\cnAnswerLine 212.56.134.0/24
+\cnAnswerLine 212.56.135.0/24
+\end{cnAnswerLines}
+\cnQ 有两个 CIDR 地址块 208.128/11 和 208.130.28/22。是否有哪一个地址块包含了另一个的地址？如果有，请指出，并说明理由。
+\cnQ 已知路由器 $\mathrm R_1$ 的转发表如表\,\ref{tab:cn-q424} 所示。
+\begin{cnQTable}{习题 \cnRef{q:cn-4-24}{4-24} 中路由器 $\mathrm R_1$ 的转发表}{tab:cn-q424}{}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{|p{62bp}|p{49bp}|c|}
+\hline
+\multicolumn{1}{|c|}{前缀匹配}&\multicolumn{1}{c|}{下一跳地址}&路由器接口\\\hline
+140.5.12.64/26 & 180.15.2.5 & m2\\\hline
+130.5.8/24 & 190.16.6.2 & m1\\\hline
+110.71/16 & $\cdots$ & m0\\\hline
+180.15/16 & $\cdots$ & m2\\\hline
+190.16/16 & $\cdots$ & m1\\\hline
+默认 & 110.71.4.5 & m0\\\hline
+\end{tabular}
+\end{cnQTable}
+\noindent 试画出各网络和必要的路由器的连接拓扑，标注出必要的 IP 地址和接口。对不能确定的情况应当指明。
+\cnQ 一个自治系统分配到的 IP 地址块为 30.138.118/23，并包含有 5 个局域网，其连接图如图\,\ref{fig:cn-q425} 所示，每个局域网上的主机数分别标注在图\,\ref{fig:cn-q425} 上。试给出每一个局域网的地址块（包括前缀）。
+\begin{cnFigure}{习题 \cnRef{q:cn-4-25}{4-25} 的图}{fig:cn-q425}\input{cn188231/figures/fig4-77}\end{cnFigure}
+\end{cnQuestions}
+\cnEndFragmentPage

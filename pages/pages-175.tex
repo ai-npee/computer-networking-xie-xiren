@@ -1,0 +1,30 @@
+个路由器或链路出故障时，可以从不止一个邻站获得路由信息，因此很容易选择出新的路由。
+\end{BookParagraph}
+\ifdefined\BookEndAfterBgpFailureSentence\expandafter\endinput\fi
+\begin{BookParagraph}
+在 ASN 升级到 4 字节后，号码 ASN 的范围从 0～65535 扩大到了 0～4294967295。这样就在互联网中存在两种不同的 BGP 报文。旧 BGP 报文使用 2 字节 ASN，而新 BGP 报文使用 4 字节的 ASN，这时 BGP 路由中的路径属性记为 AS4-PATH。使用新的和旧的 BGP 报文的路由器若要进行通信，必须解决如何正确识别其 ASN 的问题[RFC 6793]。
+\end{BookParagraph}
+\begin{BookParagraph}
+BGP 报文是作为 TCP 报文的数据部分来传送的（如\bookfigref{fig_bgp_tcp_encapsulation}所示）。四种类型的 BGP 报文具有同样的首部。
+\end{BookParagraph}
+\begin{BookFigure}{BGP 报文用 TCP 报文传送}{fig_bgp_tcp_encapsulation}
+\bookinput{figures/chapter-four-53}
+\end{BookFigure}
+\begin{BookParagraph}
+在讨论完路由选择之后，我们再来介绍路由器的构成。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{路由器的构成}{sec_router_architecture}
+\begin{BookRunInHeading}{路由器的结构}{topic_router_structure}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+路由器是一种具有多个输入端口和多个输出端口的专用计算机，其任务是转发分组。从路由器某个输入端口收到的分组，按照分组要去的目的地（即目的网络），把该分组从路由器的某个合适的输出端口转发给下一跳路由器。下一跳路由器也按照这种方法处理分组，直到该分组到达终点为止。路由器的转发分组正是网络层的主要工作。\bookfigref{fig_router_architecture}给出了一种典型的路由器的构成框图。
+\end{BookParagraph}
+\begin{BookFigure}{典型的路由器的结构（图中的数字 1～3 表示相应层次的构件）}{fig_router_architecture}
+\bookinput{figures/chapter-four-54}
+\end{BookFigure}
+\begin{BookParagraph}
+从\bookfigref{fig_router_architecture}可以看出，整个的路由器结构可划分为两大部分：\textbf{路由选择}部分和\textbf{分组转发}部分。
+\end{BookParagraph}
+\begin{BookParagraph}
+路由选择部分也叫作\textbf{控制部分}，或\textbf{控制层面}，其核心构件是路由选择处理机。路由选择处理机的任务是根据所选定的路由选择协议构造出路由表，同时经常或定期地和相邻路由%

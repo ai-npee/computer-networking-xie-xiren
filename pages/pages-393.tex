@@ -1,0 +1,29 @@
+\begin{BookParagraph}
+简单地按优先级排队会带来一个缺点，这就是在高优先级队列中总是有分组时，低优先级队列中的分组就长期得不到服务。这就不太公平。\textbf{公平排队} FQ (Fair Queuing)可解决这一问题。公平排队是对每种类别的分组流设置一个队列，然后轮流使每一个队列一次只能发送一个分组。对于空的队列就跳过去。但公平排队也有不公平的地方，这就是长分组得到的服务时间长，而短分组就比较吃亏，并且公平排队并没有区分分组的优先级。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了使高优先级队列中的分组有更多的机会得到服务，可增加队列\textbf{“权重”}的概念，这就是\textbf{加权公平排队} WFQ (Weighted Fair Queuing)，其工作原理如\bookfigref{fig_qos_wfq} 所示。
+\end{BookParagraph}
+\begin{BookFigure}{加权公平排队 WFQ}{fig_qos_wfq}
+\input{figures/figure_qos_wfq}
+\end{BookFigure}
+\begin{BookParagraph}
+加权公平排队 WFQ 是这样工作的：分组到达后就进行分类，然后送交与其类别对应的队列（图中假定分为三类）。三个队列按顺序依次把队首的分组发送到链路。遇到队列空就跳过去。但根据各类别的优先级不同，每种队列分配到的服务时间也不同。可以给队列 \(i\) 指派一个权重 \(w_i\)。于是队列 \(i\) 得到的平均服务时间为 \(w_i/(\sum w_j)\)，这里 \(\sum w_j\) 是对所有的非空队列的权重求和。这样，若路由器输出链路的数据率（即带宽）为 \(R\)，那么队列 \(i\) 将得到的有保证的数据率 \(R_i\) 应为
+\end{BookParagraph}
+\begin{BookEquation}{eq_qos_wfq_guarantee}
+R_i=\frac{R\times w_i}{\sum w_j}
+\end{BookEquation}
+\begin{BookParagraph}
+加权公平排队 WFQ 在服务质量体系结构中占有重要的地位。当前的许多路由器产品都加入了 WFQ 调度的功能。为了更好地理解 WFQ 的概念，\bookfigref{fig_qos_wfq_fifo} 给出了一个简单的例子，并把先进先出 FIFO 的情况也同时画出。我们假定在 WFQ 的情况下，分配给分组流 1 的权重是 0.5（即得到服务的时间占总的服务时间的一半），而分配给其他 10 个分组流的权重都各为 0.05。这样，分组流 2～11 共 10 个分组流合起来的权重也是 0.5。
+\end{BookParagraph}
+\begin{BookParagraph}
+在使用先进先出规则时，只有一个队列，因此每个分组流的第一个分组共 11 个分组排在队首。在\bookfigref[a]{fig_qos_wfq_fifo}和\hyperref[fig_qos_wfq_fifo]{(b)}两种情况下，FIFO 的结果都是一样的，即队列中前 11 分组发送完毕后才能发送分组流中剩下的分组。在使用 WFQ 时，在图\hyperref[fig_qos_wfq_fifo]{(a)}中分组流 1 先可以发送 10 个分组（但第 11 个分组还不能发送），而在图\hyperref[fig_qos_wfq_fifo]{(b)}中分组流 1 和其他的分组流交替地发送。不管是哪一种情况，分组流 1 都能够得到更多时间的服务。
+\end{BookParagraph}
+\begin{BookRunInHeading}{管制机制}{head_qos_policing}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+前面提到了使用管制机制可以提供服务质量。对一个数据流，我们可根据以下三个方面进行管制：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{平均速率}\quad 网络需要控制一个数据流的平均速率。这里的平均速率是指\textbf{在一定的时间间隔内通过的分组数}。但这个时间间隔的选择也说明了这个指标的严格程度。例如，限

@@ -1,0 +1,24 @@
+\begin{ProofAccessibleFigure}{习题 4-28 的图}{fig:a-3}{两个地址块通过地址未知的链路和两台路由器，分别连到 190.16.0.0/16 与 180.15.0.0/16；路由器 R1 连接这两个地址块以及通往互联网的 110.71.0.0/16。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.6bp}{9bp}\selectfont,net/.style={draw,ellipse,minimum width=66bp,minimum height=18bp,inner sep=1.1bp},>=Stealth,line width=.55bp]
+\node[net] (Q) at (6,103){130.5.8.0/24};
+\node[net] (L) at (6,35){140.5.12.64/26};
+\node[net] (T) at (159,103){190.16.0.0/16};
+\node[net] (B) at (159,35){180.15.0.0/16};
+\node[net] (G) at (239,70){110.71.0.0/16};
+\ProofLittleRouter{topgate}{95}{103}
+\ProofLittleRouter{botgate}{95}{35}
+\ProofLittleRouter{r1}{159}{70}
+\ProofLittleRouter{rg}{239}{47}
+\node[draw,cloud,cloud puffs=11,cloud puff arc=110,aspect=1.5,inner sep=1pt,align=center,minimum width=66bp] (cloud) at (239,12){互联网的\\其他部分};
+\draw (topgate.east)--(T.west) (botgate.east)--(B.west) (T.south)--(r1.north) (B.north)--(r1.south) (r1.east)--(G.west) (G.south)--(rg.north) (rg.south)--(cloud.north);
+\draw[dotted] (Q.east)--(topgate.west) node[midway,above,inner sep=1bp]{未知};
+\draw[dotted] (L.east)--(botgate.west) node[midway,above,inner sep=1bp]{未知};
+\node[above] at (95,107){190.16.6.2};
+\node[above] at (95,39){180.15.2.5};
+\node[left] at (150,76){$\mathrm{R}_1$};
+\node[right,inner sep=1.1bp] at (160,82){m1};
+\node[right,inner sep=1.1bp] at (160,59){m2};
+\node[above] at (178,68){m0};
+\node[right] at (248,46){110.71.4.5};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

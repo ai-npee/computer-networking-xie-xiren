@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=4.3cm,y=.42cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\draw[->] (0,0)--(1.26,0) node[above] {利用率 \(U\)};
+\draw[->] (0,0)--(0,6.5) node[left] {时延 \(D\)};
+\draw[densely dotted] (1,0)--(1,6.5);
+\draw[domain=0:.984,samples=64,smooth,thick] plot(\x,{.42+0.74*\x^2/(1.04-\x)^.66});
+\node[below] at (0,0) {0};\node[below] at (1,0) {1};\node[left] at (0,.42) {\(D_0\)};
+\node[align=center,anchor=east] at (.90,4.05) {时延\\急剧\\增大};
+\end{tikzpicture}

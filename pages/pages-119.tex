@@ -1,0 +1,32 @@
+属于控制层面的各种路由选择协议。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{网际协议 IP}{sec_internet_protocol}
+\begin{BookParagraph}
+\textbf{网际协议 IP} (Internet Protocol)是 TCP/IP 体系中两个最主要的协议之一[STEV94][COME06][FORO10]，也是最重要的互联网标准协议之一[RFC 791, STD5]。网际协议 IP 又称为 Kahn-Cerf 协议，因为这个重要协议正是 Robert Kahn 和 Vint Cerf 二人共同研发的。这两位学者在 2004 年获得图灵奖（其地位相当于计算机科学领域的“诺贝尔奖”）。严格来说，这里所讲的 IP 其实是 IP 的第 4 个版本，记为 IPv4。但在讲述协议 IP 的各种原理时，常省略 IP 后面的版本号。在后面的 4.5 节我们再介绍较新的版本 IPv6（版本 1～3 和版本 5 都未曾使用过。顺便指出，所谓的 IPv9 只不过是某些人故意的炒作而已，不值一提）。
+\end{BookParagraph}
+\begin{BookParagraph}
+与协议 IP 配套使用的还有三个协议：
+\end{BookParagraph}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item \textbf{地址解析协议 ARP} (Address Resolution Protocol)
+\item \textbf{网际控制报文协议 ICMP} (Internet Control Message Protocol)
+\item \textbf{网际组管理协议 IGMP} (Internet Group Management Protocol)
+\end{itemize}
+\begin{BookParagraph}
+本来还有一个协议叫作逆地址解析协议 RARP (Reverse Address Resolution Protocol)，是和协议 ARP 配合使用的，但现在已被淘汰不使用了。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_ip_supporting_protocols}画出了这三个协议和网际协议 IP 的关系。在这一层中，ARP 画在最下面\booknote{在互联网标准中，ARP 被列入链路层协议[RFC 1122, STD3]，因此有些教科书就把 ARP 放在链路层中介绍[COME06] [STEV94] [KURO17]。但是 ARP 并不知道自己是处在协议栈的哪一层。从程序调用的关系看，ARP 实际上处在链路层和网络层之间[KOZI05]，但不少著名教材都是把 ARP 放在网络层中讲授的[TANE11] [PETE12] [FORO10] [STAL10]。从教学的观点看，如果从协议的底层自下往上讲授，那么在学习链路层时就讲解 ARP 的工作原理，因涉及到 IP 地址的转换，似不易理解。编者的意见是，既然协议 ARP 实际上处于链路层和网络层之间，从教学法的角度考虑，对于自底层开始讲的教材，放在网络层讲述似较为方便。实际上，重要的是搞清 ARP 的工作原理，不必过于纠缠 ARP 究竟属于哪一层。}，因为 IP 经常要使用这个协议。ICMP 和 IGMP 画在这一层的上部，因为它们要使用协议 IP。这三个协议将在后面陆续介绍。由于网际协议 IP 是用来使互连起来的许多计算机网络能够进行通信的，因此 TCP/IP 体系中的网络层常常被称为\textbf{网际层}(internet layer)，或\textbf{IP 层}。使用“网际层”这个名词的好处是强调了这是由很多网络构成的互连网络。目前比较普遍使用“网络层”这个名词。
+\end{BookParagraph}
+\begin{BookFigure}{网际协议 IP 及其配套协议}{fig_ip_supporting_protocols}
+\input{figures/figure_ip_supporting_protocols}
+\end{BookFigure}
+\begin{BookParagraph}
+在讨论网际协议 IP 之前，必须了解什么是虚拟互连网络。
+\end{BookParagraph}
+\begin{BookSubsection}{虚拟互连网络}{sub_virtual_internet}
+\begin{BookParagraph}
+我们知道，如果要在全世界范围内把数以百万计的网络都互连起来，并且能够互相通信，那么这样的任务一定非常复杂。其中会遇到许多需要解决的问题，如：
+\end{BookParagraph}

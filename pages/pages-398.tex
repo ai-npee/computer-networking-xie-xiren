@@ -1,0 +1,33 @@
+\item 管理代理，用来修改通信量控制数据库和管理接纳控制功能块，包括设置接纳控制策略。
+\end{BookQOSBullets}
+\begin{BookParagraph}
+综合服务 IntServ 体系结构存在的主要问题是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{状态信息的数量与流的数目成正比}。例如，对于 OC-48 链路（2.5 Gbit/s）上的主干网路由器，通过 64 kbit/s 的音频流的数目就超过 39000 个。如果对数据率再进行压缩，则流的数目就更多。因此在大型网络中，按每个流进行资源预留会产生很大的开销。\end{BookRunInItem}
+\begin{BookRunInItem}{}IntServ \textbf{体系结构复杂}。若要得到有保证的服务，\textbf{所有的路由器都必须装有 RSVP、接纳控制、分类器和调度器}。这种路由器称为 RSVP 路由器。在应用数据传送的路径中只要有一个路由器不是 RSVP 路由器，整个的服务就又变为“尽最大努力交付”了。\end{BookRunInItem}
+\begin{BookRunInItem}{}综合服务 IntServ 所定义的\textbf{服务质量等级数量太少，不够灵活}。\end{BookRunInItem}
+\end{BookItems}
+\end{BookSubsection}
+\begin{BookSubsection}{区分服务 DiffServ}{sec_media_diffserv}
+\begin{BookRunInHeading}{区分服务的基本概念}{head_qos_diffserv_basic}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+由于综合服务 IntServ 和资源预留协议 RSVP 都较复杂，很难在大规模的网络中实现，因此 IETF 提出了一种新的策略，即\textbf{区分服务} DiffServ (Differentiated Services) [RFC 2475]。区分服务有时也简写为 DS。因此，具有区分服务功能的节点就称为 DS 节点。
+\end{BookParagraph}
+\begin{BookParagraph}
+区分服务 DiffServ 的要点如下：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+DiffServ 力图不改变网络的基础结构，但在路由器中\textbf{增加区分服务的功能}。因此，DiffServ 将 IP 协议中原有 8 位的 IPv4 的服务类型字段和 IPv6 的通信量类字段重新定义为\textbf{区分服务 DS}（如\bookfigref{fig_qos_dscp} 所示）。路由器根据 DS 字段的值来处理分组的转发。因此，\textbf{利用 DS 字段的不同数值就可提供不同等级的服务质量}。根据互联网的建议标准[RFC 2474]，DS 字段现在只使用其中的前 6 位，即\textbf{区分服务码点} DSCP (Differentiated Services CodePoint)，再后面的两位目前不使用，记为 CU (Currently Unused)。因此由 DS 字段的值所确定的服务质量实际上就是由 DS 字段中 DSCP 的值来确定的。
+\end{BookRunInItem}
+\begin{BookFigure}{区分服务码点 DSCP 占 DS 字段的前 6 位}{fig_qos_dscp}
+\input{figures/figure_qos_dscp}
+\end{BookFigure}
+\begin{BookParagraph}
+在使用 DS 字段之前，互联网的 ISP 要和用户商定一个\textbf{服务等级协定 SLA} (Service Level Agreement)。在 SLA 中指明了被支持的服务类别（可包括吞吐量、分组丢失率、时延和时延抖动、网络的可用性等）和每一类别所容许的通信量。
+\end{BookParagraph}
+\begin{BookRunInItem}{}
+网络被划分为许多个 DS 域 (DS Domain)。一个 DS 域在一个管理实体的控制下实现同样的区分服务策略。DiffServ \textbf{将所有的复杂性放在 DS 域的边界节点}(boundary node)\textbf{中，而使 DS 域内部路由器工作得尽可能简单}。边界节点可以是主机、路由器或防火墙等。为了简单起见，下面只讨论边界节点是边界路由器的情况（原理都是一样的）。\bookfigref{fig_qos_ds_domains} 给出了 DS 域、\textbf{边界路由器}(boundary router)和\textbf{内部路由器}(interior router)的示意图。图中标有 B 的路由器都是边界路由器。
+\end{BookRunInItem}

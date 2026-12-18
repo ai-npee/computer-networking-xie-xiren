@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=.028cm,y=-.028cm,font=\fontsize{8.15bp}{10.5bp}\selectfont,line width=.43pt,>=stealth]
+\tikzset{note/.style={draw,fill=white,rounded corners=2bp,inner sep=2bp},endpoint/.style={draw,minimum width=5.5mm,minimum height=5.5mm,fill=white,inner sep=1pt}}
+\draw (42,13)--(298,13) (42,13)--(42,104) (298,13)--(298,90);
+\draw[->] (145,2)--(42,2);\draw[->] (195,2)--(298,2);\node at (170,2) {1 km};
+\node at (36,7) {A};\node at (304,7) {B};
+\draw[->] (37,34)--(37,88);\node at (30,58) {\(t\)};
+\draw[->] (19,13)--(40,13);\node[anchor=east] at (12,13) {\(t=0\)};
+\draw[->] (19,95)--(40,95);\node[anchor=east] at (12,95) {\(t=2\tau-\delta\)};
+\draw[->,line width=.9pt] (42,13)--(272,56)--(297,63);
+\draw[->,line width=.9pt] (298,51)--(272,56)--(43,95);
+\draw[->,line width=.6pt] (150,33)--(211,45);
+\node[starburst,draw,starburst points=12,minimum width=10mm,minimum height=7mm,inner sep=.3bp,fill=white] at (260,33) {碰撞};
+\draw[->] (262,45)--(272,56);
+\node[note] (ad) at (102,49) {A 检测到发生碰撞};
+\draw (ad.south west)--(43,95)--(ad.south);
+\node[note] (bs) at (341,25) {B 发送数据};\draw (bs.south)--(298,51)--(bs.south west);
+\node[note] (bd) at (213,92) {B 检测到发生碰撞};
+\draw (bd.north)--(298,63)--(bd.north east);
+\draw[->] (326,51)--(301,51) (326,63)--(301,63);
+\node[anchor=west] at (329,51) {\(t=\tau-\delta\)};
+\node[anchor=west] at (329,63) {\(t=\tau\)};
+\foreach \y/\r/\l in {125/59/298,156/248/292,190/278/267,224/309/231,258/311/35}{
+ \node[endpoint] at (33,\y) {A};\node[endpoint] at (308,\y) {B};
+ \draw[fill=white] (43,\y-6) rectangle (\r,\y-1);
+ \draw[->] (\r,\y-3.5)--(\r+10,\y-3.5);
+ \ifdim\y pt>125pt
+  \ifdim\y pt<258pt
+   \draw[fill=white] (\l,\y+2) rectangle (298,\y+7);
+   \draw[->] (\l,\y+4.5)--(\l-10,\y+4.5);
+  \else
+   \draw[fill=white] (43,\y+2) rectangle (112,\y+7);
+   \draw[->] (43,\y+4.5)--(35,\y+4.5);
+  \fi
+ \fi
+}
+\node[align=center,anchor=east] at (20,125) {\(t=0\)\\A 发送数据};
+\node[align=left,anchor=west] at (323,156) {\(t=\tau-\delta\)\\B 检测到信道空闲\\发送数据};
+\node[align=left,anchor=west] at (323,190) {\(t=\tau-\delta/2\)\\发生碰撞};
+\node[align=left,anchor=west] at (323,224) {\(t=\tau\)\\B 检测到发生碰撞\\停止发送};
+\node[align=center,anchor=east] at (20,258) {\(t=2\tau-\delta\)\\A 检测到\\发生碰撞};
+\end{tikzpicture}

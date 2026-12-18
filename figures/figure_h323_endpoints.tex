@@ -1,0 +1,10 @@
+\begin{tikzpicture}[rtpfig]
+ \BookMediaCompactCloud{0}{.67}{2.05}{2.80}{\shortstack{分组交换网\\（例如，互联网）}}
+ \pic[scale=.92] at (-4.20,-.07){mediatelepc};
+ \pic[scale=.92] at (4.23,-.07){mediatelepc};
+ \node[above,inner sep=1.4pt] at (-4.20,.70){H.323 终端};
+ \node[above,inner sep=1.4pt] at (4.23,.70){H.323 终端};
+ \draw (-3.79,.03)--(-1.94,.32) (1.94,.32)--(3.82,.03);
+ \draw[<->,line width=1.30pt,black!65] (-3.83,-.58)--(3.85,-.58)
+  node[midway,above,inner sep=1.2pt]{H.323};
+\end{tikzpicture}

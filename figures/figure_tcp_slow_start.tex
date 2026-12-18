@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.20cm,y=.73cm,line width=.43pt,font=\fontsize{8.3bp}{10bp}\selectfont,>=stealth]
+  \draw[->] (0,.11)--(0,-5.64) node[below right,inner sep=1pt] {\(t\)};
+  \draw[->] (3.31,.11)--(3.31,-5.64) node[below right,inner sep=1pt] {\(t\)};
+  \node[above] at (0,.11) {发送方};
+  \node[above] at (3.31,.11) {接收方};
+  \draw[->] (0,0)--(3.31,-.68);
+  \draw[->] (3.31,-.71)--(0,-1.42);
+  \foreach \off in {0,.082}{
+    \draw[->] (0,{-1.51-\off})--(3.31,{-2.20-\off});
+    \draw[->] (3.31,{-2.29-\off})--(0,{-2.98-\off});
+  }
+  \foreach \off in {0,.070,.14,.21}{
+    \draw[->] (0,{-3.11-\off})--(3.31,{-3.81-\off});
+    \draw[->] (3.31,{-3.96-\off})--(0,{-4.66-\off});
+  }
+  \draw[->] (0,-4.88)--(3.31,-5.56);
+  \node at (1.57,-5.45) {\(\vdots\)};
+  \node[above,inner sep=1pt] at (1.58,-1.10) {确认};
+  \node[above,inner sep=1pt] at (1.58,-2.70) {确认};
+  \node[above,inner sep=1pt] at (1.66,-4.28) {确认};
+  \foreach \when/\num in {0/1,-1.51/2,-3.11/4,-4.88/8}{
+    \node[above left,inner sep=1pt] at (-.32,{\when-.19}) {\(\mathrm{cwnd}=\num\)};
+    \draw[->] (-.34,\when)--(0,\when);
+    \draw (-1.61,{\when-.30})--(-.34,{\when-.30})--(-.34,{\when+.20});
+  }
+\end{tikzpicture}

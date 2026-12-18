@@ -1,0 +1,58 @@
+\begin{BookParagraph}
+\booktableref{tab_fast_ethernet_phy}是 100 Mbit/s 以太网的新标准规定的三种不同的物理层标准。
+\end{BookParagraph}
+\begin{BookTable}{100 Mbit/s 以太网的物理层标准}{tab_fast_ethernet_phy}
+{\fontsize{8.15bp}{11bp}\selectfont
+\begin{tabular}{|p{.18\textwidth}|p{.128\textwidth}|p{.198\textwidth}|p{.36\textwidth}|}
+\hline
+\centering\textbf{名称} & \centering\textbf{媒体} & \centering\textbf{网段最大长度} & \centering\arraybackslash\textbf{特点}\\\hline
+100BASE-TX & 铜缆 & 100 m & 两对 UTP 5 类线或屏蔽双绞线 STP\\\hline
+100BASE-T4 & 铜缆 & 100 m & 4 对 UTP 3 类线或 5 类线\\\hline
+100BASE-FX & 光缆 & 2000 m & 两根光纤，发送和接收各用一根\\\hline
+\end{tabular}}
+\end{BookTable}
+\begin{BookParagraph}
+在标准中把上述的 100BASE-TX 和 100BASE-FX 合在一起称为 100BASE-X。
+\end{BookParagraph}
+\begin{BookParagraph}
+100BASE-T4 使用 4 对 UTP 3 类线或 5 类线时，使用 3 对线同时传送数据（每一对线以 \(33\frac{1}{3}\) Mbit/s 的速率传送数据），用 1 对线作为碰撞检测的接收信道。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{吉比特以太网}{sub_gigabit_ethernet}
+\begin{BookParagraph}
+IEEE 在 1997 年通过了吉比特以太网的标准 802.3z，并在 1998 年成为正式标准。几年来，吉比特以太网迅速占领了市场，成为以太网的主流产品。
+\end{BookParagraph}
+\begin{BookParagraph}
+吉比特以太网的标准 IEEE 802.3z 有以下几个特点：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}允许在 1 Gbit/s 下以全双工和半双工两种方式工作。\end{BookRunInItem}
+\begin{BookRunInItem}{}使用 IEEE 802.3 协议规定的帧格式。\end{BookRunInItem}
+\begin{BookRunInItem}{}在半双工方式下使用 CSMA/CD 协议，而在全双工方式不使用 CSMA/CD 协议。\end{BookRunInItem}
+\begin{BookRunInItem}{}与 10BASE-T 和 100BASE-T 技术向后兼容。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+吉比特以太网可用作现有网络的主干网，也可在高带宽（高速率）的应用场合中（如医疗图像或 CAD 的图形等）用来连接计算机和服务器。
+\end{BookParagraph}
+\begin{BookParagraph}
+吉比特以太网的物理层使用两种成熟的技术：一种来自现有的以太网，另一种则是美国国家标准协会 ANSI 制定的\textbf{光纤通道 FC} (Fibre Channel)。采用成熟技术就能大大缩短吉比特以太网标准的开发时间。
+\end{BookParagraph}
+\begin{BookParagraph}
+\booktableref{tab_gigabit_ethernet_phy}是吉比特以太网的物理层的标准。
+\end{BookParagraph}
+\begin{BookTable}{吉比特以太网物理层标准}{tab_gigabit_ethernet_phy}
+{\fontsize{8.15bp}{11bp}\selectfont
+\begin{tabular}{|p{.18\textwidth}|p{.128\textwidth}|p{.19\textwidth}|p{.368\textwidth}|}
+\hline
+\centering\textbf{名称} & \centering\textbf{媒体} & \centering\textbf{网段最大长度} & \centering\arraybackslash\textbf{特点}\\\hline
+1000BASE-SX & 光缆 & 550 m & 多模光纤（50 和 62.5 μm）\\\hline
+1000BASE-LX & 光缆 & 5000 m & 单模光纤（10 μm）多模光纤（50 和 62.5 μm）\\\hline
+1000BASE-CX & 铜缆 & 25 m & 使用 2 对屏蔽双绞线电缆 STP\\\hline
+1000BASE-T & 铜缆 & 100 m & 使用 4 对 UTP 5 类线\\\hline
+\end{tabular}}
+\end{BookTable}
+\begin{BookParagraph}
+现在 1000BASE-X（包括\booktableref{tab_gigabit_ethernet_phy}中的前三项）的标准是 IEEE 802.3z，而 1000BASE-T 的标准是 IEEE 802.3ab。
+\end{BookParagraph}
+\begin{BookParagraph}
+吉比特以太网工作在半双工方式时，就必须进行碰撞检测。由于数据率提高了，因此只有减小最大电缆长度或增大帧的最小长度，才能使参数 \(a\) 保持为较小的数值。若将吉比特以太网最大电缆长度减小到 10 m，那么网络的实际价值就大大减小。而若将最短帧长提高到 640 字节，则在发送短数据时开销又太大。因此，吉比特以太网仍然保持一个网段的最大长度为 100 m，但采用了\textbf{“载波延伸”}(carrier extension)的办法，使最短帧长仍为 64 字节%

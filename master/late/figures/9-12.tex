@@ -1,0 +1,24 @@
+\begin{ProofVector}[x=1bp,y=1bp]{A在BSS1、N1，B在BSS2、N2。数据由A到AP1的无线链路使用802.11，AP1到路由器R和R到AP2使用802.3，AP2到B再次使用802.11。}
+\draw[densely dotted] (74,45) ellipse[x radius=72,y radius=31];\draw[densely dotted] (279,46) ellipse[x radius=72,y radius=31];
+\ProofMobile{b}{25,48}{}\ProofMobile{b2}{48,25}{}\ProofAP{ap2}{95,44}{}
+\ProofMobile{a}{323,52}{}\ProofMobile{a2}{309,23}{}\ProofAP{ap1}{248,45}{}
+\node[draw,cylinder,shape border rotate=90,fill=white,minimum height=12bp,minimum width=18bp,inner sep=.2pt] (r) at (173,45) {};
+\node[above,inner sep=.6pt] at (r.north) {R};
+\node[draw,cloud,cloud puffs=9,cloud puff arc=105,inner sep=1pt,minimum width=56bp,minimum height=24bp] (wan) at (173,13) {互联网};
+\draw (r.south)--(wan.north);  \node[right,inner sep=.5pt] at (174,34) {0};
+\draw[-{Stealth[length=4bp]}] (ap1)--node[below,near end,inner sep=1pt]{1} (r);
+\draw[-{Stealth[length=4bp]}] (r)--node[below,near start,inner sep=1pt]{2} (ap2);
+\draw[dashed,->,shorten <=7bp,shorten >=8bp] (a)--(ap1);
+\draw[dashed,->,shorten <=7bp,shorten >=8bp] (ap2)--(b);
+\foreach \x/\lab in {59/{802.11 帧},136/{802.3 帧},211/{802.3 帧},284/{802.11 帧}}{\node[draw,fill=white,inner sep=1.3pt] at (\x,55) {\lab};}
+\node[above=4bp,inner sep=.1pt] at (b) {IP$_{\rm B}$};
+\node[below=7bp,inner sep=.2pt] at (b) {地址 MAC$_{\rm B}$};
+\node[left=5bp,inner sep=.2pt] at (b) {B};
+\node[above=4bp,inner sep=.1pt] at (a) {IP$_{\rm A}$};
+\node[below=7bp,inner sep=.2pt] at (a) {地址 MAC$_{\rm A}$};
+\node[right=5bp,inner sep=.2pt] at (a) {A};
+\node[above=4bp,inner sep=.1pt] at (ap1) {AP$_1$};\node[above=4bp,inner sep=.1pt] at (ap2) {AP$_2$};
+\node[below=5bp,inner sep=.2pt] at (ap1) {地址 BSSID$_1$};\node[below=5bp,inner sep=.2pt] at (ap2) {地址 BSSID$_2$};
+\node[align=center,inner sep=.2pt] at (78,15) {BSS$_2$\\N$_2$};
+\node[align=center,inner sep=.2pt] at (274,15) {BSS$_1$\\N$_1$};
+\end{ProofVector}

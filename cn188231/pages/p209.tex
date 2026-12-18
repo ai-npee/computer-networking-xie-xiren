@@ -1,0 +1,37 @@
+% PDF physical 220; printed 209.
+\cnStartFragmentPage{209}
+\begin{cnQuestions}
+\cnQCont
+\noindent\hfill\cnRefText{tab:cn-q464}{续表}{}\par
+\begin{cnForwardRange}
+最小地址 11100000 00000000 00000000 00000000 & 1\\
+最大地址 11100000 00000000 11111111 11111111 & \\\hline
+最小地址 11100000 00000010 00000000 00000000 & 2\\
+最大地址 11100001 11111111 11111111 11111111 & \\\hline
+其他 & 3\\
+\end{cnForwardRange}
+\setcounter{cnqpart}{0}
+\cnPart 试把以上转发表改换为另一形式，其中的目的地址范围改为前缀匹配，而转发表由 4 行增加为 5 行。
+\cnPart 若路由器收到一个分组，其目的地址是：
+\begin{cnAnswerLines}
+\cnAnswerLine \hspace*{1.6em}(a) 11100000 10000001 01010001 01010101
+\cnAnswerLine \hspace*{1.6em}(b) 11100000 00000000 11010111 01111100
+\cnAnswerLine \hspace*{1.6em}(c) 11100001 10010000 00010001 01110111
+\end{cnAnswerLines}
+\noindent 试给出每一种情况下分组应当通过的转发接口。
+\cnQ 一路由器连接到三个子网，这三个子网共同的前缀是 225.2.17/24。假定子网 $\mathrm N_1$ 要有 62 台主机，子网 $\mathrm N_2$ 要有 105 台主机，而子网 $\mathrm N_3$ 要有 12 台主机。试分配这三个子网的前缀。
+\cnQ 图\,\ref{fig:cn-q466} 是一个 SDN OpenFlow 网络。假定：
+\begin{cnFigure}{一个 SDN OpenFlow 网络}{fig:cn-q466}\input{cn188231/figures/fig4-82}\end{cnFigure}
+\begin{cnQRules}
+\item 任何来自 $\mathrm H_5$ 或 $\mathrm H_6$ 并到达输入端口 1 的且发往 $\mathrm H_1$ 或 $\mathrm H_2$ 的分组，应通过端口 2 转发出去。
+\item 任何来自 $\mathrm H_1$ 或 $\mathrm H_2$ 并到达输入端口 2 的且发往 $\mathrm H_5$ 或 $\mathrm H_6$ 的分组，应通过端口 1 转发出去。
+\item 任何从端口 1 或 2 进入的且发往 $\mathrm H_3$ 或 $\mathrm H_4$ 的分组，应交付指明的主机；
+\item $\mathrm H_3$ 或 $\mathrm H_4$ 彼此可以互相发送分组。
+\end{cnQRules}
+\noindent 试给出交换机 $\mathrm S_2$ 的流表项（即每一行的“匹配 + 动作”）。
+\cnQ SDN OpenFlow 网络\hyperref[q:cn-4-66]{同上题}。从主机 $\mathrm H_3$ 或 $\mathrm H_4$ 发出并到达 $\mathrm S_2$ 交换机的分组，应遵循以下规则：
+\begin{cnQRules}
+\item 任何来自 $\mathrm H_3$ 并到达输入端口 2 的且发往 $\mathrm H_1,\mathrm H_2,\mathrm H_5$ 或 $\mathrm H_6$ 的分组，应顺时针转发出去。
+\end{cnQRules}
+\end{cnQuestions}
+\cnEndFragmentPage

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8bp}{10bp}\selectfont]
+\cnFullBay{68}{31}{50}{}
+\cnSeqStrip{68}{30}{31}{41}{60}
+\cnWinSpan{31}{50}{105}{A 的发送窗口位置不变}
+\draw[decorate,decoration={brace,amplitude=3bp},thin] (163.2,86)--(253.2,86)
+ node[midway,above=3bp]{可用窗口};
+\cnWinPtr{31}{68}{\cnPointer{1}}
+\cnWinPtr{42}{68}{\cnPointer{2}}
+\cnWinPtr{51}{68}{\cnPointer{3}}
+\node[align=left,anchor=north west] at (8,68){已发送并\\收到确认};
+\node[anchor=north,inner sep=.6bp] at (105,63){已发送但未收到确认};
+\node[anchor=north,inner sep=.6bp] at (210,63){允许发送但尚未发送};
+\node[anchor=north,inner sep=.6bp] at (286,68){不允许发送};
+\cnFullBay{7}{31}{50}{允许接收}
+\cnSeqStrip{7}{30}{32}{33}{60}
+\cnWinSpan{31}{50}{29}{B 的接收窗口 \(=20\)}
+\node[align=left,anchor=north west] at (0,7){已发送确认\\并交付主机};
+\node[anchor=north,inner sep=.6bp] at (286,7){不允许接收};
+\foreach \x in {64.5,74.8}{\draw[cnflow] (\x,-10)--(\x,7);}
+\node[draw,thin,fill=white,anchor=north] at (70,-9){未按序收到};
+\draw[cnflow] (216,-19)--(270,-19) node[right]{时间};
+\end{tikzpicture}

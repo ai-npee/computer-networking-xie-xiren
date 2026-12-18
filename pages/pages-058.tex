@@ -1,0 +1,17 @@
+\begin{BookFigure}{时分复用可能会造成线路资源的浪费}{fig_tdm_idle_slots}
+\input{figures/figure_tdm_idle_slots}
+\end{BookFigure}
+\begin{BookParagraph}
+统计时分复用 STDM (Statistic TDM)是一种改进的时分复用，它能明显地提高信道的利用率。\textbf{集中器}(concentrator)常使用这种统计时分复用。\bookfigref{fig_stdm_concentrator} 是统计时分复用的原理图。一个使用统计时分复用的集中器连接 4 个低速用户，然后将其数据集中起来通过高速线路发送到一个远地计算机。
+\end{BookParagraph}
+\begin{BookFigure}{统计时分复用的工作原理}{fig_stdm_concentrator}
+\input{figures/figure_stdm_concentrator}
+\end{BookFigure}
+\begin{BookParagraph}
+统计时分复用使用 STDM 帧来传送复用的数据。但每一个 STDM 帧中的时隙数小于连接在集中器上的用户数。各用户有了数据就随时发往集中器的输入缓存，然后集中器按顺序依次扫描输入缓存，把缓存中的输入数据放入 STDM 帧中。对没有数据的缓存就跳过去。当一个帧的数据放满了，就发送出去。可以看出，STDM 帧不是固定分配时隙，而是按需动态地分配时隙。因此，统计时分复用可以提高线路的利用率。我们还可以看出，在输出线路上，某一个用户所占用的时隙并不是周期性地出现的。因此，统计时分复用又称为\textbf{异步时分复用}，而普通的时分复用称为\textbf{同步时分复用}。这里应注意的是，虽然统计时分复用的输出线路上的数据率小于各输入线路数据率的总和，\textbf{但从平均的角度来看，这二者是平衡的}。假定所有的用户都不间断地向集中器发送数据，那么集中器肯定无法应付，它内部设置的缓存都将溢出，所以集中器能够正常工作的前提是假定各用户都是间歇地工作的。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于 STDM 帧中的时隙并不是固定地分配给某个用户的，因此在每个时隙中还必须有用户的地址信息，这是统计时分复用必须有的和不可避免的一些开销。\bookfigref{fig_stdm_concentrator} 中输出线路上每个时隙之前的短时隙（白色）就用于放入这样的地址信息。使用统计时分复用的集中器也叫作\textbf{智能复用器}，它能提供对整个报文的存储转发能力（但大多数复用器一次只能存储一个字符或一个比特），通过排队方式使各用户更合理地共享信道。此外，许多集中器还可能具有路由选择、数据压缩、前向纠错等功能。
+\end{BookParagraph}
+\begin{BookParagraph}
+最后要强调一下，TDM 帧和 STDM 帧都是在物理层传送的比特流中所划分的帧。这种%

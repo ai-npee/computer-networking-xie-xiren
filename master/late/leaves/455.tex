@@ -1,0 +1,26 @@
+% Physical 466; original printed 455.
+\begin{ProofAnswerContinuation}这时 TCP 报文段的数据部分的长度将小于 65495 字节。\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{5-28}{ans:5-28}分别是 n 和 m。\end{ProofAnswer}
+\begin{ProofAnswer}{5-29}{ans:5-29}还未重传就收到了对更高序号的确认。\end{ProofAnswer}
+\begin{ProofAnswer}{5-30}{ans:5-30}在发送时延可忽略的情况下，最大数据率 $=26.2$ Mbit/s。\end{ProofAnswer}
+\begin{ProofAnswer}{5-31}{ans:5-31}最大吞吐量为 25.5 Mbit/s。信道利用率为 $25.5/1000=2.55\%$。\end{ProofAnswer}
+\begin{ProofAnswer}{5-33}{ans:5-33}(1) $\mathrm{RTO}=4.5\ \mathrm{s}$。\par (2) $\mathrm{RTO}=4.75\ \mathrm{s}$。\end{ProofAnswer}
+\begin{ProofAnswer}{5-34}{ans:5-34}三次算出加权平均往返时间分别为 29.6 ms, 29.84 ms 和 29.256 ms。\par 可以看出，RTT 的样本值变化多达 20\%时，加权平均往返时间 $\mathrm{RTT}_S$ 的变化却很小。\end{ProofAnswer}
+\begin{ProofAnswer}{5-35}{ans:5-35}(1) 10 RTT； (2) 14 RTT； (3) 有效吞吐率 $=119.8$ Mbit/s。链路带宽利用率 $=11.98\%$。\end{ProofAnswer}
+\begin{ProofAnswer}{5-36}{ans:5-36}拥塞窗口与 RTT 的关系如下（只给出了部分数据）：\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\renewcommand{\arraystretch}{1.08}\begin{tabular}{|c|*{6}{c|}}\hline
+\makebox[65bp]{\textbf{RTT}}&0&4&9&11&14&18\\\hline
+\textbf{拥塞窗口}(pkt)&1&2&3&2&2&2\\\hline
+\end{tabular}\end{BookUnnumberedTable}
+\begin{ProofAnswer}{5-38}{ans:5-38}拥塞窗口大小分别为：1, 2, 4, 8, 9, 10, 11, 12, 1, 2, 4, 6, 7, 8, 9。\end{ProofAnswer}
+\begin{ProofAnswer}{5-39}{ans:5-39}(1) 拥塞窗口与 RTT 的关系曲线如\bookfigref{fig:a-9}所示。\end{ProofAnswer}
+\input{master/late/figures/a-9}
+\begin{ProofAnswerContinuation}
+(2) 慢开始时间间隔：[$\mathrm{RTT}=1,\mathrm{RTT}=6$] 和 [$\mathrm{RTT}=23,\mathrm{RTT}=26$]。\par
+(3) 拥塞避免时间间隔：[$\mathrm{RTT}=6,\mathrm{RTT}=16$] 和 [$\mathrm{RTT}=17,\mathrm{RTT}=22$]。\par
+(4) 在 $\mathrm{RTT}=16$ 之后发送方通过收到三个重复的确认检测到丢失了报文段。在 $\mathrm{RTT}=22$ 之后发送方是通过超时检测到丢失了报文段。\par
+(5) 在 $\mathrm{RTT}=1$ 发送时，门限 ssthresh 被设置为 32。\par
+\hspace*{1.5em}在 $\mathrm{RTT}=18$ 发送时，门限 ssthresh 被设置为发生拥塞时的一半，即 21。\par
+\hspace*{1.5em}在 $\mathrm{RTT}=24$ 发送时，门限 ssthresh 是 13。
+\end{ProofAnswerContinuation}

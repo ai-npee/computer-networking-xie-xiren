@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.5bp}{10.2bp}\selectfont]
+\draw[fill=black!23] (1,16) arc (180:360:25bp and 6bp)--(51,59)--(1,59)--cycle;
+\draw[fill=black!8] (26,59) ellipse (25bp and 6.8bp);
+\node[fill=white] at (26,44){安全信道};\draw[dotted,line width=.75bp] (7,34)--(45,34);
+\node[fill=white] at (25,24){流表};
+\node[align=center] at (-7,35){网\\络\\设\\备};\node at (26,2){OpenFlow 交换机};
+\draw[shading=axis,left color=black!12,right color=black!54] (118,26) rectangle (135,62);
+\draw[fill=black!50] (135,26)--(138,29)--(138,64)--(135,62)--cycle;
+\draw[thin] (118,45)--(135,45) (120,53) rectangle (127,57);
+\node[align=center] at (126,14){SDN 远程\\控制器};
+\draw[cnboth] (54,46)--node[above,sloped]{OpenFlow 协议}(114,53);
+\end{tikzpicture}

@@ -1,0 +1,45 @@
+\begin{BookParagraph}
+例如在前面的\bookfigref{fig_ip_packet_hops}中，主机 \(\mathrm H_1\) 经过 5 个路由器连接到另一个主机 \(\mathrm H_2\)，中间经过了 6 个网络或经过 6 跳。或者说，\(\mathrm H_1\) 到 \(\mathrm H_2\) 的距离是 6。在图中并没有画出网络。在讨论路由选择问题时，在主机和路由器之间或在路由器之间的网络，往往都用一条线段来表示。需要注意的是，到直接连接的网络的距离也可定义为 0。但这两种不同的定义对实现协议 RIP 并无影响，因为这对选择最佳路由的过程其实是一样的。
+\end{BookParagraph}
+\begin{BookParagraph}
+RIP 不能在两个网络之间同时使用多条路由。RIP 选择一条具有最少网络数的路由（即最短路由），哪怕还存在另一条高速（低时延）但网络数较多的路由。
+\end{BookParagraph}
+\begin{BookParagraph}
+本节讨论的 RIP 协议和下一节要讨论的 OSPF 协议，都是分布式路由选择协议。它们的共同特点就是每一个路由器都要不断地和其他一些路由器交换路由信息。我们一定要弄清以下三个要点，即\textbf{和哪些路由器交换信息？交换什么信息？在什么时候交换信息？}
+\end{BookParagraph}
+\begin{BookParagraph}
+协议 RIP 的特点是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{仅和相邻路由器交换信息}。如果两个路由器之间的通信不需要经过另一个路由器，那么这两个路由器就是相邻的。协议 RIP 规定，不相邻的路由器不交换信息。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+路由器交换的信息是\textbf{当前本路由器所知道的全部信息，即自己现在的路由表}。也就是说，交换的信息是：“我到本自治系统中所有网络的（最短）距离，以及到每个网络应经过的下一跳路由器”。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{按固定的时间间隔}交换路由信息，例如，每隔 30 秒。然后路由器根据收到的路由信息更新路由表。当网络拓扑发生变化时，路由器也及时向相邻路由器通告拓扑变化后的路由信息。网络中的主机虽然也运行协议 RIP，但只被动地接收路由器发来的路由信息。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+这里要强调一点：路由器在\textbf{刚刚开始工作时}，它的路由表是空的。然后路由器就得出到直接相连的几个网络的距离（这些距离定义为 1）。接着，每一个路由器也只和\textbf{数目非常有限}的相邻路由器交换并更新路由信息。但经过若干次的更新后，所有的路由器最终都会知道到达本自治系统中任何一个网络的最短距离和下一跳路由器的地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+看起来协议 RIP 有些奇怪，因为“我的路由表中的信息要依赖于你的，而你的信息又依赖于我的。”然而事实证明，通过这样的方式——“我告诉别人一些信息，而别人又告诉我一些信息。我再把我知道的更新后的信息告诉别人，别人也这样把更新后的信息再告诉我”，最后在自治系统中所有的节点都得到了正确的路由选择信息。在一般情况下，协议 RIP 可以\textbf{收敛}，并且过程也较快。“收敛”就是在自治系统中所有的节点都得到正确的路由选择信息的过程。
+\end{BookParagraph}
+\begin{BookParagraph}
+路由表中最主要的信息就是：到某个网络的距离（即最短距离），以及应经过的下一跳地址。路由表更新的原则是找出到每个目的网络的\textbf{最短距离}。这种更新算法又称为\textbf{距离向量算法}。下面就是协议 RIP 使用的距离向量算法。
+\end{BookParagraph}
+\begin{BookRunInHeading}{距离向量算法}{topic_rip_distance_vector}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+对\textbf{每一个相邻路由器}发送过来的 RIP 报文，执行以下步骤：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+对地址为 X 的相邻路由器发来的 RIP 报文，先修改此报文中的\textbf{所有项目}：把“下一跳”字段中的地址都改为 X，并把所有的“距离”字段的值加 1（见后面的\bookreftext{explain_rip_increment}{解释 1}）。每一个项目都有三个关键数据，即：到目的网络 Net，距离是 \(d\)，下一跳路由器是 X。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+对修改后的 RIP 报文中的每一个项目，进行以下步骤：\par
+若原来的路由表中没有目的网络 Net，则把该项目添加到路由表中（见\bookreftext{explain_rip_new_network}{解释 2}）。\par
+否则（即在路由表中有目的网络 Net，这时就再查看下一跳路由器地址）。

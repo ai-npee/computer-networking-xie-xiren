@@ -1,0 +1,26 @@
+西洋到西班牙的长达 6600 公里的海底光缆 MAREA，在 2018 年 2 月已投入商业运营。这根光缆共有 8 个光纤对，每根光纤的传输速率可达到 26.2 Tbit/s。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{码分复用}{sub_code_division_multiplexing}
+\begin{BookParagraph}
+\textbf{码分复用 CDM} (Code Division Multiplexing)是另一种共享信道的方法。当码分复用信道为多个不同地址的用户所共享时，就称为\textbf{码分多址 CDMA} (Code Division Multiple Access)。每一个用户可以在同样的时间使用同样的频带进行通信。\textbf{由于各用户使用经过特殊挑选的不同码型，因此各用户之间不会造成干扰}。码分复用最初用于军事通信，因为这种系统发送的\textbf{信号有很强的抗干扰能力，其频谱类似于白噪声，不易被敌人发现}。随着技术的进步，CDMA 设备的价格大幅度下降，体积大幅度缩小，因而现在已广泛使用在民用的移动通信中，特别是在无线局域网中。采用 CDMA 可提高通信的话音质量和数据传输的可靠性，减少干扰对通信的影响，增大通信系统的容量（是使用 GSM 的 4～5 倍\booknote{GSM (Global System for Mobile)即全球移动通信系统，是欧洲和我国现在广泛使用的移动通信体制。}），降低手机的平均发射功率，等等。下面简述其工作原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 CDMA 中，每一个比特时间再划分为 \(m\) 个短的间隔，称为\textbf{码片}(chip)。通常 \(m\) 的值是 64 或 128。在下面的原理性说明中，为了画图简单起见，我们设 \(m\) 为 8。
+\end{BookParagraph}
+\begin{BookParagraph}
+使用 CDMA 的每一个站被指派一个唯一的 \(m\) bit \textbf{码片序列}(chip sequence)。一个站如果要发送比特 1，则发送它自己的 \(m\) bit 码片序列。如果要发送比特 0，则发送该码片序列的二进制反码。例如，指派给 S 站的 8 bit 码片序列是 00011011。当 S 发送比特 1 时，它就发送序列 00011011，而当 S 发送比特 0 时，就发送 11100100。为了方便，我们按惯例将码片中的 0 记为\(-1\)，将 1 记为\(+1\)。因此 S 站的码片序列是\((-1\,{-1}\,{-1}\,{+1}\,{+1}\,{-1}\,{+1}\,{+1})\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+现假定 S 站要发送信息的数据率为 \(b\) bit/s。由于每一个比特要转换成 \(m\) 个比特的码片，因此 S 站实际上发送的数据率提高到 \(mb\) bit/s，同时 S 站所占用的频带宽度也提高到原来数值的 \(m\) 倍。这种通信方式是\textbf{扩频}(spread spectrum)通信中的一种。扩频通信通常有两大类。一种是\textbf{直接序列扩频 DSSS} (Direct Sequence Spread Spectrum)，如上面讲的使用码片序列就是这一类。另一种是\textbf{跳频扩频 FHSS} (Frequency Hopping Spread Spectrum)。
+\end{BookParagraph}
+\begin{BookParagraph}
+CDMA 系统的一个重要特点就是这种体制给每一个站分配的码片序列不仅必须各不相同，并且还必须互相\textbf{正交}(orthogonal)。在实用的系统中是使用\textbf{伪随机码序列}。
+\end{BookParagraph}
+\begin{BookParagraph}
+用数学公式可以很清楚地表示码片序列的这种正交关系。令向量 \(\boldsymbol S\) 表示站 S 的码片向量，再令 \(\boldsymbol T\) 表示其他任何站的码片向量。两个不同站的码片序列正交，就是向量 \(\boldsymbol S\) 和 \(\boldsymbol T\) 的规格化\textbf{内积}(inner product)都是 0：
+\begin{BookEquation}{eq_cdma_orthogonal}
+\boldsymbol S\boldsymbol\cdot\boldsymbol T\equiv\frac{1}{m}\sum_{i=1}^{m}S_iT_i=0
+\end{BookEquation}
+例如，向量 \(\boldsymbol S\) 为\((-1\,{-1}\,{-1}\,{+1}\,{+1}\,{-1}\,{+1}\,{+1})\)，
+\hfil\break{}同时设向量 \(\boldsymbol T\) 为\((-1\,{-1}\,{+1}\,{-1}\,{+1}\,{+1}\,{+1}\,{-1})\)，这相当于 T 站的码片序列为 00101110。将向量 \(\boldsymbol S\) 和 \(\boldsymbol T\) 的各分量值代入\eqref{eq_cdma_orthogonal}式就可看出这两个码片序列是正交的。不仅如此，向量 \(\boldsymbol S\) 和各站码片反码的向量的内积也是 0。另外一点也很重要，即任何一个码片向量和该码片向量自己的规格化内积都是 1：

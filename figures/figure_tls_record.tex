@@ -1,0 +1,8 @@
+\begin{tikzpicture}[tlsdrawing]
+ \draw[fill=white] (-3.94,-.34) rectangle (3.94,.37);
+ \foreach \x in {-2.81,-1.60,-.42,2.65}{\draw (\x,-.34)--(\x,.37);}
+ \foreach \x/\text in {-3.38/类型,-2.21/版本,-1.03/长度,1.12/{明\;文\;记\;录},3.29/MAC}
+  {\node at (\x,.015) {\text};}
+ \draw[tlsspan] (-.42,.40)--(3.94,.40);
+ \node[above,inner sep=1.55pt] at (1.76,.60) {对这部分用 \(K_{\mathrm A}\) 加密};
+\end{tikzpicture}

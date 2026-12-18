@@ -1,0 +1,37 @@
+\begin{BookParagraph}
+下面三种状态行在响应报文中是经常见到的。
+\end{BookParagraph}
+\begin{BookProtocolExample}
+\BookProtocolLine{HTTP/1.1 202 Accepted}{\{接受\}}
+\BookProtocolLine{HTTP/1.1 400 Bad Request}{\{错误的请求\}}
+\BookProtocolLine{Http/1.1 404 Not Found}{\{找不到\}}
+\end{BookProtocolExample}
+\begin{BookParagraph}
+若请求的网页从 \nolinkurl{http://www.ee.xyz.edu/index.html} 转移到了一个新的地址，则响应报文的状态行和一个首部行就是下面的形式：
+\end{BookParagraph}
+\begin{BookProtocolExample}[.65]
+\BookProtocolLine{HTTP/1.1 301 Moved Permanently}{\{永久性地转移了\}}
+\BookProtocolLine{Location: \nolinkurl{http://www.xyz.edu/ee/index.html}}{\{新的 URL\}}
+\end{BookProtocolExample}
+\begin{BookRunInHeading}{在服务器上存放用户的信息}{head_www_http_cookie}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在本节（\ref{sec_www_http} 节）第 \ref{head_www_http_operation} 小节“HTTP 的操作过程”中已经讲过，HTTP 是无状态的。这样做虽然简化了服务器的设计，但在实际工作中，一些万维网站点却常常希望能够识别用户。例如，在网上购物时，一个顾客要购买多种物品。当他把选好的一件物品放入“购物车”后，他还要继续浏览和选购其他物品。因此，服务器需要记住用户的身份，使他接着选购的一些物品能够放入同一个“购物车”中，这样就便于集中结账。有时某些万维网站点也可能想限制某些用户的访问。要做到这一点，可以在 HTTP 中使用 Cookie。在 RFC 6265 中对 Cookie 进行了定义，规定万维网站点可以使用 Cookie 来跟踪用户。Cookie 原意是“小甜饼”（广东人用方言音译为“曲奇”），目前尚无标准译名，在这里 Cookie 表示在 HTTP 服务器和客户之间传递的状态信息。现在很多网站都已广泛使用 Cookie。
+\end{BookParagraph}
+\begin{BookParagraph}
+Cookie 是这样工作的：当用户 A 浏览某个使用 Cookie 的网站时，该网站的服务器就为 A 产生一个唯一的识别码，并以此作为索引在服务器的后端数据库中产生一个项目。接着在给 A 的 HTTP 响应报文中添加一个叫作 Set-cookie 的首部行。这里的“首部字段名”就是“Set-cookie”，而后面的“值”就是赋予该用户的“识别码”。例如这个首部行是这样的：
+\end{BookParagraph}
+\begin{BookProtocolExample}
+\BookProtocolLine{Set-cookie: 31d4d96e407aad42}{}
+\end{BookProtocolExample}
+\begin{BookParagraph}
+当 A 收到这个响应时，其浏览器就在它管理的特定 Cookie 文件中添加一行，其中包括这个服务器的主机名和 Set-cookie 后面给出的识别码。当 A 继续浏览这个网站时，每发送一个 HTTP 请求报文，其浏览器就会从其 Cookie 文件中取出这个网站的识别码，并放到 HTTP 请求报文的 Cookie 首部行中：
+\end{BookParagraph}
+\begin{BookProtocolExample}
+\BookProtocolLine{Cookie: 31d4d96e407aad42}{}
+\end{BookProtocolExample}
+\begin{BookParagraph}
+于是，这个网站就能够跟踪用户 \texttt{31d4d96e407aad42}（用户 A）在该网站的活动。需要注意的是，服务器并不需要知道这个用户的真实姓名以及其他的信息。但服务器能够知道用户 \texttt{31d4d96e407aad42} 在什么时间访问了哪些页面，以及访问这些页面的顺序。如果 A 是在网上购物，那么这个服务器可以为 A 维护一个所购物品的列表，使 A 在结束这次购物时可以一起付费。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果 A 在几天后再次访问这个网站，那么他的浏览器会在其 HTTP 请求报文中继续使用首部行 \texttt{Cookie: 31d4d96e407aad42}，而这个网站服务器根据 A 过去的访问记录可以向他推荐商品。如果 A 已经在该网站登记过和使用过信用卡付费，那么这个网站就已经保%

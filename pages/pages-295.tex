@@ -1,0 +1,28 @@
+向另一个邮件服务器 B 发送邮件时，A 就作为 SMTP 客户，而 B 是 SMTP 服务器。反之，当 B 向 A 发送邮件时，B 就是 SMTP 客户，而 A 就是 SMTP 服务器。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_mail_components} 给出了计算机之间发送和接收电子邮件的几个重要步骤。请注意，SMTP 和 POP3（或 IMAP）都是使用 TCP 连接来传送邮件的，使用 TCP 的目的是为了可靠地传送邮件。
+\end{BookParagraph}
+\begin{BookCircleNote}{fig_mail_step_compose}
+发件人调用计算机中的用户代理撰写和编辑要发送的邮件。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_mail_step_submit}
+发件人点击屏幕上的“发送邮件”按钮，把发送邮件的工作全部交给用户代理来完成。用户代理把邮件用 SMTP 协议发给发送方邮件服务器。用户代理充当 SMTP 客户，而发送方邮件服务器充当 SMTP 服务器。用户代理所进行的这些工作，用户是看不到的。有的用户代理可以让用户在屏幕上看见邮件发送的进度显示。用户所使用的邮件服务器究竟在什么地方，用户并不知道，也没必要知道。实际上，用户在把写好的信件交付给用户代理后，就什么都不用管了。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_mail_step_queue}
+SMTP 服务器收到用户代理发来的邮件后，就把邮件临时存放在邮件缓存队列中，等待发送到接收方的邮件服务器（等待时间的长短取决于邮件服务器的处理能力和队列中待发送的信件的数量。但这种等待时间一般都远远大于分组在路由器中等待转发的排队时间）。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_mail_step_send}
+发送方邮件服务器的 SMTP 客户与接收方邮件服务器的 SMTP 服务器建立 TCP 连接，然后就把邮件缓存队列中的邮件依次发送出去。请注意，\textbf{邮件不会在互联网中的某个中间邮件服务器落地}。如果 SMTP 客户还有一些邮件要发送到同一个邮件服务器，那么可以在原来已建立的 TCP 连接上重复发送。如果 SMTP 客户无法和 SMTP 服务器建立 TCP 连接（例如，接收方服务器过负荷或出了故障），那么要发送的邮件就会继续保存在发送方的邮件服务器中，并在稍后一段时间再进行新的尝试。如果 SMTP 客户超过了规定的时间还不能把邮件发送出去，那么发送方邮件服务器就把这种情况通知用户代理。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_mail_step_store}
+运行在接收方邮件服务器中的 SMTP 服务器进程收到邮件后，把邮件放入收件人的用户邮箱中，等待收件人进行读取。
+\end{BookCircleNote}
+\begin{BookCircleNote}{fig_mail_step_read}
+收件人在打算收信时，就运行计算机中的用户代理，使用 POP3（或 IMAP）协议读取发送给自己的邮件。请注意，在\bookfigref{fig_mail_components} 中，POP3 服务器和 POP3 客户之间的箭头表示的是邮件传送的方向。但它们之间的通信是由 POP3 客户发起的。
+\end{BookCircleNote}
+\begin{BookParagraph}
+请注意这里有两种不同的通信方式。一种是\textbf{“推”}(push)：SMTP 客户把邮件“推”给 SMTP 服务器。另一种是\textbf{“拉”}(pull)：POP3 客户把邮件从 POP3 服务器“拉”过来。细心的读者可能会想到这样的问题：如果让\bookfigref{fig_mail_components} 中的邮件服务器程序就在发送方和接收方的计算机中运行，那么岂不是可以直接把邮件发送到收件人的计算机中？
+\end{BookParagraph}
+\begin{BookParagraph}
+答案是“不行”。这是因为并非所有的计算机都能运行邮件服务器程序。有些计算机可能没有足够的存储空间来运行允许程序在后台运行的操作系统，或是可能没有足够的 CPU 能力来运行邮件服务器程序。更重要的是，邮件服务器程序必须不间断地运行，每天 24 小时都必须不间断地连接在互联网上，否则就可能使很多外面发来的邮件无法接收。这样看来，让用户的计算机运行邮件服务器程序显然是不现实的（一般用户在不使用计算机时就将机器关闭）。让来信暂时存储在用户的邮件服务器中，而当用户方便时就从邮件服务器的用户信箱中读取来信，则是一种比较合理的做法。在 Foxmail 中使用一种“特快专递”服务。这种服务就是从发件人的用户代理直接利用 SMTP 把邮件发送到接收方邮件服务器。这就加快了邮件的交付（省去在发送方邮件服务器中的排队等待时间）。但这种“特快专递”和邮%

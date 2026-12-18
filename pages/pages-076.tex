@@ -1,0 +1,20 @@
+\begin{BookFigure}{用字节填充法解决透明传输的问题}{fig_byte_stuffing}
+\input{figures/figure_byte_stuffing}
+\end{BookFigure}
+\begin{BookRunInHeading}{差错检测}{topic_datalink_error_detection}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+现实的通信链路都不会是理想的。这就是说，比特在传输过程中可能会产生差错：1 可能会变成 0，而 0 也可能变成 1。这就叫作\textbf{比特差错}。比特差错是传输差错中的一种。本小节所说的“差错”，如无特殊说明，就是指“比特差错”。在一段时间内，传输错误的比特占所传输比特总数的比率称为\textbf{误码率 BER} (Bit Error Rate)。例如，误码率为 \(10^{-10}\) 时，表示平均每传送 \(10^{10}\) 个比特就会出现一个比特的差错。误码率与信噪比有很大的关系。如果设法提高信噪比，就可以使误码率减小。实际的通信链路并非是理想的，它不可能使误码率下降到零。因此，为了保证数据传输的可靠性，在计算机网络传输数据时，必须采用各种差错检测措施。目前在数据链路层广泛使用了\textbf{循环冗余检验 CRC} (Cyclic Redundancy Check)的检错技术。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们通过一个简单的例子来说明循环冗余检验的原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+在发送端，先把数据划分为组，假定每组 \(k\) 个比特。现假定待传送的数据 \(M=101001\)（\(k=6\)）。CRC 运算就是在数据 \(M\) 的后面添加供差错检测用的 \(n\) 位\textbf{冗余码}，然后构成一个帧发送出去，一共发送 \((k+n)\) 位。在所要发送的数据后面增加 \(n\) 位的冗余码，虽然增大了数据传输的开销，但却可以进行差错检测。当传输可能出现差错时，付出这种代价往往是很值得的。
+\end{BookParagraph}
+\begin{BookParagraph}
+这 \(n\) 位冗余码可用以下方法得出。用二进制的\textbf{模 2 运算}\booknote{用模 2 运算进行加法时不进位，例如，\(1111+1010=0101\)。减法和加法一样，按加法规则计算。}进行 \(2^n\) 乘 \(M\) 的运算，这相当于在 \(M\) 后面添加 \(n\) 个 0。得到的 \((k+n)\) 位的数除以收发双方事先商定的长度为 \((n+1)\) 位的除数 \(P\)，得出商是 \(Q\) 而\textbf{余数是 \(R\)}（\(n\) 位，比 \(P\) 少一位）。关于除数 \(P\) 下面还要介绍。在\bookfigref{fig_crc_long_division}所示的例子中，\(M=101001\)（即 \(k=6\)）。假定除数 \(P=1101\)（即 \(n=3\)）。经模 2 除法运算后的结果是：商 \(Q=110101\)（这个商并没有什么用处），而余数 \(R=001\)。这个余数 \(R\) 就作为冗余码拼接在数据 \(M\) 的后面发送出去。这种为了进行检错而添加的冗余码常称为\textbf{帧检验序列 FCS} (Frame Check Sequence)。因此加上 FCS 后发送的帧是 101001001（即 \(2^nM+\mathrm{FCS}\)），共有 \((k+n)\) 位。
+\end{BookParagraph}
+\begin{BookParagraph}
+顺便说一下，循环冗余检验 CRC 和帧检验序列 FCS 并不是同一个概念。CRC 是一种\textbf{检错方法}，而 FCS 是添加在数据后面的\textbf{冗余码}，在检错方法上可以选用 CRC，但也可不选用 CRC。
+\end{BookParagraph}

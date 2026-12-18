@@ -1,0 +1,43 @@
+ \(\mathrm R_4\) 应当怎样构造自己的转发表呢？这需要经过两次递归查找。
+\end{BookParagraph}
+\begin{BookFigure}{BGP 路由的起点、经过的 AS 和终点}{fig_bgp_route_next_hop}
+\bookinput{figures/chapter-four-48}
+\end{BookFigure}
+\begin{BookParagraph}
+首先，\(\mathrm R_4\) 要把这条 BGP 路由的起点进行转换。原来的 BGP 路由是“\(\mathrm R_1\to\mathrm X\)”，路由的起点 \(\mathrm R_1\) 并不在 \(\mathrm{AS}_2\) 中。\(\mathrm{AS}_2\) 中的路由器都不能识别 \(\mathrm R_1\)。因此现在 \(\mathrm R_4\) 要把 BGP 路由的起点改为 \(\mathrm R_1\) 的对等端 \(\mathrm R_2\)，把 BGP 路由变为“\(\mathrm R_2\to\mathrm R_1\to\mathrm X\)”。由于 \(\mathrm R_2\) 位于 \(\mathrm{AS}_2\) 中，因此 \(\mathrm{AS}_2\) 里面的所有路由器都能把分组转发到 \(\mathrm R_2\)，然后就能再经过 \(\mathrm R_1\)，最后到达前缀 X。
+\end{BookParagraph}
+\begin{BookParagraph}
+其次，\(\mathrm R_4\) 要利用内部网关协议，找到从 \(\mathrm R_4\) 到 \(\mathrm R_2\) 的最佳路由中的下一跳。在本例中，查出下一跳是 \(\mathrm R_3\)。于是 \(\mathrm R_4\) 在转发表中增加了到达前缀 X 的下一跳是 \(\mathrm R_3\) 这一项目。
+\end{BookParagraph}
+\begin{BookUnnumberedTable}
+\begin{tabular}{|>{\centering\arraybackslash}p{.13\linewidth}|>{\centering\arraybackslash}p{.12\linewidth}|p{.55\linewidth}|}\hline
+\textbf{前缀匹配}&\textbf{下一跳}&\multicolumn{1}{c|}{\textbf{注释}}\\\hline
+X&\(\mathrm R_3\)&转发表中有下一跳 \(\mathrm R_3\) 表示前缀 X 可达。\\\hline
+\end{tabular}
+\end{BookUnnumberedTable}
+\begin{BookParagraph}
+用类似的方法，路由器 \(\mathrm R_3\) 也在自己的转发表中增加了到达前缀 X 的项目。
+\end{BookParagraph}
+\begin{BookUnnumberedTable}
+\begin{tabular}{|>{\centering\arraybackslash}p{.13\linewidth}|>{\centering\arraybackslash}p{.12\linewidth}|p{.55\linewidth}|}\hline
+\textbf{前缀匹配}&\textbf{下一跳}&\multicolumn{1}{c|}{\textbf{注释}}\\\hline
+X&\(\mathrm R_2\)&转发表中有下一跳 \(\mathrm R_2\) 表示前缀 X 可达。\\\hline
+\end{tabular}
+\end{BookUnnumberedTable}
+\begin{BookParagraph}
+这样，路由器 \(\mathrm R_4\) 只要收到要到达前缀 X 的分组，都按照 \(\mathrm R_4\to\mathrm R_3\to\mathrm R_2\to\mathrm R_1\to\mathrm X\) 的路径，最后到达前缀 X。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，每一个路由器收到一条新的 BGP 路由通告后，必须经过上述步骤，才能在自己的转发表中，增加到达终点的“下一跳”的相应项目。
+\end{BookParagraph}
+\begin{BookParagraph}
+在实际的转发表中，“前缀匹配”项目都用 CIDR 记法表示。由于路由器有两个以上的接口，因此“下一跳”项目用进入该路由器的接口的 IP 地址来表示。在讲解协议 BGP 的原理时，我们就用更简洁的符号来表示。
+\end{BookParagraph}
+\begin{BookRunInHeading}{三种不同的自治系统 AS}{topic_bgp_as_types}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在互联网中自治系统 AS 的数量非常之多，其连接图也是相当复杂的。但归纳起来，可以把 AS 划分为\bookfigref{fig_bgp_as_relationships}中所示的三大类，即\textbf{末梢 AS} (stub AS)、\textbf{穿越 AS} (transit AS)和\textbf{对等 AS} (peering AS)。
+\end{BookParagraph}
+\begin{BookFigure}{几种不同类型的 AS}{fig_bgp_as_relationships}
+\bookinput{figures/chapter-four-49}
+\end{BookFigure}

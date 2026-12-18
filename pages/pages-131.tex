@@ -1,0 +1,35 @@
+址和 MAC 地址常常作为同义词出现。物理地址的反义词就是虚拟地址、软件地址或逻辑地址，IP 地址就属于这类地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_ip_mac_layer_distinction}说明了这两种地址的区别。从层次的角度看，\textbf{MAC 地址是数据链路层使用的地址}，而 \textbf{IP 地址是网络层和以上各层使用的地址，是一种逻辑地址}（称 IP 地址为逻辑地址是因为 IP 地址是用软件实现的）。
+\end{BookParagraph}
+\begin{BookFigure}{IP 地址与 MAC 地址的区别}{fig_ip_mac_layer_distinction}
+\bookinput{figures/chapter-four-15}
+\end{BookFigure}
+\begin{BookParagraph}
+在发送数据时，数据从高层下到低层，然后才到通信链路上传输。使用 IP 地址的 IP 数据报一旦交给数据链路层，就被封装成 MAC 帧。MAC 帧在传送时使用的源地址和目的地址都是 MAC 地址，这两个 MAC 地址都写在 MAC 帧的首部中。
+\end{BookParagraph}
+\begin{BookParagraph}
+连接在通信链路上的设备（主机或路由器）在收到 MAC 帧时，根据 MAC 帧首部中的 MAC 地址决定收下或丢弃。只有在剥去 MAC 帧的首部和尾部后把 MAC 层的数据上交给网络层后，网络层才能在 IP 数据报的首部中找到源 IP 地址和目的 IP 地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，IP 地址放在 IP 数据报的首部，而 MAC 地址则放在 MAC 帧的首部。在网络层和网络层以上使用的是 IP 地址，而数据链路层及以下使用的是 MAC 地址。在\bookfigref{fig_ip_mac_layer_distinction}中，当 IP 数据报插入到数据链路层的 MAC 帧以后，整个的 IP 数据报就成为 MAC 帧的数据，因而在数据链路层看不见数据报的 IP 地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[a]{fig_ip_mac_end_to_end}画的是三个局域网用两个路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\) 互连起来。现在主机 \(\mathrm H_1\) 要和主机 \(\mathrm H_2\) 通信。这两台主机的 IP 地址分别是 \(\mathrm{IP}_1\) 和 \(\mathrm{IP}_2\)，而它们的 MAC 地址分别为 \(\mathrm{MAC}_1\) 和 \(\mathrm{MAC}_2\)。通信的路径是：\(\mathrm H_1\)\(\to\)经过 \(\mathrm R_1\) 转发\(\to\)再经过 \(\mathrm R_2\) 转发\(\to\)\(\mathrm H_2\)。路由器 \(\mathrm R_1\) 因同时连接到两个局域网上，因此它有两个 MAC 地址，即 \(\mathrm{MAC}_3\) 和 \(\mathrm{MAC}_4\)。同理，路由器 \(\mathrm R_2\) 也有两个 MAC 地址 \(\mathrm{MAC}_5\) 和 \(\mathrm{MAC}_6\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[b]{fig_ip_mac_end_to_end}特别强调了 IP 地址与 MAC 地址所使用的位置的不同。\booktableref{tab_ip_mac_addresses_at_hops}归纳了这种区别。
+\end{BookParagraph}
+\begin{BookTable}{\bookfigref[b]{fig_ip_mac_end_to_end}中不同层次、不同区间的源地址和目的地址}{tab_ip_mac_addresses_at_hops}
+\fontsize{8.1bp}{11bp}\selectfont
+\begin{tabular}{|c|c|c|c|c|}
+\cline{2-5}
+\multicolumn{1}{c|}{} & \multicolumn{2}{c|}{\textbf{在网络层}} & \multicolumn{2}{c|}{\textbf{在数据链路层}}\\
+\multicolumn{1}{c|}{} & \multicolumn{2}{c|}{\textbf{写入 IP 数据报首部的地址}} & \multicolumn{2}{c|}{\textbf{写入 MAC 帧首部的地址}}\\\cline{2-5}
+\multicolumn{1}{c|}{} & \textbf{源地址}&\textbf{目的地址}&\textbf{源地址}&\textbf{目的地址}\\\hline
+从 \(\mathrm H_1\) 到 \(\mathrm R_1\)&\(\mathrm{IP}_1\)&\(\mathrm{IP}_2\)&\(\mathrm{MAC}_1\)&\(\mathrm{MAC}_3\)\\\hline
+从 \(\mathrm R_1\) 到 \(\mathrm R_2\)&\(\mathrm{IP}_1\)&\(\mathrm{IP}_2\)&\(\mathrm{MAC}_4\)&\(\mathrm{MAC}_5\)\\\hline
+从 \(\mathrm R_2\) 到 \(\mathrm H_2\)&\(\mathrm{IP}_1\)&\(\mathrm{IP}_2\)&\(\mathrm{MAC}_6\)&\(\mathrm{MAC}_2\)\\\hline
+\end{tabular}
+\end{BookTable}

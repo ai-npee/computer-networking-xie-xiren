@@ -1,0 +1,64 @@
+\begin{BookConceptItem}
+系统调用接口是应用进程的控制权和操作系统的控制权进行转换的一个接口，又称为应用编程接口 API。API 就是应用程序和操作系统之间的接口。
+\end{BookConceptItem}
+\begin{BookConceptItem}
+套接字是应用进程和运输层协议之间的接口，是应用进程为了获得网络通信服务而与操作系统进行交互时使用的一种机制。
+\end{BookConceptItem}
+\begin{BookConceptItem}
+目前 P2P 工作方式下的文件共享在互联网流量中已占据最大的份额，比万维网应用所占的比例大得多。
+\end{BookConceptItem}
+\begin{BookConceptItem}
+BT 是很流行的一种 P2P 应用。BT 采用“最稀有的优先”的技术，可以尽早把最稀有的文件块收集到。此外，只有当前以最高数据率向某个对等方传送文件块的相邻对等方，该对等方就优先把所请求的文件块传送给这些相邻对等方。这样做的结果是，这些对等方相互之间都能够以令人满意的速率交换文件块。
+\end{BookConceptItem}
+\begin{BookConceptItem}
+当对等方的数量很大时，采用 P2P 方式下载大文件，要比传统的客户-服务器方式快得多。
+\end{BookConceptItem}
+\begin{BookConceptItem}
+在 P2P 应用中，广泛使用的索引和查找技术是分布式散列表 DHT。
+\end{BookConceptItem}
+\end{BookConceptList}
+\end{BookChapterSummary}
+\begin{BookExercises}{exercises_application}
+\begin{BookExercise}{ex_application_01}
+互联网的域名结构是怎样的？它与目前的电话网的号码结构有何异同之处？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_02}
+域名系统的主要功能是什么？域名系统中的本地域名服务器、根域名服务器、顶级域名服务器以及权限域名服务器有何区别？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_03}
+举例说明域名转换的过程。域名服务器中的高速缓存的作用是什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_04}
+设想有一天整个互联网的 DNS 系统都瘫痪了（这种情况不会出现），试问还有可能给朋友发送电子邮件吗？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_05}
+文件传送协议 FTP 的主要工作过程是怎样的？为什么说 FTP 是带外传送控制信息？主进程和从属进程各起什么作用？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_06}
+简单文件传送协议 TFTP 与 FTP 的主要区别是什么？各用在什么场合？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_07}
+远程登录 TELNET 的主要特点是什么？什么叫作虚拟终端 NVT？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_08}
+解释以下名词。各英文缩写词的原文是什么？
+
+WWW, URL, HTTP, HTML, CGI, 浏览器，超文本，超媒体，超链，页面，活动文档，搜索引擎。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_09}
+假定一个超链从一个万维网文档链接到另一个万维网文档时，由于万维网文档上出现了差错而使得超链指向一个无效的计算机名字。这时浏览器将向用户报告什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_10}
+假定要从已知的 URL 获得一个万维网文档。若该万维网服务器的 IP 地址开始时并不知道。试问：除 HTTP 外，还需要什么应用层协议和运输层协议？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_11}
+你所使用的浏览器的高速缓存有多大？请进行一个实验：访问几个万维网文档，然后将你的计算机与网络断开，然后再回到你刚才访问过的文档。你的浏览器的高速缓存能够存放多少个页面？
+\end{BookExercise}
+\begin{BookExercise}{ex_application_12}
+什么是动态文档？试举出万维网使用动态文档的一些例子。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_13}
+浏览器同时打开多个 TCP 连接进行浏览的优缺点如何？请说明理由。
+\end{BookExercise}
+\begin{BookExercise}{ex_application_14}
+请判断以下论述的正误，并简述理由。

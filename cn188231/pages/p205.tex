@@ -1,0 +1,34 @@
+% PDF physical 216; printed 205.
+\cnStartFragmentPage{205}
+\enlargethispage{4bp}
+\begin{cnQuestions}
+\cnQ 一个大公司有一个总部和三个下属部门。公司分配到的网络前缀是 192.77.33/24。公司的网络布局如图\,\ref{fig:cn-q426} 所示。总部共有 5 个局域网，其中的 $\mathrm{LAN}_1\sim\mathrm{LAN}_4$ 都连接到路由器 $\mathrm{R}_1$ 上，$\mathrm{R}_1$ 再通过 $\mathrm{LAN}_5$ 与路由器 $\mathrm{R}_2$ 相连。$\mathrm{R}_2$ 和远地的三个部门的局域网 $\mathrm{LAN}_6\sim\mathrm{LAN}_8$ 通过广域网相连。每一个局域网旁边标明的数字是局域网上的主机数。试给每一个局域网分配一个合适的网络前缀。
+\begin{cnFigure}{习题 \cnRef{q:cn-4-26}{4-26} 的图}{fig:cn-q426}\scalebox{.97}{\input{cn188231/figures/fig4-78}}\end{cnFigure}
+\cnQ 以下地址中的哪一个和 86.32/12 匹配？请说明理由。\par
+\noindent(1) 86.33.224.123；(2) 86.79.65.216；(3) 86.58.119.74；(4) 86.68.206.154。
+\cnQ 以下的地址前缀中的哪一个地址与 2.52.90.140 匹配？请说明理由。\par
+\noindent(1) 0/4；(2) 32/4；(3) 4/6；(4) 80/4。
+\cnQ 下面的前缀中的哪一个和地址 152.7.77.159 及 152.31.47.252 都匹配？请说明理由。\par
+\noindent(1) 152.40/13；(2) 153.40/9；(3) 152.64/12；(4) 152.0/11。
+\cnQ 与下列掩码相对应的网络前缀各有多少位？\par
+\noindent(1) 192.0.0.0；(2) 240.0.0.0；(3) 255.224.0.0；(4) 255.255.255.252。
+\cnQ 已知地址块中的一个地址是 140.120.84.24/20。试求这个地址块中的最小地址和最大地址。地址掩码是什么？地址块中共有多少个地址？相当于多少个 C 类地址？
+\cnQ 已知地址块中的一个地址是 190.87.140.202/29。重新计算\hyperref[q:cn-4-31]{上题}。
+\cnQ 某单位分配到一个地址块 136.23.12.64/26。现在需要进一步划分为 4 个一样大的子网。试问：
+\cnPart 每个子网的网络前缀有多长？
+\cnPart 每一个子网中有多少个地址？
+\cnPart 每一个子网的地址块是什么？
+\cnPart 每一个子网可分配给主机使用的最小地址和最大地址是什么？
+\cnQ IGP 和 EGP 这两类协议的主要区别是什么？
+\cnQ 试简述 RIP, OSPF 和 BGP 路由选择协议的主要特点。
+\cnQ RIP 使用 UDP，OSPF 使用 IP，而 BGP 使用 TCP。这样做有何优点？为什么 RIP 周期性地和邻站交换路由信息而 BGP 却不这样做？
+\cnQ 假定网络中的路由器 B 的路由表有如下的项目（这三列分别表示“目的网络”“距离”和“下一跳路由器”）：
+\begin{cnFreeTable}[58.5bp]{@{}l@{\hspace{30bp}}r@{\hspace{30bp}}c@{}}
+$\mathrm N_1$&7&A\\
+$\mathrm N_2$&2&C\\
+$\mathrm N_6$&8&F\\
+$\mathrm N_8$&4&E\\
+$\mathrm N_9$&4&F\\
+\end{cnFreeTable}
+\end{cnQuestions}
+\cnEndFragmentPage

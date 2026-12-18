@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=.83cm,y=.55cm,>=stealth,line width=.47pt,font=\fontsize{7.6bp}{8.8bp}\selectfont]
+  \draw[fill=black!2] (-6.50,.17)--(5.94,.17)--(8.79,3.43)--(-3.65,3.43)--cycle;
+  \draw[fill=black!2] (-6.55,-3.51)--(5.91,-3.51)--(8.78,-.19)--(-3.67,-.19)--cycle;
+  \node at (7.35,3.06) {覆盖网络};
+  \node at (7.35,-.62) {实际网络};
+  \coordinate (a) at (-4.61,1.27);
+  \coordinate (b) at (2.18,3.000);
+  \coordinate (c) at (3.43,1.80);
+  \coordinate (d) at (1.39,1.08);
+  \coordinate (h1) at (-1.73,.73);
+  \coordinate (h2) at (4.10,.49);
+  \coordinate (h3) at (4.94,2.65);
+  \coordinate (s) at (-2.95,2.56);
+  \coordinate (ra) at (-5.14,-3.05);
+  \coordinate (rb) at (2.75,-2.98);
+  \coordinate (rc) at (4.98,-.80);
+  \coordinate (rd) at (-1.32,-3.04);
+  \coordinate (rx) at (-2.86,-.69);
+  \coordinate (ry) at (3.61,-1.25);
+  \coordinate (rz) at (6.20,-1.74);
+  \foreach \t in {ra,rb,rc,rd,rx,ry,rz}{\draw (\t) circle (3.15pt);}
+  \node[left,inner sep=2pt] at (ra) {A};
+  \node[left,inner sep=2pt] at (rb) {B};
+  \node[left,inner sep=2pt] at (rc) {C};
+  \node[left,inner sep=2pt] at (rd) {D};
+  \node[documentarycloud,inner xsep=3.1pt,inner ysep=2.0pt] (l1) at (-2.19,-1.86) {\phantom{网络}};
+  \node[documentarycloud,inner xsep=.9pt,inner ysep=1.3pt] (l2) at (-.63,-.61) {\phantom{网}};
+  \node[documentarycloud,inner xsep=2.1pt,inner ysep=1.5pt] (l3) at (1.43,-1.48) {\phantom{网络}};
+  \node[documentarycloud,inner xsep=4.0pt,inner ysep=2.0pt] (l4) at (4.59,-2.40) {\phantom{网络}};
+  \draw (ra)--(l1.west) (rx)--(l1.north west) (rx)--(l2.west) (l2.east)--(l3.north west)
+        (l1.south east)--(rd) (rd)--(l3.south west) (l3.south east)--(rb)
+        (l3.east)--(ry) (rb)--(l4.west) (l4.north east)--(rc) (l4.east)--(rz);
+  \foreach \x/\y in {a/ra,b/rb,c/rc,d/rd,h1/rx,h2/ry,h3/rz}{
+      \draw[densely dashed,black!52] (\x)--(\y);}
+  \draw[<->,black!70] (a)--(b) node[pos=.55,above,sloped] {TCP 连接};
+  \draw[<->,black!70] (a)--(c) (a)--(d) (a)--(s) (h1)--(b) (d)--(b)
+  (d)--(c) (d)--(h2) (h2)--(h3) (b)--(h3);
+  \foreach \nodepos/\name in {a/A,b/B,c/C,d/D,h1/,h2/,h3/}{
+     \pic[scale=.44] at (\nodepos) {p2plaptop};
+     \node[anchor=south east,inner sep=2.2pt] at (\nodepos) {\name};}
+  \pic[scale=.49] at (s) {docserver};
+  \node[right,inner sep=3pt] at ([xshift=8pt,yshift=4pt]s) {追踪器};
+\end{tikzpicture}

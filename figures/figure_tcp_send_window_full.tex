@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.43cm,y=.48cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+  \foreach \n in {26,...,56}{
+    \pgfmathtruncatemacro{\k}{\n-26}
+    \ifnum\n<34 \tikzset{sendbyte/.style={fill=white,line width=.65pt}}\else
+      \ifnum\n<54 \tikzset{sendbyte/.style={fill=black!25,line width=.42pt}}
+      \else \tikzset{sendbyte/.style={fill=white,line width=.38pt}}\fi
+    \fi
+    \node[draw,sendbyte,minimum width=.346cm,minimum height=.475cm,inner sep=0pt] at (\k,0) {\n};
+  }
+  \node at (17.5,1.52) {A 的发送窗口已满，可用窗口为零};
+  \node at (3.5,-1.10) {已发送并收到确认};
+  \draw (7.65,-.82)--(27.57,-.82)--(27.57,1.03);
+  \draw[->,line width=.85pt] (8,-2.12) node[below] {\(P_1\)}--(8,-.47);
+  \draw[->,line width=.85pt] (28,-2.12) node[below,align=center] {\(P_2\)\\\(P_3\)}--(28,-.47);
+  \node at (17.55,-1.58) {已发送但未收到确认};
+  \node[align=center] at (29.43,-1.28) {不允许\\发送};
+\end{tikzpicture}

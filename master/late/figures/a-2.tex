@@ -1,0 +1,15 @@
+\begin{BookFigure}{习题 1-31 的图}{fig:a-2}
+\BeginAccSupp{method=pdfstringdef,unicode,ActualText={发送速率 1 Mbit/s，20000 km 线路。发送完 100 bit 时第一个比特仅走 20 km；再过 0.05 s，最后一比特刚到达中点。}}
+\begin{tikzpicture}[x=1bp,y=.81bp,font=\fontsize{7.35bp}{8.55bp}\selectfont,line width=.45bp,>=Stealth]
+\draw[<->] (10,60)--(261,60) node[midway,fill=white,inner sep=1.7bp]{20000 km};
+\filldraw[fill=black!12] (12,36) rectangle (14.6,45);
+\filldraw[fill=black!12] (135,7) rectangle (137.6,16);
+\foreach \y in {36,7}{\draw[line width=.9bp] (10,\y)--(260,\y);\fill (10,\y) circle[radius=1.9bp];\fill (260,\y) circle[radius=1.9bp];}
+\node[left] at (8,42){发送速率 $=1$ Mbit/s};
+\node[above] at (24,44){100 bit};\draw[->] (19,41)--(35,41);
+\node[anchor=south west,inner sep=.4bp] at (138.2,13.5){100 bit};\draw[->] (143,12)--(158,12);
+\node[anchor=north,inner sep=.4bp] at (135,35.2){把 100 bit 发送完时，第一个比特只走了 20 km};
+\node[below] at (136,5){再经过 0.05 s，最后一个比特刚刚走到线路的一半};
+\end{tikzpicture}
+\EndAccSupp{}
+\end{BookFigure}

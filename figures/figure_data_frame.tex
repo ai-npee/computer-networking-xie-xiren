@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.035cm,y=-.035cm,font=\fontsize{8.6bp}{11bp}\selectfont,line width=.4pt,>=stealth]
+\draw[fill=black!5] (51,0) rectangle (220,20);
+\node at (135,10) {IP 数据报};
+\draw[->,line width=.9pt] (128,20)--(128,35) (143,20)--(143,35);
+\draw[fill=black!5] (4,35) rectangle (267,56);
+\draw (51,35)--(51,56) (220,35)--(220,56);
+\node at (27,46) {帧首部};\node at (136,46) {帧的数据部分};\node at (244,46) {帧尾部};
+\draw[->] (4,22)--(4,34);\node[above] at (4,22) {帧开始};
+\draw[->] (267,22)--(267,34);\node[above] at (267,22) {帧结束};
+\draw[<-,line width=1.0pt] (-40,46)--(2,46);\node[above] at (-35,43) {发送};
+\draw (51,59)--(51,75) (220,59)--(220,75) (4,57)--(4,94) (267,57)--(267,94);
+\draw[->] (113,67)--(51,67);\draw[->] (160,67)--(220,67);\node at (137,67) {\(\leq\) MTU};
+\draw[->] (90,84)--(4,84);\draw[->] (182,84)--(267,84);\node at (136,84) {数据链路层的帧长};
+\draw[->] (4,95)--(4,60);\node[below] at (4,95) {从这里开始发送};
+\end{tikzpicture}

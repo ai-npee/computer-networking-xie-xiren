@@ -1,0 +1,33 @@
+\begin{ProofAccessibleFigure}{永久地址与转交地址的作用}{fig:9-23}{移动站 A 从归属网络 N1 到被访网络 N2，永久地址不变，B 发来的数据报通过归属代理、外地代理转发，A 到 B 可直接发送。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.4bp}{9bp}\selectfont,>=Stealth,line width=.49bp]
+\draw (8,75)--(80,75) (242,75)--(311,75);
+\draw (47,55)--(47,75) (255,55)--(255,75);
+\draw (47,55)--(97,55) (208,55)--(255,55);
+\coordinate (B) at (307,4);
+\draw[->,black!40,line width=1bp] (302,7)--(55,53);
+\draw[->,black!40,line width=1bp] (57,60) .. controls (108,88) and (194,86) .. (245,59);
+\draw[->,black!40,line width=1bp] (258,57)--(273,75)--(273,82);
+\draw[->,black!40,line width=1bp] (275,81) .. controls (343,72) and (341,28) .. (314,8);
+\draw[->,dotted,black!45,line width=1bp] (40,89)--(271,89);
+\ProofLaptop{38}{82}{.86}
+\ProofLaptop{275}{82}{.86}
+\ProofLaptop{307}{4}{.86}
+\ProofLittleRouter{home}{47}{55}
+\ProofLittleRouter{foreign}{255}{55}
+\node[above] at (46,115){归属网络 $\mathrm{N}_1$\;131.8.0.0/16};
+\node[above] at (281,111){被访网络 $\mathrm{N}_2$\;15.0.0.0/8};
+\node[left] at (31,91){移动站 A};
+\node[above right] at (45,90){永久地址 131.8.6.7/16};
+\node[left] at (266,94){A};
+\node[right] at (282,95){永久地址 131.8.6.7/16};
+\node[left] at (home.west){归属代理};
+\node[below] at (255,52){外地代理};
+\node at (143,55){互联网};
+\node[draw,fill=white,rounded corners=2bp,align=center,inner sep=1.5bp] at (300,48){转交地址\\15.5.6.7/8};
+\node[left] at (299,3){通信者 B};
+\ProofBlackStepNode{227}{30}{1}
+\ProofBlackStepNode{83}{73}{2}
+\ProofBlackStepNode{268}{61}{3}
+\ProofBlackStepNode{338}{34}{4}
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

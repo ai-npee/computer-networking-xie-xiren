@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.029cm,y=-.029cm,font=\fontsize{8.35bp}{10.5bp}\selectfont,line width=.4pt,>=stealth]
+\draw (34,28) rectangle (344,49);
+\foreach \a/\w/\charname in {34/22/SOH,85/22/EOT,148/22/SOH,217/22/ESC,266/22/SOH,322/22/EOT}{
+ \draw (\a,28) rectangle (\a+\w,49);\node at (\a+\w/2,39) {\charname};
+}
+\node at (45,9) {帧开始符};\node at (332,9) {帧结束符};
+\draw[->] (45,15)--(45,27) (332,15)--(332,27);
+\draw[->] (160,19)--(56,19);\draw[->] (215,19)--(322,19);\node at (187,19) {原始数据};
+\draw (0,96) rectangle (391,117);
+\foreach \a/\charname in {0/SOH,52/ESC,74/EOT,133/ESC,155/SOH,219/ESC,241/ESC,297/ESC,319/SOH,369/EOT}{
+ \draw (\a,96) rectangle (\a+22,117);\node at (\a+11,106.5) {\charname};
+}
+\foreach \a/\b in {85/74,148/155,217/241,266/319,322/369}{
+ \draw[dashed,black!65] (\a,49)--(\b,96);
+ \draw[dashed,black!65] (\a+22,49)--(\b+22,96);
+}
+\foreach \x in {63,144,230,308}{
+ \node at (\x,70) {字节填充};
+ \draw[fill=white] (\x-3,76)--(\x+3,76)--(\x+3,85)--(\x+6,85)--(\x,95)--(\x-6,85)--(\x-3,85)--cycle;
+}
+\draw[->,thick] (2,137)--(2,119);\node[align=center] at (2,149) {发送\\在前};
+\draw[->] (135,130)--(23,130);\draw[->] (253,130)--(369,130);\node at (194,130) {经过字节填充后发送的数据};
+\end{tikzpicture}

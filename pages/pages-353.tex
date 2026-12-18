@@ -1,0 +1,46 @@
+\begin{BookSubsection}{网络层安全协议}{sec_security_network_ipsec}
+\begin{BookRunInHeading}{IPsec 协议族概述}{sec_ipsec_overview}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+我们在第 4 章的 4.8.1 节中讨论虚拟专用网 VPN 时，提到在 VPN 中传送的信息都是经过加密的。现在我们就要介绍提供这种加密服务的 IPsec。
+\end{BookParagraph}
+\begin{BookParagraph}
+IPsec 并不是单一的协议，而是能够在 IP 层提供互联网通信安全的\textbf{协议族}（不太严格的名词“IPsec 协议”也常见到）。实际上，IPsec 包含了一个通用框架和若干加密算法，具有相当的灵活性和可扩展性。IPsec 允许通信双方从中选择合适的算法和参数（例如，密钥长度），以及是否使用鉴别。为保证互操作性，IPsec 规定其所有的实现都必须包含 IPsec 所推荐的全部加密算法。
+\end{BookParagraph}
+\begin{BookParagraph}
+IPsec 就是“IP 安全(security)”的缩写。在很多 RFC 文档中已给出了详细的描述。在这些文档中，最重要的就是描述 IP 安全体系结构的 RFC 4301（目前是建议标准）和提供 IPsec 协议族概述的 RFC 6071。
+\end{BookParagraph}
+\begin{BookParagraph}
+IPsec 协议族中的协议可划分为以下三个部分：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+IP 安全数据报格式的两个协议：\textbf{鉴别首部 AH} (Authentication Header)协议和\textbf{封装安全有效载荷 ESP} (Encapsulation Security Payload)协议。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+有关加密算法的三个协议。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{互联网密钥交换} IKE (Internet Key Exchange)协议。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+下面我们要重点介绍 IP 安全数据报的格式，以便了解 IPsec 怎样提供网络层的安全通信。AH 协议提供源点鉴别和数据完整性，但不能保密。而 ESP 协议比 AH 协议复杂得多，它提供源点鉴别、数据完整性和保密。IPsec 支持 IPv4 和 IPv6。在 IPv6 中，AH 和 ESP 都是扩展首部的一部分。AH 协议的功能都已包含在 ESP 协议中，因此使用 ESP 协议就可以不使用 AH 协议。下面我们将不再讨论 AH 协议，而只介绍 ESP 协议的要点。
+\end{BookParagraph}
+\begin{BookParagraph}
+使用 ESP 或 AH 协议的 IP 数据报称为 IP \textbf{安全数据报}（或 IPsec 数据报），它可以在两台主机之间、两个路由器之间或一台主机和一个路由器之间发送。
+\end{BookParagraph}
+\begin{BookParagraph}
+IP 安全数据报有以下两种不同的工作方式。
+\end{BookParagraph}
+\begin{BookParagraph}
+第一种工作方式是\textbf{运输方式}(transport mode)。运输方式是在整个运输层报文段的前后分别添加若干控制信息，再加上 IP 首部，构成 IP 安全数据报（见\bookfigref[a]{fig_ipsec_modes}）。
+\end{BookParagraph}
+\begin{BookFigure}{IP 安全数据报的两种工作方式}{fig_ipsec_modes}
+\input{figures/figure_ipsec_modes}
+\end{BookFigure}
+\begin{BookParagraph}
+第二种工作方式是\textbf{隧道方式}(tunnel mode)。隧道方式是在原始的 IP 数据报的前后分别添加若干控制信息，再加上新的 IP 首部，构成一个 IP 安全数据报（见\bookfigref[b]{fig_ipsec_modes}）。
+\end{BookParagraph}
+\begin{BookParagraph}
+无论使用哪种方式，最后得出的 IP 安全数据报的 IP 首部都是不加密的。只有使用不加密的 IP 首部，互联网中的各个路由器才能识别 IP 首部中的有关信息，把 IP 安全数据报在不安全

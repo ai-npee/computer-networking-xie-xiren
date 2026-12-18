@@ -1,0 +1,15 @@
+\begin{ProofVector}[x=1bp,y=1bp]{源站先用RTS和目的站的CTS沟通，然后依次发送分片0、1、2。每个分片均由目的站以ACK0、ACK1、ACK2确认；其他站按相应的NAV等待。}
+\ProofLane{源站}{70}{0}{307}
+\ProofLane{目的站}{43}{0}{307}
+\ProofLane{其他站}{16}{0}{307}
+\ProofFrame{RTS}{37}{56}{70}{12}
+\ProofFrame{CTS}{62}{81}{43}{12}
+\ProofFrame{ACK0}{133}{158}{43}{12}\ProofFrame{ACK1}{206}{231}{43}{12}\ProofFrame{ACK2}{282}{307}{43}{12}
+\ProofFrame{分片 0}{87}{127}{70}{12}\ProofFrame{分片 1}{164}{200}{70}{12}\ProofFrame{分片 2}{237}{276}{70}{12}
+\ProofFrame{NAV (RTS)}{56}{158}{16}{13}\ProofFrame{NAV (分片 0)}{158}{231}{16}{13}\ProofFrame{NAV (分片 1)}{231}{307}{16}{13}
+\ProofFrame{NAV (CTS)}{81}{158}{3}{13}\ProofFrame{NAV (ACK0)}{158}{231}{3}{13}\ProofFrame{NAV (ACK1)}{231}{307}{3}{13}
+\foreach \x in {56,62,81,87,127,133,158,164,200,206,231,237,276,282,307}{\draw[densely dotted,gray] (\x,70)--(\x,29);}
+\draw[<-] (59,82)--(52,97) node[above,inner sep=.1pt]{SIFS};
+\draw[decorate,decoration={brace,amplitude=4bp}] (87,85)--(276,85);
+\node[above,inner sep=.5pt] at (180,90) {长的帧划分为许多分片};
+\end{ProofVector}

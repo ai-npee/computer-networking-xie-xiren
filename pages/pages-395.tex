@@ -1,0 +1,37 @@
+桶中的权标。只要漏桶中有权标，就可从漏桶取走一个权标，然后就准许一个分组从队列进入到网络。若漏桶已无权标，就要等新的权标注入到漏桶，再把这个权标拿走后才能准许下一个分组进入网络。请注意：“准许进入网络”并不等于说“已经进入了网络”，因为分组进入网络还需要时间，这取决于输出链路的带宽和分组在输出端的排队情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+假定在时间间隔 \(t\) 中把漏桶中的全部 \(b\) 个权标都取走，但在这个时间间隔内漏桶又装入了 \(rt\) 个新的权标，因此在任何时间间隔 \(t\) 内准许进入网络的分组数的最大值为 \(rt+b\)。控制权标进入漏桶的速率 \(r\) 就可对分组进入网络的速率进行管制。
+\end{BookParagraph}
+\begin{BookRunInHeading}{漏桶机制与加权公平排队相结合}{head_qos_wfq_bucket}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+把漏桶机制与加权公平排队结合起来，可以控制队列中的最大时延。
+\end{BookParagraph}
+\begin{BookParagraph}
+现假定有 \(n\) 个分组流输入到一个路由器，复用后从一条链路输出。每一个分组流使用漏桶机制进行管制，漏桶参数为 \(b_i\) 和 \(r_i\)，\(i=1,2,\cdots,n\)（如\bookfigref{fig_qos_bucket_wfq} 所示）。
+\end{BookParagraph}
+\begin{BookFigure}{用漏桶机制进行管制}{fig_qos_bucket_wfq}
+\input{figures/figure_qos_bucket_wfq}
+\end{BookFigure}
+\begin{BookParagraph}
+前面已经讲过，WFQ 可以使每一个分组流得到如公式\eqref{eq_qos_wfq_guarantee}所示的有保证的数据率。那么当分组流通过漏桶后等待 WFQ 服务时，一个分组所经受的\textbf{最大时延}是多少？
+\end{BookParagraph}
+\begin{BookParagraph}
+现在考虑分组流 \(i\)。假定漏桶 \(i\) 已经装满了 \(b_i\) 个权标。这就表示分组流 \(i\) 不需要等待就可从漏桶中拿走 \(b_i\) 个权标，因此 \(b_i\) 个分组可以马上从路由器输出。但分组流 \(i\) 得到的数据率由公式\eqref{eq_qos_wfq_guarantee}给出。这 \(b_i\) 个分组中的最后一个分组所经受的时延最大，它等于传输这 \(b_i\) 个分组所需的时间 \(d_{\max}\)，即 \(b_i\) 除以公式\eqref{eq_qos_wfq_guarantee}给出的传输速率：
+\end{BookParagraph}
+\begin{BookEquation}{eq_qos_wfq_delay}
+d_{\max}=\frac{b_i\sum w_j}{R\times w_i}
+\end{BookEquation}
+\end{BookSubsection}
+\begin{BookSubsection}{综合服务 IntServ 与资源预留协议 RSVP}{sec_media_intserv}
+\begin{BookParagraph}
+最初试图在互联网中将互联网提供的服务划分为不同类别的是 IETF 提出的\textbf{综合服务} IntServ (Integrated Services) [RFC 2210—2215]和\textbf{资源预留协议} RSVP (ReSource reserVation Protocol) [RFC 2205—2209] [ZHAN93]，其中的某些 RFC 文档已成为互联网的建议标准。
+\end{BookParagraph}
+\begin{BookParagraph}
+IntServ 可对单个的应用会话提供服务质量的保证，其主要特点有二：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{资源预留}。一个路由器需要知道给不断出现的会话已经预留了多少资源（即链路带宽和缓存空间）。\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{呼叫建立}。一个需要服务质量保证的会话，必须首先在源点到终点路径上的\textbf{每一个}路由器预留足够的资源，以保证其端到端的服务质量的要求。因此，在一个会话开始之前必

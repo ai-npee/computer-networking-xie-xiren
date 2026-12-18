@@ -1,0 +1,13 @@
+和写需要花费的时间是同一个数量级。
+\end{BookParagraph}
+\begin{BookFigure}{三种常用的交换方法}{fig_router_switching_fabrics}
+\bookinput{figures/chapter-four-57}
+\end{BookFigure}
+\begin{BookParagraph}
+许多现代的路由器也通过存储器进行交换，\bookfigref[a]{fig_router_switching_fabrics}的示意图表示分组通过存储器进行交换。与早期的路由器的区别就是，目的地址的查找和分组在存储器中的缓存都是在输入端口中进行的。思科(Cisco)公司的 Catalyst 8500 系列交换机（有的公司把路由器也称为\textbf{交换机}）就采用了共享存储器的方法。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[b]{fig_router_switching_fabrics}是通过总线进行交换的示意图。采用这种方式时，数据报从输入端口通过共享总线直接传送到合适的输出端口，而不需要路由选择处理机的干预。但是，由于总线是共享的，因此在同一时间只能有一个分组在总线上传送。当分组到达输入端口时若发现总线忙（因为总线正在传送另一个分组），则被阻塞而不能通过交换结构，并在输入端口排队等待。因为每一个要转发的分组都要通过这一条总线，因此路由器的转发带宽就受总线速率的限制。现代的技术已经可以将总线的带宽提高到能够满足小型企业网的需求。例如，思科公司的 6500 路由器用来交换分组的背板总线速率已达到 32 Gbit/s。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[c]{fig_router_switching_fabrics}画的是通过\textbf{纵横交换结构}(crossbar switch fabric)进行交换。这种交换机构常称为\textbf{互连网络}(interconnection network)，它有 \(2N\) 条总线，可以使 \(N\) 个输入端口和 \(N\) 个输出端口相连接，这取决于相应的交叉节点是使水平总线和垂直总线接通还是断开。当输入端口收到一个分组时，就将它发送到与该输入端口相连的水平总线上。若通向所要转发的输出端口的垂直总线是空闲的，则在这个节点将垂直总线与水平总线接通，然后把该分组转发到这个输出端口。例如，一个分组到达输入端口 A，应转发到输出端口 Y。这时交换结构的控制器就把总线 A 和 Y 的交叉节点闭合，因此分组就从输入端口 A 传送到了输出端口 Y。请注意，如果与此同时还有一个分组要从输入端口 B 转发到输出端口 Z，那么也可同时进行，因为 \(\mathrm A\to\mathrm Y\) 和 \(\mathrm B\to\mathrm Z\) 的转发是使用不同的总线的转发。和前两种交换机制不同，这种纵横交换结构是一种\textbf{无阻塞}的交换结构，其特点是分组可以转发到任何一个输出端口，只要这个输出端口没有被别的分组占用。如果这个输出端口（即对应的垂直总线）已被占用（有另一个分组正%

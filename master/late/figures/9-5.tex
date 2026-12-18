@@ -1,0 +1,21 @@
+\begin{ProofVector}[x=1bp,y=1bp]{两种隐蔽站情形。左图A和C的无线覆盖只在B附近相交，右图A与C之间隔有障碍，二者都能与B通信却彼此听不到。}
+\draw[densely dotted] (48,45) circle[radius=40bp];\draw[densely dotted] (114,45) circle[radius=40bp];
+\ProofMobile{a}{48,45}{}\ProofMobile{b}{81,45}{}\ProofMobile{c}{114,45}{}
+\foreach \n/\l in {a/A,b/B,c/C}{\node[below=7bp,inner sep=.2bp] at (\n) {\l};}
+\draw[->,shorten >=7bp,shorten <=8bp,gray,line width=.75bp] (a)--(b);
+\draw[->,shorten >=7bp,shorten <=8bp,gray,line width=.75bp] (c)--(b);
+\node[anchor=south,inner sep=0bp] (rA) at (23,94) {A的作用范围};
+\node[anchor=south,inner sep=0bp] (rC) at (102,94) {C的作用范围};
+\draw[->] (rA.south west)--(25,80);\draw[->] (rC.south west)--(95,80);
+\node at (81,-5) {(a)};
+\draw[densely dotted] (259,45) circle[radius=40bp];
+\ProofMobile{ar}{259,43}{}\ProofMobile{br}{290,43}{}\ProofMobile{cr}{270,77}{}
+\foreach \n/\l in {ar/A,br/B,cr/C}{\node[below=7bp,inner sep=.1bp] at (\n) {\l};}
+\filldraw[fill=gray!25,draw=gray] (249,55)--(249,70)--(259,70)--(259,55)--cycle;
+\filldraw[fill=gray!45,draw=gray] (253,56)--(253,73)--(261,73)--(261,56)--cycle;
+\draw[->,shorten >=8bp,shorten <=9bp,gray,line width=.75bp] (ar)--(br);
+\draw[->,shorten >=7bp,shorten <=10bp,gray,line width=.75bp] (cr)--(br);
+\node[anchor=south,inner sep=0bp] (rR) at (225,94) {A的作用范围};
+\draw[->] (rR.south west)--(230,79);
+\node at (259,-5) {(b)};
+\end{ProofVector}

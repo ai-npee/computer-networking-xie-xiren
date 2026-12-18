@@ -1,0 +1,40 @@
+\begin{BookSection}{网际控制报文协议 ICMP}{sec_icmp}
+\begin{BookParagraph}
+为了更有效地转发 IP 数据报和提高交付成功的机会，在网际层使用了\textbf{网际控制报文协议 ICMP} (Internet Control Message Protocol) [RFC 792，STD5]。ICMP 允许主机或路由器报告差错情况和提供有关异常情况的报告。ICMP 是互联网的标准协议。但 ICMP 不是高层协议（看起来好像是高层协议，因为 ICMP 报文装在 IP 数据报中，作为其中的数据部分），而是 IP 层的协议。ICMP 报文作为 IP 层数据报的数据，加上数据报的首部，组成 IP 数据报发送出去。ICMP 报文格式如\bookfigref{fig_icmp_packet_format}所示。
+\end{BookParagraph}
+\begin{BookFigure}{ICMP 报文的格式}{fig_icmp_packet_format}
+\bookinput{figures/chapter-four-28}
+\end{BookFigure}
+\begin{BookSubsection}{ICMP 报文的种类}{sec_icmp_message_types}
+\begin{BookParagraph}
+ICMP 报文有两种，即 \textbf{ICMP 差错报告报文}和 \textbf{ICMP 询问报文}。
+\end{BookParagraph}
+\begin{BookParagraph}
+ICMP 报文的前 4 字节是统一的格式，共有三个字段：类型、代码和检验和。接着的 4 字节的内容与 ICMP 的类型有关。最后面是数据字段，其长度取决于 ICMP 的类型。\booktableref{tab_icmp_message_types}给出了几种常用的 ICMP 报文类型。
+\end{BookParagraph}
+\begin{BookTable}{几种常用的 ICMP 报文类型}{tab_icmp_message_types}
+\fontsize{8.1bp}{12bp}\selectfont
+\begin{tabular}{|p{.22\linewidth}|>{\centering\arraybackslash}p{.15\linewidth}|p{.44\linewidth}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{ICMP 报文种类}}&\textbf{类型的值}&\multicolumn{1}{c|}{\textbf{ICMP 报文的类型}}\\\hline
+\smash{\raisebox{-1.54\baselineskip}{差错报告报文}}&3&终点不可达\\\cline{2-3}
+&11&时间超过\\\cline{2-3}
+&12&参数问题\\\cline{2-3}
+&5&改变路由(Redirect)\\\hline
+\smash{\raisebox{-.5\baselineskip}{询问报文}}&8 或 0&回送(Echo)请求或回送回答\\\cline{2-3}
+&13 或 14&时间戳(Timestamp)请求或时间戳回答\\\hline
+\end{tabular}
+\end{BookTable}
+\begin{BookParagraph}
+ICMP 标准在不断更新。已不再使用的 ICMP 报文有：“信息请求与回答报文”“地址掩码请求与回答报文”“路由器请求与通告报文”以及“源点抑制报文” [RFC 6633]。
+\end{BookParagraph}
+\begin{BookParagraph}
+ICMP 报文的代码字段用于进一步区分某种类型中的几种不同情况。检验和字段用来检验整个 ICMP 报文。我们应当还记得，IP 数据报首部的检验和并不检验 IP 数据报的内容，因此不能保证经过传输的 ICMP 报文不产生差错。
+\end{BookParagraph}
+\begin{BookParagraph}
+\booktableref{tab_icmp_message_types}给出的 ICMP 差错报告报文共有四种，即：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{终点不可达}\quad 当路由器或主机不能交付数据报时就向源点发送终点不可达报文。
+\end{BookRunInItem}

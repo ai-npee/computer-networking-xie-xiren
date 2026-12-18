@@ -1,0 +1,44 @@
+% Physical 463; original printed 452.
+\begin{ProofAnswerContinuation}
+(2) \quad 0000:00AA: 0000:0000:0000:0000:0000:0000\par
+(3) \quad 0000:1234: 0000:0000:0000:0000:0000:0003\par
+(4) \quad 0123:0000:0000:0000:0000:0000:0001:0002
+\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{4-63}{ans:4-63}(1) 路由器 $\mathrm{R}_1$ 的转发表如下：\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\begin{tabular}{|p{83bp}|p{52bp}|}\hline
+\multicolumn{1}{|c|}{\textbf{前缀匹配}}&\multicolumn{1}{c|}{\textbf{转发接口}}\\\hline
+123.1.2.16/29&4\\\hline
+\end{tabular}\end{BookUnnumberedTable}
+\begin{ProofAnswerContinuation}(2) 无法实现给出的条件。\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{4-64}{ans:4-64}(1)\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\renewcommand{\arraystretch}{1.16}\begin{tabular}{|c|c|}\hline
+\makebox[66bp]{\textbf{前缀匹配}}&\makebox[51bp]{\textbf{转发接口}}\\\hline
+224.0.0.0/16&1\\\hline
+224.0.0.0/15&0\\\hline
+224.0.0.0/7&2\\\hline
+224.0.0.0/5&3\\\hline
+其他&3\\\hline
+\end{tabular}\end{BookUnnumberedTable}
+\begin{ProofAnswerContinuation}(2) \quad (a) 接口 2； (b) 接口 1； (c) 接口 3。\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{4-66}{ans:4-66}\mbox{}\end{ProofAnswer}
+\begin{BookUnnumberedTable}
+\renewcommand{\arraystretch}{1.16}\begin{tabular}{|p{269bp}|p{91bp}|}\hline
+\multicolumn{1}{|c|}{\textbf{匹配}}&\multicolumn{1}{c|}{\textbf{动作}}\\\hline
+入端口 $=1$；IP 源地址 $=$ 10.3.*.*；IP 目的地址 $=$ 10.1.*.*&转发(2)\\
+入端口 $=2$；IP 源地址 $=$ 10.1.*.*；IP 目的地址 $=$ 10.3.*.*&转发(1)\\
+入端口 $=*$；IP 源地址 $=$ 10.3.*.*；IP 目的地址 $=$ 10.2.0.3&转发(3)\\
+入端口 $=*$；IP 源地址 $=$ 10.3.*.*；IP 目的地址 $=$ 10.2.0.4&转发(4)\\
+入端口 $=3$；IP 源地址 $=$ 10.2.0.3；IP 目的地址 $=$ 10.2.0.4&转发(4)\\
+入端口 $=4$；IP 源地址 $=$ 10.2.0.4；IP 目的地址 $=$ 10.2.0.3&转发(3)\\
+……&……\\\hline
+\end{tabular}\end{BookUnnumberedTable}
+\begin{ProofAnswerChapter}{5}\end{ProofAnswerChapter}
+\begin{ProofAnswer}{5-03}{ans:5-03}都是。这要在不同层次来看。在运输层是面向连接的，在网络层则是无连接的。\end{ProofAnswer}
+\begin{ProofAnswer}{5-06}{ans:5-06}丢弃。\end{ProofAnswer}
+\begin{ProofAnswer}{5-11}{ans:5-11}IP 数据报只能找到目的主机而无法找到目的进程。UDP 提供对应用进程的复用和分用功能，并提供对数据部分的差错检验。\end{ProofAnswer}
+\begin{ProofAnswer}{5-12}{ans:5-12}不行。重传时，IP 数据报的标识字段会有另一个标识符。标识符相同的 IP 数据报片才能组装成一个 IP 数据报。前两个 IP 数据报片的标识符与后两个 IP 数据报片的标识符不同，因此不能组装成一个 IP 数据报。\end{ProofAnswer}
+\begin{ProofAnswer}{5-13}{ans:5-13}6 个。数据字段的长度：前 5 个是 1480 字节，最后一个是 800 字节。片偏移字段的值分别是：0, 185, 370, 555, 740 和 925。\end{ProofAnswer}
+\begin{ProofAnswer}{5-14}{ans:5-14}源端口为 1586，目的端口为 69，UDP 用户数据报总长度为 28 字节，数据部分长度为 20 字节。此 UDP 用户数据报是从客户发给服务器的（因为目的端口号 $<1023$，是熟知端口）。服务器程序是 TFTP（从 5.1.3 节表 5-2 的常用熟知端口号的表可查出）。\end{ProofAnswer}
+\begin{ProofAnswer}{5-15}{ans:5-15}UDP 不保证可靠交付，但 UDP 比 TCP 的开销要小很多。因此只要应用程序接受这样的服务质量就可以使用 UDP。如果话音数据不是实时播放（边接收边播放）就可%

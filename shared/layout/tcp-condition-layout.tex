@@ -1,0 +1,7 @@
+% Proof-only pending class integration. These stream their bodies and therefore span page files.
+\makeatletter
+\@ifundefined{BookConditionList}{\newenvironment{BookConditionList}{\par}{\par}}{}
+\@ifundefined{BookCondition}{%
+  \newenvironment{BookCondition}[1]{\par\indent #1\par\setlength{\parindent}{4em}\ignorespaces}{\par}%
+}{}
+\makeatother

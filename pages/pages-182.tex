@@ -1,0 +1,41 @@
+组 \(\mathrm M_1\)，那么从这时起，路由器 R 就必须也向网络 \(\mathrm N_3\) 转发多播组 \(\mathrm M_1\) 的分组。这就是说，\textbf{多播转发必须动态地适应多播组成员的变化}（这时\textbf{网络拓扑并未发生变化}）。请注意，单播路由选择通常在网络拓扑发生变化时才需要更新路由。
+\end{BookParagraph}
+\begin{BookParagraph}
+再看一种情况。主机 E 和 F 都是多播组 \(\mathrm M_2\) 的成员。当 E 向 F 发送多播数据报时，路由器 R 把这个多播数据报转发到网络 \(\mathrm N_3\)。但当 F 向 E 发送多播数据报时，路由器 R 则把多播数据报转发到网络 \(\mathrm N_2\)。如果路由器 R 收到来自主机 A 的多播数据报（A 不是多播组 \(\mathrm M_2\) 的成员，但也可向多播组发送多播数据报），那么路由器 R 就应当把多播数据报转发到 \(\mathrm N_2\) 和 \(\mathrm N_3\)。由此可见，\textbf{多播路由器在转发多播数据报时，不能仅仅根据多播数据报中的目的地址}，而是还要考虑这个多播数据报从什么地方来和要到什么地方去。
+\end{BookParagraph}
+\begin{BookParagraph}
+还有一种情况。主机 G 没有参加任何多播组，但 G 却可向任何多播组发送多播数据报。例如，G 可向多播组 \(\mathrm M_1\) 或 \(\mathrm M_2\) 发送多播数据报。主机 G 所在的局域网上可以没有任何多播组的成员。显然，多播数据报所经过的许多网络，也不一定非要有多播组成员。总之，\textbf{多播数据报可以由没有加入多播组的主机发出，也可以通过没有组成员接入的网络}。
+\end{BookParagraph}
+\begin{BookParagraph}
+正因为如此，IP 多播就成为比较复杂的问题。下面介绍这两种协议的要点。
+\end{BookParagraph}
+\begin{BookRunInHeading}{网际组管理协议 IGMP}{topic_igmp}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+IGMP 已有了三个版本。1989 年公布的 RFC 1112（IGMPv1）早已成为了互联网的标准协议（STD 5）。2002 年 10 月公布的建议标准 IGMPv3 是最新的[RFC 3376]。
+\end{BookParagraph}
+\begin{BookParagraph}
+和网际控制报文协议 ICMP 相似，IGMP 使用 IP 数据报传递其报文（即 IGMP 报文加上 IP 首部构成 IP 数据报），但它也向 IP 提供服务。因此，我们不把 IGMP 看成是一个单独的协议，而是属于整个网际协议 IP 的一个组成部分。
+\end{BookParagraph}
+\begin{BookParagraph}
+从概念上讲，IGMP 的工作可分为两个阶段。
+\end{BookParagraph}
+\begin{BookParagraph}
+第一阶段：当某台主机加入新的多播组时，该主机应向多播组的多播地址发送一个 IGMP 报文，声明自己要成为该组的成员。本地的多播路由器收到 IGMP 报文后，还要利用多播路由选择协议把这种组成员关系转发给互联网上的其他多播路由器。
+\end{BookParagraph}
+\begin{BookParagraph}
+第二阶段：组成员关系是动态的。本地多播路由器要周期性地探询本地局域网上的主机，以便知道这些主机是否还继续是组的成员。只要有一台主机对某个组响应，那么多播路由器就认为这个组是活跃的。但一个组在经过几次的探询后仍然没有一台主机响应，多播路由器就认为本网络上的主机已经都离开了这个组，因此也就不再把这个组的成员关系转发给其他的多播路由器。
+\end{BookParagraph}
+\begin{BookParagraph}
+IGMP 设计得很仔细，避免了多播控制信息给网络增加大量的开销。IGMP 采用的一些具体措施如下：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+在主机和多播路由器之间的所有通信都使用 IP 多播。只要有可能，携带 IGMP 报文的数据报都用硬件多播来传送。因此在支持硬件多播的网络上，没有参加 IP 多播的主机不会收到 IGMP 报文。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+多播路由器在探询组成员关系时，只需要对所有的组发送一个请求信息的询问报文，而不需要对每一个组发送一个询问报文（虽然也允许对一个特定组发送询问报文）。默认的询问速率是每 125 秒发送一次（通信量并不太大）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+当同一个网络上连接有几个多播路由器时，它们能够迅速和有效地选择其中的一个来探询主机的成员关系。因此，网络上多个多播路由器并不会引起 IGMP 通信量的增大。
+\end{BookRunInItem}

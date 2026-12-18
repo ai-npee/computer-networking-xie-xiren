@@ -1,0 +1,55 @@
+\begin{ProofNumberedFirstPanel}{fig:a-4}{(a)}
+\BeginAccSupp{method=pdfstringdef,unicode,ActualText={两组地址前缀分配方案。树从 /23 展开，每次加一个比特为 0 或 1；各 LAN 的三角形表示整个子树分配给相应的局域网。}}
+\begin{tikzpicture}[x=1.20bp,y=1.09bp,font=\fontsize{7.25bp}{8.4bp}\selectfont,line width=.45bp]
+\node at (125,14){30.138.118/23 $=$ \underline{00011110 10001010 0111011}0 00000000（23 位的网络前缀有下画线）};
+\ProofPrefixGrid{-2}{145}
+\ProofPrefixNode{A}{49}{0}{A}
+\ProofPrefixNode{B}{18}{-11}{B}
+\ProofPrefixNode{C}{80}{-11}{C}
+\ProofPrefixNode{D}{49}{-22}{D}
+\ProofPrefixNode{E}{110}{-22}{E}
+\ProofPrefixNode{F}{80}{-33}{F}
+\ProofPrefixNode{G}{141}{-33}{G}
+\ProofPrefixNode{H}{110}{-44}{H}
+\ProofPrefixNode{I}{80}{-55}{I}
+\ProofPrefixNode{J}{49}{-66}{J}
+\ProofPrefixNode{K}{110}{-66}{K}
+\ProofPrefixEdge{A}{B}{0}\ProofPrefixEdge{A}{C}{1}
+\ProofPrefixEdge{C}{D}{0}\ProofPrefixEdge{C}{E}{1}
+\ProofPrefixEdge{E}{F}{0}\ProofPrefixEdge{E}{G}{1}
+\ProofPrefixEdge{G}{H}{0}\ProofPrefixEdge{H}{I}{0}\ProofPrefixEdge{I}{J}{0}\ProofPrefixEdge{I}{K}{1}
+\ProofPrefixLeaf{B}{18}{-11}{3}{}
+\ProofPrefixLeaf{D}{49}{-22}{2}{}
+\ProofPrefixLeaf{F}{80}{-33}{5}{}
+\ProofPrefixLeaf{J}{49}{-66}{1}{}
+\ProofPrefixLeaf{K}{110}{-66}{4}{}
+\node[align=left,anchor=north west,inner sep=0] at (159,1){A: 512 个 IP 地址\\[2bp] B: 256 个 IP 地址\\[2bp] D: 128 个 IP 地址\\[2bp] F: 64 个 IP 地址\\[24bp] J, K: 各 8 个 IP 地址};
+\end{tikzpicture}
+\EndAccSupp{}
+\end{ProofNumberedFirstPanel}
+\begin{ProofFigurePanel}{fig:a-4b}{图 A-4(b)}
+\begin{ProofVector}[x=1.20bp,y=1.06bp,font=\fontsize{7.25bp}{8.4bp}\selectfont]{图 A-4 的第二组答案。三角形分别标出 LAN2、LAN3、LAN5、LAN1、LAN4。}
+\node at (125,14){30.138.118/23 $=$ \underline{00011110 10001010 0111011}0 00000000（23 位的网络前缀有下画线）};
+\ProofPrefixGrid{-2}{145}
+\ProofPrefixNode{A}{72}{0}{A}
+\ProofPrefixNode{B}{43}{-11}{B}
+\ProofPrefixNode{C}{101}{-11}{C}
+\ProofPrefixNode{D}{15}{-22}{D}
+\ProofPrefixNode{X}{72}{-22}{}
+\ProofPrefixNode{F}{43}{-33}{}
+\ProofPrefixNode{G}{101}{-33}{}
+\ProofPrefixNode{E}{15}{-44}{E}
+\ProofPrefixNode{H}{72}{-44}{F}
+\ProofPrefixNode{I}{129}{-44}{G}
+\ProofPrefixEdge{A}{B}{0}\ProofPrefixEdge{A}{C}{1}
+\ProofPrefixEdge{B}{D}{0}\ProofPrefixEdge{B}{X}{1}
+\ProofPrefixEdge{X}{F}{0}\ProofPrefixEdge{X}{G}{1}
+\ProofPrefixEdge{F}{E}{0}\ProofPrefixEdge{G}{H}{0}\ProofPrefixEdge{G}{I}{1}
+\ProofPrefixLeaf{C}{101}{-11}{3}{}
+\ProofPrefixLeaf{D}{15}{-22}{2}{}
+\ProofPrefixLeaf{E}{15}{-44}{5}{}
+\ProofPrefixLeaf{H}{72}{-44}{1}{}
+\ProofPrefixLeaf{I}{129}{-44}{4}{}
+\node[align=left,anchor=north west,inner sep=0] at (159,1){A: 512 个 IP 地址\\[2bp] C: 256 个 IP 地址\\[2bp] D: 128 个 IP 地址\\[2bp] E, F, G: 各 32 个 IP 地址};
+\end{ProofVector}
+\end{ProofFigurePanel}

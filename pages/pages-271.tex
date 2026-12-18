@@ -1,0 +1,44 @@
+ 传送到计算机 A，添加上这一行信息后，再用 FTP 将此文件传送到计算机 B，来回传送这样大的文件很花时间。实际上这种传送是不必要的，因为计算机 A 并没有使用该文件的内容。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而网络文件系统 NFS 则采用另一种思路。\textbf{NFS 允许应用进程打开一个远地文件，并能在该文件的某一个特定的位置上开始读写数据}。这样，NFS 可使用户只复制一个大文件中的一个很小的片段，而不需要复制整个大文件。对于上述例子，计算机 A 中的 NFS 客户软件，把要添加的数据和在文件后面写数据的请求一起发送到远地的计算机 B 中的 NFS 服务器，NFS 服务器更新文件后返回应答信息。\textbf{在网络上传送的只是少量的修改数据}。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{简单文件传送协议 TFTP}{sec_tftp}
+\begin{BookParagraph}
+TCP/IP 协议族中还有一个\textbf{简单文件传送协议} TFTP (Trivial File Transfer Protocol)，它是一个很小且易于实现的文件传送协议[RFC 1350, STD33]。虽然 TFTP 也使用客户服务器方式，但它使用 UDP 数据报，因此 TFTP 需要有自己的差错改正措施。TFTP 只支持文件传输而不支持交互。TFTP 没有一个庞大的命令集，没有列目录的功能，也不能对用户进行身份鉴别。
+\end{BookParagraph}
+\begin{BookParagraph}
+TFTP 的主要优点有两个。第一，TFTP 可用于 UDP 环境。例如，当需要将程序或文件同时向许多机器下载时就往往需要使用 TFTP。第二，TFTP 代码所占的内存较小。这对较小的计算机或某些特殊用途的设备是很重要的。这些设备不需要硬盘，只需要固化了 TFTP、UDP 和 IP 的小容量只读存储器即可。当接通电源后，设备执行只读存储器中的代码，在网络上广播一个 TFTP 请求。网络上的 TFTP 服务器就发送响应，其中包括可执行二进制程序。设备收到此文件后将其放入内存，然后开始运行程序。这种方式增加了灵活性，也减少了开销。
+\end{BookParagraph}
+\begin{BookParagraph}
+TFTP 的主要特点是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_tftp_block_size}
+每次传送的数据报文中有 512 字节的数据，但最后一次可不足 512 字节。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tftp_block_counter}
+数据报文按序编号，从 1 开始。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tftp_modes}
+支持 ASCII 码或二进制传送。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tftp_read_write}
+可对文件进行读或写。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tftp_header}
+使用很简单的首部。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+TFTP 的工作很像停止等待协议（见第 \ref{chap_transport_layer} 章 \ref{sec_tcp_stop_wait} 节）。发送完一个文件块后就等待对方的确认，确认时应指明所确认的块编号。发完数据后在规定时间内收不到确认就要重发数据 PDU。发送确认 PDU 的一方若在规定时间内收不到下一个文件块，也要重发确认 PDU。这样就可保证文件的传送不致因某一个数据报的丢失而告失败。
+\end{BookParagraph}
+\begin{BookParagraph}
+在一开始工作时。TFTP 客户进程发送一个读请求报文或写请求报文给 TFTP 服务器进程，其熟知端口号码为 69。TFTP 服务器进程要选择一个新的端口和 TFTP 客户进程进行通信。若文件长度恰好为 512 字节的整数倍，则在文件传送完毕后，还必须在最后发送一个只含首部而无数据的数据报文。若文件长度不是 512 字节的整数倍，则最后传送数据报文中的数据字段一定不满 512 字节，这正好可作为文件结束的标志。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{远程终端协议 TELNET}{sec_application_telnet}
+\begin{BookParagraph}
+TELNET 是一个简单的远程终端协议[RFC 854, STD8]。用户用%

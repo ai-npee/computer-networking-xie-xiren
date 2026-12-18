@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.92cm,y=.75cm,>=stealth,line width=.51pt,font=\fontsize{7.9bp}{9.3bp}\selectfont,
+  engine/.style={draw,rectangle,fill=white,align=center,inner xsep=3.2pt,inner ysep=2.7pt,minimum width=15.5mm}]
+  \pic[scale=.55] at (-5.65,.58) {doccomputer};
+  \pic[scale=.55] at (5.64,.58) {doccomputer};
+  \node[left] at (-5.96,.68) {A};
+  \node[right] at (5.99,.68) {B};
+  \node[engine] (E) at (-3.83,-.04) {\(E\) 运算\\加密算法};
+  \node[engine] (D) at (3.85,-.04) {\(D\) 运算\\解密算法};
+  \node[documentarycloud,inner xsep=6.6pt,inner ysep=11.5pt] (inet) at (0,-.04) {互联网};
+  \draw[->] (-5.65,.33)--(-5.65,-.04)--(E.west);
+  \draw[->] (D.east)--(5.64,-.04)--(5.64,.33);
+  \node[below] at (-5.21,-.08) {明文 \(X\)};
+  \node[below] at (5.22,-.08) {明文 \(X\)};
+  \draw[->,semithick] (E.east)--(inet.west) node[midway,above=5.8pt,inner sep=1pt] {密文 \(Y\)};
+  \draw[->,semithick] (inet.east)--(D.west) node[midway,above=5.8pt,inner sep=1pt] {密文 \(Y\)};
+  \pic at (-3.83,1.91) {booksecuritykey};
+  \pic at (3.85,1.91) {booksecuritykey};
+  \draw (3.66,1.49) rectangle (4.04,2.12);
+  \node[right] at (-3.59,1.93) {B 的公钥 \(\mathrm{PK}_{\mathrm B}\)};
+  \node[right] at (4.10,1.93) {B 的私钥 \(\mathrm{SK}_{\mathrm B}\)};
+  \draw[->,semithick] (-3.83,1.44)--(E.north) node[midway,left] {加密};
+  \draw[->,semithick] (3.85,1.44)--(D.north) node[midway,left] {解密};
+\end{tikzpicture}

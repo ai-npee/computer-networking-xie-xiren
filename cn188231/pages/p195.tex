@@ -1,0 +1,17 @@
+% PDF physical 206, original printed 195. Dates/versions transcribed as printed.
+\cnStartFragmentPage{195}
+\begin{cnContinuation}
+更新，到 2015 年 3 月发布了版本 1.5.1（283 页），但目前较为成熟的是 1.3 版本。OpenFlow 的技术规范由\textbf{开放网络基金会 ONF}（Open Networking Foundation）负责制定。这是一个非营利性的产业联盟，其任务是致力于 SDN 的发展和标准化。但请注意，SDN 并未规定必须使用 OpenFlow，只不过是大部分 SDN 的产品采用了 OpenFlow 作为其控制层面与数据层面的接口。
+\end{cnContinuation}
+传统意义上的数据层面的任务就是根据转发表来转发分组。可以再把“转发”细分一下。实际上这里有两个步骤。第一个步骤是“匹配”，即查找转发表中的网络前缀，进行最长前缀匹配。第二个步骤是“动作”，即把分组从指明的接口转发出去。这种“匹配 + 动作”的转发方式在 SDN 中得到了扩充，增加了新的内容，变成了\textbf{广义的转发}。这种广义的转发使得“匹配 + 动作”有了新的内容。
+
+在 SDN 的广义转发中，“匹配”能够对不同层次（链路层、网络层、运输层）的首部中的字段进行匹配，而“动作”则不仅是转发分组，而且可以把具有同样目的地址的分组从不同的接口转发出去（为了负载均衡）。还可以重写 IP 首部（如同在 NAT 路由器中的地址转换），或者可以人为地阻挡或丢弃一些分组（如同在防火墙中一样，见\,\cnRef{sec:cn-firewall}{7.7.1}\,节）。请注意，这里为了讨论问题的方便，在讨论 SDN 的问题时，不管在哪一层传送的数据单元，都称为分组。
+
+这样，在 SDN 的广义转发中，这种完成“匹配 + 动作”的设备，就不应当称为路由器了，而是叫作“\textbf{分组交换机}”或“OpenFlow 交换机”，或更简单些就称为“交换机”。这种交换机并不局限在网络层工作（例如，可使用 L2/L3 交换机）。在 SDN 中，取代传统转发表的是“\textbf{流表}”（flow table）。因此，流表就是“匹配 + 动作”的转发表。
+
+图\,\ref{fig:cn-openflow-switch} 强调了一个重要概念：OpenFlow 交换机中的流表是由远程控制器来管理的，而远程控制器通过一个安全信道（见\,\cnRef{sec:cn-secure-channel}{7.6.2}\,节），使用 OpenFlow 协议来管理 OpenFlow 交换机中的流表。这样，OpenFlow 就有了双重意义。一方面，OpenFlow 是 SDN 远程控制器与网络设备之间的通信协议；另一方面，OpenFlow 又是网络交换功能的逻辑结构的规约。我们还应注意到，尽管网络设备可以由不同厂商来生产，同时也可以使用在不同类型的网络中，但从 SDN 远程控制器看到的，则是统一的逻辑交换功能。
+\begin{cnFigure}{OpenFlow 协议与 OpenFlow 交换机}{fig:cn-openflow-switch}\input{cn188231/figures/fig4-71}\end{cnFigure}
+我们在\,\cnRef{sec:cn-ipv6-header}{4.5.1}\,节介绍 IPv6 首部的流标号时，曾初步地提到“流”的概念。在 OpenFlow 的各种文档中都没有“流”的定义。其实从 OpenFlow 交换机的角度来看，一个流就是穿过网络的一种\textbf{分组序列}，而在此序列中的分组都\textbf{共享分组首部某些字段的值}。例如，某个流可以是具有相同源 IP 地址和目的 IP 地址的所有分组。
+
+图\,\cnRef{fig:cn-openflow-match-fields}{4-72} 给出了 OpenFlow 1.0 版本的流表和分组的首部匹配字段（这是最简单的一个版本，便于用来讲解工作原理）[KURO17]。每个 OpenFlow 交换机必须有一个或一个以上的流表。每一个流表可以包括很多行，即多个\textbf{流表项}（flow entry），它包括三个字段，即\textbf{首部字}
+\cnEndFragmentPage

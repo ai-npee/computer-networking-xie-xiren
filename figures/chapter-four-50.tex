@@ -1,0 +1,20 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.95cm,y=.57cm,font=\fontsize{7.7bp}{9.45bp}\selectfont]
+\node[bgp area,minimum width=2.45cm,minimum height=1.27cm] at (-2.70,.32) {};
+\node at (-3.12,.62) {\(\mathrm{AS}_1\)};
+\node[bgp area,minimum width=1.17cm] (b) at (.91,1.30) {\(\mathrm{AS}_2\)};
+\node[bgp area,minimum width=1.17cm] (c) at (.98,-.58) {\(\mathrm{AS}_3\)};
+\node[bgp area,minimum width=1.39cm] (d) at (2.75,.37) {\(\mathrm{AS}_4\)};
+\draw (b.south east)--(d.north west) (c.north east)--(d.south west);
+\draw[<->,densely dashed] (-1.87,-.70)--(-1.87,1.24) node[midway,left]{iBGP};
+\draw[-latex,thick] (-1.65,1.41) to[out=5,in=171] (b.west);
+\draw[-latex,thick] (-1.65,-.66) to[out=-6,in=186] (c.west);
+\draw (-1.65,1.31)--(-.02,1.24) node[midway,below]{高速链路};
+\draw (-1.65,-.64)--(.08,-.50) node[midway,above]{低速链路};
+\pic[scale=.78] at (-1.87,1.31) {chapter four router};\pic[scale=.78] at (-1.87,-.65) {chapter four router};
+\node[above left] at (-2.00,1.40) {\(\mathrm R_1\)};\node[below left] at (-2.00,-.62) {\(\mathrm R_2\)};
+\node[draw,fill=white] (high) at (-2.35,2.39) {LOCAL-PREF = 300};
+\node[anchor=west] at (high.east) {优先选择从 \(\mathrm R_1\) 到 \(\mathrm{AS}_2\) 的 BGP 路由};
+\node[draw,fill=white] (low) at (-1.38,-1.55) {LOCAL-PREF = 200};
+\draw[->] (high.south east)--(-.96,1.50);\draw[->] (low.north east)--(-.65,-.72);
+\end{tikzpicture}

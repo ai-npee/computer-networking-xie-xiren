@@ -1,0 +1,30 @@
+\begin{BookExercise}{ch1_ex32}
+以 1 Gbit/s 的速率发送数据。试问在以距离或时间为横坐标时，一个比特的宽度分别是多少？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex33}
+我们在互联网上传送数据经常是从某个源点传送到某个终点，而并非传送过去又再传送回来。那么为什么往返时间 RTT 是个很重要的性能指标呢？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex34}
+主机 A 向主机 B 发送一个长度为 \(10^7\) 比特的报文，中间要经过两个节点交换机，即一共经过三段链路。设每条链路的传输速率为 2 Mbit/s。忽略所有的传播、处理和排队时延。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ch1_e34a}
+如果采用报文交换，即整个报文不分段，每台节点交换机收到整个的报文后再转发。问从主机 A 把报文传送到第一个节点交换机需要多少时间？从主机 A 把报文传送到主机 B 需要多少时间？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e34b}
+如果采用分组交换。报文被划分为 1000 个等长的分组（这里忽略分组首部对本题计算的影响），并连续发送。节点交换机能够边接收边发送。问从主机 A 把第一个分组传送到第一个节点交换机需要多少时间？从主机 A 把第一个分组传送到主机 B 需要多少时间？从主机 A 把 1000 个分组传送到主机 B 需要多少时间？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e34c}
+就一般情况而言，比较用整个报文来传送和用划分多个分组来传送的优缺点。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex35}
+主机 A 向主机 B 连续传送一个 600000 bit 的文件。A 和 B 之间有一条带宽为 1 Mbit/s 的链路相连，距离为 5000 km，在此链路上的传播速率为 \(2.5\times10^8\) m/s。\par
+链路上的比特数目的最大值是多少？\par
+链路上每比特的宽度（以米来计算）是多少？\par
+若想把链路上每比特的宽度变为 5000 km（即整条链路的长度），这时应把发送速率调整到什么数值？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex36}
+主机 A 到主机 B 的路径上有三段链路，其速率分别为 2 Mbit/s, 1 Mbit/s 和 500 kbit/s。现在 A 向 B 发送一个大文件。试计算该文件传送的吞吐量。设文件长度为 10 MB，而网络上没有其他的流量。试问该文件从 A 传送到 B 大约需要多少时间？为什么这里只是计算大约的时间？
+\end{BookExercise}
+\end{BookExercises}

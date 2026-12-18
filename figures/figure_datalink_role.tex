@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=.029cm,y=-.029cm,font=\fontsize{8.15bp}{10bp}\selectfont,line width=.38pt,>=stealth]
+\pgfdeclarelayer{netback}
+\pgfsetlayers{netback,main}
+\begin{pgfonlayer}{netback}
+ \tikzset{ncloud/.style={cloud,draw,cloud puffs=10,cloud puff arc=125,inner sep=1.2pt,aspect=1.3,minimum width=12.5mm}}
+ \node[ncloud,densely dashed,minimum height=8mm,fill=black!2] (phone) at (60,15) {电话网};
+ \node[ncloud,draw=none,fill=black!15,minimum height=9mm] (lan1) at (138,17) {局域网};
+ \node[ncloud,minimum height=9mm] (wan) at (222,15) {广域网};
+ \node[ncloud,draw=none,fill=black!15,minimum height=9mm] (lan2) at (305,18) {局域网};
+\end{pgfonlayer}
+\foreach \x/\y/\i in {96/1/1,181/12/2,267/5/3}{
+ \draw[fill=black!30] (\x-9,\y-1)--(\x-9,\y+3) arc[start angle=180,end angle=360,x radius=9,y radius=3]--(\x+9,\y-1);
+ \draw[fill=black!14] (\x,\y-1) ellipse [x radius=9,y radius=3];
+ \node[anchor=south] at (\x,\y-7) {路由器 \(\mathrm R_{\i}\)};
+}
+\draw[very thick,->] (17,15)--(79,0);
+\draw[very thick,->] (107,-1)--(165,6);
+\draw[very thick,->] (193,7)--(251,1);
+\draw[very thick,->] (279,3)--(343,14);
+\draw (16,23)--(86,5) (104,4)--(170,11) (190,13)--(255,7) (279,8)--(341,22);
+\filldraw[fill=black!62] (4,11)--(14,11)--(18,27)--(7,27)--cycle;
+\fill[black!14] (6,14)--(12,14)--(15,24)--(9,24)--cycle;
+\filldraw[fill=black!64] (1,25)--(13,25)--(17,29)--(-4,29)--cycle;
+\node at (10,3) {主机 \(\mathrm H_1\)};
+\draw[fill=black!15] (342,18) rectangle (354,26);
+\draw[fill=white] (344,19) rectangle (352,24);
+\draw (347,26)--(347,28) (341,29)--(355,29);
+\node at (347,6) {主机 \(\mathrm H_2\)};
+\node at (168,52) {(a) 主机 \(\mathrm H_1\) 向 \(\mathrm H_2\) 发送数据};
+\begin{scope}[shift={(8,160)}]
+ \input{figures/figure_datalink_stack_shapes}
+ \dlstack{0}{5}{\(\mathrm H_1\)} \dlstack{84}{3}{\(\mathrm R_1\)}
+ \dlstack{168}{3}{\(\mathrm R_2\)} \dlstack{252}{3}{\(\mathrm R_3\)}
+ \dlstack{336}{5}{\(\mathrm H_2\)}
+ \dlconnect
+ \draw[black!70,line width=2.1pt,rounded corners=4pt,->]
+ (-10,-65)--(12,-65)--(12,8)--(68,8)--(68,-37)--(94,-37)--(94,8)--(153,8)--(153,-37)--(180,-37)--(180,8)--(237,8)--(237,-37)--(262,-37)--(262,8)--(319,8)--(319,-66);
+ \node at (168,27) {(b) 从层次上看数据的流动};
+\end{scope}
+\end{tikzpicture}

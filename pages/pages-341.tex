@@ -1,0 +1,33 @@
+\begin{BookSection}{鉴别}{sec_security_auth}
+\begin{BookSubsection}{报文鉴别}{sec_security_digest}
+\begin{BookParagraph}
+在网络的应用中，\textbf{鉴别}(authentication)是网络安全中一个很重要的问题。鉴别和加密是不相同的概念。鉴别的内容有二。一是要\textbf{鉴别发信者}，即验证通信的对方的确是自己所要通信的对象，而不是其他的冒充者。这就是\textbf{实体鉴别}。实体可以是发信的人，也可以是一个进程（客户或服务器）。因此这也常称为\textbf{端点鉴别}。二是要\textbf{鉴别报文的完整性}，即对方所传送的报文没有被他人篡改过。至于报文是否需要加密，则是与“鉴别”性质不同的问题。有的报文需要加密（这要另找措施），但许多报文并不需要加密。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，鉴别与\textbf{授权}(authorization)也是不同的概念。授权涉及的问题是：所进行的过程是否被允许（如是否可以对某文件进行读或写）。
+\end{BookParagraph}
+\begin{BookParagraph}
+不过有时常用\textbf{报文鉴别}一词包含上述鉴别的两个内容，既鉴别报文的发送者，也鉴别报文的完整性。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面分别讨论报文鉴别与实体鉴别的特点。
+\end{BookParagraph}
+\begin{BookRunInHeading}{用数字签名进行鉴别（原理）}{head_security_signature}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+我们知道，书信或文件可根据亲笔签名或印章来鉴别其真实性。但在计算机网络中传送的报文，则可使用\textbf{数字签名}进行鉴别。下面就介绍数字签名的原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了进行\textbf{数字签名}，A 用其私钥 \(\mathrm{SK}_{\mathrm{A}}\) 对报文 \(X\) 进行 \(D\) 运算（如\bookfigref{fig_auth_signature} 所示）。\(D\) 运算本来叫作解密运算。可是，还没有加密怎么就进行解密呢？其实 \(D\) 运算只是把报文变换为某种不可读的密文（因此有时也说成 A 用其私钥对报文加密，但这样说不准确）。在\bookfigref{fig_auth_signature} 中我们使用“\(D\) 运算”而不是“解密运算”，就是为了避免产生这种误解。A 把经过 \(D\) 运算得到的密文传送给 B。B 为了\textbf{核实签名}，用 A 的公钥进行 \(E\) 运算，还原出明文 \(X\)。请注意，任何人用 A 的公钥 \(\mathrm{PK}_{\mathrm{A}}\) 进行 \(E\) 运算后都可以得出 A 发送的明文。可见\bookfigref{fig_auth_signature} 所示的通信方式并非为了保密，而是为了进行签名和核实签名，即确认此明文的确是 A 发送的。
+\end{BookParagraph}
+\begin{BookFigure}{用数字签名进行鉴别}{fig_auth_signature}
+\input{figures/figure_auth_signature}
+\end{BookFigure}
+\begin{BookParagraph}
+下面讨论一下为什么数字签名具有鉴别报文的功能。
+\end{BookParagraph}
+\begin{BookParagraph}
+因为除 A 外没有别人持有 A 的私钥 \(\mathrm{SK}_{\mathrm{A}}\)，所以除 A 外没有别人能产生密文 \(D_{\mathrm{SK}_{\mathrm{A}}}(X)\)。这样，B 确信报文 \(X\) 是 A 签名发送的。这就鉴别了报文的\textbf{发送者}。同理，其他人如果篡改过报文，但由于无法得到 A 的私钥 \(\mathrm{SK}_{\mathrm{A}}\) 对篡改后的报文进行 \(D\) 运算，那么 B 对收到的报文进行核实签名的 \(E\) 运算后，将会得出不可读的明文，因而不会被欺骗。这样就保证了报文的\textbf{完整性}。
+\end{BookParagraph}
+\begin{BookParagraph}
+数字签名还有另一功能，就是发送者事后不能抵赖对报文的签名。这叫作\textbf{不可否认}。%

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=.48cm,font=\fontsize{7.9bp}{10.3bp}\selectfont]
+\foreach \y in {2.74,1.36,0}\draw (-5.25,\y) rectangle (5.25,\y+.64);
+\draw (.35,1.36)--(.35,2) (-1.26,0)--(-1.26,.64) (1.41,0)--(1.41,.64);
+\node at (0,3.06) {节\quad 点\quad 地\quad 址 (128 bit)};
+\node at (-2.46,1.68) {子\quad 网\quad 前\quad 缀 (\(n\) bit)};
+\node at (2.80,1.68) {接 口 标 识 符 \((128-n)\) bit};
+\node at (-3.23,.32) {全球路由选择前缀 (\(n\) bit)};
+\node at (.09,.32) {子网标识符 (\(m\) bit)};
+\node at (3.30,.32) {接口标识符 \((128-n-m)\) bit};
+\end{tikzpicture}

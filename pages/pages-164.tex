@@ -1,0 +1,35 @@
+\begin{BookParagraph}
+为了使坏消息传播得更快些，可以采取多种措施。例如，让路由器记录收到某特定路由信息的接口，而不让同一路由信息再通过此接口向反方向传送。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，协议 RIP 最大的优点就是\textbf{实现简单，开销较小}。但协议 RIP 的缺点也较多。首先，RIP 限制了网络的规模，它能使用的最大距离为 15（16 表示不可达）。其次，路由器之间交换的路由信息是路由器中的完整路由表，因而随着网络规模的扩大，开销也就增加。最后，“坏消息传播得慢”，使更新过程的收敛时间过长。因此，对于规模较大的网络就应当使用下一节所述的 OSPF 协议。然而目前在规模较小的网络中，使用协议 RIP 的仍占多数。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{内部网关协议 OSPF}{sec_ospf}
+\begin{BookRunInHeading}{协议 OSPF 的基本特点}{topic_ospf_basic}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+这个协议的名字是\textbf{开放最短路径优先} OSPF (Open Shortest Path First)。它是为克服 RIP 的缺点在 1989 年开发出来的。OSPF 的原理很简单，但实现起来却较复杂。“\textbf{开放}”表明 OSPF 协议不是受某一家厂商控制，而是公开发表的。“\textbf{最短路径优先}”\textbf{是因为使用了 Dijkstra 提出的最短路径算法 SPF}。现在使用的协议 OSPF 是第二个版本 OSPFv2 [RFC 2328，STD54]。关于 OSPF 可参阅专著[MOY98], [HUIT95]。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意：OSPF 只是一个协议的名字，\textbf{它并不表示其他的路由选择协议不是“最短路径优先”}。实际上，所有的在自治系统内部使用的路由选择协议（包括协议 RIP）都是要寻找一条最短的路径。
+\end{BookParagraph}
+\begin{BookParagraph}
+OSPF 最主要的特征就是使用\textbf{链路状态协议}(link state protocol)，而不是像 RIP 那样的距离向量协议。协议 OSPF 的特点是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+向本自治系统中\textbf{所有路由器}发送信息。这里使用的方法是\textbf{洪泛法}(flooding)，这就是路由器通过所有输出端口向所有相邻的路由器发送信息。而每一个相邻路由器又再将此信息发往其所有的相邻路由器（但不再发送给刚刚发来信息的那个路由器）。这样，最终整个区域中所有的路由器都得到了这个信息的一个副本。更具体的做法后面还要讨论。我们应注意，协议 RIP 是仅仅向自己相邻的几个路由器发送信息。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+发送的信息就是与本路由器\textbf{相邻的所有路由器的链路状态}，但这只是路由器所知道的\textbf{部分信息}。所谓“链路状态”就是说明本路由器都和哪些路由器相邻\booknote{在前面我们已经说过，在讨论路由器之间是如何交换路由信息时，最好将路由器之间的网络简化为一条链路。OSPF 的“链路状态”中的“链路”实际上就是指“和这两个路由器都有接口的网络”。}，以及该链路的“\textbf{度量}”(metric)。OSPF 将这个“度量”用来表示费用、距离、时延、带宽，等等。这些都由网络管理人员来决定，因此较为灵活。有时为了方便就称这个度量为“\textbf{代价}”。我们应注意，对于协议 RIP，发送的信息是：“到所有网络的距离和下一跳路由器”。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+当链路状态发生变化或每隔一段时间（如 30 分钟），路由器向所有路由器用洪泛法发送链路状态信息。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+从上述的前两点可以看出，OSPF 和 RIP 的工作原理相差较大。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于各路由器之间频繁地交换链路状态信息，因此所有的路由器最终都能建立一个\textbf{链路状态数据库}(link-state database)，这个数据库实际上就是\textbf{全网的拓扑结构图}。这个拓扑结构图在全网范围内是\textbf{一致的}（这称为\textbf{链路状态数据库的同步}）。因此，每一个路由器都知道%

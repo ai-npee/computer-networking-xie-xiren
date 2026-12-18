@@ -1,0 +1,26 @@
+\begin{BookSection}{计算机网络的性能}{sec_network_performance}
+\begin{BookParagraph}
+计算机网络的性能一般是指它的几个重要的性能指标。但除了这些重要的性能指标，还有一些非性能特征（nonperformance characteristics）也对计算机网络的性能有很大的影响。本节将讨论这两个方面的问题。
+\end{BookParagraph}
+\begin{BookSubsection}{计算机网络的性能指标}{sub_network_metrics}
+\begin{BookParagraph}
+性能指标从不同的方面来度量计算机网络的性能。下面介绍常用的 7 个性能指标。
+\end{BookParagraph}
+\begin{BookRunInHeading}{速率}{head_bit_rate}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+我们知道，计算机发送的信号都是数字形式的。\textbf{比特}（bit）来源于 binary digit，意思是一个“\textbf{二进制数字}”，因此一个比特就是二进制数字中的一个 1 或 0。比特也是信息论中使用的\textbf{信息量的单位}。网络技术中的\textbf{速率}指的是\textbf{数据的传送速率}，它也称为\textbf{数据率}(data rate)或\textbf{比特率}(bit rate)。速率是计算机网络中最重要的一个性能指标。速率的单位是 bit/s（比特每秒）（或 b/s，有时也写为 bps，即 bit per second）。当数据率较高时，就常常在 bit/s 的前面加上一个字母。例如，k (kilo) = \(10^3\) = 千，M (Mega) = \(10^6\) = 兆，G (Giga) = \(10^9\) = 吉，T (Tera) = \(10^{12}\) = 太，P (Peta) = \(10^{15}\) = 拍，E (Exa) = \(10^{18}\) = 艾，Z (Zetta) = \(10^{21}\) = 泽，Y (Yotta) = \(10^{24}\) = 尧\booknote{在计算机领域，数的计算使用二进制。因此习惯上，千 = K = \(2^{10}\) = 1024，兆 = M = \(2^{20}\)，吉 = G = \(2^{30}\)，太 = T = \(2^{40}\)，拍 = P = \(2^{50}\)，艾 = E = \(2^{60}\)，泽 = Z = \(2^{70}\)，尧 = Y = \(2^{80}\)。此外，计算机中的数据量往往用字节 B 作为度量的单位（B 代表 byte）。通常 1 B = 8 bit。例如，15 GB 数据块的大小是 \(15\times 2^{30}\times 8\) bit，而不是 \(15\times 10^9\times 8\) bit。但 10 Gbit/s 的速率则表示 \(10\times 10^9\) bit/s。在计算机领域中，所有的这些单位都使用大写字母，但在通信领域中，只有“1000”使用小写“k”，其余的也都用大写。请注意，也有的书不这样严格区分，大写 K 既可表示 1000，又可表示 1024，因此这时要特别小心，不要弄错。}。这样，\(4\times10^{10}\) bit/s 的数据率就记为 40 Gbit/s。现在人们在谈到网络速率时，常省略速率单位中应有的 bit/s，而使用不太正确的说法，如“40 G 的速率”。另外要注意的是，当提到网络的速率时，往往指的是\textbf{额定速率}或\textbf{标称速率}，而并非网络实际上运行的速率。
+\end{BookParagraph}
+\begin{BookRunInHeading}{带宽}{head_bandwidth}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{“带宽”}(bandwidth)有以下两种不同的意义：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_frequency_bandwidth}
+带宽本来是指某个\textbf{信号具有的频带宽度}。信号的带宽是指该信号所包含的各种不同频率成分所占据的频率范围。例如，在传统的通信线路上传送的电话信号的标准带宽是 3.1 kHz（从 300 Hz 到 3.4 kHz，即话音的主要成分的频率范围）。这种意义的\textbf{带宽的单位}是\textbf{赫}（或\textbf{千赫、兆赫、吉赫}等）。在过去很长的一段时间，通信的主干线路传送的是模拟信号（即连续变化的信号）。因此，表示某信道允许通过的信号频带范围就称为该信道的\textbf{带宽}（或\textbf{通频带}）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_data_bandwidth}
+在计算机网络中，带宽用来表示网络中某\textbf{通道}传送数据的能力，因此网络带宽表示在单位时间内网络中的某信道所能通过的\textbf{“最高数据率”}。在本书中提到“带宽”时，主要是指这个意思。这种意义的\textbf{带宽的单位}就是\textbf{数据率的单位} bit/s，是\textbf{“比特每秒”}。
+\end{BookRunInItem}
+\end{BookItems}

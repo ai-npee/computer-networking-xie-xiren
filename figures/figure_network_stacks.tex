@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.020cm,y=-.020cm,font=\fontsize{8.35bp}{11bp}\selectfont]
+\begin{scope}
+\path[draw,fill=black!4] (0,31)--(11,20)--(126,20)--(126,231)--(115,242)--(0,242)--cycle;
+\draw[fill=white] (0,31) rectangle (115,242);\draw (115,31)--(126,20);
+\foreach \y in {61,91,121,151,181,211}{\draw (0,\y)--(115,\y)--(126,\y-11);}
+\foreach \n/\y/\t in {7/49/应用层,6/77/表示层,5/107/会话层,4/137/运输层,3/167/网络层,2/198/数据链路层,1/228/物理层}{\node at (15,\y) {\n};\node at (70,\y) {\t};}
+\node at (57,2) {OSI 的体系结构};
+\node at (57,260) {(a) OSI 的七层协议};
+\end{scope}
+\begin{scope}[xshift=3.2cm]
+\path[draw,fill=black!4] (0,31)--(14,17)--(163,17)--(163,228)--(149,242)--(0,242)--cycle;
+\draw[fill=white] (0,31) rectangle (149,242);\draw (149,31)--(163,17);
+\foreach \y in {120,151,182}{\draw (0,\y)--(149,\y)--(163,\y-14);}
+\node at (75,51) {应用层};
+\node[align=center] at (75,86) {（各种应用层协议如\\DNS, HTTP, SMTP 等）};
+\node at (75,136) {运输层（TCP 或 UDP）};\node at (75,166) {网际层 IP};
+\node at (75,201) {链路层（网络接口层）};\node at (75,224) {（这一层并没有具体内容）};
+\node at (82,2) {TCP/IP 的体系结构};\node at (82,260) {(b) TCP/IP 的四层协议};
+\end{scope}
+\begin{scope}[xshift=7.16cm]
+\path[draw,fill=black!4] (0,31)--(11,20)--(127,20)--(127,231)--(116,242)--(0,242)--cycle;
+\draw[fill=white] (0,31) rectangle (116,242);\draw (116,31)--(127,20);
+\foreach \y in {120,151,181,211}{\draw (0,\y)--(116,\y)--(127,\y-11);}
+\foreach \n/\y/\t in {5/77/应用层,4/136/运输层,3/166/网络层,2/197/数据链路层,1/228/物理层}{\node at (15,\y) {\n};\node at (72,\y) {\t};}
+\node at (60,2) {五层协议的体系结构};
+\node at (60,260) {(c) 讲述原理的五层协议};
+\end{scope}
+\end{tikzpicture}

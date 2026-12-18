@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.9bp}{11bp}\selectfont]
+\foreach \y/\lbl in {20/A,55/B,90/C,125/D,165/时分复用}{
+ \draw[->] (34,\y)--(322,\y) node[right]{\(t\)};
+ \node[anchor=east] at (33,\y-8) {\lbl};
+ \foreach \t in {41,104,167,230,293}{\draw (\t,\y)--(\t,\y-3.3);}
+}
+\foreach \x/\y/\v in {41/20/a,230/20/a,41/55/b,104/55/b,104/90/c,167/90/c,230/125/d}{
+ \draw[fill=black!9] (\x,\y) rectangle (\x+63,\y-17);\node at (\x+31,\y-9) {\v};
+}
+\foreach \n/\v in {0/a,1/b,5/b,6/c,10/c,12/a,15/d}{
+ \pgfmathsetmacro\x{41+15.75*\n}
+ \draw[fill=black!8] (\x,165) rectangle (\x+15.75,148.2);\node at (\x+7.88,156.4) {\v};
+}
+\foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro\x{41+63*\i}
+ \pgfmathtruncatemacro\n{1+\i}
+ \draw[<->,thin] (\x,175)--(\x+63,175);\node at (\x+31.5,189) {\#\n};
+ \draw (\x+31.5,196)--(170,212);
+}
+\node at (170,225) {4 个时分复用帧};
+\end{tikzpicture}

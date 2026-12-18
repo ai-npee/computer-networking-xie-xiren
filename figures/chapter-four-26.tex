@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=.48cm,font=\fontsize{7.8bp}{9.3bp}\selectfont,b/.style={draw,fill=white,inner sep=2pt}]
+\fill[black!12] (-2.26,.83)--(-.66,1.59)--(-.66,-.17)--(-2.26,.52)--cycle;
+\node[b] (original) at (-2.23,.75) {128.1.24.0/22};
+\node[anchor=east] at (-3.12,.75) {网络前缀};
+\node[b] (company) at (-2.22,1.54) {128.1.24.0/24};
+\node[anchor=east] at (-3.08,1.54) {公司 A};
+\node[b,align=left,inner sep=2.5pt] (parts) at (.23,.72) {128.1.24.0/24\\128.1.25.0/24\\128.1.26.0/24\\128.1.27.0/24};
+\draw ([yshift=1.2ex]parts.west) -- ([yshift=1.2ex]parts.east);
+\draw[-latex] ([yshift=2.16ex]parts.west)--(company.east);
+\node[b] (aggr) at (2.83,.39) {128.1.24.0/22};
+\node[anchor=west] at (3.71,.39) {公司 B};
+\draw[-latex] ([yshift=-.8ex]parts.east)--(aggr.west) node[midway,above,inner sep=1pt]{聚合};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] ([yshift=1.0ex]parts.east)--(parts.south east);
+\node (in) at (-2.31,2.79) {地址 128.1.24.1 在其中};\draw[->] (in.south)--(company.north);
+\node (orig) at (-3.38,-.85) {地址 128.1.24.1 在其中};\draw[->] (orig.north)--(original.south west);
+\node (same) at (.36,-1.09) {形式上相同};\draw[->] (same.west)--(original.south east);\draw[->] (same.east)--(aggr.south west);
+\node (no) at (4.45,-.92) {地址 128.1.24.1 不在其中};\draw[->] (no.north west)--(aggr.south east);
+\end{tikzpicture}

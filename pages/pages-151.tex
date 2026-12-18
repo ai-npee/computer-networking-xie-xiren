@@ -1,0 +1,33 @@
+路层对检测出有差错的帧就丢弃。在运输层，当使用 UDP 时，若检测出有差错的用户数据报就丢弃。当使用 TCP 时，对检测出有差错的报文段就重传，直到正确传送到目的进程为止。因此在网络层的差错检测可以精简掉。
+\ifdefined\BookEndAfterIPvSixChecksumBullet\expandafter\endinput\fi
+\item 取消了选项字段，而用扩展首部来实现选项功能。
+\end{itemize}
+\begin{BookParagraph}
+由于把首部中不必要的功能取消了，使得 IPv6 首部的字段数减少到只有 8 个（虽然首部长度增大了一倍）。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面解释 IPv6 基本首部中各字段的作用（参见\bookfigref{fig_ipv6_base_header_fields}）。
+\end{BookParagraph}
+\begin{BookFigure}{IPv6 基本首部和有效载荷（这里画出了两个扩展首部作为例子）}{fig_ipv6_base_header_fields}
+\bookinput{figures/chapter-four-33}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{版本}(version)\quad 占 4 位。它指明了协议的版本，对 IPv6 该字段是 6。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{通信量类}(traffic class)\quad 占 8 位。这是为了区分不同的 IPv6 数据报的类别或优先级，和 IPv4 的区分服务字段的作用相似。目前正在进行不同的通信量类性能的实验。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{流标号}(flow label)\quad 占 20 位。IPv6 的一个新的机制是支持资源预分配，并且允许路由器把每一个数据报与一个给定的资源分配相联系。IPv6 提出\textbf{流}(flow)的抽象概念。\textbf{所谓“流”就是互联网络上从特定源点到特定终点（单播或多播）的一系列数据报（如实时音频或视频传输），而在这个“流”所经过的路径上的路由器都保证指明的服务质量}。所有属于同一个流的数据报都具有同样的流标号。因此，流标号对实时音频/视频数据的传送特别有用。对于传统的电子邮件或非实时数据，流标号则没有用处，把它置为 0 即可。关于流标号的规约可参考建议标准[RFC 6437]。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{有效载荷长度}(payload length)\quad 占 16 位。它指明 IPv6 数据报除基本首部以外的字节数（所有扩展首部都算在有效载荷之内）。这个字段的最大值是 64 KB（65535 字节）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{下一个首部}(next header)\quad 占 8 位。它相当于 IPv4 的协议字段或可选字段。
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+\item 当 IPv6 数据报没有扩展首部时，下一个首部字段的作用和 IPv4 的协议字段一样，它的值指出了基本首部后面的数据应交付 IP 层上面的哪一个高层协议（例如：6 或 17 分别表示应交付运输层 TCP 或 UDP）。
+\item 当出现扩展首部时，下一个首部字段的值就标识后面第一个扩展首部的类型。
+\end{itemize}
+\end{BookRunInItem}

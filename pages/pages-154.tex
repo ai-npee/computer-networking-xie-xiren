@@ -1,0 +1,43 @@
+\begin{BookParagraph}
+CIDR 记法的 \bookaddress{2001:0DB8:0:CD30:123:4567:89AB:CDEF/60}，表示\par
+IPv6 的地址是：\bookaddress{2001:0DB8:0:CD30:123:4567:89AB:CDEF}\par
+而其子网号是：\bookaddress{2001:0DB8:0:CD30::/60}\par
+IPv6 的地址分类如\booktableref{tab_ipv6_address_classes}所示[RFC 4291]。
+\end{BookParagraph}
+\begin{BookTable}{IPv6 的常用地址分类}{tab_ipv6_address_classes}
+\fontsize{8.3bp}{11.5bp}\selectfont
+\begin{tabular}{|p{.29\linewidth}|p{.23\linewidth}|p{.23\linewidth}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{地址类型}}&\multicolumn{1}{c|}{\textbf{地址块前缀}}&\multicolumn{1}{c|}{\textbf{前缀的 CIDR 记法}}\\\hline
+未指明地址&\(00\cdots0\)（128 位）&\bookaddress{::/128}\\\hline
+环回地址&\(00\cdots1\)（128 位）&\bookaddress{::1/128}\\\hline
+多播地址&11111111&\bookaddress{FF00::/8}\\\hline
+本地站点单播地址&1111111011&\bookaddress{FEC0::/10}\\\hline
+本地链路单播地址&1111111010&\bookaddress{FE80::/10}\\\hline
+全球单播地址&\multicolumn{2}{l|}{见\bookfigref{fig_ipv6_unicast_address_partitions}}\\\hline
+\end{tabular}
+\end{BookTable}
+\begin{BookParagraph}
+对\booktableref{tab_ipv6_address_classes}所列举的几种常用地址简单解释如下。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{未指明地址}\quad 这是 16 字节的全 0 地址，可缩写为两个冒号“\bookaddress{::}”。这个地址不能用作目的地址，而只能将某台主机当作源地址使用，条件是这台主机还没有配置到一个标准的 IP 地址。这类地址仅此一个。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{环回地址}\quad IPv6 的环回地址是 \bookaddress{0:0:0:0:0:0:0:1}，可缩写为 \bookaddress{::1}。它的作用和 IPv4 的环回地址一样。这类地址也是仅此一个。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{多播地址}\quad 功能和 IPv4 的一样。这类地址占 IPv6 地址总数的 1/256。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{本地站点单播地址}(cite-local unicast address)\quad 有些单位的内部网络使用 TCP/IP 协议，但\textbf{并没有连接到互联网上}。连接在这样的内部网络上的主机都可以使用这种本地站点地址进行通信，但不能和互联网上的其他主机通信。这类地址占 IPv6 地址总数的 1/1024，其用途和和 IPv4 的专用地址是一样的。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{本地链路单播地址}(link-local unicast address)\quad 这种地址是在单一链路上使用的。当一个节点启用 IPv6 时就自动生成本地链路地址（请注意，这个节点现在并没有连接在某个网络上）。当需要把分组发往单一链路的设备而不希望该分组被转发到此链路范围以外的地方时，就可以使用这种特殊地址。这类地址占 IPv6 地址总数的 1/1024。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{全球单播地址}\quad IPv6 的这一类单播地址是使用得最多的一类。曾提出过多种方案来进一步划分这 128 位的单播地址。根据 2006 年发布的草案标准 RFC 4291 的建议，IPv6 单播地址的划分方法非常灵活，可以是如\bookfigref{fig_ipv6_unicast_address_partitions}所示的任何一种。这就是说，可把整个的 128 位都作为一个节点的地址。也可用 \(n\) 位作为子网前缀，用剩下的 \((128-n)\) 位作为接口标识符（相当于 IPv4 的主机号）。当然也可以划分为三级，用 \(n\) 位作为全球路由选择前缀，用 \(m\) 位作为子网前缀，而用剩下的 \((128-n-m)\) 位作为接口标识符。
+\end{BookParagraph}
+\begin{BookFigure}{IPv6 的单播地址的几种划分方法}{fig_ipv6_unicast_address_partitions}
+\bookinput{figures/chapter-four-34}
+\end{BookFigure}

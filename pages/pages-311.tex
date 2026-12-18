@@ -1,0 +1,40 @@
+\BookDetailBullet{\textbf{编号}（5 位）用来标志不同的数据类型。编号的范围一般为 0～30。当编号大于 30 时，T 字段就要扩展为多个字节（这种情况很少用到，可参考 ITU-T X.209，这里从略）。}
+\end{BookBulletDetail}
+\begin{BookParagraph}
+\booktableref{tab_smi_tag_types} 是一些数据类型的 T 字段的编码。
+\end{BookParagraph}
+\begin{BookTable}{几种数据类型的 T 字段编码}{tab_smi_tag_types}
+\begin{BookMailMatrix}{|p{.24\linewidth}|c|c|c|p{.17\linewidth}|p{.17\linewidth}|}
+\BookMailRow{\BookMailCell{数据类型}&\BookMailCell{类别}&\BookMailCell{格式}&\BookMailCell{编号}&\BookMailCell{T 字段（二进制）}&\BookMailCell{T 字段（十六进制）}}
+\BookSMITagRow{INTEGER}{00}{0}{00010}{00000010}{02}
+\BookSMITagRow{OCTET STRING}{00}{0}{00100}{00000100}{04}
+\BookSMITagRow{OBJECT IDENTIFIER}{00}{0}{00110}{00000110}{06}
+\BookSMITagRow{NULL}{00}{0}{00101}{00000101}{05}
+\BookSMITagRow{Sequence, sequence of}{00}{1}{10000}{00110000}{30}
+\BookSMITagRow{IPAddress}{01}{0}{00000}{01000000}{40}
+\BookSMITagRow{Counter}{01}{0}{00001}{01000001}{41}
+\BookSMITagRow{Gauge}{01}{0}{00010}{01000010}{42}
+\BookSMITagRow{TimeTicks}{01}{0}{00011}{01000011}{43}
+\BookSMITagRow{Opaque}{01}{0}{00100}{01000100}{44}
+\end{BookMailMatrix}
+\end{BookTable}
+\begin{BookRunInItem}{}
+L 字段又叫作\textbf{长度字段}（单字节或多字节）。当 L 字段为单字节时，其最高位为 0，后面的 7 位定义 V 字段的长度。当 L 字段为多个字节时，其最高位为 1，而后面的 7 位定义后续字节的字节数（用二进制整数表示）。这时，所有的后续字节并置起来的二进制整数定义 V 字段的长度。\bookfigref{fig_smi_length} 给出了 L 字段的格式举例。
+\end{BookRunInItem}
+\begin{BookFigure}{L 字段的格式举例}{fig_smi_length}
+\input{figures/figure_smi_length}
+\end{BookFigure}
+\begin{BookRunInItem}{}
+V 字段又叫作\textbf{值字段}，用于定义数据元素的值。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+根据以上所述，我们给出两个用十六进制表示的编码例子。例如，INTEGER 15，根据\booktableref{tab_smi_tag_types}，其 T 字段是 02，再根据\booktableref{tab_smi_simple_types}，INTEGER 类型要用 4 字节编码。最后得出 TLV 编码为 02 04 00 00 00 0F。又如 IPAddress 192.1.2.3，IPAddress 的 T 字段是 40，V 字段需要 4 字节表示，因此 IPAddress 192.1.2.3 的 TLV 编码是 40 04 C0 01 02 03。
+\end{BookParagraph}
+\begin{BookParagraph}
+TLV 方法中的 V 字段还可嵌套其他数据元素的 TLV 字段，并可多重嵌套。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{管理信息库 MIB}{sec_snmp_mib}
+\begin{BookParagraph}
+所谓\textbf{“管理信息”}就是指在互联网的网管框架中\textbf{被管对象的集合}。被管对象必须维持可供管理程序读写的若干控制和状态信息。这些被管对象构成了一个虚拟的信息存储器，所以才称为\textbf{管理信息库 MIB}。管理程序就使用 MIB 中这些信息的值对网络进行管理（如读取或重新设置这些值）。只有在 MIB 中的对象才是 SNMP 所能够管理的。例如，路由器应当%

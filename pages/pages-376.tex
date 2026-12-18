@@ -1,0 +1,37 @@
+\begin{BookFigure}{使用媒体服务器}{fig_media_server}
+\input{figures/figure_media_server}
+\end{BookFigure}
+\begin{BookParagraph}
+在用户端的媒体播放器与媒体服务器的关系是客户与服务器的关系。与\bookfigref{fig_media_metafile} 不同的是，现在媒体播放器不是向万维网服务器而是向媒体服务器请求音频/视频文件。媒体服务器和媒体播放器之间采用另外的协议进行交互。
+\end{BookParagraph}
+\begin{BookParagraph}
+采用媒体服务器后，下载音频/视频文件的前三个步骤仍然和上一节所述的一样，区别就是后面两个步骤，即：
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookkeystep{media_meta_request}～\bookkeystep{media_meta_player}\quad 前三个步骤与\bookfigref{fig_media_metafile} 中的相同。
+\end{BookParagraph}
+\begin{BookMediaResumedSteps}{3}
+\begin{BookKeyStep}{media_server_request}
+媒体播放器使用元文件中的 URL 接入到媒体服务器，请求下载浏览器所请求的音频/视频文件。下载文件可以使用上一小节讲过的 HTTP/TCP，也可以借助于使用 UDP 的任何协议，例如使用实时运输协议 RTP（见\bookreftext{sec_media_rtp}{8.3.3 节}）。
+\end{BookKeyStep}
+\begin{BookKeyStep}{media_server_response}
+媒体服务器给出响应，把该音频/视频文件发送给媒体播放器。媒体播放器在迟延了若干秒后（例如，2～5 秒），以流的形式边下载、边解压缩、边播放。
+\end{BookKeyStep}
+\end{BookMediaResumedSteps}
+\begin{BookParagraph}
+上面提到，传送音频/视频文件可以使用 TCP，也可以使用 UDP。起初人们选用 UDP 来传送。不采用 TCP 的主要原因是担心当网络出现分组丢失时，TCP 的重传机制会使重传的分组不能按时到达接收端，使得媒体播放器的播放不流畅。但后来的实践经验发现，采用 UDP 会有以下几个缺点。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+发送端按正常播放的速率发送流媒体数据帧，但由于网络的情况多变，在接收端的播放器很难做到始终按规定的速率播放。例如，一个视频节目需要以 1 Mbit/s 的速率播放。如果从媒体服务器到媒体播放器之间的网络容量突然降低到 1 Mbit/s 以下，那么这时就会出现播放器的暂停，影响正常的观看。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+很多单位的防火墙往往阻拦外部 UDP 分组的进入，因而使用 UDP 传送多媒体文件时会被防火墙阻拦掉。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+使用 UDP 传送流式多媒体文件时，如果在用户端希望能够控制媒体的播放，如进行暂停、快进等操作，那么还需要使用另外的协议 RTP（见\bookreftext{sec_media_rtp}{8.3.3 节}）和 RTSP（见\hyperref[sec_media_rtsp]{\ref*{sec_media_rtsp} 节}）。这样就增加了成本和复杂性。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+于是，现在对流式存储音频/视频的播放，如 YouTube 和 Netflix\booknote{YouTube（油管）是全球最大的视频网站，能支持数百万用户同时观看流畅的视频节目，也支持网民上传自己制作的共享视频节目。Netflix（奈飞，或网飞）是世界上最大的在线影片租赁提供商，可提供超过 85000 部 DVD 电影的租赁服务，以及 4000 多部影片或者电视剧的在线观看服务。}，都采用 TCP 来传送。\bookfigref{fig_media_tcp_pipeline} 说明了使用 TCP 传送流式视频的几个主要步骤[KURO17]。
+\end{BookParagraph}

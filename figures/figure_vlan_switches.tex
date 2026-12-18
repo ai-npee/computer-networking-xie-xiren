@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.026cm,y=-.026cm,font=\fontsize{8.05bp}{10.4bp}\selectfont,line width=.43pt,>=stealth]
+\input{figures/figure_switch_pc_shapes}
+\foreach \x/\i/\n in {53/1/134,237/2/134}{
+ \draw[thick] (\x,14)--(\x,41)--(\x+\n,41)--(\x+\n,14);
+ \path[fill=black!30] (\x-7,8)--(\x,14)--(\x,41)--(\x-7,33)--cycle;
+ \foreach \k in {2,6,...,130}{\fill (\x+\k,36) rectangle (\x+\k+1.7,38.5);}
+ \node[anchor=south] at (\x+.5*\n,35) {交换机\#\i};
+}
+\draw (187,37)--(237,37);\draw (187,41)--(237,41);\node[above] at (212,37) {汇聚链路};
+\draw[fill=black!20] (205,43) rectangle (220,46);
+\node[align=center] at (214,80) {插入标记\\的802.1Q帧};\draw[->] (212,67)--(211,48);
+\foreach \a/\b/\x/\n in {67/53/52/A,84/53/76/B,105/53/97/,121/53/117/,149/53/141/C,162/53/157/D,175/53/177/,273/237/265/E,287/237/286/,316/237/316/,339/237/337/F,358/237/358/}{
+ \draw (\a,40)--(\x,80);\switchpc{\x}{80}
+ \node at (\x,91) {\n};
+}
+\foreach \x/\r/\n in {84/45/10,159/29/20,277/29/10,338/32/20}{
+ \draw (\x,81) ellipse [x radius=\r,y radius=18];
+ \node at (\x,109) {VLAN-\n};
+}
+\node[align=center] at (7,23) {标准的\\以太网帧};\draw[->] (20,35)--(61,54);
+\node at (6,69) {接入链路};\draw[->] (23,66)--(56,64);
+\foreach \x/\y in {64/52,80/52,147/53,159/53,270/54}{\draw[fill=white] (\x,\y)--(\x+3,\y+1)--(\x-1,\y+12)--(\x-4,\y+11)--cycle;}
+\end{tikzpicture}

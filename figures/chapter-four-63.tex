@@ -1,0 +1,20 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.94cm,y=.61cm,font=\fontsize{7.4bp}{9.3bp}\selectfont]
+\node[bgp area,minimum width=1.66cm,minimum height=.76cm] at (-4.18,1.09) {网 \(\mathrm N_1\)\\（支持多播）};
+\node[bgp area,minimum width=1.66cm,minimum height=.76cm] at (.57,1.09) {网 \(\mathrm N_2\)\\（支持多播）};
+\node[cloud,cloud puffs=12,cloud puff arc=113,aspect=1.6,draw=black!62,fill=black!4,minimum width=4.32cm,minimum height=1.54cm] at (-1.73,-.25) {};
+\node[align=center] at (-1.76,.43) {不支持多播\\的网络};
+\draw[densely dotted,-latex] (-4.12,.69)--(-4.12,-.39)--(.60,-.39)--(.60,.67);
+\draw[line width=.69pt] (-3.84,-.49) rectangle (.29,-.29);
+\node at (-1.73,-.83) {隧道};
+\pic[scale=1.04] at (-4.23,-.43) {chapter four router};\node[above left] at (-4.27,-.30) {\(\mathrm R_1\)};
+\pic[scale=1.04] at (.61,-.43) {chapter four router};\node[above right] at (.67,-.29) {\(\mathrm R_2\)};
+\draw[fill=white] (2.15,.55) rectangle (5.40,1.18);\draw (3.0,.55)--(3.0,1.18);
+\node at (2.58,.86) {首部};\node at (4.20,.86) {数 据};
+\draw[fill=white] (1.31,-.57) rectangle (5.40,.06);\draw (2.15,-.57)--(2.15,.06);
+\node at (1.74,-.25) {首部};\node at (3.76,-.25) {IP 数据报的数据};
+\draw[double,->] (3.77,.54)--(3.77,.09);
+\draw[<->] (2.15,1.59)--(5.40,1.59) node[midway,fill=white,align=center] {\(\mathrm N_1\)和\(\mathrm N_2\)中的\\多播数据报};
+\draw[<->] (1.31,-.96)--(5.40,-.96) node[midway,fill=white,align=center] {隧道中通行的\\单播 IP 数据报};
+\draw[densely dotted] (2.15,.55)--(2.15,.06) (5.40,.55)--(5.40,.06);
+\end{tikzpicture}

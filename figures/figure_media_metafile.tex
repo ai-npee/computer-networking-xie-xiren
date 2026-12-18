@@ -1,0 +1,16 @@
+\begin{tikzpicture}[mediadraw,y=4.65mm]
+ \BookMediaHosts
+ \draw[black!38] (-4.65,-1.56)--(-2.60,-1.56)--(-2.60,3.22)
+    (2.42,-1.56)--(4.20,-1.56)--(4.20,3.44);
+ \BookMediaBrowser
+ \node[align=center] at (3.33,.83) {万维网\\服务器};
+ \draw[mediashell] (-4.44,-1.46) rectangle (-2.94,.02);
+ \node[align=center] at (-3.69,-.72) {媒体\\播放器};
+ \draw[mediaflow] (-2.94,2.78)--(2.40,2.78) node[midway,above,inner sep=1.1pt]{GET：元文件};
+ \draw[mediaresponse] (-2.94,1.92)--(2.40,1.92) node[midway,above,inner sep=1.1pt]{RESPONSE};
+ \draw[mediaflow] (-3.70,1.61)--(-3.70,.02) ;
+ \node[right,inner sep=1.2pt] at (-3.39,.69) {元文件};
+ \draw[mediaflow] (-2.94,-.10)--(2.40,-.10) node[midway,above,inner sep=1.1pt] {GET：音频/视频文件};
+ \draw[mediaresponse] (-2.94,-.94)--(2.40,-.94) node[midway,above,inner sep=1.1pt] {RESPONSE};
+ \foreach \x/\y/\n in {-2.46/3.12/1,2.13/2.20/2,-3.34/1.29/3,-2.46/.23/4,2.13/-.66/5}{\node[mediamark] at (\x,\y) {\n};}
+\end{tikzpicture}

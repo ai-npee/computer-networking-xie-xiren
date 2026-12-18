@@ -1,0 +1,8 @@
+\begin{tikzpicture}[tlsdrawing,y=8.8mm]
+ \draw[fill=black!10] (-2.00,.51) rectangle (2.00,1.01);
+ \draw (-2.00,-.51) rectangle (2.00,1.52);
+ \draw (-2.00,0)--(2.00,0);
+ \foreach \row/\label in {1.26/{应用程序},.76/{TLS（或 SSL/TLS）},.25/TCP,-.26/IP}{
+  \node at (0,\row) {\label};
+ }
+\end{tikzpicture}

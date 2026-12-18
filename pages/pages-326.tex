@@ -1,0 +1,29 @@
+\begin{BookParagraph}
+我们知道，Gnutella 是一种采用全分布方法定位内容的 P2P 文件共享应用程序，它解决了集中式目录服务器所造成的瓶颈问题。然而 Gnutella 是在非结构化的覆盖网络中采用查询洪泛的方法来进行查找的，因此查找的效率较低。现在比较好的查找方法是设法构建一种分布式数据库，以进行对等方及其资源的定位。这种分布式数据库在概念上并不复杂，只要能够支持大量对等方（可能有几百万个）进行索引查找即可。存储在数据库中的信息只有两个部分：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}要查找的\textbf{资源名} K（例如，电影或歌曲的名字）。资源名也可称为\textbf{关键字}。\end{BookRunInItem}
+\begin{BookRunInItem}{}存放该对象的\textbf{节点的 IP 地址} N。有的 IP 地址还附带有端口号。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+存放在数据库中的信息就是大量成对出现的（资源名 K，节点的 IP 地址 N）。在查找某资源名 K 时，只要在数据库中查找到匹配的资源名 K，数据库就能够返回对应的节点的 IP 地址 N。所以问题的关键就是要设法把每个资源名 K 存放在一个非常便于查找的地方。
+\end{BookParagraph}
+\begin{BookParagraph}
+细心的读者可能会联想到曾在前面 \BookOutsideSection{sec_application_dns}{6.1} 节讨论的 DNS 域名系统。DNS 是根据主机的域名来查找其 IP 地址，这和 P2P 的情况有相似之处。但我们知道，主机的域名是结构化的命名系统，因此域名服务器可以划分为几种不同的级别（如根服务器等）便于查找。但 P2P 系统则不同，其资源名是非结构化的。因此不能套用 DNS 的那种查找方法。
+\end{BookParagraph}
+\begin{BookParagraph}
+前面已经讲过，Napster 在一个集中式目录服务器中构建的查找数据库虽然很简单，但性能上却有瓶颈。在 P2P 系统中，应怎样构建分布式的 P2P 数据库？让每个对等方都拥有所有对等方 IP 地址的列表是不可行的。让所有成对出现的（资源名 K, IP 地址 N）随机地分散到各对等方也是不可行的。因为这将使查找对象的次数过大，无法使用。现在广泛使用的索引和查找技术叫作\textbf{分布式散列表 DHT} (Distributed Hash Table)。DHT 也可译为分布式哈希表，它是由大量对等方共同维护的散列表。基于 DHT 的具体算法已有不少，如 Chord、Pastry、CAN (Content Addressable Network)，以及 Kademilia 等。下面简单介绍广泛使用的 Chord 算法，这是美国麻省理工大学于 2001 年提出的[STOI01]。
+\end{BookParagraph}
+\begin{BookParagraph}
+分布式散列表 DHT 利用散列函数，把资源名 K 及其存放的节点 IP 地址 N 分别映射为\textbf{资源名标识符 KID} 和\textbf{节点标识符 NID}。如果所有的对等方都使用散列函数 SHA-1（我们在下一章 \BookOutsideSection{sec_security_digest}{7.3.1} 节还要介绍 SHA-1 在网络安全方面的应用），那么通过散列得出的标识符 KID 和 NID 都是 160 位二进制数字，其数值范围在 \([0,\,2^{160}-1]\) 之间。虽然从理论上讲，散列函数 SHA-1 是多对一的函数，但实际上不同输入得到相同的输出的概率是极小的。此外，通过 SHA-1 映射得到的标识符能够比较均匀而稀疏地分布在 Chord 环上。为便于讨论，我们假定现在标识符只有 5 位二进制数字，也就是说，所有经散列函数得出的标识符的数值范围都在 \([0,\,31]\) 之间。Chord 把节点按标识符数值从小到大沿顺时针排列成一个环形覆盖网络（见\bookfigpanelref{fig_chord_ring}{fig_chord_before}），并按照下面的规则进行映射：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+节点标识符 NID 按照其标识符值映射到 Chord 环上对应的点，见\bookfigpanelref{fig_chord_ring}{fig_chord_before} 中标有 NID 的小圆点，如 N4, N7, N10, N20, N26 和 N30。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+资源名标识符 KID 则按照其标识符值映射到与其值最接近的下一个 NID，见\mbox{图\,6-36(a)} 中标有 KID 的小方块。所谓“最接近的下一个”NID 就是指：从 KID 值开始，按顺时针方向沿 Chord 环遇到的下一个 NID。例如，K31 和 K2 应放在 N4，因为在环上从 31 和 2 按顺时针方向遇到的下一个 NID 是 N4。同理，K8, K12, K23 和 K29 应分别放在 N10, N20, N26 和 N30。如果碰巧同时出现 K29 和 N29（这种概率极小），那么 K29 就应当放在 N29。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+请注意：在\bookfigref{fig_chord_ring} 中，K31 和 K2 都放在 N4，这表示要查找存放资源 K31 或 K2 的节%

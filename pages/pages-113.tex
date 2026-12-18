@@ -1,0 +1,23 @@
+太网选择总线拓扑结构而不使用星形拓扑结构，但现在却改为使用星形拓扑结构呢？
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex15}什么叫作传统以太网？以太网有哪两个主要标准？\end{BookExercise}
+\begin{BookExercise}{ch3_ex16}数据率为 10 Mbit/s 的以太网在物理媒体上的码元传输速率（即码元/秒）是多少？\end{BookExercise}
+\begin{BookExercise}{ch3_ex17}为什么 LLC 子层的标准已制定出来了但现在却很少使用？\end{BookExercise}
+\begin{BookExercise}{ch3_ex18}试说明 10BASE-T 中的“10”“BASE”和“T”所代表的意思。\end{BookExercise}
+\begin{BookExercise}{ch3_ex19}以太网使用的 CSMA/CD 协议是以争用方式接入到共享信道的，这与传统的时分复用 TDM 相比有何优缺点？\end{BookExercise}
+\begin{BookExercise}{ch3_ex20}假定 1 km 长的 CSMA/CD 网络的数据率为 1 Gbit/s。设信号在网络上的传播速率为 200000 km/s。求能够使用此协议的最短帧长。\end{BookExercise}
+\begin{BookExercise}{ch3_ex21}什么叫作比特时间？使用这种时间单位有什么好处？100 比特时间是多少微秒？\end{BookExercise}
+\begin{BookExercise}{ch3_ex22}假定在使用 CSMA/CD 协议的 10 Mbit/s 以太网中某个站在发送数据时检测到碰撞，执行退避算法时选择了随机数 \(r=100\)。试问这个站需要等待多长时间后才能再次发送数据？如果是 100 Mbit/s 的以太网呢？\end{BookExercise}
+\begin{BookExercise}{ch3_ex23}公式\eqref{eq_ethernet_smax}表示，以太网的极限信道利用率与连接在以太网上的站点数无关。能否由此推论出：以太网的利用率也与连接在以太网上的站点数无关？请说明你的理由。\end{BookExercise}
+\begin{BookExercise}{ch3_ex24}假定站点 A 和 B 在同一个 10 Mbit/s 以太网网段上。这两个站点之间的传播时延为 225 比特时间。现假定 A 开始发送一帧，并且在 A 发送结束之前 B 也发送一帧。如果 A 发送的是以太网所容许的最短的帧，那么 A 在检测到和 B 发生碰撞之前能否把自己的数据发送完毕？换言之，如果 A 在发送完毕之前并没有检测到碰撞，那么能否肯定 A 所发送的帧不会和 B 发送的帧发生碰撞？（提示：在计算时应当考虑到每一个以太网帧在发送到信道上时，在 MAC 帧前面还要增加若干字节的前同步码和帧定界符。）\end{BookExercise}
+\begin{BookExercise}{ch3_ex25}\hyperref[ch3_ex24]{上题}中的站点 A 和 B 在 \(t=0\) 时同时发送了数据帧。当 \(t=225\) 比特时间，A 和 B 同时检测到发生了碰撞，并且在 \(t=225+48=273\) 比特时间完成了干扰信号的传输。A 和 B 在 CSMA/CD 算法中选择不同的 \(r\) 值退避。假定 A 和 B 选择的随机数分别是 \(r_{\mathrm A}=0\) 和 \(r_{\mathrm B}=1\)。试问 A 和 B 各在什么时间开始重传其数据帧？A 重传的数据帧在什么时间到达 B？A 重传的数据会不会和 B 重传的数据再次发生碰撞？B 会不会在预定的重传时间停止发送数据？\end{BookExercise}
+\begin{BookExercise}{ch3_ex26}以太网上只有两个站，它们同时发送数据，产生了碰撞。于是按截断二进制指数退避算法进行重传。重传次数记为 \(i\)，\(i=1,2,3,\ldots\)。试计算第 1 次重传失败的概率、第 2 次重传失败的概率、第 3 次重传失败的概率，以及一个站成功发送数据之前的平均重传次数 \(I\)。\end{BookExercise}
+\begin{BookExercise}{ch3_ex27}有 10 个站连接到以太网上。试计算以下三种情况下每一个站所能得到的带宽。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ch3_e27a}10 个站都连接到一个 10 Mbit/s 以太网集线器；\end{BookExercisePart}
+\begin{BookExercisePart}{ch3_e27b}10 个站都连接到一个 100 Mbit/s 以太网集线器；\end{BookExercisePart}
+\begin{BookExercisePart}{ch3_e27c}10 个站都连接到一个 10 Mbit/s 以太网交换机。\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ch3_ex28}10 Mbit/s 以太网升级到 100 Mbit/s、1 Gbit/s 和 10 Gbit/s 时，都需要解决哪些技术问题？为什么以太网能够在发展的过程中淘汰掉自己的竞争对手，并使自己的应用范围从局域网一直扩展到城域网和广域网？\end{BookExercise}
+\begin{BookExercise}{ch3_ex29}以太网交换机有何特点？用它怎样组成虚拟局域网？\end{BookExercise}

@@ -1,0 +1,33 @@
+地域名服务器下载名字和地址的全部数据库，维护存放自己最近使用的域名的高速缓存，并且只在从缓存中找不到名字时才使用域名服务器。维护本地域名服务器数据库的主机自然应该定期地检查域名服务器以获取新的映射信息，而且主机必须从缓存中删掉无效的项。由于域名改动并不频繁，大多数网点不需花太多精力就能维护数据库的一致性。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{文件传送协议}{sec_application_file_transfer}
+\begin{BookSubsection}{FTP 概述}{sec_ftp_overview}
+\begin{BookParagraph}
+\textbf{文件传送协议} FTP (File Transfer Protocol) [RFC 959, STD9]曾是互联网上使用得最广泛的文件传送协议。FTP 提供交互式的访问，允许客户指明文件的类型与格式（如指明是否使用 ASCII 码），并允许文件具有存取权限（如访问文件的用户必须经过授权，并输入有效的口令）。FTP 屏蔽了各计算机系统的细节，因而适合于在异构网络中任意计算机之间传送文件。
+\end{BookParagraph}
+\begin{BookParagraph}
+在互联网发展的早期阶段，用 FTP 传送文件约占整个互联网的通信量的三分之一，而由电子邮件和域名系统所产生的通信量远小于 FTP 所产生的通信量。只是到了 1995 年，WWW 的通信量才首次超过了 FTP。
+\end{BookParagraph}
+\begin{BookParagraph}
+在下面 \ref{sec_ftp_basics} 和 \ref{sec_tftp} 节分别介绍基于 TCP 的 FTP 和基于 UDP 的简单文件传送协议 TFTP，它们都是文件共享协议中的一大类，即\textbf{复制整个文件}，其特点是：若要存取一个文件，就必须先获得一个本地的文件副本。如果要修改文件，只能对文件的副本进行修改，然后将修改后的文件副本传回到原节点。
+\end{BookParagraph}
+\begin{BookParagraph}
+文件共享协议中的另一大类是\textbf{联机访问}(on-line access)。联机访问意味着允许多个程序同时对一个文件进行存取。和数据库系统的不同之处是用户不需要调用一个特殊的客户进程，而是由操作系统提供对远地共享文件进行访问的服务，就如同对本地文件的访问一样。这就使用户可以用远地文件作为输入和输出来运行任何应用程序，而操作系统中的文件系统则提供对共享文件的\textbf{透明存取}。透明存取的优点是：将原来用于处理本地文件的应用程序用来处理远地文件时，不需要对该应用程序做明显的改动。属于文件共享协议的有\textbf{网络文件系统} NFS (Network File System) [COME06]。网络文件系统 NFS 最初是在 UNIX 操作系统环境下实现文件和目录共享的。NFS 可使本地计算机共享远地的资源，就像这些资源在本地一样。由于 NFS 原先是美国 SUN 公司在 TCP/IP 网络上创建的，因此目前 NFS 主要应用在 TCP/IP 网络上。然而现在 NFS 也可在 OS/2, MS-Windows, NetWare 等操作系统上运行。NFS 还没有成为互联网的正式标准。经过几次修订更新，现在的最新版本（NFSv4）是 2015 年 3 月发布的建议标准[RFC 7530]。限于篇幅，本书不讨论 NFS 的详细工作过程。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{FTP 的基本工作原理}{sec_ftp_basics}
+\begin{BookParagraph}
+网络环境中的一项基本应用就是将文件从一台计算机复制到另一台可能相距很远的计算机中。初看起来，在两台主机之间传送文件是很简单的事情。其实这往往非常困难。原因是众多的计算机厂商研制出的文件系统多达数百种，且差别很大。经常遇到的问题是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_ftp_file_format}
+计算机存储数据的格式不同。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_ftp_directory}
+文件的目录结构和文件命名的规定不同。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_ftp_commands}
+对于相同的文件存取功能，操作系统使用的命令不同。
+\end{BookRunInItem}

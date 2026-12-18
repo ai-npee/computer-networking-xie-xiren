@@ -1,0 +1,16 @@
+\begin{ProofVector}[x=1bp,y=1bp,font=\fontsize{7.25bp}{8.9bp}\selectfont]{分别列出数据、RTS、CTS和ACK的帧字段、字段字节数及数据帧帧控制子字段。数据帧包括MAC首部、帧主体和FCS。}
+\ProofFieldStrip{13}{161}{14}{35/{帧控制}/2,35/{持续期}/2,35/{地址 1}/6,35/{地址 2}/6,35/{地址 3}/6,40/{序号控制}/2,35/{地址 4}/6,55/{帧主体}/{0～2312},33/{FCS}/4}
+\node[left,inner sep=.8pt] at (13,180) {字节};
+\draw[decorate,decoration={brace,amplitude=4bp}] (13,187)--(263,187);\node[above] at (138,191) {MAC 首部};
+\node[align=center] at (334,197) {MAC\\尾部};
+\draw[gray,densely dotted] (13,160)--(0,137) (48,160)--(331,137);
+\ProofFieldStrip{0}{112}{25}{31/{协议\\版本}/2,32/{类型}/2,60/{子类型}/4,26/{去往\\AP\footnotemark}/1,24/{来自\\AP}/1,25/{更多\\分片}/1,23/{重试}/1,29/{功率\\管理}/1,27/{更多\\数据}/1,22/{WEP}/1,28/{顺序}/1}
+\node[left,inner sep=.9pt] at (0,143) {位};
+\node at (177,103) {(a) 数据帧格式（帧控制字段中的子类型为0000）};
+\ProofFieldStrip{73}{70}{15}{35/{帧控制}/2,35/{持续期}/2,37/{接收地址}/6,37/{发送地址}/6,35/{FCS}/4}
+\node[left,inner sep=.6pt] at (73,91) {字节};
+\node at (162,60) {(b) RTS 帧格式（帧控制字段中的子类型为1011）};
+\ProofFieldStrip{89}{28}{15}{35/{帧控制}/2,35/{持续期}/2,37/{接收地址}/6,35/{FCS}/4}
+\node[left,inner sep=.6pt] at (89,49) {字节};
+\node at (160,17) {(c) CTS 和 ACK 帧格式（帧控制字段中的子类型分别为1100和1101）};
+\end{ProofVector}

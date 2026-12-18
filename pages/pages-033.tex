@@ -1,0 +1,24 @@
+改正数据在数据链路层传输时出现的差错（这就是说，数据链路层不仅要检错，而且要纠错），那么就要采用可靠传输协议来纠正出现的差错。这种方法会使数据链路层的协议复杂些。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_physical_layer}
+\textbf{物理层}(physical layer)\par
+在物理层上所传数据的单位是\textbf{比特}。发送方发送 1（或 0）时，接收方应当收到 1（或 0）而不是 0（或 1）。因此物理层要考虑用多大的电压代表“1”或“0”，以及接收方如何识别出发送方所发送的比特。物理层还要确定连接电缆的插头应当有多少根引脚以及各引脚应如何连接。当然，解释比特代表的意思，不是物理层的任务。请注意，传递信息所利用的一些物理传输媒体，如双绞线、同轴电缆、光缆、无线信道等，并不在物理层协议之内，而是在物理层协议的下面。因此也有人把物理层下面的物理传输媒体当作第 0 层。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+在互联网所使用的各种协议中，最重要的和最著名的就是 TCP 和 IP 两个协议。现在人们经常提到的 TCP/IP 并不一定是单指 TCP 和 IP 这两个具体的协议，而往往是表示互联网所使用的整个 \textbf{TCP/IP 协议族}(protocol suite)\booknote{请注意 suite 这个词的特殊读音\bookword{/swiːt/}，不要读错。}。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_layers_transfer} 说明的是应用进程的数据在各层之间的传递过程中所经历的变化。这里为简单起见，假定两台主机通过一台路由器连接起来。
+\end{BookParagraph}
+\begin{BookFigure}{数据在各层之间的传递过程}{fig_layers_transfer}
+\input{figures/figure_layers_transfer}
+\end{BookFigure}
+\begin{BookParagraph}
+假定主机 1 的应用进程 \(\mathrm{AP}_{1}\) 向主机 2 的应用进程 \(\mathrm{AP}_{2}\) 传送数据。\(\mathrm{AP}_{1}\) 先将其数据交给本主机的第 5 层（应用层）。第 5 层加上必要的控制信息 \(\mathrm{H}_5\) 就变成了下一层的数据单元。第 4 层（运输层）收到这个数据单元后，加上本层的控制信息 \(\mathrm{H}_4\)，再交给第 3 层（网络层），成为第 3 层的数据单元。依此类推。不过到了第 2 层（数据链路层）后，控制信息被分成两部分，分别加到本层数据单元的首部（\(\mathrm{H}_2\)）和尾部（\(\mathrm{T}_2\)）；而第 1 层（物理层）由于是比特流的传送，所以不再加上控制信息。请注意，传送比特流时应从首部开始传送。
+\end{BookParagraph}
+\begin{BookParagraph}
+OSI 参考模型把对等层次之间传送的数据单位称为该层的\textbf{协议数据单元 PDU} (Protocol Data Unit)。这个名词现已被许多非 OSI 标准采用。
+\end{BookParagraph}
+\begin{BookParagraph}
+当这一串的比特流离开主机 1 经网络的物理传输媒体传送到路由器时，就从路由器的第 1 层依次上升到第 3 层。每一层都根据控制信息进行必要的操作，然后将控制信息剥去，%

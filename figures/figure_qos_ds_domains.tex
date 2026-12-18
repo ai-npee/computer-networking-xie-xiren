@@ -1,0 +1,21 @@
+\begin{tikzpicture}[qosfig,x=7.35mm,y=4.9mm]
+ \BookMediaCompactCloud{-4.38}{-.07}{2.60}{2.14}{\phantom{DS}}
+ \BookMediaCompactCloud{4.34}{-.07}{2.60}{2.14}{\phantom{DS}}
+ \draw[dashed,black!72] (-4.38,.08) ellipse[x radius=2.38,y radius=1.31] (4.34,.08) ellipse[x radius=2.38,y radius=1.31];
+ \node[above,inner sep=1.6pt] at (-4.42,1.47){DS 域};
+ \node[above,inner sep=1.6pt] at (4.37,1.47){DS 域};
+ \node at (-4.39,.74){内部路由器};
+ \node at (4.33,.74){内部路由器};
+ \foreach \x/\y in {-6.04/.37,-5.36/-.24,-4.04/-.55,-2.65/.22,2.73/-.28,4.13/.01,4.82/-.68,5.96/-.11}{
+  \pic[scale=.83] at (\x,\y){qosrouter};
+ }
+ \pic[scale=.73] at (-8.70,-.76){doccomputer};
+ \pic[scale=.73] at (8.68,-.76){doccomputer};
+ \draw (-8.28,-.75)--(-7.19,-.48) (-1.48,.33)--(1.45,.33) (7.02,-.48)--(8.22,-.75);
+ \foreach \x/\y in {-7.19/-.48,-1.48/.33,1.45/.33,7.02/-.48}{
+   \pic[scale=.87] at (\x,\y){qosrouter};
+   \node[above,inner sep=1.50pt] at (\x,{\y+.19}){B};
+ }
+ \node[above,inner sep=1.7pt] at (-.03,1.48){边界路由器};
+ \draw (-.45,1.43)--(-1.27,.58) (.38,1.43)--(1.23,.58);
+\end{tikzpicture}

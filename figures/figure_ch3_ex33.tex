@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.036cm,y=-.036cm,font=\fontsize{8.15bp}{10.4bp}\selectfont,line width=.43pt,>=stealth]
+\input{figures/figure_switch_pc_shapes}
+\foreach \x/\y/\a/\b/\i/\n/\ix/\iy in {23/23/86/22/1/A/80/17,29/49/86/34/2/B/81/32,63/70/97/45/3/C/90/50,126/70/114/45/4/D/112/51,170/56/126/33/5/E/131/31}{
+ \draw (\x,\y)--(\a,\b); \switchpc{\x}{\y}
+ \node at ({\x+(\x<130?-11:11)},\y-6) {\n};
+ \node at (\ix,\iy) {\i};
+}
+\draw (126,18)--(148,18) (175,18)--(199,18)--(196,12)--(223,12);
+\path[draw,fill=black!20] (148,14)--(148,18) arc[start angle=180,end angle=360,x radius=13.5,y radius=3]--(175,14);
+\draw[fill=black!10] (161.5,14) ellipse [x radius=13.5,y radius=3];
+\node at (132,12) {6};
+\draw[fill=white] (86,13) rectangle (120,45);
+\draw[fill=black!10] (86,13)--(93,6)--(127,6)--(120,13)--cycle;
+\draw[fill=black!20] (120,13)--(127,6)--(127,37)--(120,45)--cycle;
+\node[align=center] at (103,29) {以太网\\交换机};
+\end{tikzpicture}

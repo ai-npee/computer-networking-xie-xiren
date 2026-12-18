@@ -1,0 +1,17 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.98cm,y=.55cm,font=\fontsize{7.75bp}{9.5bp}\selectfont]
+\node[bgp area,minimum width=1.22cm] at (-3.59,.68) {\(\mathrm{AS}_1\)};
+\node[bgp area] (b) at (-1.60,1.37) {\(\mathrm{AS}_2\)};
+\node[bgp area] (c) at (1.09,1.37) {\(\mathrm{AS}_3\)};
+\node[bgp area,minimum width=3.86cm,minimum height=.98cm] at (.08,.03) {};
+\node at (.02,-.20) {\(\mathrm{AS}_4\)};
+\node[bgp area,minimum width=1.22cm] at (3.69,.56) {\(\mathrm{AS}_5\)};
+\draw (-2.98,.68)--(b.west) (b.east)--(c.west) (c.east)--(3.10,.57);
+\draw (-2.98,.68)--(-2.12,.02)--(-1.18,.47)--(-.60,-.36)--(.02,.62)--(.67,-.24)--(1.38,.73)--(2.21,-.25)--(3.10,.57);
+\foreach \x/\y in {-2.98/.68,-2.12/.02,-1.18/.47,-.60/-.36,.02/.62,.67/-.24,1.38/.73,2.21/-.25,3.10/.57}
+ \pic[scale=.62] at (\x,\y){chapter four router};
+\draw[-latex,thick] (-3.14,1.35) to[out=25,in=145] (3.38,1.23);
+\node[draw,fill=white,inner sep=2.1pt] at (.10,2.42) {经过 2 个 AS};
+\draw[-latex,thick] (-3.26,-.08) to[out=-50,in=-152] (3.34,-.20);
+\node at (.08,-1.42) {优先选择经过 1 个 AS 的BGP路由};
+\end{tikzpicture}

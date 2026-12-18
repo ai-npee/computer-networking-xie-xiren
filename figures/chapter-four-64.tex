@@ -1,0 +1,39 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.96cm,y=.60cm,font=\fontsize{7.5bp}{9.25bp}\selectfont]
+\foreach \yy/\case in {3.90/1,-.16/2}{
+ \begin{scope}[shift={(0,\yy)}]
+   \node[bgp area,minimum width=2.08cm,minimum height=1.44cm] at (-3.67,0) {10.1.0.0};
+   \node[bgp area,minimum width=2.08cm,minimum height=1.44cm] at (3.67,0) {10.2.0.0};
+   \node at (-3.68,1.14) {场所 A};\node at (3.68,1.14) {场所 B};
+   \foreach \x/\y in {-4.94/.75,-5.30/-.22,-4.72/-1.36,4.96/.75,5.26/-.22,4.72/-1.36} \pic at (\x,\y){chapter four pc};
+   \draw (-4.91,.63)--(-4.56,.34) (-5.28,-.32)--(-4.69,-.31) (-4.72,-1.40)--(-4.21,-.84)
+       (4.93,.63)--(4.56,.34) (5.28,-.32)--(4.69,-.31) (4.70,-1.40)--(4.21,-.84);
+   \node at (-5.29,.32) {X};\node at (5.27,.32) {Y};
+   \node[below] at (-5.30,-.47) {10.1.0.1};\node[below] at (5.29,-.47) {10.2.0.3};
+   \ifnum\case=1
+   \node[cloud,cloud puffs=12,cloud puff arc=110,aspect=1.55,draw=black!70,fill=black!5,minimum width=3.32cm,minimum height=1.52cm] at (0,-.03) {};
+   \node at (0,-.73) {互联网};
+   \node at (0,.42) {隧道};
+   \node at (0,-2.04) {(a) 使用隧道技术};
+   \node[above] at (-2.21,.88) {125.1.2.3};\node[above] at (2.21,.88) {194.4.5.6};
+   \draw (-2.14,.87)--(-1.99,.08) (2.14,.87)--(1.99,.08);
+   \else
+   \node at (0,1.14) {虚拟专用网 VPN};
+   \node at (0,-2.04) {(b) 构成虚拟专用网};
+   \fi
+   \draw[thick] (-2.55,.10)--(2.55,.10);
+   \draw[fill=black!12,rounded corners=2pt] (-1.81,-.02) rectangle (1.81,.23);
+   \pic at (-2.55,.10){chapter four router};\pic at (2.55,.10){chapter four router};
+   \node[above] at (-2.55,.22) {\(\mathrm R_1\)};\node[above] at (2.55,.22) {\(\mathrm R_2\)};
+ \end{scope}
+}
+\draw[fill=black!5] (-3.95,6.42) rectangle (.76,6.98);
+\node at (-1.60,6.70) {加密的从 X 到 Y 的内部数据报};
+\draw[fill=white] (-3.95,5.39) rectangle (2.44,5.95);\draw (.77,5.39)--(.77,5.95);
+\node at (-1.57,5.67) {外部数据报的数据部分};\node at (1.62,5.67) {数据报首部};
+\node[align=left,anchor=west] (ips) at (1.44,6.52) {源地址：125.1.2.3\\目的地址：194.4.5.6};
+\draw[double,->] (-1.60,6.42)--(-1.60,5.96) (2.45,5.67)--(3.0,5.67);
+\draw[->] (ips.south west)--(1.87,5.95);
+\draw[<->] (-3.95,5.12)--(2.44,5.12) node[midway,fill=white] {外部数据报};
+\draw[->,line width=.75pt] (-.94,4.97) to[out=-93,in=171] (-.40,4.06);
+\end{tikzpicture}

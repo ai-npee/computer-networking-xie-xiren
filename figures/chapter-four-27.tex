@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=.49cm,font=\fontsize{7.65bp}{9.45bp}\selectfont,branch/.style={draw,fill=white,circle,inner sep=1.3pt},leaf/.style={draw,fill=white,rectangle,inner sep=2pt}]
+\node[inner sep=0pt,anchor=west] at (-5.88,1.50) {
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lc}
+\multicolumn{1}{c}{32 位的 IP 地址}&唯一前缀\\\hline
+01000110 00000000 00000000 00000000&0100\\
+01010110 00000000 00000000 00000000&0101\\
+01100001 00000000 00000000 00000000&011\\
+10110000 00000010 00000000 00000000&10110\\
+10111011 00001010 00000000 00000000&10111
+\end{tabular}};
+\node[branch] (root) at (4.02,4.0) {};
+\node[branch] (l) at (2.6,3.18) {};\node[branch] (r) at (5.56,3.18) {};
+\node[branch] (ll) at (3.4,2.36) {};\node[branch] (rr) at (4.77,2.36) {};
+\node[branch] (lll) at (2.98,1.53) {};\node[leaf] (llr) at (3.79,1.53) {};\node[branch] (rrr) at (5.09,1.53) {};
+\node[leaf] (llll) at (2.68,.70) {};\node[leaf] (lllr) at (3.31,.70) {};\node[branch] (rrrr) at (5.39,.70) {};
+\node[leaf] (rrrrl) at (5.13,-.13) {};\node[leaf] (rrrrr) at (5.70,-.13) {};
+\foreach \a/\b/\bit/\pos/\bold in {root/l/0/above/1,root/r/1/above/0,l/ll/1/above/1,r/rr/0/above/0,ll/lll/0/left/1,ll/llr/1/right/0,rr/rrr/1/right/0,lll/llll/0/left/0,lll/lllr/1/right/1,rrr/rrrr/1/right/0,rrrr/rrrrl/0/left/0,rrrr/rrrrr/1/right/0}{
+ \ifnum\bold=1\def\width{.95pt}\else\def\width{.36pt}\fi
+ \draw[line width=\width] (\a)--(\b) node[midway,\pos,inner sep=1.4pt] {\bit};
+}
+\end{tikzpicture}

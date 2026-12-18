@@ -1,0 +1,31 @@
+\begin{ProofVector}[x=1bp,y=1bp,font=\fontsize{7.5bp}{9.2bp}\selectfont]{上方LTE用户面协议栈：UE经空口接eNB；eNB、S-GW、P-GW执行GTP-U封装和分组转发；互联网对应应用、运输、IP和链路物理层。下方是用符号地址说明两段GTP隧道内仍保持原UE至BD的IP分组，外层地址及TEID按每个隧道不同。}
+\ProofStackCells{0}{257}{35}{0/15/{应用层},15/15/{运输层},30/15/IP,45/15/PDCP,60/25/RLC,85/15/MAC,100/15/PHY}
+\ProofStackCells{74}{257}{32}{45/15/PDCP,60/25/RLC,85/15/MAC,100/15/PHY}
+\ProofStackCells{106}{257}{32}{45/15/GTP-U,60/12/UDP,72/13/IP,85/15/L2,100/15/L1}
+\ProofStackCells{166}{257}{32}{45/15/GTP-U,60/12/UDP,72/13/IP,85/15/L2,100/15/L1}
+\ProofStackCells{198}{257}{32}{45/15/GTP-U,60/12/UDP,72/13/IP,85/15/L2,100/15/L1}
+\ProofStackCells{256}{257}{34}{30/15/IP,45/15/GTP-U,60/12/UDP,72/13/IP,85/15/L2,100/15/L1}
+\ProofStackCells{325}{257}{35}{0/15/{应用层},15/15/{运输层},30/15/IP,45/55/L2,100/15/L1}
+\foreach \y in {249.5,234.5}{\draw[<->] (35,\y)--(325,\y);}
+\draw[<->] (35,219.5)--(256,219.5);\draw[<->] (290,219.5)--(325,219.5);
+\foreach \y in {204.5,184.5,164.5,149.5}{\draw[<->] (35,\y)--(74,\y);}
+\foreach \y in {204.5,191,178.5,164.5,149.5}{\draw[<->] (138,\y)--(166,\y) (230,\y)--(256,\y);}
+\foreach \y in {164.5,149.5}{\draw[<->] (290,\y)--(325,\y);}
+\draw[densely dotted] (52,202)--(52,140);
+\draw[decorate,decoration={brace,mirror,amplitude=3bp}] (-3,155)--(-3,210);\node[left,inner sep=.5pt] at (-7,180) {L2};
+\foreach \x/\lab in {17/UE,51/{空中接口},105/eNB,198/{S-GW},272/{P-GW},343/互联网}{\node[below,inner sep=.6pt] at (\x,140) {\lab};}
+\foreach \x/\n/\lab in {1/ue/UE,81/enb/eNB,179/sgw/{S-GW},267/pgw/{P-GW},345/bd/BD}{\node[draw,fill=white,minimum height=17bp,minimum width=29bp,inner sep=.4pt] (\n) at (\x+9,111) {\lab};}
+\draw[-{Stealth[length=3.8bp]}] (ue)--node[above,inner sep=.4pt]{\ProofStepNumber{❶}} (enb);
+\draw[-{Stealth[length=3.8bp]}] (pgw)--node[above,inner sep=.4pt]{\ProofStepNumber{❶}} (bd);
+\draw[double,densely dotted,-{Stealth[length=3.6bp]}] (enb)--node[above,inner sep=.3pt]{GTP 隧道 \ProofStepNumber{❷}} node[below,inner sep=.3pt]{\ProofStepNumber{❶}} (sgw);
+\draw[double,densely dotted,-{Stealth[length=3.6bp]}] (sgw)--node[above,inner sep=.3pt]{GTP 隧道 \ProofStepNumber{❸}} node[below,inner sep=.3pt]{\ProofStepNumber{❶}} (pgw);
+\node[below,inner sep=.4pt] at (354,99) {百度网站};
+\draw[<->] (54,87)--node[fill=white,inner sep=.8pt]{UE 发送的 IP 分组} (174,87);
+\ProofPacketRow{54}{64}{49/{},37/{IP$_{\rm S}$ = UE},34/{IP$_{\rm D}$ = BD}}
+\ProofPacketRow{54}{36}{49/{},37/{IP$_{\rm S}$ = UE},34/{IP$_{\rm D}$ = BD},36/{GTP 首部},39/{UDP 首部},46/{IP$_{\rm S}$ = eNB},48/{IP$_{\rm D}$ = S-GW}}
+\ProofPacketRow{54}{7}{49/{},37/{IP$_{\rm S}$ = UE},34/{IP$_{\rm D}$ = BD},36/{GTP 首部},39/{UDP 首部},46/{IP$_{\rm S}$ = S-GW},48/{IP$_{\rm D}$ = P-GW}}
+\foreach \y/\lab in {71/{\ProofStepNumber{❶} UE$\to$BD\\UE发送的分组},43/{\ProofStepNumber{❷} eNB$\to$S-GW\\隧道传送的分组},14/{\ProofStepNumber{❸} S-GW$\to$P-GW\\隧道传送的分组}}{\node[align=left,anchor=east,inner sep=.25pt] at (51,\y) {\lab};}
+\foreach \y/\lab in {55/{TEID$_1$},26/{TEID$_2$}} {\node[inner sep=.4pt] at (190,\y) {\lab};}
+\foreach \y in {80,51,22}{\node[inner sep=.3pt] at (122,\y) {源地址};\node[inner sep=.3pt] at (155,\y) {目的地址};}
+\foreach \y in {51,22}{\node[inner sep=.3pt] at (293,\y) {源地址};\node[inner sep=.3pt] at (327,\y) {目的地址};}
+\end{ProofVector}

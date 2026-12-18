@@ -1,0 +1,11 @@
+\begin{tikzpicture}[qosfig,x=7.0mm,y=5.2mm]
+ \draw[fill=white] (-2.32,0) rectangle (2.32,1.14);
+ \foreach \i in {1,...,7}{\draw ({-2.32+.58*\i},0)--({-2.32+.58*\i},.19)
+    ({-2.32+.58*\i},.95)--({-2.32+.58*\i},1.14);}
+ \draw (1.16,0)--(1.16,1.14);
+ \node at (-.58,.57){DSCP};
+ \node at (1.75,.57){CU};
+ \node[above,inner sep=1.4pt] at (-2.65,1.14){位};
+ \foreach \i in {0,5,6,7}{\node[above,inner sep=1.4pt] at ({-2.03+.58*\i},1.14){\i};}
+ \draw[<->] (-2.32,-.44)--(2.32,-.44) node[midway,fill=white,inner sep=1.10pt]{DS};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.023cm,y=-.023cm,semithick,font=\fontsize{8.2bp}{10bp}\selectfont,
+host/.pic={\draw[fill=black!25] (-11,9) rectangle (11,13);
+\draw[fill=black!15] (-10,9)--(-7,5)--(7,5)--(10,9);\draw[fill=white] (-7,-9) rectangle (7,5);\draw[line width=.35pt] (-5,-7) rectangle (5,3);},
+cl/.style={draw,cloud,cloud puffs=16,cloud puff arc=116,minimum width=30mm,minimum height=20mm,fill=white}]
+\draw (27,46)--(125,65) (80,8)--(114,52) (198,8)--(165,58) (253,58)--(191,70) (36,104)--(105,67) (94,137)--(117,91) (193,138)--(159,91);
+\node[cl,scale=.98] at (142,72) {};
+\node[cl,scale=.95] at (147,74) {};
+\node[cl] at (137,73) {互连网};
+\foreach \a/\b in {27/46,80/8,198/8,253/58,36/104,94/137,193/138}{\pic at (\a,\b) {host};}
+\node[anchor=west] at (94,4) {主机};
+\end{tikzpicture}

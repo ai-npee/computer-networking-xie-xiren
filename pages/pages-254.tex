@@ -1,0 +1,63 @@
+送给服务器还是从服务器发送给客户？使用 UDP 的这个服务器程序是什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_live_audio}
+使用 TCP 对实时话音数据的传输会有什么问题？使用 UDP 在传送数据文件时会有什么问题？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_stop_wait_numbers}
+在停止等待协议中如果不使用编号是否可行？为什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_stop_wait_duplicate}
+在停止等待协议中，如果收到重复的报文段时不予理睬（即悄悄地丢弃它而其他什么也不做）是否可行？试举出具体例子说明理由。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_stop_wait_stale}
+假定在运输层使用停止等待协议。发送方发送报文段 \(\mathrm M_0\) 后在设定的时间内未收到确认，于是重传 \(\mathrm M_0\)，但 \(\mathrm M_0\) 又迟迟不能到达接收方。不久，发送方收到了迟到的对 \(\mathrm M_0\) 的确认，于是发送下一个报文段 \(\mathrm M_1\)，不久就收到了对 \(\mathrm M_1\) 的确认。接着发送方发送新的报文段 \(\mathrm M_0\)，但这个新的 \(\mathrm M_0\) 在传送过程中丢失了。正巧，一开始就滞留在网络中的 \(\mathrm M_0\) 现在到达接收方。接收方无法分辨 \(\mathrm M_0\) 是旧的。于是收下 \(\mathrm M_0\)，并发送确认。显然，接收方后来收到的 \(\mathrm M_0\) 是重复的，协议失败了。\par
+试画出类似于\bookfigref{fig_tcp_arq_stop_wait}所示的双方交换报文段的过程。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_arq_sequence_limit}
+试证明：当用 \(n\) 比特进行分组的编号时，若接收窗口等于 1（即只能按序接收分组），则仅在发送窗口不超过 \(2^n-1\) 时，连续 ARQ 协议才能正确运行。窗口单位是分组。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_arq_soft_timer}
+在连续 ARQ 协议中，若发送窗口等于 7，则发送端在开始时可连续发送 7 个分组。因此，在每一分组发出后，都要置一个超时计时器。现在计算机里只有一个硬时钟。设这 7 个分组发出的时间分别为 \(t_0,t_1,\ldots,t_6\)，且 \(t_{\mathrm{out}}\) 都一样大。试问如何实现这 7 个超时计时器（这叫软时钟法）？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_arq_possible_acks}
+假定使用连续 ARQ 协议，发送窗口大小是 3，而序号范围是 \([0,15]\)，而传输媒体保证在接收方能够按序收到分组。在某一时刻，在接收方，下一个期望收到的序号是 5。试问：
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_arq_possible_acks_part_1}
+在发送方的发送窗口中可能出现的序号组合有哪些？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_arq_possible_acks_part_2}
+接收方已经发送出的、但在网络中（即还未到达发送方）的确认分组可能有哪些？说明这些确认分组是用来确认哪些序号的分组。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_maximum_file}
+主机 A 向主机 B 发送一个很长的文件，其长度为 \(L\) 字节。假定 TCP 使用的 MSS 为 1460 字节。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_maximum_file_part_1}
+在 TCP 的序号不重复使用的条件下，\(L\) 的最大值是多少？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_maximum_file_part_2}
+假定使用上面计算出的文件长度，而运输层、网络层和数据链路层所用的首部开销共 66 字节，链路的数据率为 10 Mbit/s，试求这个文件所需的最短发送时间。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_two_segments}
+主机 A 向主机 B 连续发送了两个 TCP 报文段，其序号分别是 70 和 100。试问：
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_two_segments_part_1}
+第一个报文段携带了多少字节的数据？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_two_segments_part_2}
+主机 B 收到第一个报文段后发回的确认中的确认号应当是多少？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_two_segments_part_3}
+如果 B 收到第二个报文段后发回的确认中的确认号是 180，试问 A 发送的第二个报文段中的数据有多少字节？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_two_segments_part_4}
+如果 A 发送的第一个报文段丢失了，但第二个报文段到达了 B。B 在第二个报文段到达后向 A 发送确认。试问这个确认号应为多少？
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_derive_window}
+一个 TCP 连接下面使用 256 kbit/s 的链路，其端到端时延为 128 ms。经测试，发现吞吐量只有 120 kbit/s。试问发送窗口 \(W\) 是多少？（提示：可以有两种答案，取决于接收端发出确认的时机。）
+\end{BookExercise}

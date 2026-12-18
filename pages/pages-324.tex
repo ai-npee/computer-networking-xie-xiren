@@ -1,0 +1,28 @@
+然后可能修改这 4 个对等方。在 BT 的术语中，这 4 个对等方叫作\textbf{已疏通的}或\textbf{无障碍的}(unchoked)对等方。更重要的是，每隔 30 秒，A 要随机地找一个另外的相邻对等方 B，并向其发送文件块。这样，A 有可能成为 B 的前 4 位上传文件块的提供者。在此情况下，B 也有可能向 A 发送文件块。如果 B 发送文件块的速率足够快，那么 B 也有可能进入 A 的前 4 位上传文件块的提供者。这样做的结果是，这些对等方相互之间都能够以令人满意的速率交换文件块。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{P2P 文件分发的分析}{sec_p2p_distribution}
+\begin{BookParagraph}
+我们从一个例子开始，来讨论 P2P 文件分发中的几个重要概念[KURO17]。
+\end{BookParagraph}
+\begin{BookParagraph}
+在\bookfigref{fig_p2p_distribution} 中，有 \(N\) 台主机要从互联网上的服务器下载一个大文件，其长度为 \(F\) bit。在图中我们把这个文件也记为 \(F\)。按照习惯，从互联网传送数据到主机，叫作\textbf{下载}(download)，而反过来传送数据，即从主机向互联网传送，则称为\textbf{上传}(upload)或\textbf{上载}。服务器的文件是供互联网上的用户享用的，因此服务器的文件只是单方向上传到互联网。我们把服务器的上传速率记为 \(u_{\mathrm{s}}\)，单位是 bit/s。再假定主机与互联网连接的链路的上传速率和下载速率分别为 \(u_i\) 和 \(d_i\)，单位都是 bit/s。我们还假定互联网的核心部分不会产生拥塞。瓶颈只会发生在服务器的接入链路，或者是某些主机的接入链路。
+\end{BookParagraph}
+\begin{BookFigure}{文件分发的例子}{fig_p2p_distribution}
+\input{figures/figure_p2p_distribution}
+\end{BookFigure}
+\begin{BookParagraph}
+我们先在传统的客户-服务器方式下，计算给所有主机分发完毕的最短时间 \(T_{\mathrm{cs}}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+从服务器端考虑，\(N\) 台主机共需要从服务器得到的数据总量（比特数）是 \(NF\)。如果服务器能够不停地以其上传速率 \(u_{\mathrm{s}}\) 向各主机传送数据，一直到各主机都收到文件 \(F\)，就需要时间 \(NF/u_{\mathrm{s}}\)，单位是秒。由此可见，\(T_{\mathrm{cs}}\) 不可能小于 \(NF/u_{\mathrm{s}}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果 \(N\) 台主机都以各自的下载速率不停地下载文件 \(F\)，那么下载速率最慢的主机（设其下载速率为 \(d_{\min}\)）的下载文件时间（\(F/d_{\min}\)），将是 \(N\) 个下载时间中最大的一个。由此可见，\(T_{\mathrm{cs}}\) 也不可能小于 \(F/d_{\min}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果 \(NF/u_{\mathrm{s}}\geq F/d_{\min}\)，则瓶颈在服务器端的接入链路。这时 \(T_{\mathrm{cs}}=NF/u_{\mathrm{s}}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果 \(F/d_{\min}\geq NF/u_{\mathrm{s}}\)，则瓶颈在下载最慢的主机的接入链路。这时 \(T_{\mathrm{cs}}=F/d_{\min}\)。
+\end{BookParagraph}

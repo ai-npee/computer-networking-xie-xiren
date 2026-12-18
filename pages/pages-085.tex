@@ -1,0 +1,25 @@
+用和码分复用等。用户只要分配到了信道就不会和其他用户发生冲突。但这种划分信道的方法代价较高，不适合于局域网使用。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{动态媒体接入控制}，它又称为\textbf{多点接入}(multiple access)，其特点是信道并非在用户通信时固定分配给用户。这里又分为以下两类：
+\begin{itemize}
+\item \textbf{随机接入}\quad 随机接入的特点是所有的用户可随机地发送信息。但如果恰巧有两个或更多的用户在同一时刻发送信息，那么在共享媒体上就要产生\textbf{碰撞}（即发生了\textbf{冲突}），使得这些用户的发送都失败。因此，必须有解决碰撞的网络协议。
+\item \textbf{受控接入}\quad 受控接入的特点是用户不能随机地发送信息而必须服从一定的控制。这类的典型代表有分散控制的令牌环局域网和集中控制的多点线路\textbf{探询}(polling)，或称为\textbf{轮询}。
+\end{itemize}
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+属于随机接入的以太网将被重点讨论。受控接入则由于目前在局域网中使用得较少，本书不再讨论。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于以太网的数据率已演进到每秒吉比特甚至高达 400 吉比特，因此通常就用\textbf{“传统以太网”}来表示最早流行的 10 Mbit/s 速率的以太网。为了讨论原理，下面我们就从传统以太网开始。
+\end{BookParagraph}
+\begin{BookRunInHeading}{以太网的两个主要标准}{topic_ethernet_standards}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+以太网是美国施乐(Xerox)公司的 Palo Alto 研究中心（简称为 PARC）于 1975 年研制成功的。那时，以太网是一种基带总线局域网，当时的数据率为 2.94 Mbit/s。以太网用无源电缆作为总线来传送数据帧，并以曾经在历史上表示传播电磁波的以太(Ether)来命名。1976 年 7 月，Metcalfe 和 Boggs 发表他们的以太网里程碑论文[METC76]。1980 年 9 月，DEC 公司、英特尔(Intel)公司和施乐公司联合提出了 10 Mbit/s 以太网规约的第一个版本 DIX V1（DIX 是这三个公司名称的缩写）。1982 年又修改为第二版规约（实际上也就是最后的版本），即 DIX Ethernet V2，成为世界上第一个局域网产品的规约。
+\end{BookParagraph}
+\begin{BookParagraph}
+在此基础上，IEEE 802 委员会\booknote{IEEE 802 委员会[W-IEEE802]是专门制定局域网和城域网标准的机构。截至 2020 年 7 月，其下属仍在活动的工作组只有 5 个，即：802.1——高层局域网协议工作组；802.3——以太网工作组；802.11——无线局域网工作组；802.15——无线个人区域网工作组；802.19——无线共存工作组。其余的都已经暂时或完全停止了活动。}的 802.3 工作组于 1983 年制定了第一个 IEEE 的以太网标准 IEEE 802.3[W-IEEE802.3]，数据率为 10 Mbit/s。802.3 局域网对以太网标准中的帧格式做了很小的一点更动，但允许基于这两种标准的硬件实现在同一个局域网上互操作。以太网的两个标准 DIX Ethernet V2 与 IEEE 的 802.3 标准只有很小的差别，因此很多人也常把 802.3 局域网简称为“以太网”（本书也经常不严格区分它们，虽然严格说来，“以太网”应当是指符合 DIX Ethernet V2 标准的局域网）。
+\end{BookParagraph}
+\begin{BookParagraph}
+出于有关厂商在商业上的激烈竞争，IEEE 802 委员会当初未能形成一个统一的、“最佳的”局域网标准，而是被迫制定了几个不同的局域网标准，如 802.4 令牌总线网、802.5 令牌环网等。为了使数据链路层能更好地适应多种局域网标准，IEEE 802 委员会就把局域网的数据链路层拆成两个子层，即\textbf{逻辑链路控制 LLC} (Logical Link Control)子层和\textbf{媒体接入控制 MAC} (Medium Access Control)子层。与接入到传输媒体有关的内容都放在 MAC 子层，而%

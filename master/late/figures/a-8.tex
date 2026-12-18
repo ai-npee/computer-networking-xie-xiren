@@ -1,0 +1,28 @@
+\begin{ProofAccessibleFigure}{习题 5-24 的图}{fig:a-8}{两种确认时机分别是完整接收一个窗口最后才确认，和接收很小的报文段就发确认。单向传播时延为 128 ms，两向为 256 ms。}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.7bp}{8.8bp}\selectfont,line width=.46bp,>=Stealth]
+\foreach \bx/\panel/\ack in {0/a/63,169/b/47}{
+\begin{scope}[shift={(\bx,0)}]
+\draw (0,5)--(0,-128) (85,5)--(85,-128);
+\draw[->,black!68] (0,0)--(85,-23) (0,-15)--(85,-38);
+\ifnum\ack=63
+ \draw[->,black!68] (85,-38)--(0,-63);
+ \draw[->,black!68] (0,-63)--(85,-86) (0,-78)--(85,-101);
+ \draw[->,black!68] (85,-101)--(0,-126);
+\else
+ \draw[->,black!68] (85,-23)--(0,-47) (85,-38)--(0,-62);
+ \draw[->,black!68] (0,-47)--(85,-70) (0,-62)--(85,-85);
+ \draw[->,black!68] (85,-70)--(0,-94) (85,-85)--(0,-109);
+\fi
+\draw[dashed] (-18,0)--(117,0) (0,-22)--(105,-22) (-18,-47)--(117,-47);
+\draw[dotted] (-18,-15)--(0,-15);
+\node at (-10,-8){$T$};
+\node[right] at (85,-12){128 ms};
+\node[right] at (85,-34){128 ms};
+\ProofDimV{115}{0}{-47}{256 ms}
+\node at (37,-140){(\panel)};
+\end{scope}
+}
+\draw[dotted] (-18,-62)--(0,-62);
+\node at (-10,-55){$T$};
+\end{tikzpicture}
+\end{ProofAccessibleFigure}

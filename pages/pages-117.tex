@@ -1,0 +1,33 @@
+\begin{BookTable}{虚电路服务与数据报服务的对比}{tab_vc_datagram_contrast}
+{\fontsize{8.2bp}{11.3bp}\selectfont
+\begin{tabular}{|p{.148\textwidth}|p{.389\textwidth}|p{.36\textwidth}|}
+\hline
+\centering\textbf{对比的方面} & \centering\textbf{虚电路服务} & \centering\arraybackslash\textbf{数据报服务}\\\hline
+思路 & 可靠通信应当由网络来保证 & 可靠通信应当由用户主机来保证\\\hline
+连接的建立 & 必须有 & 不需要\\\hline
+终点地址 & 仅在连接建立阶段使用，每个分组使用短的虚电路号 & 每个分组都有终点的完整地址，即 IP 地址\\\hline
+分组的转发 & 属于同一条虚电路的分组均按照同一路由进行转发 & 每个分组独立查找转发表进行转发\\\hline
+当节点出故障时 & 所有通过出故障的节点的虚电路均不能工作 & 出故障的节点可能会丢失分组，一些路由可能会发生变化\\\hline
+分组的顺序 & 总是按发送顺序到达终点 & 到达终点的顺序不一定按发送的顺序\\\hline
+端到端的差错处理和流量控制 & 可以由网络负责，也可以由用户主机负责 & 由用户主机负责\\\hline
+\end{tabular}}
+\end{BookTable}
+\end{BookSubsection}
+\begin{BookSubsection}{网络层的两个层面}{sub_network_planes}
+\begin{BookParagraph}
+在上面\hyperref[sub_network_services]{4.1.1 节}中，我们已经讲过，不同网络中的两个主机之间的通信，要经过若干个路由器转发分组来完成，分组查找路由器中的转发表，从指明的接口转发到下一个路由器。但转发表是怎样得出的呢？是从路由表导出的，而路由表又是由互联网中许多的路由器，按照共同选定的路由选择协议，通过许多次的相互交换路由信息而产生的。由此可见，在路由器之间传送的信息有以下两大类：
+\end{BookParagraph}
+\begin{BookParagraph}
+第一类是\textbf{转发源主机和目的主机之间所传送的数据}，把源主机所发送的分组，像接力赛跑那样从一个路由器转发到下一个路由器，最后把分组传送到目的主机。
+\end{BookParagraph}
+\begin{BookParagraph}
+第二类则是\textbf{传送路由信息}，是根据路由选择协议所使用的路由算法，彼此不断地交换路由信息分组，目的是为了在路由器中创建路由表，并由此导出为转发分组而用的转发表。这一类信息的传送是为第一类数据的传送服务的。
+\end{BookParagraph}
+\begin{BookParagraph}
+用\bookfigref{fig_network_planes}的方法来描述，也就是把网络层抽象地划分为\textbf{数据层面}（或\textbf{转发层面}）和\textbf{控制层面}。这里所说的\textbf{“层面”}(plane) 和体系结构中的“层次(layer)”很相似，都是抽象的概念。此处的 plane 目前国内尚无标准译名，也可以译为“面”。曾有人译为“平面”，但本书不采用这个译名，因为这容易联想到是几何学中的平面（其实与这种平面并无关系）。名词“层面”是目前文献中通用的抽象术语。在一个路由器实体中，显然无法看见这种抽象的层面。
+\end{BookParagraph}
+\begin{BookFigure}{网络层的数据层面和控制层面}{fig_network_planes}
+\input{figures/figure_network_planes}
+\end{BookFigure}
+\begin{BookParagraph}
+这两个层面的机制相差很大。在数据层面中，每一个路由器根据本路由器生成的转发表，把收到的分组，从查找到的对应接口转发出去。为了加快转发的速率，现在的路由器通常都采用硬件进行转发，转发一个分组的时间为纳秒（\(10^{-9}\) 秒）数量级。但在控制层面中的%

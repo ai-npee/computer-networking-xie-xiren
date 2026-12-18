@@ -1,0 +1,31 @@
+须先有一个\textbf{呼叫建立}（又称为\textbf{呼叫接纳}）过程，它需要在其分组传输路径上的每一个路由器都参加。每一个路由器都要确定该会话所需的本地资源是否够用，同时还不要影响到已经建立的会话的服务质量。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+IntServ 定义了两类服务：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{有保证的服务}(guaranteed service)，可保证一个分组在通过路由器时的排队时延有一个严格的上限。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{受控负载的服务}(controlled-load service)，可以使应用程序得到比通常的“尽最大努力”更加可靠的服务。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+IntServ 共有以下四个组成部分：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{资源预留协议 RSVP}，它是 IntServ 的\textbf{信令协议}。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{接纳控制}(admission control)，用来决定是否同意对某一资源的请求。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{分类器}(classifier)，用来把进入路由器的分组进行分类，并根据分类的结果把不同类别的分组放入特定的队列。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{调度器}(scheduler)，根据服务质量要求决定分组发送的前后顺序。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+会话必须首先声明它所需的服务质量，以便使路由器能够确定是否有足够的资源来满足该会话的需求。资源预留协议 RSVP 在进行资源预留时采用了多播树的方式。发送端发送 PATH 报文（即存储路径状态报文），给所有的接收端指明通信量的特性。每个中间的路由器都要转发 PATH 报文，而接收端用 RESV 报文（即资源预留请求报文）进行响应。路径上的每个路由器对 RESV 报文的请求都可以拒绝或接受。当请求被某个路由器拒绝时，路由器就发送一个差错报文给接收端，从而终止了这一信令过程。当请求被接受时，链路带宽和缓存空间就被分配给这个分组流，而相关的\textbf{流}(flow)状态信息就保留在路由器中。“流”是在多媒体通信中的一个常用的名词，一般定义为\textbf{“具有同样的源 IP 地址、源端口号、目的 IP 地址、目的端口号、协议标识符及服务质量需求的一连串分组”}。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_qos_rsvp} 用一个简单例子说明 RSVP 协议的要点。设主机 \(\mathrm H_1\) 要向互联网上的四台主机 \(\mathrm H_2\)～\(\mathrm H_5\) 发送多播视频节目，在图中这四台主机右边标注的数据率就是这些主机打算以这样的数据率来接收 \(\mathrm H_1\) 发送的视频节目。这个视频节目可使用不同的数据率来接收。用较低数据率接收时，图像和声音的质量也就较差了。
+\end{BookParagraph}
+\begin{BookParagraph}
+主机 \(\mathrm H_1\) 先以多播方式从源点 \(\mathrm H_1\) 向下游方向发送 PATH 报文，如\bookfigref[a]{fig_qos_rsvp}所示。当 PATH 报文传送到多播路径终点的四台主机（即叶节点）时，每一台主机就向多播路径的上游发送 RESV 报文，指明在接收该多播节目时所需的服务质量等级。路由器若无法预留 RESV 报文所请求的资源，就返回差错报文。若能预留，则把下游传来的 RESV 报文合并构成新的 RESV 报文，传送给自己的上游路由器，最后传送到源点主机 \(\mathrm H_1\)。这些情况如\bookfigref[b]{fig_qos_rsvp}所示。因此，RSVP 协议是\textbf{面向终点的}。
+\end{BookParagraph}
+\begin{BookParagraph}
+需要注意的是，路由器合并下游的 RESV 报文并不是把下游提出的预留数据率简单地相加而是取其中\textbf{较大的数值}。例如，路由器 \(\mathrm R_4\) 收到两个预留 3 Mbit/s 的 RESV 报文，但 \(\mathrm R_4\) 向 \(\mathrm R_2\) 发送的 RESV 报文只要求预留 3 Mbit/s 而不是 6 Mbit/s（因为向下游方向发送数据是采用可以节省带宽的多播技术）。同理，\(\mathrm R_3\) 向 \(\mathrm R_2\) 发送的 RESV 报文只要求预留 100 kbit/s 而不是 150 kbit/s。最后，\(\mathrm R_1\) 向源点 \(\mathrm H_1\) 发送的 RESV 报文要求预留 3 Mbit/s。当 \(\mathrm H_1\) 收到返回的 RESV 报文后，就开始发送视频数据报文了。
+\end{BookParagraph}

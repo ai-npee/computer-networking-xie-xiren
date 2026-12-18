@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.021cm,y=-.021cm,font=\fontsize{8.6bp}{11bp}\selectfont,
+net/.style={draw,cloud,cloud puffs=11,cloud puff arc=115,minimum width=21mm,minimum height=12mm,fill=white}]
+\foreach \x/\host in {11/主机 A,388/主机 B}{
+ \begin{scope}[xshift={.021cm*\x}]
+ \draw[fill=black!7] (0,43)--(25,18)--(103,18)--(103,138)--(79,163)--(0,163)--cycle;
+ \draw[fill=white] (0,43) rectangle (79,163);\draw (79,43)--(103,18);
+ \foreach \y in {66,90,116}{\draw (0,\y)--(79,\y)--(103,\y-25);}
+ \node at (57,7) {\host};\node at (40,55) {应用层};
+ \node at (40,77) {运输层};\node at (40,102) {网际层};
+ \node[align=center] at (40,139) {链路层\\（网络接口层）};
+ \end{scope}
+}
+\draw[fill=black!7] (199,95)--(223,71)--(302,71)--(302,139)--(277,164)--(199,164)--cycle;
+\draw[fill=white] (199,95) rectangle (277,164);\draw (277,95)--(302,71);
+\draw (199,121)--(277,121)--(302,97);
+\node at (245,57) {路由器};\node at (239,108) {网际层};
+\node[align=center] at (239,142) {链路层\\（网络接口层）};
+\draw[->] (49,164)--(88,185);\draw[->] (223,164)--(181,185);
+\draw[->] (257,164)--(305,185);\draw[->] (423,164)--(385,185);
+\node[net] at (134,199) {网络 1};\node[net] at (347,199) {网络 2};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+System Number)\booknote{自治系统号 ASN 原来规定为一个 16 位的号码（最大的号码是 65535），由 IANA 分配。具体的号码指派范围相当复杂，可从网上查出[W-ASN]。现在已经把 ASN 扩展到 32 位[RFC 6793]。自 2007 年 1 月起，32 位自治系统号 ASN 在全球互联网开始分配和使用。为了便于书写，在 32 位 ASN 中使用两段点分十进制记法，把 65535 在第 1 段中记为 1。例如，ASN 131074 可以记为 ASN 2.4。}，这是考虑使 RIP 有可能收到本自治系统以外的路由选择信息。还要指出\textbf{目的网络地址}（包括网络的\textbf{子网掩码}）、\textbf{下一跳路由器地址}以及\textbf{到此网络的距离}。一个 RIP 报文最多可包括 25 个路由。如超过，必须再用一个 RIP 报文来传送。
+\end{BookParagraph}
+\ifdefined\BookEndAfterRipAsnIntro\expandafter\endinput\fi
+\begin{BookRunInHeading}{坏消息传播得慢}{topic_rip_slow_bad_news}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+RIP 存在的一个问题是\textbf{当网络出现故障时，要经过比较长的时间才能将此信息传送到所有的路由器}。我们可以用\bookfigref{fig_rip_slow_bad_news}的简单例子来说明。设三个网络通过两个路由器互连起来，并且都已建立了各自的路由表。图中路由器交换的信息只给出了我们感兴趣的一行内容。路由器 \(\mathrm R_1\) 中的“Net1, 1, 直接”表示“到网 Net1 的距离是 1，直接交付”。路由器 \(\mathrm R_2\) 中的“Net1, 2, \(\mathrm R_1\)”表示“到网 Net1 的距离是 2，下一跳经过 \(\mathrm R_1\)”。
+\end{BookParagraph}
+\begin{BookFigure}{协议 RIP 的缺点：坏消息传播得慢}{fig_rip_slow_bad_news}
+\bookinput{figures/chapter-four-41}
+\end{BookFigure}
+\begin{BookParagraph}
+现在假定路由器 \(\mathrm R_1\) 到网 Net1 的链路出了故障，\(\mathrm R_1\) 无法到达网 Net1。于是路由器 \(\mathrm R_1\) 把到网 Net1 的距离改为 16，表示不可达，因而在 \(\mathrm R_1\) 的路由表中的相应项目变为“Net1, 16, 直接”。但是，很可能要经过 30 秒钟后 \(\mathrm R_1\) 才把更新信息发送给 \(\mathrm R_2\)。然而 \(\mathrm R_2\) 可能已经先把自己的路由表发送给了 \(\mathrm R_1\)，其中有“Net1, 2, \(\mathrm R_1\)”这一项。
+\end{BookParagraph}
+\begin{BookParagraph}
+\(\mathrm R_1\) 收到 \(\mathrm R_2\) 的更新报文后，误认为可经过 \(\mathrm R_2\) 到达网 Net1，于是把收到的路由信息“Net1, 2, \(\mathrm R_1\)”修改为：“Net1, 3, \(\mathrm R_2\)”，表明“我到网 Net1 的距离是 3，下一跳经过 \(\mathrm R_2\)”，并把更新后的信息发送给 \(\mathrm R_2\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+同理，\(\mathrm R_2\) 接着又更新自己的路由表为“Net1, 4, \(\mathrm R_1\)”，以为“我到网 Net1 距离是 4，下一跳经过 \(\mathrm R_1\)”。
+\end{BookParagraph}
+\begin{BookParagraph}
+这样的更新一直继续下去，直到 \(\mathrm R_1\) 和 \(\mathrm R_2\) 到网 Net1 的距离都增大到 16 时，\(\mathrm R_1\) 和 \(\mathrm R_2\) 才知道原来网 Net1 是不可达的。协议 RIP 的这一特点叫作：\textbf{好消息传播得快，而坏消息传播得慢}。网络出故障的传播时间往往较长（例如数分钟）。这是 RIP 的一个主要缺点。
+\end{BookParagraph}
+\begin{BookParagraph}
+但如果一个路由器发现了更短的路由，那么这种更新信息就传播得很快。
+\end{BookParagraph}

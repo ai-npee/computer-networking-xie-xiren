@@ -1,0 +1,142 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{network-late-merge}[2026/12/18 Networking semantic adapter, no proof leaf pagination]
+\RequirePackage{enumitem,accsupp}
+\usetikzlibrary{arrows.meta,calc,positioning}
+% One module per printed leaf. Cross-page words intentionally retain the scan's breaks.
+\newenvironment{ProofSummaryItems}{\begin{itemize}[label=\textbullet,leftmargin=3.75em,labelsep=1.0em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]}{\end{itemize}}
+\newenvironment{ProofExerciseParts}{\begin{enumerate}[label=(\arabic*),leftmargin=4.77em,labelsep=.5em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newenvironment{ProofContinuedItems}[1]{\begin{BookItems}\setcounter{bookitem}{#1}}{\end{BookItems}}
+\newenvironment{ProofAccessTerms}{\begin{description}[font=\normalfont\bfseries,leftmargin=0pt,labelindent=2em,itemindent=2em,labelsep=0pt,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]}{\end{description}}
+\newcommand\ProofWiFiBadge{{\sffamily\bfseries\scriptsize Wi\kern-.08em Fi}}
+\newcommand\ProofTableNoteMark{\footnotemark}
+\newcommand\ProofTableNote[1]{\footnotetext{注：#1}}
+\newfontfamily\ProofNumberFont[Path=fonts/]{DejaVuSans.ttf}
+\newcommand\ProofStepNumber[1]{{\ProofNumberFont #1}}
+\NewDocumentEnvironment{ProofVector}{O{} m}{\BeginAccSupp{method=pdfstringdef,unicode,ActualText={#2}}%
+\begin{tikzpicture}[font=\fontsize{8.1bp}{10bp}\selectfont,line width=.42bp,#1]}{\end{tikzpicture}\EndAccSupp{}}
+\newcommand\ProofMobile[3]{%
+\begin{scope}[shift={(#2)}]%
+ \coordinate (#1) at (0,0);
+ \draw[rounded corners=.2bp,fill=white] (-5.7,-4.0)--(3.2,-4.0)--(6.4,-7.6)--(-3.6,-7.6)--cycle;
+ \draw[rounded corners=.23bp,fill=gray!30] (-5.7,-4.0)--(-6.4,3.6)--(2.5,3.6)--(3.2,-4.0)--cycle;
+ \draw (-4.8,-2.8)--(-5.3,2.45)--(1.45,2.45)--(2.14,-2.8)--cycle;
+ \draw (-7,5.3) .. controls (-9,6.4) and (-8,8.4) .. (-6.3,9.1);
+ \draw (3.0,5.3) .. controls (5,6.4) and (4.3,8.1) .. (2.9,9.1);
+ \if\relax\detokenize{#3}\relax\else\node[anchor=west,inner sep=.4pt] at (7.4,-2.2) {#3};\fi
+\end{scope}}
+\newcommand\ProofAP[3]{%
+\begin{scope}[shift={(#2)}]%
+ \node[draw,fill=gray!16,rounded corners=1.2bp,minimum width=16bp,minimum height=8.3bp,inner sep=0pt] (#1) at (0,0) {};
+ \draw (-5,4.15)--(-5,10.8) (5,4.15)--(5,10.8);
+ \fill (-3.9,-1) circle[radius=.5bp];\fill (0,-1) circle[radius=.5bp];\fill (3.9,-1) circle[radius=.5bp];
+ \draw[dashed] (-6.2,8.9) .. controls (-9.2,9.5) and (-9.1,11) .. (-7.2,11.9);
+ \draw[dashed] (6.2,8.9) .. controls (9.2,9.5) and (9.1,11) .. (7.2,11.9);
+ \node[anchor=west,inner sep=.4pt] at (9,2.5) {#3};
+\end{scope}}
+\RequirePackage{refcount}
+\usetikzlibrary{patterns}
+\newcommand\ProofLane[4]{\draw[->] (#3,#2)--(#4,#2) node[right,inner sep=.15pt] {$t$};\node[anchor=east,inner sep=2bp] at (#3,#2) {#1};}
+\newcommand\ProofFrame[5]{\draw[fill=white] (#2,#4) rectangle (#3,{#4+#5});\node[inner sep=.2pt] at ({(#2+#3)/2},{#4+#5/2}) {#1};}
+\newcommand\ProofDuration[4]{\draw[<->] (#2,#4)--(#3,#4);\node[above,inner sep=.8pt] at ({(#2+#3)/2},#4) {#1};}
+\newcommand\ProofSlots[5]{\draw (#1,#3) rectangle (#2,{#3+#4});\foreach \s in {1,...,#5}{\draw ({#1+(#2-#1)*\s/(#5+1)},#3)--++(0,#4);}}
+\newcommand\ProofFieldStrip[4]{%
+ \xdef\ProofCursor{#1}%
+ \foreach \w/\lab/\size in {#4}{%
+  \pgfmathsetmacro\ProofMid{\ProofCursor+\w/2}
+  \pgfmathsetmacro\ProofNext{\ProofCursor+\w}%
+  \draw (\ProofCursor,#2) rectangle (\ProofNext,{#2+#3});%
+  \node[align=center,inner sep=.35bp] at (\ProofMid,{#2+#3/2}) {\lab};%
+  \node[above,inner sep=1.15pt] at (\ProofMid,{#2+#3}) {\size};%
+  \xdef\ProofCursor{\ProofNext}%
+ }}
+\newenvironment{ProofAddressList}[1]{\par\indent#1：\par\begin{enumerate}[label={地址 \arabic*:},leftmargin=4.25em,labelsep=.15em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand\ProofBluetoothBadge{\tikz[baseline=-.4ex,x=.68ex,y=.68ex]{\fill (0,0) ellipse[x radius=.59,y radius=.88];\draw[white,line width=.3bp] (0,.66)--(0,-.66)--(.29,-.33)--(-.27,.23) (.0,.66)--(.29,.33)--(-.27,-.23);}}
+\newenvironment{ProofScenarioItems}{\begin{itemize}[label=\textbullet,leftmargin=3.43em,labelsep=.7em,itemsep=0pt,topsep=1pt,parsep=0pt,partopsep=0pt]}{\end{itemize}}
+\newcommand\ProofHex[3][]{
+ \draw[#1] ($(#2)+({#3},0)$) -- ++({-.5*#3},{.866*#3}) -- ++({-#3},0) -- ++({-.5*#3},{-.866*#3}) -- ++({.5*#3},{-.866*#3}) -- ++({#3},0) -- cycle;
+}
+\newcommand\ProofTower[3]{\begin{scope}[shift={(#2)},scale=#3]
+ \coordinate (#1) at (0,11);
+ \draw (-4,0)--(4,0)--(0,23)--cycle;
+ \draw (-2.7,7)--(2.7,7)--(-1.2,15)--(1.2,15)--(-2.7,7) (2.7,7)--(0,3)--(-2.7,7);
+ \draw (-1,23) .. controls (-3,24) and (-3.7,25.4) .. (-2.4,26.4);
+ \draw (1,23) .. controls (3,24) and (3.7,25.4) .. (2.4,26.4);
+ \end{scope}}
+\newcommand\ProofPhone[2]{\begin{scope}[shift={(#2)}]
+ \coordinate (#1) at (0,0);
+ \draw[fill=white,rounded corners=.5bp] (-2.9,0) rectangle (2.9,11);
+ \draw (-1.65,6.4) rectangle (1.65,9.4);
+ \foreach \a in {-1.6,0,1.6}{\foreach \b in {2.1,3.8,5.2}{\fill (\a,\b) circle[radius=.30bp];}}
+ \end{scope}}
+\newcommand\ProofCar[2]{\begin{scope}[shift={(#2)}]
+ \coordinate (#1) at (0,0);
+ \draw[rounded corners=.8bp,fill=gray!30] (-6.5,1)--(-6.5,3)--(-4,3.7)--(-2.1,5.9)--(2,5.9)--(4,3.9)--(7,3)--(7,1)--cycle;
+ \fill (-3.8,.92) circle[radius=1.25bp];\fill (4.3,.92) circle[radius=1.25bp];
+ \end{scope}}
+\newcommand\ProofRouter[3]{\node[cylinder,shape border rotate=90,draw,fill=white,minimum width=23bp,minimum height=10bp,inner sep=.2pt] (#1) at (#2) {};\node[above,inner sep=.45pt] at (#1.north) {#3};}
+\newcommand\ProofCloud[3]{\node[draw,cloud,cloud puffs=10,cloud puff arc=103,aspect=1.7,inner sep=2pt,fill=white,minimum width=61bp,minimum height=26bp] (#1) at (#2) {#3};}
+\newcommand\ProofBaseNamebsc{BSC}
+\newcommand\ProofBaseNamernc{RNC}
+\newcommand\ProofTowerCluster[3]{\begin{scope}[shift={(#1,#2)}]
+  \foreach \x/\y in {42/54,42/80,42/28,19/67,19/41,65/67,65/41}{\coordinate (hc) at (\x,\y);\ProofHex[densely dotted]{hc}{15}}
+  \ProofRouter{#3}{108,44}{}
+  \node[below,inner sep=.3pt] at (#3.south) {\csname ProofBaseName#3\endcsname};
+  \foreach \x/\y/\n in {35/46/a,36/71/b,33/22/c,14/67/d,17/39/e,62/66/f,61/40/g}{\ProofTower{\n}{\x,\y}{.56}\draw[densely dotted] (\n)--(#3);}
+  \ProofPhone{pa}{8,64}\ProofPhone{pb}{11,35}\ProofPhone{pc}{48,63}\ProofPhone{pd}{57,29}\ProofPhone{pe}{24,43}\ProofPhone{pf}{29,81}
+  \ProofCar{carm}{14,20}
+ \end{scope}}
+\newcommand\ProofCoreLegend[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw (0,0) rectangle (141,22);\draw (42,0)--(42,22) (82,0)--(82,22);
+ \coordinate (lghex) at (11,11);\ProofHex[densely dotted]{lghex}{7.3}
+ \node[align=center,anchor=west,inner sep=.1pt] at (21,11) {蜂窝\\小区};
+ \ProofTower{lgta}{49,3}{.62}\node[anchor=west,align=center,inner sep=.1pt] at (54,11) {#4};
+ \ProofPhone{lgphone}{87,6}\ProofCar{lgcar}{99,4}\node[anchor=west,inner sep=.1pt] at (108,11) {#3};
+ \end{scope}}
+\newcommand\ProofBaseNamebscpcu{BSC/PCU}
+\newcommand\ProofStackCells[4]{\foreach \drop/\h/\lab in {#4}{%
+ \pgfmathsetmacro\ProofTop{#2-\drop}%
+ \draw[fill=white] (#1,\ProofTop) rectangle ({#1+#3},{\ProofTop-\h});%
+ \node[inner sep=.1pt] at ({#1+#3/2},{\ProofTop-\h/2}) {\lab};}}
+\newcommand\ProofPacketRow[3]{%
+ \xdef\ProofCursor{#1}%
+ \foreach \w/\txt in {#3}{\pgfmathsetmacro\ProofMid{\ProofCursor+\w/2}\pgfmathsetmacro\ProofNext{\ProofCursor+\w}%
+   \draw[fill=gray!10] (\ProofCursor,#2) rectangle (\ProofNext,{#2+13});%
+   \node[inner sep=.2pt] at (\ProofMid,{#2+6.5}) {\txt};\xdef\ProofCursor{\ProofNext}}%
+ \draw[->] (\ProofCursor,{#2+6.5})--++(13,0);}
+\newcommand\ProofBlackFormat[1]{\proof@black@format{\csname c@#1\endcsname}}
+\newcommand\proof@black@format[1]{\ProofMark{\number#1}}
+\AddEnumerateCounter{\ProofBlackFormat}{\proof@black@format}{\ProofMark{7}}
+\newenvironment{ProofDiagramSteps}{\begin{enumerate}[label=\ProofBlackFormat*,leftmargin=3.60em,labelsep=1em,itemsep=0pt,topsep=0pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newenvironment{ProofAppendix}[2]{\par\phantomsection\label{#2}\addcontentsline{toc}{chapter}{附录 A\texorpdfstring{\quad}{ }#1}\vspace*{26bp}{\centering\sffamily\fontsize{16.5bp}{20bp}\selectfont 附录 A\quad #1\par}\nobreak\vspace{9bp}}{\par}
+\newenvironment{ProofAnswerChapter}[1]{\par\addvspace{8.5bp}\noindent\sffamily\bfseries 第\,#1\,章\par\nobreak\vspace{6bp}}{\par}
+\newcounter{proofanswer}
+\newenvironment{ProofAnswer}[2]{\par\refstepcounter{proofanswer}\label{#2}\leftskip=2.9em\parindent=0pt\noindent\llap{\makebox[2.9em][l]{#1}}\ignorespaces}{\par}
+\newenvironment{ProofMath}{\par\begingroup\setlength\abovedisplayskip{2pt}\setlength\belowdisplayskip{2pt}\setlength\abovedisplayshortskip{2pt}\setlength\belowdisplayshortskip{2pt}\[}{\]\endgroup\par}
+\newcommand\ProofMark[1]{\ProofStepNumber{\symbol{\numexpr10101+#1\relax}}}
+\newcommand\ProofLaptop[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+\draw[fill=black!7,rounded corners=.45bp] (-5,1)--(-5,9)--(3,9)--(3,1)--cycle;
+\draw (-2.2,4.0)--(.2,6.5)--(1.9,5.0);
+\draw[fill=black!13] (-5,1)--(3,1)--(7,-1)--(-2,-1)--cycle;
+\draw (-3.8,10.4) arc (200:110:2.2bp) (2.4,10.4) arc (-20:70:2.2bp);
+\draw (-5.7,10.1) arc (195:125:3.8bp) (4.0,10.1) arc (-15:55:3.8bp);
+\end{scope}}
+\newcommand\ProofLittleRouter[3]{\node[cylinder,shape border rotate=90,draw,fill=black!10,minimum width=15bp,minimum height=6bp,inner sep=.1pt] (#1) at (#2,#3) {};}
+\newcommand\ProofBlackStepNode[3]{\node[circle,fill=black,text=white,inner sep=0bp,minimum size=7bp,font=\bfseries\fontsize{5.9bp}{6bp}\selectfont] at (#1,#2){#3};}
+\newenvironment{ProofAccessibleFigure}[3]{\begin{BookFigure}{#1}{#2}\BeginAccSupp{method=pdfstringdef,unicode,ActualText={#3}}}{\EndAccSupp{}\end{BookFigure}}
+
+\newenvironment{ProofAnswerContinuation}{\par\leftskip=2.9em\parindent=0pt\noindent\ignorespaces}{\par}
+\newenvironment{ProofAnswerItems}{\par\begingroup\def\item{\par\noindent\ignorespaces}}{\par\endgroup}
+\newenvironment{ProofAnswerTabulation}[1]{\par\noindent\renewcommand{\arraystretch}{1.10}\begin{tabular}{#1}}{\end{tabular}\par}
+\newenvironment{ProofEncodedSequence}{\par\begingroup\def\item##1##2{\noindent\hspace*{\dimexpr .95em*##1\relax}##2\par}}{\par\endgroup}
+\newenvironment{ProofAnswerAttribution}{\par\centering}{\par}
+\newcommand\ProofPrefixNode[4]{\node[circle,draw,fill=white,inner sep=0pt,minimum size=3.1bp] (#1) at (#2,#3) {};\node[above right,inner sep=1bp] at (#1){#4};}
+\newcommand\ProofPrefixLeaf[5]{\draw[fill=black!4] (#1) -- ({#2-16},{#3-13}) -- ({#2+16},{#3-13}) -- cycle;\node[inner sep=.1bp] at (#2,{#3-10.7}) {$\mathrm{LAN}_{#4}$};}
+\newcommand\ProofPrefixEdge[3]{\draw (#1)--(#2) node[midway,above,inner sep=.85bp]{#3};}
+\newcommand\ProofPrefixGrid[2]{\foreach \yy/\mask in {0/23,-11/24,-22/25,-33/26,-44/27,-55/28,-66/29}{\draw[loosely dotted,black!58] (#1,\yy)--(#2,\yy);\node[left,inner sep=3.5bp] at (#1,\yy){/\mask};}}
+\newcommand\ProofTimingPair[3]{\draw[->] (#1,0)--(#1,-#3) node[right,inner sep=.25bp] {$t$};\draw[->] (#2,0)--(#2,-#3) node[right,inner sep=.25bp] {$t$};}
+\newcommand\ProofPacketBins[5]{\draw[fill=white] (#1,#2) rectangle ({#1+#4*(#3)},{#2+#5});\foreach \slot in {1,...,#3}{\draw ({#1+#4*(\slot-1)},#2)--++(0,#5);}}
+\newcommand\ProofDimV[4]{\draw[|<->|] (#1,#2)--(#1,#3) node[midway,right,fill=white,inner sep=.9bp]{#4};}
+
+\newenvironment{ProofFigurePanel}[2]{\par\addvspace{4bp}\centering\leavevmode\phantomsection\label{#1}\def\panelcaption{#2}\ignorespaces}{\par\nobreak\vskip3bp{\fontsize{8.8bp}{11bp}\selectfont\panelcaption\par}\vskip3bp}
+\newenvironment{ProofNumberedFirstPanel}[2]{\par\addvspace{4bp}\centering\leavevmode\refstepcounter{figure}\label{#1}\def\panelmark{#2}\ignorespaces}{\par\nobreak\vskip3bp{\fontsize{8.8bp}{11bp}\selectfont 图\,\thefigure\panelmark\par}\vskip3bp}
+\endinput

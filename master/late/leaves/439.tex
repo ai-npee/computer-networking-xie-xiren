@@ -1,0 +1,23 @@
+% Physical 450; original printed 439.
+使用路由器。但由于 B 并不知道 A 的位置，因此只好让发送给 A 的数据报两次穿越广域网，既浪费了时间，也增加了网上不必要的通信量。
+
+解决这个问题的一种方法是使用\textbf{直接路由选择}，但这是以增加复杂性为代价的。这种方法就是让通信者 B 创建一个\textbf{通信者代理}(correspondent agent)，让这个通信者代理向归属代理询问到移动站在被访网络的转交地址，然后由通信者代理（而不是由归属代理）把数据报用隧道技术发送到被访网络的外地代理，最后再由这个外地代理拆封，把数据报转发给移动站。
+
+使用这种方法时必须解决以下两个问题：
+\begin{BookItems}
+\begin{BookRunInItem}{}增加一个协议，即\textbf{移动用户定位协议}(mobile-user location protocol)，用来使通信者代理向移动站的归属代理查询移动站的转交地址。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{当移动站再移动到其他网络时，怎样得到移动站的位置信息？} 关于这个问题，我们可以用\bookfigref{fig:9-24}所示的几个重要步骤来说明。\end{BookRunInItem}
+\end{BookItems}
+\input{master/late/figures/9-24}
+\begin{ProofDiagramSteps}
+\item B 的通信者代理从移动站 A 的归属代理得到 A 所漫游到的被访网络 $\mathrm{N}_1$ 的外地代理。我们把移动站首次漫游到的被访网络的外地代理称为\textbf{锚外地代理}(anchor foreign agent)。
+\item 通信者代理把 B 发给 A 的数据报再封装后，发送到 A 的锚外地代理。
+\item 锚外地代理把拆封后的数据报发送给 A。
+\item A 移动到另一个被访网络 $\mathrm{N}_2$。
+\item A 向被访网络 $\mathrm{N}_2$ 上的新外地代理登记。
+\item 新外地代理把 A 的新转交地址告诉锚外地代理。
+\item 当锚外地代理收到发给 A 的封装数据报后，就用 A 的新转交地址对数据报进行再封装，然后发送给被访网络 $\mathrm{N}_2$ 上的新外地代理。在拆封后转发给移动站 A。
+\end{ProofDiagramSteps}
+同理，如果移动站再漫游到另一个网络，则这个网络的外地代理将仍然要和锚外地代理联系，以便让锚外地代理以后把发给 A 的数据报转发过来。
+
+上面所讨论的许多问题，都是由移动站在移动时仍然要保持原来的 IP 地址（永久地址）引起的。我们在文献中常会见到\textbf{移动性管理}(mobility management)这样的术语，这是指上述的这些新增加的措施和协议。但有时大家更愿使用\textbf{移动管理}这样更加简洁的译名。移动性管理涉及的面比以上所讨论的问题还要宽些，例如，安全问题也是必须要解决的。绝对不能容%

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.4bp}{10bp}\selectfont]
+\foreach \x/\h/\ax/\bx/\alabel/\blabel in {0/A/12/36/1/2,249/B/12/36/3/4}{
+ \begin{scope}[xshift=\x bp]
+ \draw (0,73) rectangle (50,162);
+ \foreach \y/\n in {79/1,95/2,111/3,128/4,148/5}{
+  \node[inner sep=0pt] at (6,\y){\n};
+  \ifnum\n>1\relax\draw (0,\y-6)--(50,\y-6);\fi}
+ \draw[line width=.85bp] (0,136)--(50,136);
+ \node[draw,ellipse,fill=white,inner sep=1bp] (A) at (\ax,154){\cnApp{\alabel}};
+ \node[draw,ellipse,fill=white,inner sep=1bp] (B) at (\bx,154){\cnApp{\blabel}};
+ \draw[dotted,line width=.72bp] (A.south) -- (25,122) -- (25,66) (B.south)--(25,122);
+ \foreach \sx/\sy in {17/136,32/136,25/122}{\fill (\sx,\sy) circle[radius=1.3bp];}
+ \node at (25,171){主机 \h{} 的协议栈};
+ \draw (0,26) rectangle (50,56); \node at (24,62){主机 \h};
+ \node[draw,ellipse,inner sep=1.2bp] (a) at (19,47){\cnApp{\alabel}};
+ \node[draw,ellipse,inner sep=1.2bp] (b) at (19,35){\cnApp{\blabel}};
+ \ifnum\x=0
+  \draw (a)--(50,42)--(b); \filldraw[fill=white] (50,42) circle[radius=2.25bp];
+  \draw[dotted] (50,42)--(50,7) (\bx,39)--(\bx,-10);
+  \fill (36,44) circle[radius=1.35bp];\fill (36,39) circle[radius=1.35bp];
+ \else
+  \draw (a)--(0,42)--(b); \filldraw[fill=white] (0,42) circle[radius=2.25bp];
+  \draw[dotted] (0,42)--(0,7) (10,40)--(10,-10);
+  \fill (10,45) circle[radius=1.35bp];\fill (10,40) circle[radius=1.35bp];
+ \fi
+ \end{scope}
+}
+\node[anchor=west] (apl) at (58,158){应用进程};
+\node[anchor=east] (apr) at (244,158){应用进程};
+\draw[thin] (apl.west)--(44,153) (apr.east)--(253,153);
+\draw[cnboth,draw=black!54,line width=2.2bp] (51,130)--(247,130);
+\node at (147,138){运输层提供应用进程间的逻辑通信};
+\foreach \x in {93,169}{
+ \draw (\x,73) rectangle ++(37,50);
+ \draw (\x,91)--++(37,0) (\x,107)--++(37,0);
+ \draw (\x+18,73)--(\x+18,107);
+ \draw[dotted,rounded corners=5bp] (\x+7,66)--(\x+7,106)--(\x+31,106)--(\x+31,66);
+}
+\draw[dotted,rounded corners=4bp] (25,68)--(25,63)--(100,63)--(100,67)
+(124,67)--(124,63)--(176,63)--(176,67)
+(200,67)--(200,63)--(274,63)--(274,67);
+\node at (149,114){IP 层};
+\draw[line width=1.25bp] (50,42)--(249,42);
+\foreach \x/\lab in {74/{\(\mathrm{LAN}_1\)},150/WAN,224/{\(\mathrm{LAN}_2\)}}
+ \node[cloud,draw=black!45,fill=black!6,cloud puffs=9,aspect=2,minimum width=30bp,minimum height=14bp,inner sep=1bp] at (\x,42){\lab};
+\foreach \x/\n in {112/1,186/2}{\pic at (\x,42){cnrouter};\node at (\x,55){路由器 \n};}
+\node[inner sep=2.4bp,fill=white] at (149,15){网络层为主机之间的通信提供服务};
+\node[inner sep=2.4bp,fill=white] at (149,-4){运输层为应用层进程之间的通信提供服务};
+\draw[cnflow] (81,15)--(50,15); \draw[cnflow] (219,15)--(249,15);
+\draw[cnflow] (75,-4)--(36,-4); \draw[cnflow] (226,-4)--(259,-4);
+\end{tikzpicture}

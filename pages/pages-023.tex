@@ -1,0 +1,31 @@
+费的时间}。传播时延的计算公式是：
+\begin{BookEquation}{eq_propagation_delay}
+\text{传播时延}=\frac{\text{信道长度(m)}}{\text{电磁波在信道上的传播速率(m/s)}}
+\end{BookEquation}
+电磁波在自由空间的传播速率是光速，即 \(3.0\times10^5\) km/s。电磁波在网络传输媒体中的传播速率比在自由空间要略低一些：在铜线电缆中的传播速率约为 \(2.3\times10^5\) km/s，在光纤中的传播速率约为 \(2.0\times10^5\) km/s。例如，1000 km 长的光纤线路产生的传播时延大约为 5 ms。\par
+以上两种时延有本质上的不同。但只要理解这两种时延发生的地方就不会把它们弄混。发送时延发生在机器内部的发送器中（一般就是发生在网络适配器中，见第 3 章 3.3.1 节），\textbf{与传输信道的长度（或信号传送的距离）没有任何关系}。但传播时延则发生在机器外部的传输信道媒体上，而\textbf{与信号的发送速率无关。信号传送的距离越远，传播时延就越大}。可以用一个简单的比喻来说明。假定有 10 辆车按顺序从公路收费站入口出发到相距 50 公里的目的地。再假定每一辆车过收费站要花费 6 秒，而车速是每小时 100 公里。现在可以算出这 10 辆车从收费站到目的地总共要花费的时间：发车时间共需 60 秒（相当于网络中的发送时延），在公路上的行车时间需 30 分钟（相当于网络中的传播时延）。因此从第一辆车到收费站开始计算，到最后一辆车到达目的地为止，总共花费的时间是二者之和，即 31 分钟。\par
+下面还有两种时延也需要考虑，但比较容易理解。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_processing_delay}
+\textbf{处理时延}\quad 主机或路由器在收到分组时要花费一定的时间进行处理，例如分析分组的首部、从分组中提取数据部分、进行差错检验或查找转发表等，这就产生了处理时延。
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_queueing_delay}
+\textbf{排队时延}\quad 分组在经过网络传输时，要经过许多路由器。但分组在进入路由器后要先在输入队列中排队等待处理。在路由器确定了转发接口后，还要在输出队列中排队等待转发。这就产生了排队时延。排队时延的长短往往取决于网络当时的通信量。当网络的通信量很大时会发生队列溢出，使分组丢失，这相当于排队时延为无穷大。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+这样，数据在网络中经历的总时延就是以上四种时延之和：
+\begin{BookEquation}{eq_total_delay}
+\text{总时延}=\text{发送时延}+\text{传播时延}+\text{处理时延}+\text{排队时延}
+\end{BookEquation}
+一般说来，小时延的网络要优于大时延的网络。在某些情况下，一个低速率、小时延的网络很可能要优于一个高速率但大时延的网络。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_delay_sites} 画出了这几种时延所产生的地方，希望读者能够更好地分清这几种时延。
+\end{BookParagraph}
+\begin{BookFigure}{几种时延产生的地方不一样}{fig_delay_sites}
+\input{figures/figure_delay_sites}
+\end{BookFigure}
+\begin{BookParagraph}
+必须指出，在总时延中，究竟是哪一种时延占主导地位，必须具体分析。下面举个例子。
+\end{BookParagraph}

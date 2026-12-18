@@ -1,0 +1,26 @@
+% PDF physical 201, original printed 190.
+\cnStartFragmentPage{190}
+\begin{cnContinuation}
+采用多种协议。IETF 还综合了许多公司的类似技术，如思科公司的\textbf{标签交换}（Tag Switching），以及 Ipsilon 公司的\textbf{IP 交换}（IP Switching）等。2001 年 1 月 MPLS 终于成为互联网的建议标准[RFC 3031, 3032]。
+\end{cnContinuation}
+MPLS 利用面向连接技术，使每个分组携带一个叫作\textbf{标签}（label）\footnote{注：label 的标准译名本来是“标号”[MINGCI94]，但此译名未被普遍接受。本书曾采用译名“标记”，现在改用多数文献中的译名“标签”。}的小整数（这叫作打上标签）。当分组到达交换机（即标签交换路由器）时，交换机读取分组的标签，并用标签值来检索分组转发表。这样就比查找路由表来转发分组要快得多。
+
+人们经常把 MPLS 与\textbf{异步传递方式 ATM}（Asynchronous Transfer Mode）联系起来，这仅仅是因为它们都采用了面向连接的工作方式。以前很多人都认为网络的发展方向是以 ATM 为核心的宽带综合业务数字 B-ISDN。然而价格低廉得多的高速 IP 路由器仍然占领了市场，最终导致 ATM 技术和 B-ISDN 未能够成为网络的发展方向。MPLS 并没有取代 IP，而是作为一种 IP 增强技术，被广泛地应用在互联网中。
+
+MPLS 具有以下三个方面的特点：(1) 支持面向连接的服务质量。(2) 支持流量工程，均衡网络负载。(3) 有效地支持虚拟专用网 VPN。
+
+下面讨论 MPLS 的基本工作原理。
+\cnRestoreMasterLeading\begin{BookSubsection}{MPLS 的工作原理}{sec:cn-mpls-operation}\cnApplyFragmentLeading
+\begin{cnMinor}{1.\ 基本工作过程}
+\begin{cnAside}[.82]
+在传统的 IP 网络中，分组每到达一个路由器，都必须查找转发表，并按照“最长前缀匹配”的原则找到下一跳的 IP 地址（请注意，前缀的长度
+\cnNextAside[.145]{\cnVideoMark}
+\end{cnAside}
+\begin{cnContinuation}
+是不确定的）。当网络很大时，查找含有大量项目的转发表要花费很多的时间。在出现突发性的通信量时，往往还会使缓存溢出，这就会引起分组丢失、传输时延增大和服务质量下降。
+\end{cnContinuation}
+MPLS 的一个重要特点就是在 MPLS 域的入口处，给每一个 IP 数据报打上固定长度“标签”，然后\textbf{对打上标签的 IP 数据报用硬件进行转发}，这就使得 IP 数据报转发的过程大大地加快了\footnote{注：有的公司愿意用“第三层交换”表示“第三层的路由选择功能加上第二层的交换功能”。但这样的术语不够明确，因而编者不主张使用这一术语。}。采用硬件技术对打上标签的 IP 数据报进行转发就称为\textbf{标签交换}。“交换”也表示在转发时不再上升到第三层查找转发表，而是\textbf{根据标签在第二层（链路层）用硬件进行转发}。MPLS 可使用多种链路层协议，如 PPP、以太网、ATM 以及帧中继等。图\,\cnRef{fig:cn-mpls-flow}{4-66} 是 MPLS 协议的基本原理的示意图。
+
+MPLS 域（MPLS domain）是指该域中有许多彼此相邻的路由器，并且所有的路由器都是支持 MPLS 技术的\textbf{标签交换路由器 LSR}（Label Switching Router）。LSR 同时具有标签交换和路由选择这两种功能，标签交换功能是为了快速转发，但在这之前 LSR 需要使用路由选择功能构造转发表。
+\end{cnMinor}
+\cnEndFragmentPage

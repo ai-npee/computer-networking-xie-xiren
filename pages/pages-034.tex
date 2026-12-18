@@ -1,0 +1,37 @@
+将该层剩下的数据单元上交给更高的一层。当分组上升到了第 3 层网络层时，就根据首部中的目的地址查找路由器中的转发表，找出转发分组的接口，然后往下传送到第 2 层，加上新的首部和尾部后，再到最下面的第 1 层，然后在物理传输媒体上把每一个比特发送出去。
+\end{BookParagraph}
+\begin{BookParagraph}
+当这一串的比特流离开路由器到达目的站主机 2 时，就从主机 2 的第 1 层按照上面讲过的方式，依次上升到第 5 层。最后，把应用进程 \(\mathrm{AP}_1\) 发送的数据交给目的站的应用进程 \(\mathrm{AP}_2\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+可以用一个简单例子来比喻上述过程。有一封信从最高层向下传。每经过一层就包上一个新的信封，写上必要的地址信息。包有多个信封的信件传送到目的站后，从第 1 层起，每层拆开一个信封后就把信封中的信交给它的上一层。传到最高层后，取出发信人所发的信交给收信人。
+\end{BookParagraph}
+\begin{BookParagraph}
+虽然应用进程数据要经过如\bookfigref{fig_layers_transfer} 所示的复杂过程才能送到终点的应用进程，但这些复杂过程对用户屏蔽掉了，以致应用进程 \(\mathrm{AP}_1\) 觉得好像是直接把数据交给了应用进程 \(\mathrm{AP}_2\)。同理，任何两个同样的层次（例如在两个系统的第 4 层）之间，也好像如同\bookfigref{fig_layers_transfer} 中的水平虚线所示的那样，把数据（即数据单元加上控制信息）通过水平虚线直接传递给对方。这就是所谓的\textbf{“对等层”} (peer layers)之间的通信。我们以前经常提到的各层协议，实际上就是在各个对等层之间传递数据时的各项规定。
+\end{BookParagraph}
+\begin{BookParagraph}
+在文献中也还可以见到术语\textbf{“协议栈”} (protocol stack)。这是因为几个层次画在一起很像一个栈(stack)的结构。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{实体、协议、服务和服务访问点}{sub_entities_protocols_services}
+\begin{BookParagraph}
+当研究开放系统中的信息交换时，往往使用\textbf{实体}(entity)这一较为抽象的名词表示\textbf{任何可发送或接收信息的硬件或软件进程}。在许多情况下，实体就是一个特定的软件模块。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{协议是控制两个对等实体（或多个实体）进行通信的规则的集合}。协议的语法方面的规则定义了所交换的信息的格式，而协议的语义方面的规则就定义了发送者或接收者所要完成的操作，例如，在何种条件下，数据必须重传或丢弃。
+\end{BookParagraph}
+\begin{BookDefinition}
+在协议的控制下，两个对等实体间的通信使得本层能够向上一层提供服务。要实现本层协议，还需要使用下面一层所提供的服务。
+\end{BookDefinition}
+\begin{BookParagraph}
+一定要弄清楚，协议和服务在概念上是很不一样的。
+\end{BookParagraph}
+\begin{BookParagraph}
+首先，协议的实现保证了能够向上一层提供服务。\textbf{使用本层服务的实体只能看见服务而无法看见下面的协议}。也就是说，\textbf{下面的协议对上面的实体是透明的}。
+\end{BookParagraph}
+\begin{BookParagraph}
+其次，\textbf{协议是“水平的”}，即协议是控制对等实体之间通信的规则。但\textbf{服务是“垂直的”}，即服务是由下层向上层通过层间接口提供的。另外，并非在一个层内完成的全部功能都称为服务。只有那些能够被高一层实体\textbf{“看得见”}的功能才能称之为\textbf{“服务”}。上层使用下层所提供的服务必须通过与下层交换一些命令，这些命令在 OSI 中称为\textbf{服务原语}。
+\end{BookParagraph}
+\begin{BookParagraph}
+在同一系统中相邻两层的实体进行交互（即交换信息）的地方，通常称为\textbf{服务访问点 SAP} (Service Access Point)。服务访问点 SAP 是一个抽象的概念，它实际上就是一个逻辑接口，有点像邮政信箱（可以把邮件放入信箱和从信箱中取走邮件），但这种层间接口和两个设备之间的硬件接口（并行的或串行的）并不一样。OSI 把层与层之间交换的数据的单位称为\textbf{服务数据单元 SDU} (Service Data Unit)，它可以与 PDU 不一样。例如，可以是多个 SDU 合成为一个 PDU，也可以是一个 SDU 划分为几个 PDU。
+\end{BookParagraph}

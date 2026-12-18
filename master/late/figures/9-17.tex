@@ -1,0 +1,17 @@
+\begin{ProofVector}[x=1bp,y=1bp,scale=.88,transform shape]{七个蜂窝小区的收发基站汇入BSC。BSC接核心网内的MSC和GMSC，GMSC接公用电话网。}
+\ProofTowerCluster{0}{0}{bsc}
+\ProofCoreLegend{158}{-12}{移动用户}{基站}
+\node at (84,102) {基站子系统};
+\node[align=center,inner sep=.4pt] at (106,80) {基站\\控制器};
+\node[anchor=east,inner sep=1pt] at (0,115) {空中接口};\draw[->] (-1,109)--(19,88);
+\draw[densely dashed,rounded corners=14bp] (135,19) rectangle (262,103);
+\node[anchor=south,inner sep=.5pt] at (198,103) {网络子系统或核心网（话音通信）};
+\ProofRouter{msc}{170,43}{MSC}
+\ProofRouter{gmsc}{231,43}{GMSC}
+\node[align=center,above=9bp] at (msc) {移动\\交换中心};
+\node[align=center,above=9bp] at (gmsc) {网关移动\\交换中心};
+\draw (bsc)--(msc)--(gmsc);
+\draw (bsc.east) -- (148,29) (bsc.east)--(147,61);
+\ProofCloud{pstn}{305,42}{公用电话网}
+\draw (gmsc)--(pstn);
+\end{ProofVector}

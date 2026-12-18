@@ -1,0 +1,18 @@
+% Physical 423, original printed 412. Continues outside this proof.
+\begin{BookTable}{几种常用的 802.11 无线局域网}{tab:9-1}
+\input{master/late/pages/table-9-1}
+\end{BookTable}
+\booktableref{tab:9-1}中 802.11ax 又称为\textbf{高效率无线标准} HEW (High-Efficiency Wireless)，向下兼容 802.11a/b/g/n/ac。其侧重要解决的问题是要在密集环境下（如火车站、飞机场等热点和人员都很密集的场所）保持手机的畅通。\booktableref{tab:9-1}给出的关于 802.11ac 和 802.11ax 的最高数据率来自[KHOR19]，但现在已有不少 802.11ax 的产品的最高数据率达到了更高的数值。目前正在研究的还有被称为\textbf{极高吞吐量} EHT (Extremely High Throughput)的 802.11be（Wi-Fi 7），其最高数据率有望达到 30 Gbit/s，它的另一个特点是要降低延迟和抖动（延迟要降低到 \textbf{5 ms 以下}），这对实时游戏具有重要意义。\textbf{802.11be} 的标准可能在 2024 年完成。
+
+2016 年的 802.11ah，工作频段在 900 MHz，最高数据率为 18 Mbit/s，这种无线局域网的功耗低、传输距离长（最长可达 1 km），很适合于物联网设备之间的通信。
+
+无线局域网最初还使用过跳频扩频 FHSS (Frequency Hopping Spread Spectrum)和红外技术 IR (InfraRed)，但现在已经很少使用了。
+
+以上几种标准都使用共同的媒体接入控制协议，都可以用于有固定基础设施的或无固定基础设施的无线局域网。除 IEEE 的 802.11 委员会外，欧洲电信标准协会 ETSI (European Telecommunications Standards Institute)的 RES10 工作组也为欧洲制定无线局域网的标准，他们把这种局域网取名为 HiperLAN。ETSI 和 IEEE 的标准是可以互操作的。
+
+下面我们讨论 802.11 标准的 MAC 层。
+\begin{BookSubsection}{802.11 局域网的 MAC 层协议}{sec:9.1.3}\end{BookSubsection}
+\begin{BookRunInHeading}{CSMA/CA 协议}{item:csma-ca}\end{BookRunInHeading}
+虽然 CSMA/CD 协议已成功地应用于使用有线连接的局域网，但无线局域网能不能也使用 CSMA/CD 协议呢？下面我们从无线信道本身的特点出发来详细讨论这个问题。
+
+“碰撞检测”要求一个站点在发送本站数据的同时，还必须不间断地检测信道。一旦%

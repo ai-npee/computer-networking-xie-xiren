@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.9cm,y=.60cm,font=\fontsize{8bp}{9.2bp}\selectfont,>=stealth,line width=.46pt]
+  \draw (-4,0) rectangle (4,3.66);
+  \BookDiagramField{-4}{1.38}{4}{1.90}{由应用程序调用的系统函数}
+  \node at (0,.71) {包括 TCP/IP 协议软件的操作系统内核};
+  \node[draw,ellipse,inner sep=2pt] (one) at (-2.65,3.07) {应用程序 1};
+  \node[draw,ellipse,inner sep=2pt] (two) at (-.16,3.07) {应用程序 2};
+  \node[draw,ellipse,inner sep=2pt] (nth) at (2.72,3.07) {应用程序 \(n\)};
+  \node at (1.36,3.07) {\(\cdots\)};
+  \draw[->] (one.south)--(-2.64,1.90);
+  \draw[->] (one.south east)--(-.49,1.90);
+  \draw[->] (two.south)--(-.51,1.90);
+  \draw[->] (two.south east)--(1.22,1.90);
+  \draw[->] (nth.south west)--(-.49,1.90);
+  \draw[->] (nth.south)--(2.64,1.90);
+  \node[anchor=west,align=left] (app) at (5.12,3.08) {在用户地址空间中\\的应用程序};
+  \node[anchor=west] (api) at (5.12,1.64) {系统调用接口};
+  \node[anchor=west,align=left] (ker) at (5.12,.77) {系统地址空间中\\的协议软件};
+  \draw[->] (app.west)--(4.28,3.08) (api.west)--(4.28,1.64) (ker.west)--(4.28,.77);
+\end{tikzpicture}

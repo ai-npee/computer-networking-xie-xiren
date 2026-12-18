@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.45bp}{10bp}\selectfont]
+\draw[dotted,rounded corners=12bp] (0,0) rectangle (307,96);
+\node at (150,88){192.77.33/24};
+\foreach \name/\x/\y in {r1/86/47,r2/151/45,r3/230/73,r4/230/44,r5/230/14}
+\coordinate (\name) at (\x,\y);
+\foreach \id/\n/\x/\y/\hosts in {L1/1/43/83/50,L2/2/43/59/10,L3/3/43/37/28,L4/4/43/13/10,L5/5/119/46/4,L6/6/268/73/20,L7/7/268/44/20,L8/8/268/14/25}{
+  \node[cloud,draw,dotted,cloud puffs=9,aspect=2.1,minimum width=29bp,minimum height=13bp,align=center,inner sep=.35bp] (\id) at (\x,\y){$\mathrm{LAN}_{\n}$};
+  \ifnum\n<5\relax \node at (18,\y){\hosts};
+  \else \ifnum\n=5\relax \node at (\x,61){\hosts};\else \node at (292,\y){\hosts};\fi\fi
+}
+\foreach \id in {L1,L2,L3,L4,L5}\draw[thin] (\id)--(r1);
+\draw[thin] (r2)--(L5) (r3)--(L6) (r4)--(L7) (r5)--(L8);
+\foreach \j/\y/\off in {3/73/3,4/44/0,5/14/-4}{
+ \pgfmathtruncatemacro{\wan}{\j-2}
+ \draw[line width=.73bp] (r2)--(185,{44+(\y-44)*.43})--++(4,\off)--++(-2,-4)--(r\j);
+ \node[anchor=south] at (192,{45+(\y-44)*.56}){$\mathrm{WAN}_{\wan}$};
+}
+\foreach \j in {1,2,3,4,5}{\pic at (r\j){cnrouter};\node[above=4bp] at (r\j){$\mathrm{R}_{\j}$};}
+\end{tikzpicture}

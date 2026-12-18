@@ -1,0 +1,29 @@
+% Source physical 240; printed 229.
+\cnStartFragmentPage{229}
+\begin{cnContinuation}
+道的网络\footnote{注：这种信道常称为长粗管道(long fat pipe)。}，其传播时延和带宽都很大，要获得高吞吐率需要更大的窗口大小。
+\end{cnContinuation}
+窗口扩大选项占 3 字节，其中有一个字节表示\textbf{移位值} \(S\)。新的窗口值等于 TCP 首部中的窗口位数从 16 增大到\((16+S)\)。移位值允许使用的最大值是 14，相当于窗口最大值增大到 \(2^{(16+14)}-1=2^{30}-1\)。
+
+窗口扩大选项可以在双方初始建立 TCP 连接时进行协商。如果连接的某一端实现了窗口扩大，当它不再需要扩大其窗口时，可发送 \(S=0\) 的选项，使窗口大小回到 16。
+
+\textbf{时间戳}选项占 10 字节，其中最主要的字段是\textbf{时间戳值}字段（4 字节）和\textbf{时间戳回送回答}字段（4 字节）。时间戳选项有以下两个功能：
+
+第一，用来计算往返时间 RTT（见后面的\,\cnRef{sec:cn-tcp-rto}{5.6.2}\,节）。发送方在发送报文段时把当前时钟的时间值放入时间戳字段，接收方在确认该报文段时把时间戳字段值复制到时间戳回送回答字段。因此，发送方在收到确认报文后，可以准确地计算出 RTT。
+
+第二，用于处理 TCP 序号超过 \(2^{32}\) 的情况，这又称为\textbf{防止序号绕回 PAWS} (Protect Against Wrapped Sequence numbers)。我们知道，TCP 报文段的序号只有 32 位，而每增加 \(2^{32}\) 个序号就会重复使用原来用过的序号。当使用高速网络时，在一次 TCP 连接的数据传送中序号很可能会被重复使用。例如，当使用 1.5 Mbit/s 的速率发送报文段时，序号重复要 6 小时以上。但若用 2.5 Gbit/s 的速率发送报文段，则不到 14 秒序号就会重复。为了使接收方能够把新的报文段和迟到很久的报文段区分开，可以在报文段中加上这种时间戳。
+
+我们将在后面的\,\cnRef{sec:cn-tcp-sack}{5.6.3}\,节介绍\textbf{选择确认}选项。
+\cnRestoreMasterLeading\end{BookSection}\begin{BookSection}{TCP 可靠传输的实现}{sec:cn-tcp-reliability}\cnApplyFragmentLeading
+本节讨论 TCP 可靠传输的实现。
+
+我们首先介绍以字节为单位的滑动窗口。为了讲述可靠传输原理的方便，我们\textbf{假定数据传输只在一个方向进行}，即 A 发送数据，B 给出确认。这样的好处是使讨论限于两个窗口，即发送方 A 的发送窗口和接收方 B 的接收窗口。如果再考虑 B 也向 A 发送数据，那么还要增加 A 的接收窗口和 B 的发送窗口，这样总共有 4 个都不断在变化大小的窗口。这对讲述可靠传输的原理并没有多少帮助，反而会使问题变得更加烦琐。
+\cnRestoreMasterLeading\begin{BookSubsection}{以字节为单位的滑动窗口}{sec:cn-tcp-byte-sliding-window}\cnApplyFragmentLeading
+\begin{cnAside}[.83]
+TCP 的滑动窗口是以字节为单位的。为了便于说明滑动窗口的工作原理，我们故意把后面图\,\ref{fig:cn-tcp-sender-window} 至图\,\cnRef{fig:cn-tcp-window-full}{5-17} 中的字节编号都取得很小（实际的窗口大小多为数千字节）。现假定 A 收到了 B 发来的确认报文段，其中窗口是
+\cnNextAside[.15]{\cnVideoMark}
+\end{cnAside}
+\begin{cnContinuation}
+20 字节，而确认号是 31（这表明 B 期望收到的下一个字节序号是 31（请注意，这里不是分组的序号），而到序号 30 为止的数据已经收到了）。根据这两个数据，A 就构造出自己的发送窗口，如图\,\ref{fig:cn-tcp-sender-window} 所示。
+\end{cnContinuation}
+\cnEndFragmentPage

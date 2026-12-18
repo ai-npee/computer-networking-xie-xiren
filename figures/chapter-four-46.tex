@@ -1,0 +1,20 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.95cm,y=.52cm,font=\fontsize{7.65bp}{9.3bp}\selectfont]
+\foreach \x/\mode in {-2.81/1,2.73/2}{
+ \begin{scope}[shift={(\x,0)}]
+ \node[bgp area,minimum width=2.94cm,minimum height=1.08cm] at (0,.08) {};
+ \node at (-.24,1.63) {AS};
+ \ifnum\mode=1
+   \draw (-1.36,.52)--(.25,1.37)--(1.43,.49) (-1.36,.52)--(-.13,-.22);
+   \node at (0,-.93) {实线是路由器之间的物理连接};
+ \else
+   \draw[dashed] (-1.36,.52)--(.25,1.37)--(1.43,.49)--(-.13,-.22)--cycle (-1.36,.52)--(1.43,.49) (.25,1.37)--(-.13,-.22);
+   \node at (-1.18,1.60) {iBGP};\node at (1.30,1.60) {iBGP};
+   \draw[->] (-1.1,1.46)--(-.59,.66) (-1.04,1.46)--(-.58,1.03) (1.23,1.45)--(.76,.61) (1.31,1.45)--(.83,.90);
+   \node at (0,-.93) {虚线是路由器之间的 iBGP 连接};
+ \fi
+ \foreach \u/\y in {-1.36/.52,.25/1.37,1.43/.49,-.13/-.22}
+  \pic[scale=.57] at (\u,\y) {chapter four router};
+ \end{scope}
+}
+\end{tikzpicture}

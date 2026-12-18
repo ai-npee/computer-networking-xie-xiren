@@ -1,0 +1,40 @@
+\begin{BookExercises}{exercises_chapter_one}
+\begin{BookExercise}{ch1_ex01}计算机网络可以向用户提供哪些服务？\end{BookExercise}
+\begin{BookExercise}{ch1_ex02}试简述分组交换的要点。\end{BookExercise}
+\begin{BookExercise}{ch1_ex03}试从多个方面比较电路交换、报文交换和分组交换的主要优缺点。\end{BookExercise}
+\begin{BookExercise}{ch1_ex04}为什么说互联网是自印刷术发明以来人类在存储和交换信息领域的最大变革？\end{BookExercise}
+\begin{BookExercise}{ch1_ex05}互联网基础结构的发展大致分为哪几个阶段？请指出这几个阶段最主要的特点。\end{BookExercise}
+\begin{BookExercise}{ch1_ex06}简述互联网标准制定的几个阶段。\end{BookExercise}
+\begin{BookExercise}{ch1_ex07}小写和大写开头的英文名字 internet 和 Internet 在意思上有何重要区别？\end{BookExercise}
+\begin{BookExercise}{ch1_ex08}计算机网络都有哪些类别？各种类别的网络都有哪些特点？\end{BookExercise}
+\begin{BookExercise}{ch1_ex09}计算机网络中的主干网和本地接入网的主要区别是什么？\end{BookExercise}
+\begin{BookExercise}{ch1_ex10}
+试在下列条件下比较电路交换和分组交换。要传送的报文共 \(x\) (bit)。从源点到终点共经过 \(k\) 段链路，每段链路的传播时延为 \(d\) (s)，数据率为 \(b\) (bit/s)。在电路交换时电路的建立时间为 \(s\) (s)。在分组交换时，分组长度为 \(p\) (bit)，每个分组所必须添加的首部都很短，对分组的发送时延的影响在本题中可以不考虑。此外，各节点的排队等待时间也可忽略不计。问在怎样的条件下，分组交换的时延比电路交换的要小？（提示：画一下草图观察 \(k\) 段链路共有几个节点。）
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex11}
+在上题的分组交换网中，设报文长度和分组长度分别为 \(x\) 和 \((p+h)\) (bit)，其中 \(p\) 为分组的数据部分的长度，而 \(h\) 为每个分组所添加的首部长度，与 \(p\) 的大小无关。通信的两端共经过 \(k\) 段链路。链路的数据率为 \(b\) (bit/s)，但传播时延和节点的排队时间均可忽略不计。若打算使总的时延为最小，问分组的数据部分长度 \(p\) 应取为多大？（提示：参考\bookfigref{fig_switching_comparison} 的分组交换部分，观察总的时延由哪几部分组成。）
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex12}
+互联网的两大组成部分（边缘部分与核心部分）的特点是什么？它们的工作方式各有什么特点？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex13}客户-服务器方式与 P2P 对等通信方式的主要区别是什么？有没有相同的地方？\end{BookExercise}
+\begin{BookExercise}{ch1_ex14}计算机网络有哪些常用的性能指标？\end{BookExercise}
+\begin{BookExercise}{ch1_ex15}假定网络的利用率达到了 90\%。试估算一下现在的网络时延是它的最小值的多少倍？\end{BookExercise}
+\begin{BookExercise}{ch1_ex16}计算机通信网有哪些非性能特征？非性能特征与性能指标有什么区别？\end{BookExercise}
+\begin{BookExercise}{ch1_ex17}
+收发两端之间的传输距离为 1000 km，信号在媒体上的传播速率为 \(2\times10^8\) m/s。试计算以下两种情况的发送时延和传播时延：
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ch1_e17a}数据长度为 \(10^7\) bit，数据发送速率为 100 kbit/s。\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e17b}数据长度为 \(10^3\) bit，数据发送速率为 1 Gbit/s。\end{BookExercisePart}
+\end{BookExerciseParts}
+从以上计算结果可得出什么结论？
+\end{BookExercise}
+\begin{BookExercise}{ch1_ex18}
+假设信号在媒体上的传播速率为 \(2.3\times10^8\) m/s。媒体长度 \(l\) 分别为：
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ch1_e18a}10 cm（网络接口卡）\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e18b}100 m（局域网）\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e18c}100 km（城域网）\end{BookExercisePart}
+\begin{BookExercisePart}{ch1_e18d}5000 km（广域网）\end{BookExercisePart}
+\end{BookExerciseParts}
+现在连续传送数据，数据率分别为 1 Mbit/s 和 10 Gbit/s。试计算每一种情况下在媒体%

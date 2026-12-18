@@ -1,0 +1,26 @@
+若 A 要抵赖曾发送报文给 B，B 可把 \(X\) 及 \(D_{\mathrm{SK}_{\mathrm{A}}}(X)\) 出示给进行公证的第三者。第三者很容易用 \(\mathrm{PK}_{\mathrm{A}}\) 去证实 A 确实发送 \(X\) 给 B。
+\end{BookParagraph}
+\begin{BookParagraph}
+以上这三项功能的关键都在于没有其他人能够持有 A 的私钥 \(\mathrm{SK}_{\mathrm{A}}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+但数字签名仅对报文进行了签名，对报文 \(X\) 本身却未保密。因为截获到密文 \(D_{\mathrm{SK}_{\mathrm{A}}}(X)\) 并知道发送者身份的任何人，若通过某种手段获得了发送者的公钥 \(\mathrm{PK}_{\mathrm{A}}\)，就能解出报文的内容。如果用\bookfigref{fig_auth_sign_confidentiality} 所示的方法，就可同时实现保密通信和数字签名。图中 \(\mathrm{SK}_{\mathrm{A}}\) 和 \(\mathrm{SK}_{\mathrm{B}}\) 分别为 A 和 B 的私钥，而 \(\mathrm{PK}_{\mathrm{A}}\) 和 \(\mathrm{PK}_{\mathrm{B}}\) 分别为 A 和 B 的公钥。请注意，在许多情况下，我们往往强调的是使用何种密钥进行运算，这时的表达方式可简单些。例如，“用 A 的私钥对明文 \(X\) 进行签名”可记为 \(\mathrm{SK}_{\mathrm{A}}(X)\)。若“再用 B 的公钥对此签名进行加密”，则可记为 \(\mathrm{PK}_{\mathrm{B}}(\mathrm{SK}_{\mathrm{A}}(X))\)，而不必深究使用的是 \(D\) 运算还是 \(E\) 运算。
+\end{BookParagraph}
+\begin{BookFigure}{可保证机密性的数字签名}{fig_auth_sign_confidentiality}
+\input{figures/figure_auth_sign_confidentiality}
+\end{BookFigure}
+\begin{BookParagraph}
+如\bookfigref{fig_auth_sign_confidentiality} 所示的可保证机密性的数字签名方法，虽然在理论上是正确的，但很难用于现实生活中。因此这一节的小标题后边有“原理”二字。这是因为要对报文（可能很长的报文）先后要进行两次 \(D\) 运算和两次 \(E\) 运算，这种运算量太大，要花费非常多的计算机 CPU 时间，在很多情况下是无法令人接受的。因此目前对网络上传送的大量报文，普遍都使用开销小得多的对称密钥加密。要实现数字签名当然必须使用公钥密码，但一定要设法减小公钥密码算法的开销。这就要使用后面几个小节所讨论的密码散列函数和报文鉴别码。
+\end{BookParagraph}
+\begin{BookRunInHeading}{密码散列函数}{head_security_hash}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{散列函数}（又称为杂凑函数，或哈希函数）在计算机领域中使用得很广泛。密码学对散列函数有非常高的要求，因此符合密码学要求的散列函数又常称为\textbf{密码散列函数}(cryptographic hash function)。以后在不致产生错误概念时，我们也常把密码散列函数简称为散列函数。具体说来，密码散列函数 \(H(X)\) 应具有以下四个特点：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+虽然散列函数的输入报文 \(X\) 的长度不受限制，但计算出的结果 \(H(X)\) 的长度则应是\textbf{较短的}和\textbf{固定的}。散列函数的输出 \(H(X)\) 又称为\textbf{散列值}，或\textbf{散列}。散列函数采用确定算法，因此相同的输入必定得出相同的输出。虽然密码散列函数相当复杂，但利用计算机，散列函数的运算还是相当快的。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+散列函数的输入和输出的关系是\textbf{多对一的}。若散列值 \(H(X)\) 的长度为 128 位，那么输出散列值只有 \(2^{128}\) 个\textbf{有限多}的可能值（\(2^{128}\) 与 IPv6 的地址数一样大，是个很大的数值）。然而我们的输入报文 \(X\) 却有\textbf{无限多}的取值。可见必然会出现不同输入却产生相同输出的\textbf{碰撞}现象。精心挑选的密码散列函数应当非常不易发生碰撞，即应具有很好的\textbf{抗碰撞性}。
+\end{BookRunInItem}

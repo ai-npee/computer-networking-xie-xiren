@@ -1,0 +1,10 @@
+\begin{ProofVector}[x=1bp,y=1bp]{ZigBee中，FFD的协调器和路由器构成骨干，各RFD端设备连到相邻的FFD。}
+\foreach \x/\y/\n in {0/61/l,49/38/c,71/94/u,123/68/r,100/31/m,51/9/b,158/26/z}{\node[draw,ellipse,minimum width=24bp,inner sep=1pt,fill=white] (\n) at (\x,\y) {FFD};}
+\foreach \a/\b in {l/c,c/u,u/r,r/c,c/m,b/c,b/m,m/z}{\draw (\a)--(\b);}
+\foreach \x/\y/\n in {-37/84/l,-40/55/l,-14/31/l,1/89/l,32/57/l,131/12/z,157/53/z,196/41/z,187/6/z}{%
+ \fill (\x,\y) circle[radius=2.6bp];\draw[<-,shorten <=3bp] (\x,\y)--(\n);}
+\node[anchor=south west,inner sep=.1pt] at (7,67) {路由器};
+\node[anchor=south,inner sep=.5pt] at (-37,86) {RFD};
+\node[anchor=east,inner sep=.4pt] at (-43,60) {端设备};
+\node[left,inner sep=.5pt] at (c.west) {协调器};
+\end{ProofVector}

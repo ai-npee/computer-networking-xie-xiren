@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.032cm,y=-.032cm,font=\fontsize{8.35bp}{10.45bp}\selectfont,line width=.43pt,>=stealth]
+\input{figures/figure_switch_pc_shapes}
+\newcommand{\exercisehub}[2]{%
+ \draw[fill=black!25] (#1-10,#2)--(#1+9,#2+3)--(#1+15,#2-2)--(#1+15,#2+2)--(#1+9,#2+7)--(#1-10,#2+4)--cycle;
+ \draw[fill=black!10] (#1-10,#2)--(#1-4,#2-5)--(#1+15,#2-2)--(#1+9,#2+3)--cycle;}
+\foreach \x/\y/\n in {36/16/{万维网\\服务器},36/63/{电子邮件\\服务器}}{
+ \draw[fill=black!12] (\x,\y-14) rectangle (\x+16,\y+15);
+ \draw[fill=black!30] (\x+16,\y-14)--(\x+22,\y-17)--(\x+22,\y+12)--(\x+16,\y+15)--cycle;
+ \node[align=center,anchor=east] at (\x-3,\y) {\n};
+ \foreach \k in {-9,-4,6}{\draw (\x+1,\y+\k)--(\x+8,\y+\k);}
+ \draw[line width=.68pt] (\x+22,\y)--(132,27);
+}
+\draw[line width=.78pt] (169,19)--(230,19);\draw[line width=.78pt] (254,18)--(271,18)--(268,12)--(305,12);
+\path[draw,fill=black!15] (230,16)--(230,20) arc[start angle=180,end angle=360,x radius=12,y radius=3]--(254,16);
+\draw[fill=black!10] (242,16) ellipse [x radius=12,y radius=3];
+\node at (242,5) {路由器};\node at (290,4) {至互联网};
+\foreach \x/\n/\a in {83/一/A,167/二/B,251/三/C}{
+ \draw[line width=.70pt] (153,37)--(\x,86);
+ \exercisehub{\x}{88}
+ \node[anchor=east] at (\x-12,88) {\n 系};\node[anchor=west] at (\x+16,88) {\a};
+ \foreach \d in {-22,-8,21}{\draw (\x,92)--(\x+\d,111);\switchpc{\x+\d}{116}}
+ \node at (\x+7,115) {\(\cdots\)};
+}
+\draw[fill=white] (132,7) rectangle (170,36);
+\draw[fill=black!8] (132,7)--(140,0)--(179,0)--(170,7)--cycle;
+\draw[fill=black!20] (170,7)--(179,0)--(179,29)--(170,36)--cycle;
+\node[align=center] at (151,22) {以太网\\交换机};
+\end{tikzpicture}

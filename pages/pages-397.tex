@@ -1,0 +1,19 @@
+\begin{BookFigure}{RSVP 协议的工作原理}{fig_qos_rsvp}
+\input{figures/figure_qos_rsvp}
+\end{BookFigure}
+\begin{BookParagraph}
+IntServ/RSVP 使得互联网的体系结构发生了根本的变化，因为 IntServ/RSVP 使得互联网不再是提供“尽最大努力交付”的服务。在有关服务质量的协议中，RSVP 是最复杂的。
+\end{BookParagraph}
+\begin{BookParagraph}
+IntServ/RSVP 所基于的概念是端系统中与分组流有关的状态信息。各路由器中的预留信息\textbf{只存储有限的时间}（这称为\textbf{软状态} soft-state），因而各终点对这些预留信息\textbf{必须定期进行更新}。我们还应注意到，RSVP 协议不是运输层协议而是网络层的控制协议。RSVP 不携带应用数据。\bookfigref{fig_qos_intserv_router} 给出了在路由器中实现的 IntServ 体系结构。
+\end{BookParagraph}
+\begin{BookFigure}{IntServ 体系结构在路由器中的实现}{fig_qos_intserv_router}
+\input{figures/figure_qos_intserv_router}
+\end{BookFigure}
+\begin{BookParagraph}
+IntServ 体系结构分为前台和后台两个部分。前台部分画在下面，包括两个功能块，即\textbf{分类器与分组转发}，分组的\textbf{调度器}。每一个进入路由器的分组都要通过这两个功能块。后台部分画在上面（有灰色阴影的部分），包括四个功能块和两个数据库。这四个功能块是：
+\end{BookParagraph}
+\begin{BookQOSBullets}
+\item 路由选择协议，负责维持路由选择数据库。由此可查找出对应于每一个目的地址和每一个流的下一跳地址。
+\item RSVP 协议，为每一个流预留必要的资源，并不断地更新通信量控制数据库。
+\item 接纳控制，当一个新的流产生时，RSVP 就调用接纳控制功能块，以便确定是否有足够的资源可供这个流使用。

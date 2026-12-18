@@ -1,0 +1,30 @@
+% Physical 428; original printed 417.
+\noindent 不再增大了。
+
+采用上面这些措施，发生几个站同时发送数据的概率可以大大减小。
+
+归纳以上的讨论可以得出如下结论：当站点想发送数据，并检测信道连续空闲时间超过 DIFS 时，即可立即发送数据，而\textbf{不必经过争用期}。
+
+在以下几种情况下，发送数据必须经过争用期的公平竞争：
+\begin{BookItems}
+\begin{BookRunInItem}{}要发送数据时检测到信道忙。\end{BookRunInItem}
+\begin{BookRunInItem}{}已发出的数据帧未收到确认，重传数据帧。\end{BookRunInItem}
+\begin{BookRunInItem}{}接着发送后续的数据帧。\end{BookRunInItem}
+\end{BookItems}
+上述的(3)是为了防止一个站长期垄断发送权。若一站点要连续发送若干数据帧，则不管有无其他站争用信道，都必须进入争用期（如\bookfigref{fig:9-9}所示）。
+\begin{BookFigure}{只有 A 站连续发送数据}{fig:9-9}
+\input{master/late/figures/9-9}
+\end{BookFigure}
+即使有了上述措施，碰撞仍有可能发生。例如，B 站正在\bookfigref{fig:9-9}中 A 站占用信道时要发送数据。B 检测到信道忙，于是推迟到争用信道时与 A 一起争用信道。但正巧 A 和 B 又生成了同样大小的随机退避时隙数。结果就发生了碰撞，A 和 B 都必须再重传。这就浪费了宝贵的信道资源。因此，要进一步减少碰撞的机会，还需要再采用一些措施。这就是下面要介绍的信道预约。
+\begin{BookRunInHeading}{对信道进行预约}{topic:channel-reservation}\end{BookRunInHeading}
+为了更好地解决隐蔽站带来的碰撞问题，802.11 允许要发送数据的站对信道进行\textbf{预约}。我们假定在\bookfigref{fig:9-10}中的 A 站要和 B 站通信。显然，A 站与 B 站的通信都必须通过接入点 AP 的转发。在前面\bookfigref{fig:9-7}和\bookfigref{fig:9-8}中讲解原理时，我们都把接入点 AP 省略了。下面我们要画出 A 站和 AP 之间交换的信息，但为简单起见，图中省略了 AP 和 B 站之间交换的信息。
+
+我们再假定，A 站或 B 站向接入点 AP 发送数据时，远处的 C 站接收不到这些信号，而 C 站向 AP 发送的信号也传播不到远处的 A 站或 B 站。
+
+在 A 站向 AP 发送数据帧 DATA 之前，先发送一个很短的控制帧，叫作\textbf{请求发送 RTS} (Request To Send)，目的是告诉所有能够收到 RTS 帧的站：“我将要占用信道一段时间：[SIFS + CTS + SIFS + DATA + SIFS + ACK]”。这段时间写在控制帧 RTS 的首部中。A 站发送的 RTS 帧，B 站能够收到，但远处的 C 站收不到。
+
+接入点 AP 若正确收到 RTS 帧，经过最短的时间间隔 SIFS 后，就向 A 站发送一个叫作\textbf{允许发送 CTS} (Clear To Send) 的控制帧，目的不仅是告诉 A 站：“你可以发送数据了”，而且也是告诉所有能够收到 CTS 帧的站：“A 站和我通信，要占用信道一段时间：[SIFS + DATA + SIFS + ACK]”。这段时间是写在控制帧 CTS 的首部中。AP 发送的 CTS 帧，A 站和 B 站以及 C 站都能够收到。
+
+在随后 A 站发送的 DATA 帧的首部中，也写入了时间[DATA + SIFS + ACK]。如果有的站没有收到 RTS 和 CTS 帧，那么收到 DATA 帧后，也能设置其 NAV。
+
+以上措施就使得 A 站和接入点 AP（以及 A 站和 B 站）的通信过程中，发生碰撞的概%

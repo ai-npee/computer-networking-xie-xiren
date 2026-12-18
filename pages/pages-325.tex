@@ -1,0 +1,44 @@
+\begin{BookParagraph}
+由此可得出所有主机都下载完文件 \(F\) 的最少时间是
+\end{BookParagraph}
+\begin{BookEquation}{eq_p2p_client_server}
+T_{\mathrm{cs}}=\max\left\{\frac{NF}{u_{\mathrm{s}}},\ \frac{F}{d_{\min}}\right\}
+\end{BookEquation}
+\begin{BookParagraph}
+从以上分析可以看出，若公式\eqref{eq_p2p_client_server}括号中的第一项大于第二项，则 \(T_{\mathrm{cs}}\) 就与主机数 \(N\) 成正比。如果主机数增大 1000 倍，那么文件的分发时间也要增大 1000 倍。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面讨论在 P2P 方式下，文件全部分发完毕的最少时间 \(T_{\mathrm{P2P}}\)。然而在 P2P 方式下，文件分发所需的时间较难计算，这是因为每一台主机在接收文件的同时，还利用自己的上传能力向其他主机传送文件。文件传送所需的时间取决于主机向对等方传送文件的具体方式。但是，我们还是可以导出文件分发所需的最少时间的表达式。
+\end{BookParagraph}
+\begin{BookParagraph}
+在文件分发开始时，只有服务器有文件 \(F\)。服务器必须把文件 \(F\) 的每一个比特通过接入链路传送到互联网（至少要传送一次）。因此文件分发的最少时间不可能小于 \(F/u_{\mathrm{s}}\)。和客户-服务器方式相比，在 P2P 方式下，服务器不需要一遍一遍地发送文件 \(F\)，因为互联网上的其他主机（即对等方）可以代替服务器向其他对等方分发文件 \(F\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 P2P 方式下，下载速率最慢的主机（设其下载速率为 \(d_{\min}\)）下载文件 \(F\) 的时间是 \(F/d_{\min}\)，这是 \(N\) 个对等方下载时间中最大的一个。可见文件分发的最少时间不可能小于 \(F/d_{\min}\)。这个结论和客户-服务器方式是一样的。
+\end{BookParagraph}
+\begin{BookParagraph}
+整个系统中所有主机（包括服务器）的上传速率之和是 \(u_{\mathrm{T}}=u_{\mathrm{s}}+u_1+u_2+\cdots+u_N\)。因此，文件分发的最少时间也不可能小于 \(NF/u_{\mathrm{T}}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+这样，我们得出在 P2P 方式下所有主机都下载完文件 \(F\) 的最少时间的下限是
+\end{BookParagraph}
+\begin{BookEquation}{eq_p2p_bound}
+T_{\mathrm{P2P}}\geq\max\left\{\frac{F}{u_{\mathrm{s}}},\ \frac{F}{d_{\min}},\ \frac{NF}{u_{\mathrm{T}}}\right\}
+\end{BookEquation}
+\begin{BookParagraph}
+在公式\eqref{eq_p2p_bound}的推导过程中，我们假定每一个对等方只要收到一个比特就立即上传到互联网的其他对等方。但实际上是把收到的若干个比特组成一个数据块后再上传出去。但是当文件 \(F\) 很大时，我们也可以在公式\eqref{eq_p2p_bound}中取等号，作为文件 \(F\) 的最少分发时间 \(T_{\mathrm{P2P}}\) 的近似值。
+\end{BookParagraph}
+\begin{BookParagraph}
+有一种情况最值得我们注意。这就是对等方的数目 \(N\) 特别大，因此在公式\eqref{eq_p2p_bound}的括号中的最后一项的值将大于前两项的值。这样，\(T_{\mathrm{P2P}}\) 值的下限就近似为 \(NF/u_{\mathrm{T}}\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们再假定一些数据。设所有的对等方的上传速率都是 \(u\)，并且 \(F/u=1\) 小时，所有对等方的下载速率都不小于服务器的上传速率，因而不会对我们的计算产生影响。我们再设服务器的上传速率 \(u_{\mathrm{s}}=10u\)。当 \(N=30\) 时，用公式\eqref{eq_p2p_bound}算出所有主机都下载完文件 \(F\) 的最少时间的下限是 \(T_{\mathrm{P2P}}=0.75\,F/u=0.75\) 小时（这个数值一定小于 1 小时）。如果采用客户-服务器方式，则当 \(N=30\) 时，所有主机都下载完文件 \(F\) 的最少时间是 \(T_{\mathrm{cs}}=NF/u_{\mathrm{s}}=3\) 小时。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{在 P2P 对等方中搜索对象}{sec_p2p_search}
+\begin{BookParagraph}
+在 P2P 文件系统中，对等方用户的数量非常多，并且处于一种无序的状态。任何一个对等方可以随时加入进来或随时退出。在这种情况下，怎样有效地找到所需的文件，也就是怎样有效地定位对等方及其资源，乃是 P2P 系统中的一个十分重要的问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+限于篇幅，我们在这里只简单介绍一下怎样利用散列函数来定位对等方。
+\end{BookParagraph}

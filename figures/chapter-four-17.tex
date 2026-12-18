@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=.62cm,font=\fontsize{7.8bp}{9.5bp}\selectfont,b/.style={draw,fill=white,inner sep=2.5pt}]
+\draw[fill=black!10] (-.6,.58) rectangle (5.08,4.17);
+\node[b] at (-.12,3.56) {ICMP};\node[b] at (.76,3.56) {IGMP};
+\node[b,minimum width=2.31cm,minimum height=.66cm] (ip) at (2.25,2.28) {IP};
+\node[b] (arp) at (4.18,.88) {ARP};
+\draw[very thick,-latex] (ip.east)--(4.18,2.28) -- (arp.north);
+\node[anchor=south] at (4.15,2.32) {IP 地址};
+\draw[very thick,-latex] (arp.south)--(4.18,-.27);
+\node at (4.18,-.54) {MAC 地址};
+\draw[<->] (5.52,.60)--(5.52,4.15) node[fill=white,midway] {网络层};
+\node[b] at (-2.39,1.22) {ARP 请求或回答分组};
+\draw (-3.72,-.83) rectangle (-.69,-.18);
+\draw (-2.2,-.83)--(-2.2,-.18) (-1.51,-.83)--(-1.51,-.18);
+\node at (-2.96,-.51) {以太网首部};\node at (-1.87,-.51) {数据};\node at (-1.09,-.51) {FCS};
+\node[anchor=east] at (-3.83,-.14) {发送};\draw[->,double] (-3.72,-.5)--(-4.35,-.5);
+\node at (-2.29,-1.17) {ARP 分组封装在以太网中};
+\end{tikzpicture}

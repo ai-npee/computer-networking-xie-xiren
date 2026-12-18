@@ -1,0 +1,27 @@
+\begin{tikzpicture}[qosfig,x=7.45mm,y=5.25mm]
+ \path[fill=black!8] (-6.50,-.60) rectangle (6.39,2.99);
+ \draw (-6.50,-2.94) rectangle (6.39,2.99);
+ \draw[semithick] (-6.50,-.60)--(6.39,-.60);
+ \node[qosbox,minimum width=23mm] (proto) at (-4.56,2.29){路由选择协议};
+ \node[qosbox,minimum width=23mm] (routes) at (-4.56,.68){路由选择数据库};
+ \node[qosbox,minimum width=12mm] (rsvp) at (-.89,2.29){RSVP};
+ \node[qosbox,minimum width=14mm] (admission) at (1.93,2.29){接纳控制};
+ \node[qosbox,minimum width=15mm] (mgr) at (4.82,2.29){管理代理};
+ \node[qosbox,minimum width=20mm] (traffic) at (1.93,.38){通信量控制\\数据库};
+ \node[qosbox,minimum width=20mm] (cls) at (-4.56,-1.65){分类器\\与\\分组转发};
+ \node[qosbox,minimum width=17mm,minimum height=7mm] (sched) at (1.93,-1.68){调度器};
+ \node at (-1.54,-.27){后台部分};\node at (-1.54,-.93){前台部分};
+ \draw[qosflow] (proto.south)--(routes.north) (routes.south)--(cls.north)
+    (rsvp.east)--(admission.west) (mgr.west)--(admission.east)
+    (rsvp.south)|-(traffic.west) (mgr.south)|-(traffic.east) (traffic.south)--(sched.north)
+    (-8.08,-1.64)--(cls.west) (cls.east)--(sched.west);
+ \node[above,inner sep=1.9pt] at (-7.63,-1.64){分组入};
+ \BookQOSQueue{3.45}{-1.32}{.79}{.20}{5}
+ \BookQOSQueue{3.45}{-2.04}{.79}{.20}{5}
+ \BookQOSQueue{4.89}{-1.68}{1.00}{.20}{5}
+ \draw[qosflow] (sched.east)|-(3.45,-1.32) (sched.east)|-(3.45,-2.04);
+ \draw[qosflow] (4.24,-1.32)--(4.53,-1.32)--(4.53,-1.68)--(4.89,-1.68);
+ \draw (4.24,-2.04)--(4.53,-2.04)--(4.53,-1.68);
+ \draw[qosflow] (5.89,-1.68)--(7.91,-1.68);
+ \node[above,inner sep=1.9pt] at (7.49,-1.68){分组出};
+\end{tikzpicture}

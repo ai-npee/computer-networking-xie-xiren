@@ -1,0 +1,17 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.97cm,y=.56cm,font=\fontsize{7.8bp}{9.5bp}\selectfont]
+\node[bgp area,minimum width=2.21cm,minimum height=1.0cm] at (-3.15,.49) {\(\mathrm{AS}_1\)};
+\node[bgp area,minimum width=2.48cm] at (.13,1.25) {\(\mathrm{AS}_2\)};
+\node[bgp area,minimum width=2.16cm] at (.49,-.89) {\(\mathrm{AS}_4\)};
+\node[bgp area,minimum width=2.56cm,minimum height=.80cm] at (3.61,.37) {\(\mathrm{AS}_3\)};
+\draw (-4.54,.47)--(-3.52,1.31)--(-2.39,.86)--(-1.05,1.24)
+ (-4.54,.47)--(-3.27,-.28)--(-.72,-1.02) (1.25,1.30)--(2.68,.98) (1.59,-.89)--(2.63,-.23);
+\foreach \x/\y/\n/\where in {-4.54/.47/1/above left,-3.52/1.31/2/above left,-2.39/.86/3/above left,-3.27/-.28/4/below}{
+ \pic[scale=.69] at (\x,\y){chapter four router};\node[\where] at (\x,\y+.06) {\(\mathrm R_{\n}\)};
+}
+\pic[scale=.69] at (-1.05,1.24){chapter four router};\pic[scale=.69] at (-.72,-1.02){chapter four router};
+\draw[very thick,-latex] (-2.34,1.16) .. controls (-.69,2.15) and (1.36,2.12) .. (3.0,1.19);
+\draw[very thick,-latex] (-3.00,-.68) .. controls (-1.05,-1.92) and (1.86,-1.37) .. (2.90,-.30);
+\node at (-1.57,2.03) {\underline{BGP 路由1}};
+\node at (-2.40,-1.45) {\underline{BGP 路由2}};
+\end{tikzpicture}

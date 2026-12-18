@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1.09cm,y=.71cm,font=\fontsize{8.15bp}{10bp}\selectfont,line width=.45pt,>=stealth]
+  \tikzset{tcpclient/.pic={
+    \draw[fill=black!14] (-.24,-.16) rectangle (.24,-.09);
+    \draw[fill=black!21] (-.22,-.09)--(-.18,.02)--(.18,.02)--(.22,-.09)--cycle;
+    \draw[fill=white] (-.16,.02) rectangle (.16,.30);
+    \draw[line width=.23pt] (-.14,.06) rectangle (.14,.27);
+  }}
+  \pic at (0,6.42) {tcpclient}; \pic at (6.31,6.42) {tcpclient};
+  \node[above] at (0,6.93) {客户}; \node[above] at (6.31,6.93) {服务器};
+  \node[right] at (.25,6.54) {A}; \node[left] at (6.06,6.54) {B};
+  \node[fill=black,text=white,minimum width=1.15cm,minimum height=.52cm] at (0,5.62) {CLOSED};
+  \node[fill=black,text=white,minimum width=1.15cm,minimum height=.52cm] at (6.31,5.62) {CLOSED};
+  \draw[->] (-.22,6.46)--(-1.86,6.46)--(-1.86,5.18)--(-.61,5.18);
+  \node[right] at (-1.84,5.45) {主动打开};
+  \draw[->] (6.53,6.46)--(8.16,6.46)--(8.16,5.18)--(6.92,5.18);
+  \node[left] at (8.14,5.45) {被动打开};
+  \draw[gray] (.59,5.17)--(.59,.05) (6.91,5.17)--(6.91,.05);
+  \draw[gray] (-.57,2.84)--(.59,2.84) (5.71,4.00)--(6.91,4.00) (5.71,1.68)--(6.91,1.68);
+  \node[align=center] at (0,4.07) {SYN-\\SENT};
+  \node[align=center] at (0,1.32) {ESTAB-\\LISHED};
+  \node[align=center] at (6.31,4.65) {LISTEN};
+  \node[align=center] at (6.31,2.85) {SYN-\\RCVD};
+  \node[align=center] at (6.31,.76) {ESTAB-\\LISHED};
+  \draw[->,semithick] (.59,5.17)--(5.71,4.00) node[pos=.43,above,sloped,inner sep=1pt]
+    {\(\mathrm{SYN}=1,\ \mathrm{seq}=x\)};
+  \draw[->,semithick] (5.71,4.00)--(.59,2.84) node[pos=.52,above,sloped,inner sep=1.4pt,font=\fontsize{7.35bp}{9bp}\selectfont]
+    {\(\mathrm{SYN}=1,\ \mathrm{ACK}=1,\ \mathrm{seq}=y,\ \mathrm{ack}=x+1\)};
+  \draw[->,semithick] (.59,2.84)--(5.71,1.68) node[pos=.61,above,sloped,inner sep=.8pt,font=\fontsize{7.65bp}{9bp}\selectfont]
+    {\(\mathrm{ACK}=1,\ \mathrm{seq}=x+1,\ \mathrm{ack}=y+1\)};
+  \path[draw,fill=white] (1.70,1.00)--(2.00,1.18)--(2.00,1.08)--(4.44,1.08)--(4.44,1.18)
+    --(4.74,1.00)--(4.44,.82)--(4.44,.92)--(2.00,.92)--(2.00,.82)--cycle;
+  \node[draw,double,fill=white,inner sep=2pt] at (3.22,1.00) {数据传送};
+  \draw[densely dashed] (-.84,.05)--(7.18,.05) (-.84,-.06)--(7.18,-.06);
+\end{tikzpicture}

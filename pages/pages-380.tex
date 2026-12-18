@@ -1,0 +1,19 @@
+VocalTec 公司在 1995 年初率先推出了实用化的 IP 电话。但是这种 IP 电话必须使用 PC。1996 年 3 月，IP 电话进入了一个转折点：VocalTec 公司成功地推出了\textbf{IP 电话网关}（IP Telephony Gateway），它是公用电话网\booknote{公用电话网即公用电路交换电话网，又称为传统电话网或电信网。}与 IP 网络的接口设备。IP 电话网关的作用就是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}在电话呼叫阶段和呼叫释放阶段\textbf{进行电话信令的转换}。\end{BookRunInItem}
+\begin{BookRunInItem}{}在通话期间\textbf{进行话音编码的转换}。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+有了这种 IP 电话网关，就可实现 PC 用户到固定电话用户打 IP 电话（仅需经过 IP 电话网关一次），以及固定电话用户之间打 IP 电话（需要经过 IP 电话网关两次）。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_media_voip_connections} 画出了 IP 电话几种不同的连接方式。图中最上面的情况最简单，是两个 PC 用户之间的通话。这当然不需要经过 IP 电话网关，但必须是双方都同时上网才能进行通话。\bookfigref{fig_media_voip_connections} 中间的一种情况是 PC 到固定电话之间的通话。最后一种情况是两个固定电话之间打 IP 电话，这当然是最方便的。读者应当特别注意在哪一部分是使用电路交换还是分组交换。
+\end{BookParagraph}
+\begin{BookFigure}{IP 电话的几种连接方法}{fig_media_voip_connections}
+\input{figures/figure_media_voip_connections}
+\end{BookFigure}
+\begin{BookRunInHeading}{IP 电话的通话质量}{head_media_voip_quality}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+IP 电话的通话质量与电路交换电话网的通话质量有很大差别。在电路交换电话网中，任何两端之间的通话质量都是有保证的。但 IP 电话则不然。IP 电话的通话质量主要由两个因素决定，一个是\textbf{通话双方端到端的时延和时延抖动}，另一个是\textbf{语音分组的丢失率}。但这两个因素都是\textbf{不确定的}，而是取决于\textbf{当时网络上的通信量}。若网络上的通信量非常大以致发生了网络拥塞，那么端到端时延和时延抖动以及分组丢失率都会很高，这就导致 IP 电话的通话质量下降。因此，一个用户使用 IP 电话的通话质量\textbf{取决于当时其他许多用户的行为}。请注意，电路交换电话网的情况则完全不是这样。当电路交换电话网的通信量太大时，往往使我们无法拨通电话（听到的是忙音），即电话网拒绝对正在拨号的用户提供接通服务。但是

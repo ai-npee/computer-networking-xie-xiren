@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.034cm,y=-.034cm,font=\fontsize{8.45bp}{10.7bp}\selectfont,line width=.42pt,>=stealth]
+\draw[fill=black!13] (0,8) rectangle (19,24);\draw[fill=white] (2,10) rectangle (17,22);
+\draw (9,24)--(9,28);\draw[fill=black!27] (-2,27) rectangle (21,31);
+\draw[thick] (21,30)--(30,30) (49,30)--(275,30) (294,30)--(304,30);
+\foreach \x in {30,275}{
+ \draw[fill=black!32] (\x,28)--(\x+19,28)--(\x+19,34)--(\x,34)--cycle;
+ \draw[fill=black!13] (\x,28)--(\x+8,22)--(\x+27,22)--(\x+19,28)--cycle;
+ \draw[fill=black!24] (\x+19,28)--(\x+27,22)--(\x+27,28)--(\x+19,34)--cycle;
+ \node[align=center] at (\x+11,52) {光纤\\调制解调器};
+}
+\draw[fill=black!31] (304,27)--(340,34)--(355,29)--(355,36)--(340,41)--(304,34)--cycle;
+\draw[fill=black!10] (304,27)--(319,22)--(355,29)--(340,34)--cycle;
+\node at (331,12) {以太网集线器};
+\node at (160,20) {光纤};
+\end{tikzpicture}

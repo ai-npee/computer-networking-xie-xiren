@@ -1,0 +1,15 @@
+\begin{BookFigure}{习题 1-30 的图}{fig:a-1}
+\BeginAccSupp{method=pdfstringdef,unicode,ActualText={发送速率 1 kbit/s，20000 km 线路。发送完 100 bit 时第一个比特到达终点，再经 0.05 s，最后一比特到达线路中点，剩 50 bit 在途。}}
+\begin{tikzpicture}[x=1bp,y=.81bp,font=\fontsize{7.35bp}{8.55bp}\selectfont,line width=.45bp,>=Stealth]
+\draw[<->] (10,60)--(261,60) node[midway,fill=white,inner sep=1.7bp]{20000 km};
+\filldraw[fill=black!8] (10,36) rectangle (260,47);
+\filldraw[fill=black!8] (135,7) rectangle (260,18);
+\foreach \y in {36,7}{\draw[line width=.9bp] (10,\y)--(260,\y);\fill (10,\y) circle[radius=1.9bp];\fill (260,\y) circle[radius=1.9bp];}
+\node[left] at (8,43){发送速率 $=1$ kbit/s};
+\node at (130,41){100 bit};\draw[->] (157,41)--(176,41);
+\node at (206,12){50 bit};\draw[->] (229,12)--(246,12);
+\node[below] at (135,34){把 100 bit 发送完时，第一个比特正好到达终点};
+\node[below] at (135,5){再经过 0.05 s，线路上还剩下 50 bit，最后一个比特走到线路的一半};
+\end{tikzpicture}
+\EndAccSupp{}
+\end{BookFigure}

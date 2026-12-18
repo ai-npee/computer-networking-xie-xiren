@@ -1,0 +1,11 @@
+\begin{tikzpicture}[authdiagram]
+  \pic[scale=.55] at (-3.59,1.05) {doccomputer};
+  \pic[scale=.55] at (3.59,1.05) {doccomputer};
+  \node[left,inner sep=1.9pt] at (-3.91,1.14) {A};
+  \node[right,inner sep=1.9pt] at (3.91,1.14) {B};
+  \draw (-3.59,.72)--(-3.59,-.46) (3.59,.72)--(3.59,-.46);
+  \draw[->,semithick] (-3.59,.09)--(3.59,.09);
+  \node[authpacket,minimum width=27mm] at (.14,.09) {A, 口令};
+  \pic[scale=.83] at (-1.61,.53) {authlock};
+  \node[left,inner sep=1.4pt] at (-1.82,.54) {\(K_{\mathrm{AB}}\)};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item 不同的寻址方案；
+\item 不同的最大分组长度；
+\item 不同的网络接入机制；
+\item 不同的超时控制；
+\item 不同的差错恢复方法；
+\item 不同的状态报告方法；
+\item 不同的路由选择技术；
+\item 不同的用户接入控制；
+\item 不同的服务（面向连接服务和无连接服务）；
+\item 不同的管理与控制方式；等等。
+\end{itemize}
+\begin{BookParagraph}
+能不能让大家都使用相同的网络，这样可使网络互连变得比较简单。答案是不行的。因为用户的需求是多种多样的，\textbf{没有一种单一的网络能够适应所有用户的需求}。另外，网络技术是不断发展的，网络的制造厂家也要经常推出新的网络，在竞争中求生存。因此客观讲在市场上总是有很多种不同性能、不同网络协议的网络，供不同的用户选用。
+\end{BookParagraph}
+\begin{BookParagraph}
+从一般的概念来讲，将网络互相连接起来要使用一些\textbf{中间设备}。根据中间设备所在的层次，可以有以下四种不同的中间设备：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}物理层使用的中间设备叫作\textbf{转发器}(repeater)。\end{BookRunInItem}
+\begin{BookRunInItem}{}数据链路层使用的中间设备叫作\textbf{网桥}或\textbf{桥接器}(bridge)，以及\textbf{交换机}(switch)。\end{BookRunInItem}
+\begin{BookRunInItem}{}网络层使用的中间设备叫作\textbf{路由器}(router)\booknote{还有一种网桥和路由器的混合物\textbf{桥路器}(brouter)，它是兼有网桥和路由器的功能的产品。实际上，严格的网桥或严格的路由器产品是较少见的。不过桥路器名词用得不普遍。请注意 router 的读音是\bookword{[raʊtər]}。}。\end{BookRunInItem}
+\begin{BookRunInItem}{}在网络层以上使用的中间设备叫作\textbf{网关}(gateway)。用网关连接两个不兼容的系统需要在高层进行协议的转换。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+当中间设备是转发器或网桥时，这仅仅是把一个网络扩大了，而从网络层的角度看，这仍然是一个网络，一般并不称之为网络互连。网关由于比较复杂，目前使用得较少。因此现在我们讨论网络互连时，都是指用路由器进行网络互连和路由选择。路由器其实就是一台专用计算机，用来在互联网中进行路由选择。\textbf{由于历史的原因，许多有关 TCP/IP 的文献曾经把网络层使用的路由器称为网关}（本书有时也这样用），对此请读者加以注意。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[a]{fig_virtual_ip_view}表示有许多计算机网络通过一些路由器进行互连。由于参加互连的计算机网络都使用相同的\textbf{网际协议 IP} (Internet Protocol)，因此可以把互连以后的计算机网络看成为如\bookfigref[b]{fig_virtual_ip_view}所示的一个\textbf{虚拟互连网络}(internet)。所谓虚拟互连网络也就是逻辑互连网络，它的意思就是互连起来的各种物理网络的异构性本来是客观存在的，但是我们利用协议 IP 就可以\textbf{使这些性能各异的网络在网络层上看起来好像是一个统一的网络}。这种使用协议 IP 的虚拟互连网络可简称为 \textbf{IP 网}（IP 网是虚拟的，但平常不必每次都强调“虚拟”二字）。使用 IP 网的好处是：当 IP 网上的主机进行通信时，就好像在一个单个网络上通信一样，它们看不见互连的各网络的具体异构细节（如具体的编址方案、路由选择协议，等等）。如果在这种覆盖全球的 IP 网的上层使用 TCP 协议，那么就是现在的互联网(Internet)。
+\end{BookParagraph}

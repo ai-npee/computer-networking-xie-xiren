@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.031cm,y=-.031cm,font=\fontsize{8.4bp}{10.4bp}\selectfont,line width=.45pt,>=stealth]
+\draw[->] (126,4)--(0,4);\draw[->] (193,4)--(319,4);\node at (160,4) {802.1Q 帧};
+\foreach \a/\b/\h/\w in {0/46/目的地址/6,46/92/源地址/6,92/140/VLAN标签/4,140/184/类型/2,184/284/{数\quad 据}/{46～1500},284/319/FCS/4}{
+ \draw (\a,28) rectangle (\b,47); \node at ({(\a+\b)/2},38) {\h};\node at ({(\a+\b)/2},21) {\w};
+}
+\node[anchor=east] at (-3,21) {字节};\node[align=right,anchor=east] at (-3,38) {以太网\\MAC 帧};
+\fill[black!16] (92,47)--(140,47)--(278,70)--(25,70)--cycle;
+\draw[thick,fill=black!6] (25,70) rectangle (278,101);
+\draw (25,86)--(278,86) (151,70)--(151,101) (181,86)--(181,101);
+\node at (88,78) {802.1Q 标签类型};\node at (215,78) {标签控制信息};
+\node[font=\ttfamily\fontsize{7.7bp}{8bp}\selectfont] at (88,94) {10000001 00000000};
+\node at (166,94) {4 位};\node at (229,94) {VID（12位）};
+\draw[<->] (25,109)--(151,109);\node[fill=white,inner sep=2pt] at (88,109) {2 字节};
+\draw[<->] (151,109)--(278,109);\node[fill=white,inner sep=2pt] at (215,109) {2 字节};
+\end{tikzpicture}

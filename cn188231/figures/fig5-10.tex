@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8.8bp}{10.6bp}\selectfont]
+\draw[cnflow] (0,16) -- (259,16) node[right] {\(t\)};
+\draw[cnflow] (0,60) -- (259,60) node[right] {\(t\)};
+\node[left] at (0,16){A};\node[left] at (0,60){B};
+\foreach \j in {0,126}{\begin{scope}[xshift=\j bp]
+ \path[pattern=north east lines,pattern color=black!19] (8,16)--(20,16)--(74,60)--(62,60)--cycle;
+ \draw[thin] (8,16)--(62,60) (20,16)--(74,60) (74,60)--(130,16) (77,60)--(133,16);
+ \node[rotate=38,anchor=south] at (27,34){分组};
+ \draw[cnflow] (34,41)--(43,48);
+ \node[rotate=-38,anchor=south] at (94,46){确认};
+ \draw[cnflow] (104,37)--(112,31);
+\end{scope}}
+\draw[thin] (8,13)--(8,-9) (20,13)--(20,2) (130,13)--(130,-10) (133,13)--(133,-10);
+\draw[cnboth] (8,-4)--node[fill=white] {\(T_{\mathrm D}+\mathrm{RTT}+T_{\mathrm A}\)} (133,-4);
+\draw[cnflow] (-7,7)--(7.7,7);
+\draw[cnflow] (27,7)--(20.3,7);
+\node[font=\fontsize{8bp}{9bp}\selectfont] at (14,7){\(T_{\mathrm D}\)};
+\draw[cnboth] (21,7)--node[fill=white] {RTT} (130,7);
+\end{tikzpicture}

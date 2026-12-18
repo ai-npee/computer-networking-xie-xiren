@@ -1,0 +1,10 @@
+\begin{ProofVector}[x=1bp,y=1bp]{传感器节点模块内含电池、CPU、存储器、无线收发器和传感器硬件。}
+\draw[line width=.6bp] (0,0) rectangle (110,73);
+\node[draw,circle,minimum size=19bp,inner sep=.1pt] at (18,57) {电池};
+\node[draw,rounded corners=2.5bp,minimum width=29bp,minimum height=20bp,inner sep=.6pt] at (48.4,57) {CPU};
+\draw (72,52)--(72,61)--(79,66)--(79,47)--cycle;
+\node[align=center,anchor=west,inner sep=.5pt] at (81,56) {无线\\收发器};
+\node[draw,rounded corners=3bp,minimum width=25bp,minimum height=33bp,inner sep=.4pt] at (18,21) {存储器};
+\foreach \x in {42,55,68}{\draw[rounded corners=1.4bp] (\x-4,5) rectangle (\x+4,37);}
+\node[align=center,inner sep=.5pt,anchor=west] at (73,19) {传感器\\硬件};
+\end{ProofVector}

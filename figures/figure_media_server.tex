@@ -1,0 +1,17 @@
+\begin{tikzpicture}[mediadraw,y=4.65mm]
+ \BookMediaHosts
+ \draw[black!38] (-4.65,-1.56)--(-2.60,-1.56)--(-2.60,3.18)
+    (2.45,1.36)--(4.20,1.36)--(4.20,3.43)
+    (2.45,-1.56)--(4.20,-1.56)--(4.20,.30);
+ \BookMediaBrowser\BookMediaWebServer
+ \node[align=center] at (3.34,-.52) {媒体\\服务器};
+ \draw[mediashell] (-4.44,-1.46) rectangle (-2.94,.02);
+ \node[align=center] at (-3.69,-.72) {媒体\\播放器};
+ \draw[mediaflow] (-2.94,2.78)--(2.41,2.78) node[midway,above,inner sep=1.1pt]{GET：元文件};
+ \draw[mediaresponse] (-2.94,1.92)--(2.41,1.92) node[midway,above,inner sep=1.1pt]{RESPONSE};
+ \draw[mediaflow] (-3.70,1.61)--(-3.70,.02) ;
+ \node[right,inner sep=1.2pt] at (-3.39,.69) {元文件};
+ \draw[mediaflow] (-2.94,-.12)--(2.41,-.12) node[midway,above,inner sep=1.1pt] {GET：音频/视频文件};
+ \draw[mediaresponse] (-2.94,-.97)--(2.41,-.97) node[midway,above,inner sep=1.1pt] {RESPONSE};
+ \foreach \x/\y/\n in {-2.48/3.12/1,2.14/2.20/2,-3.34/1.28/3,-2.48/.21/4,2.14/-.67/5}{\node[mediamark] at (\x,\y) {\n};}
+\end{tikzpicture}

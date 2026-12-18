@@ -1,0 +1,28 @@
+理站中的关键构件是\textbf{管理程序}（如\bookfigref{fig_snmp_model} 中有字母 M 的椭圆形图标所示）。管理程序在运行时就成为\textbf{管理进程}。管理站（硬件）或管理程序（软件）都可称为\textbf{管理者}(manager)或\textbf{管理器}，所以这里的 manager 不是指人而是\textbf{指机器或软件}。网络管理员(administrator)才是指人。大型网络往往实行多级管理，因而有多个管理者，而一个管理者一般只管理本地网络的设备。
+\end{BookParagraph}
+\begin{BookFigure}{网络管理的一般模型}{fig_snmp_model}
+\input{figures/figure_snmp_model}
+\end{BookFigure}
+\begin{BookParagraph}
+在被管网络中有很多的\textbf{被管设备}（包括设备中的软件）。被管设备可以是主机、路由器、打印机、集线器、网桥或调制解调器等。在每一个被管设备中可能有许多\textbf{被管对象} (Managed Object)。被管对象可以是被管设备中的某个硬件（例如，一块网络接口卡），也可以是某些硬件或软件（例如，路由选择协议）的配置参数的集合。被管设备有时可称为\textbf{网络元素}或简称为\textbf{网元}。在被管设备中也会有一些\textbf{不能被管的对象}（在下面的 \ref{sec_snmp_smi} 节将会讲到对象命名树，所谓不能被管的对象就是不在对象命名树上的对象）。
+\end{BookParagraph}
+\begin{BookParagraph}
+在每一个被管设备中都要运行一个程序以便和管理站中的管理程序进行通信。这些运行着的程序叫作\textbf{网络管理代理程序}，或简称为\textbf{代理}(agent)（如\bookfigref{fig_snmp_model} 中有字母 A 的几个椭圆形图标所示）。代理程序在管理程序的命令和控制下，在被管设备上采取本地的行动。
+\end{BookParagraph}
+\begin{BookParagraph}
+在\bookfigref{fig_snmp_model} 中还有一个重要构件就是\textbf{网络管理协议}，简称为\textbf{网管协议}。后面还要讨论它的作用。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{简单网络管理协议 SNMP} (Simple Network Management Protocol)中的管理程序和代理程序按客户服务器方式工作。管理程序运行 \textbf{SNMP 客户程序}，而代理程序运行 \textbf{SNMP 服务器程序}。在被管对象上运行的 SNMP 服务器程序不停地监听来自管理站的 SNMP 客户程序的请求（或命令）。一旦发现了，就立即返回管理站所需的信息，或执行某个动作（例如，把某个参数的设置进行更新）。在网管系统中往往是一个（或少数几个）客户程序与很多的服务器程序进行交互。
+\end{BookParagraph}
+\begin{BookParagraph}
+关于网络管理有一个基本原理，这就是：
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{若要管理某个对象，就必然会给该对象添加一些软件或硬件，但这种“添加”对原有对象的影响必须尽量小些。}
+\end{BookParagraph}
+\begin{BookParagraph}
+SNMP 正是按照这样的基本原理来设计的。
+\end{BookParagraph}
+\begin{BookParagraph}
+SNMP 发布于 1988 年。OSI 虽然在这之前就已制定出许多的网络管理标准，但当时（到现在也很少）却没有符合 OSI 网管标准的产品。SNMP 最重要的指导思想就是\textbf{要尽可能简单}。SNMP 的基本功能包括监视网络性能、检测分析网络差错和配置网络设备等。在网络正常工作时，SNMP 可实现统计、配置和测试等功能。当网络出现故障时，可实现各种差错检测和恢复功能。经过近二十年的使用，SNMP 不断修订完善，较新的版本是 SNMPv3，而%

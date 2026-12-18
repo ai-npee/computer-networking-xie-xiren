@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.96cm,y=.82cm,font=\fontsize{8.2bp}{10bp}\selectfont,line width=.46pt,>=stealth]
+  \path[draw,fill=black!8] (-.35,4.87) rectangle (.36,5.44);
+  \draw (-.29,4.95) rectangle (.30,5.38) (-.42,4.73)--(.42,4.73);
+  \path[draw,fill=black!13] (4.26,4.48) rectangle (4.95,5.56);
+  \path[draw,fill=black!24] (4.95,4.48)--(5.23,4.72)--(5.23,5.73)--(4.95,5.56)--cycle;
+  \draw (4.34,5.12)--(4.80,5.12) (4.34,4.87)--(4.80,4.87);
+  \node[above] at (0,5.51) {万维网客户};\node[above] at (4.59,5.73) {万维网服务器};
+  \draw[->] (0,4.36)--(0,.22) node[below,inner sep=1.6pt] {时间};
+  \draw[->] (4.56,4.36)--(4.56,.22) node[below,inner sep=1.6pt] {时间};
+  \path[fill=black!14] (4.56,2.29)--(0,1.62)--(0,1.08)--(4.56,1.81)--cycle;
+  \draw[->,semithick] (0,4.32)--(4.56,3.63);
+  \draw[->,semithick] (4.56,3.63)--(0,2.96);
+  \draw[->,semithick] (0,2.96)--(4.56,2.30) node[pos=.68,above,sloped,inner sep=1pt] {HTTP 请求报文};
+  \draw[->,semithick] (3.20,1.75)--(1.55,1.47) node[midway,above,sloped,inner sep=1pt] {HTTP 响应报文};
+  \draw[->] (-.56,4.32)--(0,4.32) node[pos=0,left] {发起 TCP 连接};
+  \draw[->] (-.55,2.96)--(0,2.96) node[pos=0,left] {HTTP 请求报文};
+  \draw[->] (-.58,1.08)--(0,1.08) node[pos=0,left] {整个文档收到};
+  \draw[<->] (-.36,4.32)--(-.36,2.97) node[midway,fill=white,inner sep=.7pt] {RTT};
+  \draw[<->] (-.36,2.95)--(-.36,1.61) node[midway,fill=white,inner sep=.7pt] {RTT};
+  \draw (4.60,2.30)--(4.75,2.30)--(4.75,1.82)--(4.60,1.82);
+  \node[right,inner sep=1pt] at (4.79,2.04) {传输文档的时间};
+\end{tikzpicture}

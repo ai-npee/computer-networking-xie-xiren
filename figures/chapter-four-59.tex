@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.22cm,y=.53cm,font=\fontsize{7.65bp}{9.3bp}\selectfont]
+\draw[fill=black!6] (16,2.28) rectangle (48,3.08);
+\draw[fill=black!6] (0,.31) rectangle (48,1.11);
+\foreach \n in {0,...,48}{
+ \draw (\n,.31)--++(0,.13) (\n,1.11)--++(0,-.13);
+ \ifnum\n>15\draw (\n,2.28)--++(0,.13) (\n,3.08)--++(0,-.13);\fi
+}
+\foreach \n in {0,8,16,24,32,40,48}\draw (\n,.31)--(\n,1.11);
+\foreach \n in {16,24,32,40,48}\draw (\n,2.28)--(\n,3.08);
+\foreach \n/\lab in {16/0,24/8,32/16,40/24,48/31}\node[above,inner sep=1.2pt] at (\n,3.07) {\lab};
+\node[align=center,anchor=east] at (15.4,2.70) {32 位 D 类\\IP 地址};
+\foreach \x/\n in {16.5/1,17.5/1,18.5/1,19.5/0} \node at (\x,2.67) {\n};
+\draw[thick] (20.50,2.40)--(24.25,2.95) (20.50,2.95)--(24.25,2.40);
+\draw[densely dotted] (20,3.10)--(20,3.92) (25,3.14)--(25,.23) (48,2.27)--(48,1.11);
+\draw[<->] (20,3.92)--(48,3.92) node[midway,fill=white] {28 位};
+\draw[<->] (20,3.52)--(25,3.52);
+\node[anchor=east] (unused) at (20,3.77) {这 5 位不使用};
+\draw[->] (unused.south east)--(22.20,3.54);
+\foreach \x/\n in {2/0,6/1,10/0,14/0,18/5,22/E}\node[above,inner sep=1.4pt] at (\x,1.10) {\n};
+\foreach \n[count=\x from 0] in {0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0} \node at (\x+.50,.71) {\n};
+\node[above] (flag) at (7.5,1.45) {表示多播};\draw[->] (flag.south)--(7.5,.94);
+\draw[fill=white] (34.4,2.28)--(35.6,2.28)--(35.6,1.13)--(36.0,1.13)--(35,.57)--(34,1.13)--(34.4,1.13)--cycle;
+\draw[<->] (0,-.11)--(25,-.11) node[midway,fill=white] {前 25 位固定不变};
+\draw[<->] (25,-.11)--(48,-.11) node[midway,fill=white] {后 23 位来自 D 类 IP 地址};
+\draw[<->] (0,-.62)--(48,-.62) node[midway,fill=white] {48 位以太网地址};
+\draw (0,.23)--(0,-.76) (48,.23)--(48,-.76);
+\end{tikzpicture}

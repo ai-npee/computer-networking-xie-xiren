@@ -1,0 +1,17 @@
+\begin{tikzpicture}[rtpfig,x=7.35mm,y=5.6mm]
+ \pic[scale=.84] at (-3.55,4.83){mediatelepc};
+ \pic[scale=.84] at (3.55,4.83){mediatelepc};
+ \node[above,inner sep=1.55pt] at (-3.55,5.45){主叫方};
+ \node[above,inner sep=1.55pt] at (3.55,5.45){被叫方};
+ \draw[rtpflow] (-3.55,4.59)--(-3.55,-.29) node[below,inner sep=.9pt]{\(t\)};
+ \draw[rtpflow] (3.55,4.59)--(3.55,-.29) node[below,inner sep=.9pt]{\(t\)};
+ \BookSIPExchange{-3.55}{3.55}{4.11}{INVITE：地址，选项}
+ \BookSIPExchange{3.55}{-3.55}{3.42}{OK：地址}
+ \BookSIPExchange{-3.55}{3.55}{2.73}{ACK}
+ \BookSIPTalk{-3.55}{3.55}{1.64}
+ \node at (0,1.64){电话交谈};
+ \BookSIPExchange{-3.55}{3.55}{.47}{BYE}
+ \node[align=center,left,inner sep=2.9pt] at (-3.83,3.80){建立\\会话};
+ \node[left,inner sep=3.0pt] at (-3.84,1.69){通信};
+ \node[align=center,left,inner sep=2.9pt] at (-3.83,.48){终止\\会话};
+\end{tikzpicture}

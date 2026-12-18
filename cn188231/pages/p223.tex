@@ -1,0 +1,24 @@
+% Source physical 234; printed 223.
+\cnStartFragmentPage{223}
+\begin{cnContinuation}
+会很低。但如果重传时间设定得太短，以致产生不必要的重传，就浪费了网络资源。然而，在运输层重传时间的准确设定是非常复杂的，这是因为已发送出的分组到底会\textbf{经过哪些网络}，以及这些网络将会\textbf{产生多大的时延}（这取决于\textbf{这些网络当时的拥塞情况}），这些都是\textbf{不确定因素}。图\,\ref{fig:cn-ack-loss-late} 中把往返时间当作固定的（这显然不符合网络的实际情况），只是为了讲述原理的方便。关于重传时间应如何选择，在后面的\,\cnRef{sec:cn-tcp-rto}{5.6.3}\,节还要进一步讨论。
+\end{cnContinuation}
+\begin{cnMinor}{3.\ 确认丢失和确认迟到}
+图\,\ref{fig:cn-ack-loss-late}(a)说明的是另一种情况。B 所发送的对 \cnMsg{1} 的确认丢失了。A 在设定的超时重传时间内没有收到确认，并无法知道是自己发送的分组出错、丢失，或者是 B 发送的确认丢失了。因此 A 在超时计时器到期后就要重传 \cnMsg{1}。现在应注意 B 的动作。假定 B 又收到了重传的分组 \cnMsg{1}。这时应采取两个行动。
+
+第一，\textbf{丢弃这个重复的分组} \cnMsg{1}，不向上层重复交付。
+
+第二，\textbf{向 A 发送确认}。不能认为已经发送过确认就不再发送，因为 A 之所以重传 \cnMsg{1} 就表示 A 没有收到对 \cnMsg{1} 的确认。
+\begin{cnFigure}{确认丢失和确认迟到}{fig:cn-ack-loss-late}\input{cn188231/figures/fig5-9}\end{cnFigure}
+图\,\ref{fig:cn-ack-loss-late}(b)也是一种可能出现的情况。传输过程中没有出现差错，但 B 对分组 \cnMsg{1} 的确认迟到了。A 会收到重复的确认。对重复的确认的处理很简单：收下后就丢弃，但什么也不做。B 仍然会收到重复的 \cnMsg{1}，并且同样要丢弃重复的 \cnMsg{1}，并重传确认分组。
+
+通常 A 最终总是可以收到对所有发出的分组的确认。如果 A 不断重传分组但总是收不到确认，就说明通信线路太差，不能进行通信。
+
+使用上述的确认和重传机制，我们就可以\textbf{在不可靠的传输网络上实现可靠的通信}。
+
+像上述的这种可靠传输协议常称为\textbf{自动重传请求 ARQ}（Automatic Repeat reQuest）。意思是重传的请求是自动进行的，因此也可见到\textbf{自动请求重传}这样的译名。接收方不需要请求发送方重传某个出错的分组。
+\end{cnMinor}
+\begin{cnMinor}{4.\ 信道利用率}
+停止等待协议的优点是简单，但缺点是信道利用率太低。我们可以用图\,\cnRef{fig:cn-stop-and-wait-utilization}{5-10} 来说明这个问题。为简单起见，假定在 A 和 B 之间有一条直通的信道来传送分组。
+\end{cnMinor}
+\cnEndFragmentPage

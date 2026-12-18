@@ -1,0 +1,43 @@
+\begin{BookContinuedTable}
+\begin{BookMIBMatrix}
+\BookMailRow{tcpRtoMin&tcp&TCP 允许的最小重传时间}
+\BookMailRow{tcpMaxConn&tcp&允许的最大 TCP 连接数目}
+\BookMailRow{tcpInSegs&tcp&已收到的 TCP 报文段数目}
+\BookMailRow{udpInDatagrams&udp&已收到的 UDP 数据报数目}
+\end{BookMIBMatrix}
+\end{BookContinuedTable}
+\begin{BookParagraph}
+上面列举的大多数项目的值可用一个整数来表示。但 MIB 也定义了更复杂的结构。例如，MIB 变量 ipRoutingTable 则定义一个完整的路由表。还有其他一些 MIB 变量定义了路由表项目的内容，并允许网络管理协议访问路由器中的单个项目，包括前缀、地址掩码以及下一跳地址等。当然，MIB 变量只给出了每个数据项的逻辑定义，而一个路由器使用的内部数据结构可能与 MIB 的定义不同。当一个查询到达路由器时，路由器上的代理软件负责 MIB 变量和路由器用于存储信息的数据结构之间的映射。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{SNMP 的协议数据单元和报文}{sec_snmp_pdu}
+\begin{BookParagraph}
+实际上，SNMP 的操作只有两种基本的管理功能，即：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}“读”操作，用 Get 报文来检测各被管对象的状况；\end{BookRunInItem}
+\begin{BookRunInItem}{}“写”操作，用 Set 报文来改变各被管对象的状况。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+SNMP 的这些功能通过探询操作来实现，即 SNMP 管理进程定时向被管理设备周期性地发送探询信息。上述时间间隔可通过 SNMP 的管理信息库 MIB 来建立。探询的好处是：第一，可使系统相对简单；第二，能限制通过网络所产生的管理信息的通信量。但探询管理协议不够灵活，而且所能管理的设备数目不能太多。探询系统的开销也较大。如探询频繁而并未得到有用的报告，则通信线路和计算机的 CPU 周期就被浪费了。
+\end{BookParagraph}
+\begin{BookParagraph}
+但 SNMP 不是完全的探询协议，它允许不经过询问就能发送某些信息。这种信息称为\textbf{陷阱}(trap)，表示它能够捕捉“事件”。但这种陷阱信息的参数是受限制的。
+\end{BookParagraph}
+\begin{BookParagraph}
+当被管对象的代理检测到有事件发生时，就检查其门限值。代理只向管理进程报告达到某些门限值的事件（这就叫作\textbf{过滤}）。这种方法的好处是：第一，仅在严重事件发生时才发送陷阱；第二，陷阱信息很简单且所需字节数很少。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，使用探询（至少是周期性地）以维持对网络资源的实时监视，同时也采用陷阱机制报告特殊事件，使得 SNMP 成为一种有效的网络管理协议。
+\end{BookParagraph}
+\begin{BookParagraph}
+SNMP 使用无连接的 UDP，因此在网络上传送 SNMP 报文的开销较小。但 UDP 是不保证可靠交付的。这里还要指出，SNMP 使用 UDP 的方法有些特殊。在运行代理程序的服务器端用熟知端口 161 来接收 Get 或 Set 报文和发送响应报文（与熟知端口通信的客户端使用临时端口），但运行管理程序的客户端则使用熟知端口 162 来接收来自各代理的 trap 报文。
+\end{BookParagraph}
+\begin{BookParagraph}
+SNMP 现在共定义了如\booktableref{tab_snmp_pdu} 所示的 8 种类型的协议数据单元[RFC 3416，STD62]，其中 PDU 编号为 4 的已经废弃了。在 PDU 编号后面是对应的 T 字段值（十六进制形式表示）。
+\end{BookParagraph}
+\begin{BookTable}{SNMP 定义的协议数据单元类型}{tab_snmp_pdu}
+\begin{BookSNMPPduMatrix}
+\BookMailRow{0（A0）&GetRequest&管理者从代理读取一个或一组变量的值}
+\end{BookSNMPPduMatrix}
+\end{BookTable}

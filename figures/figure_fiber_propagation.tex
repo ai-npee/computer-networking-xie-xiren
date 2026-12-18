@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.026cm,y=-.026cm,font=\fontsize{8.4bp}{11bp}\selectfont]
+\path[draw,fill=black!16] (14,44)--(53,44) arc[start angle=-90,end angle=90,x radius=6,y radius=19]--(14,82) arc[start angle=90,end angle=270,x radius=6,y radius=19]--cycle;
+\draw[fill=white] (53,63) ellipse (6 and 19);
+\draw[fill=white] (53,54)--(72,54) arc[start angle=-90,end angle=90,x radius=4,y radius=9]--(53,72);
+\draw (72,63) ellipse (4 and 9);
+\node at (55,15) {低折射率(包层)};\draw (36,20)--(27,43);
+\node at (98,30) {高折射率(纤芯)};\draw (90,35)--(66,54);
+\node at (218,12) {光线在纤芯中传输的方式是不断地全反射};
+\foreach \y in {44,55,72,82}{\draw (83,\y)--(310,\y);}
+\draw[densely dashed] (83,63)--(321,63);
+\draw[thick,->] (83,62)--(109,55)--(169,72)--(228,55)--(286,72)--(317,63);
+\end{tikzpicture}

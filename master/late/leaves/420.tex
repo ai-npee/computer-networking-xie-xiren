@@ -1,0 +1,27 @@
+% Physical 431; original printed 420.
+现假定在一个基本服务集中的站点 A 向站点 B 发送数据帧。在站点 A 发往接入点 AP 的数据帧的帧控制字段中，“去往 AP = 1”而“来自 AP = 0”。
+\begin{ProofAddressList}{A$\to$AP 的数据帧首部}
+\item 接收地址（不是目的地址）是 AP 的地址 BSSID。
+\item 发送地址，即源地址，也就是站点 A 的地址 MAC$_{\mathrm A}$。
+\item 目的地址（不是接收地址）是站点 B 的地址 MAC$_{\mathrm B}$。
+\end{ProofAddressList}
+接入点 AP 收到数据帧后，转发给站点 B，但在数据帧的帧控制字段中，“去往 AP = 0”而“来自 AP = 1”。
+\begin{ProofAddressList}{AP$\to$B 的数据帧首部}
+\item 接收地址就是目的地址 MAC$_{\mathrm B}$。
+\item 发送地址（不是源地址）是接入点 AP 的地址 BSSID。
+\item 源地址（不是发送地址）是站点 A 的地址 MAC$_{\mathrm A}$。
+\end{ProofAddressList}
+下面讨论另一种稍复杂些的情况，即站点 A 向站点 B 发送数据帧（如\bookfigref{fig:9-12}所示）。现在 A 和 B 分别处在不同的两个子网 N$_1$ 和 N$_2$ 中，因此在网络层看，是地址为 IP$_{\mathrm A}$ 的站点 A，把 IP 数据报从子网 N$_1$ 经过路由器 R 转发到子网 N$_2$。在网络层看不见链路层的接入点 AP$_1$ 和 AP$_2$。IP 数据报必须装入链路层的帧才能在链路层发送。但链路层不认识 IP 地址，只认识 MAC 地址，即硬件地址。站点 A 使用协议 ARP 获得了默认路由器 R 的接口 1 的地址 MAC$_{\mathrm{R\text{-}1}}$。这样，站点 A 先把 802.11 数据帧发送到接入点 AP$_1$，然后 AP$_1$ 把 802.11 帧转换为 802.3 帧，发送到路由器 R 的接口 1。站点 A 发送的 802.11 帧的帧控制字段中，“去往 AP = 1”而“来自 AP = 0”。
+\begin{ProofAddressList}{A$\to$AP$_1$ 的 802.11 数据帧首部}
+\item 接收地址（不是目的地址）是 AP$_1$ 的地址 BSSID$_1$。
+\item 发送地址，即源地址，也就是站点 A 的地址 MAC$_{\mathrm A}$。
+\item 目的地址（不是接收地址）是本子网中路由器 R 接口 1 的地址 MAC$_{\mathrm{R\text{-}1}}$。
+\end{ProofAddressList}
+\begin{BookFigure}{链路上的 802.11 帧和 802.3 帧}{fig:9-12}
+\input{master/late/figures/9-12}
+\end{BookFigure}
+当接入点 AP$_1$ 收到 802.11 数据帧后，就转换成 802.3 帧（802.3 帧只有两个地址），其目的地址是 MAC$_{\mathrm{R\text{-}1}}$，而源地址是 MAC$_{\mathrm A}$（而不是接入点 AP$_1$ 的地址 BSSID$_1$）。
+
+路由器 R 收到 802.3 帧后，剥去首部和尾部，上交给网络层。网络层根据 IP 数据报首部中的目的地址 IP$_{\mathrm B}$ 查找转发表，知道应从接口 2 转发给地址为 IP$_{\mathrm B}$ 的设备。再使用协议 ARP，获得此设备的硬件地址是 MAC$_{\mathrm B}$，这个地址就是 802.3 帧的目的地址，路由器 R 接口 2 的地址 MAC$_{\mathrm{R\text{-}2}}$ 是这个 802.3 帧的源地址。
+
+接入点 AP$_2$ 收到 802.3 帧，将其转换为 802.11 帧，其帧控制字段中，“去往 AP = 0”而“来自 AP = 1”。

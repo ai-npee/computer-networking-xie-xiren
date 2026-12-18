@@ -1,0 +1,51 @@
+\begin{BookParagraph}
+\booktableref{tab_10gbe_phy}是 10GbE 的物理层标准。
+\end{BookParagraph}
+\begin{BookTable}{10GbE 的物理层标准}{tab_10gbe_phy}
+{\fontsize{8.15bp}{11bp}\selectfont
+\begin{tabular}{|p{.18\textwidth}|p{.128\textwidth}|p{.19\textwidth}|p{.368\textwidth}|}
+\hline
+\centering\textbf{名称} & \centering\textbf{媒体} & \centering\textbf{网段最大长度} & \centering\arraybackslash\textbf{特点}\\\hline
+10GBASE-SR & 光缆 & 300 m & 多模光纤（0.85 μm）\\\hline
+10GBASE-LR & 光缆 & 10 km & 单模光纤（1.3 μm）\\\hline
+10GBASE-ER & 光缆 & 40 km & 单模光纤（1.5 μm）\\\hline
+10GBASE-CX4 & 铜缆 & 15 m & 使用 4 对双芯同轴电缆(twinax)\\\hline
+10GBASE-T & 铜缆 & 100 m & 使用 4 对 6A 类 UTP 双绞线\\\hline
+\end{tabular}}
+\end{BookTable}
+\begin{BookParagraph}
+\booktableref{tab_10gbe_phy}中的前三项的标准是 IEEE 802.3ae，在 2002 年 6 月完成。第四项的标准是 IEEE 802.3ak，完成于 2004 年。最后一项的标准是 IEEE 802.3an，完成于 2006 年。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网的技术发展得很快。在 10GbE 之后又制定了 40GbE/100GbE（即 40 吉比特以太网和 100 吉比特以太网）的标准 IEEE 802.3ba-2010 和 802.3bm-2015。\booktableref{tab_40gbe_100gbe_phy}是 40GbE 和 100GbE 的物理层名称及传输距离，其中有两项带*号的是 802.3bm 提出的。
+\end{BookParagraph}
+\begin{BookTable}{40GbE/100GbE 的物理层标准}{tab_40gbe_100gbe_phy}
+{\fontsize{8.15bp}{11bp}\selectfont
+\begin{tabular}{|p{.355\textwidth}|p{.187\textwidth}|p{.347\textwidth}|}
+\hline
+\centering\textbf{物理层} & \centering\textbf{40GbE} & \centering\arraybackslash\textbf{100GbE}\\\hline
+在背板上传输至少超过 1 m & 40GBASE-KR4 & \\\hline
+在铜缆上传输至少超过 7 m & 40GBASE-CR4 & 100GBASE-CR10\\\hline
+在多模光纤上传输至少 100 m & 40GBASE-SR4 & 100GBASE-SR10, *100GBASE-SR4\\\hline
+在单模光纤上传输至少 10 km & 40GBASE-LR4 & 100GBASE-LR4\\\hline
+在单模光纤上传输至少 40 km & *40GBASE-ER4 & 100GBASE-ER4\\\hline
+\end{tabular}}
+\end{BookTable}
+\begin{BookParagraph}
+需要指出的是，40GbE/100GbE 以太网只工作在全双工的传输方式（因而不使用 CSMA/CD 协议），并且仍然保持了以太网的帧格式以及 802.3 标准规定的以太网最小和最大帧长。100GbE 在使用单模光纤传输时，仍然可以达到 40 km 的传输距离，但这需要波分复用（使用 4 个波长复用一根光纤，每一个波长的有效传输速率是 25 Gbit/s）。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于大型数据中心迫切需要非常高速的数据传送，在 2017 年 12 月，更高速率的以太网标准颁布了，这就是 IEEE 802.3bs 标准，共有两种速率，即 200GbE（速率为 200 Gbit/s）和 400GbE（速率为 400 Gbit/s），全部用光纤传输（单模和多模）。根据传输方式的不同，传输距离从 100 m 至 10 km 不等。今后还会有更快的以太网问世。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在以太网的工作范围已经从局域网（校园网、企业网）扩大到城域网和广域网，从而实现了端到端的以太网传输。这种工作方式的好处是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}以太网是一种经过实践证明的成熟技术，无论是互联网服务提供者 ISP 还是端用户都很愿意使用以太网。当然对 ISP 来说，使用以太网还需要在更大的范围进行试验。\end{BookRunInItem}
+\begin{BookRunInItem}{}以太网的互操作性也很好，不同厂商生产的以太网都能可靠地进行互操作。\end{BookRunInItem}
+\begin{BookRunInItem}{}在广域网中使用以太网时，其价格大约只有同步光纤网 SONET 的五分之一。以太网还能够适应多种传输媒体，如铜缆、双绞线以及各种光缆。这就使具有不同传输媒体的用户在进行通信时不必重新布线。\end{BookRunInItem}
+\begin{BookRunInItem}{}端到端的以太网连接使帧的格式全都是以太网的格式，而不需要再进行帧的格式转换，这就简化了操作和管理。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+以太网从 10 Mbit/s 到 10 Gbit/s 甚至到 400 Gbit/s 的演进，证明了以太网是：
+\end{BookParagraph}

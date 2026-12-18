@@ -1,0 +1,34 @@
+% PDF physical 219; printed 208. Original text uses 123.1.2.16/29; figure depicts 128.1.2.16/29.
+\cnStartFragmentPage{208}
+\begin{cnQuestions}
+\cnQ 当使用 IPv6 时，协议 ARP 是否需要改变？如果需要改变，那么应当进行概念性的改变还是技术性的改变？
+\cnQ IPv6 只允许在源点进行分片。这样做有什么好处？
+\cnQ 设每隔 1 微微秒就分配出 100 万个 IPv6 地址。试计算大约要用多少年才能将 IPv6 地址空间全部用光。可以和宇宙的年龄（大约有 100 亿年）进行比较。
+\cnQ 试把以下的 IPv6 地址用零压缩方法写成简洁形式：
+\cnPart 0000:0000:0F53:6382:AB00:67DB:BB27:7332
+\cnPart 0000:0000:0000:0000:0000:0000:004D:ABCD
+\cnPart 0000:0000:0000:AF36:7328:0000:87AA:0398
+\cnPart 2819:00AF:0000:0000:0000:0035:0CB2:B271
+\cnQ 试把以下的零压缩的 IPv6 地址写成原来的形式：
+\cnPart 0::0
+\cnPart 0:AA::0
+\cnPart 0:1234::3
+\cnPart 123::1:2
+\cnQ 从 IPv4 过渡到 IPv6 的方法有哪些？
+\cnQ 多协议标签交换 MPLS 的工作原理是怎样的？它有哪些主要的功能？
+\cnQ SDN 的广义转发与传统的基于终点的转发有何区别？
+\cnQ 试举出 IP 数据报首部中能够在 OpenFlow 1.0 中匹配的三个字段。试举出在 OpenFlow 中不能匹配的三个 IP 数据报首部。
+\cnQ 网络如图\,\ref{fig:cn-q463} 所示。
+\cnPart 假定路由器 $\mathrm R_1$ 把所有发往网络前缀 123.1.2.16/29 的分组都从接口 4 转发出去。
+\cnPart 假定路由器 $\mathrm R_1$ 要把 $\mathrm H_1$ 发往 123.1.2.16/29 的分组从接口 4 转发出去，而把 $\mathrm H_2$ 发往 123.1.2.16/29 的分组从接口 3 转发出去。
+\par\noindent 试问，在上述两种情况下，你都能够给出路由器 $\mathrm R_1$ 的转发表吗？转发表只需要给出发往 123.1.2.16/29 的分组应当从哪一个接口转发出去。
+\begin{cnFigure}{习题 \cnRef{q:cn-4-63}{4-63} 的网络}{fig:cn-q463}\input{cn188231/figures/fig4-81}\end{cnFigure}
+\cnQ 已知一具有 4 个接口的路由器 $\mathrm R_1$ 的转发表如表\,\ref{tab:cn-q464} 所示，转发表的每一行给出了目的地址的范围，以及对应的转发接口。
+\begin{cnQTable}{习题 \cnRef{q:cn-4-64}{4-64} 中路由器 $\mathrm R_1$ 的转发表}{tab:cn-q464}{}
+\begin{cnForwardRange}
+最小地址 11100000 00000001 00000000 00000000 & 0\\
+最大地址 11100000 00000001 11111111 11111111 & \\
+\end{cnForwardRange}
+\end{cnQTable}
+\end{cnQuestions}
+\cnEndFragmentPage

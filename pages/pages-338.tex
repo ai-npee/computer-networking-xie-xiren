@@ -1,0 +1,37 @@
+\begin{BookParagraph}
+这里我们假定加密密钥和解密密钥都是一样的。但实际上它们可以是不一样的（即使不一样，这两个密钥也必然有某种相关性）。密钥通常由密钥中心提供。当密钥需要向远地传送时，一定要通过另一个安全信道。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{密码编码学}(cryptography)是密码体制的设计学，而\textbf{密码分析学}(cryptanalysis)则是在未知密钥的情况下从密文推演出明文或密钥的技术。密码编码学与密码分析学合起来即为\textbf{密码学}(cryptology)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果不论截取者获得了多少密文，但在密文中都没有足够的信息来唯一地确定出对应的明文，则这一密码体制称为\textbf{无条件安全的}，或称为\textbf{理论上是不可破的}。在无任何限制的条件下，目前几乎所有实用的密码体制均是可破的。因此，人们关心的是要研制出\textbf{在计算上（而不是在理论上）是不可破的密码体制}。如果一个密码体制中的密码，不能在一定时间内被可以使用的计算资源破译，则这一密码体制称为\textbf{在计算上是安全的}。
+\end{BookParagraph}
+\begin{BookParagraph}
+早在几千年前人类就已经有了通信保密的思想和方法。直到 1949 年，信息论创始人香农(C. E. Shannon)发表著名文章[SHAN49]，论证了一般经典加密方法得到的密文几乎都是可破的。密码学的研究曾面临着严重的危机。但从 20 世纪 60 年代起，随着电子技术、计算技术的迅速发展以及结构代数、可计算性和计算复杂性理论等学科的研究，密码学又进入了一个新的发展时期。在 20 世纪 70 年代后期，美国的\textbf{数据加密标准 DES} (Data Encryption Standard)和\textbf{公钥密码体制}（public key crypto-system，又称为公开密钥密码体制）的出现，成为近代密码学发展史上的两个重要里程碑。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{两类密码体制}{sec_security_cryptosystems}
+\begin{BookSubsection}{对称密钥密码体制}{sec_security_symmetric}
+\begin{BookParagraph}
+所谓\textbf{对称密钥密码体制}，即\textbf{加密密钥与解密密钥都使用相同密钥的密码体制}。例如\bookfigref{fig_security_cipher_model} 所示的情况，通信的双方使用的就是对称密钥。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{数据加密标准 DES} 属于对称密钥密码体制。它由 IBM 公司研制出，于 1977 年被美国定为联邦信息标准后，在国际上引起了极大的重视。ISO 曾将 DES 作为数据加密标准。
+\end{BookParagraph}
+\begin{BookParagraph}
+DES 是一种分组密码。在加密前，先对整个的明文进行分组，每一个组为 64 位长的二进制数据。然后对每一个 64 位二进制数据进行加密处理，产生一组 64 位密文数据。最后将各组密文串接起来，即得出整个的密文。使用的密钥占有 64 位（实际密钥长度为 56 位，外加 8 位用于奇偶校验）。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{DES 的机密性仅取决于对密钥的保密，而算法是公开的}。DES 的问题是它的密钥长度。56 位长的密钥意味着共有 \(2^{56}\) 种可能的密钥，也就是说，共有约 \(7.6\times10^{16}\) 种密钥。假设一台计算机 1 \(\mu\mathrm{s}\) 可执行一次 DES 加密，同时假定平均只需搜索密钥空间的一半即可找到密钥，那么破译 DES 要超过 1000 年。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而芯片的发展出乎意料地快。不久，56 位 DES 已不再被认为是安全的。
+\end{BookParagraph}
+\begin{BookParagraph}
+对于 DES 56 位密钥的问题，学者们提出了\textbf{三重 DES}（Triple DES 或记为 3DES）的方案，把一个 64 位明文用一个密钥加密，再用另一个密钥解密，然后再使用第一个密钥加密，即
+\end{BookParagraph}
+\begin{BookCryptoDisplay}
+Y=\operatorname{DES}_{K1}\bigl(\operatorname{DES}^{-1}_{K2}(\operatorname{DES}_{K1}(X))\bigr)
+\end{BookCryptoDisplay}

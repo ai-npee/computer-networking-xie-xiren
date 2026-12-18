@@ -1,0 +1,41 @@
+成），它由两个字段构成。第一个字段是 7 个字节的\textbf{前同步码}（1 和 0 交替码），它的作用是使接收端的适配器在接收 MAC 帧时能够迅速调整其时钟频率，使它和发送端的时钟同步，也就是“实现位同步”（位同步就是比特同步的意思）。第二个字段是\textbf{帧开始定界符}，定义为 10101011。它的前六位的作用和前同步码一样，最后的两个连续的 1 就是告诉接收端适配器：“MAC 帧的信息马上就要来了，请适配器注意接收。”MAC 帧的 FCS 字段的检验范围不包括前同步码和帧开始定界符。顺便指出，在使用 SONET/SDH 进行同步传输时则不需要用前同步码，因为在同步传输时收发双方的位同步总是一直保持着的。
+\end{BookParagraph}
+\begin{BookParagraph}
+还需注意，在以太网上传送数据时是以帧为单位传送的。以太网在传送帧时，各帧之间还必须有一定的间隙。因此，接收端只要找到帧开始定界符，其后面的连续到达的比特流就都属于同一个 MAC 帧。可见以太网不需要使用帧结束定界符，也不需要使用字节插入来保证透明传输。
+\end{BookParagraph}
+\begin{BookParagraph}
+IEEE 802.3 标准规定凡出现下列情况之一的即为无效的 MAC 帧：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}帧的长度不是整数个字节；\end{BookRunInItem}
+\begin{BookRunInItem}{}用收到的帧检验序列 FCS 查出有差错；\end{BookRunInItem}
+\begin{BookRunInItem}{}收到的帧的 MAC 客户数据字段的长度不在 46～1500 字节之间。考虑到 MAC 帧首部和尾部的长度共有 18 字节，可以得出有效的 MAC 帧长度为 64～1518 字节之间。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+对于检查出的无效 MAC 帧就简单地丢弃。以太网不负责重传丢弃的帧。
+\end{BookParagraph}
+\begin{BookParagraph}
+最后要提一下，IEEE 802.3 标准规定的 MAC 帧格式与上面所讲的以太网 V2 MAC 帧格式的区别就是以下三点。
+\end{BookParagraph}
+\begin{BookParagraph}
+第一，IEEE 802.3 规定的 MAC 帧的第三个字段是“长度/类型”。由于以太网有效帧的最大长度是 1518 字节。因此当这个字段值大于 0x0600 时（相当于十进制的 1536），这个字段就表示“类型”。这样的帧格式就和以太网 V2 MAC 帧格式完全一样。只有当这个字段值小于 0x0600 时才表示“长度”，即 MAC 帧的数据部分长度。显然，在这种情况下，若数据字段的长度与实际的长度字段的值不一致，则该帧为无效的 MAC 帧。实际上，前面我们已经讲过，由于以太网采用了曼彻斯特编码，长度字段本来并无实际意义。
+\end{BookParagraph}
+\begin{BookParagraph}
+第二，当“长度/类型”字段值小于 0x0600 时，数据字段必须装入上面的逻辑链路控制 LLC 子层的 LLC 帧。
+\end{BookParagraph}
+\begin{BookParagraph}
+第三，在 802.3 标准的文档中，MAC 帧的帧格式包括了 8 字节的前同步码和帧开始定界符。有些教科书也是这样引用的。不过这并不影响我们对以太网工作原理的理解。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于现在广泛使用的局域网只有以太网，因此 LLC 帧已经失去了原来的意义（见本章\hyperref[topic_ethernet_standards]{3.3.1 节第 1 小节“以太网的两个主要标准”}）。现在市场上流行的都是以太网 V2 的 MAC 帧，但大家也常常把它称为 IEEE 802.3 标准的 MAC 帧。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\ifdefined\BookEndAfterEthernetMac\expandafter\endinput\fi
+\begin{BookSection}{扩展的以太网}{sec_extended_ethernet}
+\begin{BookParagraph}
+在许多情况下，我们希望把以太网的覆盖范围扩展。本节先讨论在物理层把以太网扩展，然后讨论在数据链路层把以太网扩展。\textbf{这种扩展的以太网在网络层看来仍然是一个网络}。
+\end{BookParagraph}
+\begin{BookSubsection}{在物理层扩展以太网}{sub_physical_ethernet_extension}
+\begin{BookParagraph}
+以太网上的主机之间的距离不能太远（例如，10BASE-T 以太网的两台%

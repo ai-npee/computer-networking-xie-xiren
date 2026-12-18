@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.037cm,y=-.037cm,font=\fontsize{8.55bp}{10.8bp}\selectfont,line width=.42pt,>=stealth]
+\newcommand{\hubpc}[2]{%
+ \draw[fill=black!15] (#1-8,#2-10) rectangle (#1+8,#2+1);
+ \draw[fill=white] (#1-6,#2-8) rectangle (#1+6,#2-1);
+ \filldraw[fill=black!15] (#1-10,#2+4) rectangle (#1+10,#2+7);
+ \draw[thick] (#1,#2+1)--(#1,#2+4);}
+\foreach \x/\y in {33/21,129/12,-1/68,172/60,80/105}{\draw (87,63)--(\x,\y);\hubpc{\x}{\y}}
+\draw[fill=black!40] (64,60)--(89,54)--(107,61)--(107,70)--(83,80)--(64,71)--cycle;
+\draw[fill=black!18] (64,60)--(87,51)--(107,61)--(83,70)--cycle;
+\draw (83,70)--(83,80);
+\foreach \x in {87,91,95,99,103}{\draw[very thick] (\x,{75-(\x-87)/2.4})--(\x,{77-(\x-87)/2.4});}
+\node[above] at (90,49) {集线器};\node[anchor=west] at (140,10) {站点};
+\node at (140,46) {RJ-45 插头};\draw[->] (133,49)--(103,66) (148,48)--(162,57);
+\node at (127,105) {两对双绞线};\draw[->] (122,99)--(128,65);
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{BookChapter}{数据链路层}{chap_data_link}
+\begin{BookParagraph}
+数据链路层属于计算机网络的低层。数据链路层使用的信道主要有以下两种类型：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{点对点信道}。这种信道使用一对一的点对点通信方式。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{广播信道}。这种信道使用一对多的广播通信方式，因此过程比较复杂。广播信道上连接的主机很多，因此必须使用专用的共享信道协议来协调这些主机的数据发送。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+局域网虽然是个网络，但我们并不把局域网放在网络层中讨论。这是因为在网络层要讨论的问题是多个网络互连的问题，是讨论分组怎样从一个网络，通过路由器，转发到另一个网络。在本章中我们研究的是在同一个局域网中，分组怎样从一台主机传送到另一台主机，但并不经过路由器转发。从整个的互联网来看，局域网仍属于数据链路层的范围。
+\end{BookParagraph}
+\begin{BookParagraph}
+本章首先介绍点对点信道和在这种信道上最常用的点对点协议 PPP。然后再用较大的篇幅讨论共享信道的局域网和有关的协议。关于无线局域网的讨论将在第 9 章中进行。
+\end{BookParagraph}
+\begin{BookParagraph}
+本章最重要的内容是：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}数据链路层的点对点信道和广播信道的特点，以及这两种信道所使用的协议（PPP 协议以及 CSMA/CD 协议）的特点。\end{BookRunInItem}
+\begin{BookRunInItem}{}数据链路层的三个基本问题：封装成帧、透明传输和差错检测。\end{BookRunInItem}
+\begin{BookRunInItem}{}以太网 MAC 层的硬件地址。\end{BookRunInItem}
+\begin{BookRunInItem}{}适配器、转发器、集线器、网桥、以太网交换机的作用以及使用场合。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+下面看一下两台主机通过互联网进行通信时数据链路层（简称为链路层）所处的地位（如\bookfigref{fig_datalink_role}所示）。
+\end{BookParagraph}
+\begin{BookFigure}{数据链路层的地位}{fig_datalink_role}
+\input{figures/figure_datalink_role}
+\end{BookFigure}
+\begin{BookParagraph}
+\bookfigref[a]{fig_datalink_role}表示用户主机 \(\mathrm H_1\) 通过电话线上网，中间经过三个路由器（\(\mathrm R_1\)、\(\mathrm R_2\) 和 \(\mathrm R_3\)）连接到远程主机 \(\mathrm H_2\)。所经过的网络可以是多种的，如电话网、局域网和广域网。当主机 \(\mathrm H_1\) 向%

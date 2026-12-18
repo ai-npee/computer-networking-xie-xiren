@@ -1,0 +1,36 @@
+\begin{BookSafetyNote}
+上一页中间人操作示例的结尾未照录。
+\end{BookSafetyNote}
+\begin{BookParagraph}
+由此可见，公钥的分配以及认证公钥的真实性也是一个非常重要的问题。关于这点我们在后面（\hyperref[sec_security_public_distribution]{\ref*{sec_security_public_distribution} 节}）还要讨论。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{密钥分配}{sec_security_key_distribution}
+\begin{BookParagraph}
+由于密码算法是公开的，网络的安全性就完全基于密钥的安全保护上。因此在密码学中出现了一个重要的分支——\textbf{密钥管理}。密钥管理包括：密钥的产生、分配、注入、验证和使用。本节只讨论密钥的分配。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{密钥分配}（或\textbf{密钥分发}）是密钥管理中最大的问题。密钥必须通过最安全的通路进行分配。例如，可以派非常可靠的信使携带密钥分配给互相通信的各用户。这种方法称为\textbf{网外分配方式}。但随着用户的增多和网络流量的增大，密钥更换频繁（密钥必须定期更换才能做到可靠），派信使的办法已不再适用，而应采用\textbf{网内分配方式}，即对密钥自动分配。
+\end{BookParagraph}
+\begin{BookSubsection}{对称密钥的分配}{sec_security_symmetric_distribution}
+\begin{BookParagraph}
+对称密钥分配存在以下两个问题。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookOrdinalItem}{}
+如果 \(n\) 个人中的每一个需要和其他 \(n-1\) 个人通信，就需要 \(n(n-1)\) 个密钥。但每两人共享一个密钥，因此密钥数是 \(n(n-1)/2\)。这常称为\textbf{\(n^2\) 问题}。如果 \(n\) 是个很大的数，所需要的密钥数量就非常大。
+\end{BookOrdinalItem}
+\begin{BookOrdinalItem}{}
+通信的双方怎样才能安全地得到共享的密钥呢？正是因为网络不安全，所以才需要使用加密技术。但密钥又需要怎样传送呢？
+\end{BookOrdinalItem}
+\end{BookItems}
+\begin{BookParagraph}
+目前常用的密钥分配方式是设立\textbf{密钥分配中心} KDC (Key Distribution Center)。KDC 是大家都信任的机构，其任务就是给需要进行秘密通信的用户临时分配一个会话密钥（仅使用一次）。在\bookfigref{fig_security_kdc} 中假定用户 A 和 B 都是 KDC 的登记用户。A 和 B 在 KDC 登记时就已经在 KDC 的服务器上安装了各自和 KDC 进行通信的\textbf{主密钥}(master key) \(K_{\mathrm A}\) 和 \(K_{\mathrm B}\)。为简单起见，下面在叙述时把“主密钥”简称为“密钥”。密钥分配分为三个步骤（如\bookfigref{fig_security_kdc} 中带箭头直线上的 \bookkeystep{key_kdc_request}、\bookkeystep{key_kdc_issue} 和 \bookkeystep{key_kdc_forward} 所示）。
+\end{BookParagraph}
+\begin{BookFigure}{KDC 对会话密钥的分配}{fig_security_kdc}
+\input{figures/figure_security_kdc}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookKeyStep}{key_kdc_request}
+用户 A 向密钥分配中心 KDC 发送时用明文，说明想和用户 B 通信。在明文中给出

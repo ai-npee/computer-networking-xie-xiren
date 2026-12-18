@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.96cm,y=.71cm,>=stealth,line width=.53pt,font=\fontsize{7.8bp}{9bp}\selectfont]
+  \pic[scale=.78] at (-2.71,.47) {docserver};
+  \node[align=center,above] at (-2.73,1.67) {Napster 集中式\\目录服务器};
+  \pic[scale=.53] at (.05,2.20) {doccomputer};
+  \node[right,inner sep=1pt] at (.33,2.25) {A};
+  \pic[scale=.49,opacity=.38] at (1.68,1.63) {doccomputer};
+  \pic[scale=.50] at (2.65,-.05) {doccomputer};
+  \node[right,inner sep=1pt] at (2.96,-.02) {B};
+  \pic[scale=.46,opacity=.43] at (-3.07,-1.66) {doccomputer};
+  \pic[scale=.50] at (-1.16,-2.01) {doccomputer};
+  \node[right,inner sep=1pt] at (-.86,-1.96) {C};
+  \pic[scale=.52] at (1.42,-1.38) {doccomputer};
+  \node[right,inner sep=1pt] at (1.73,-1.35) {X};
+  \draw[->,line width=.66pt] (1.11,-1.20)--(-2.09,.13)
+    node[pos=.52,above,sloped,inner sep=1.25pt] {谁有文件 MP3\#?};
+  \draw[->] (-2.08,-.12)--(1.04,-1.40)
+    node[pos=.46,below,sloped,inner sep=1.3pt] {A 有，B 有，C 有。};
+  \draw[->] (1.70,-1.06)--(.33,1.97)
+    node[pos=.58,above,sloped,inner sep=1.25pt] {请求文件 MP3\#};
+  \draw[->,line width=1.03pt] (-.04,1.97)--(1.22,-1.00)
+    node[midway,sloped,draw,rectangle,fill=white,inner xsep=5.5pt,inner ysep=1.8pt] {MP3\#};
+  \node at (.95,-1.01) {\BookPlotPoint{fig_p2p_napster_query}};
+  \node at (-1.88,-.37) {\BookPlotPoint{fig_p2p_napster_reply}};
+  \node at (1.66,-.77) {\BookPlotPoint{fig_p2p_napster_request}};
+  \node at (-.23,1.63) {\BookPlotPoint{fig_p2p_napster_send}};
+\end{tikzpicture}

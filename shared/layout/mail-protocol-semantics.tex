@@ -1,0 +1,40 @@
+% Small semantic additions for the scanned mail sections.
+\makeatletter
+\providecommand{\BookOutsideFigure}[2]{\@ifundefined{r@#1}{图\,#2}{\bookfigref{#1}}}
+\providecommand{\BookOutsideSection}[2]{\@ifundefined{r@#1}{#2}{\ref{#1}}}
+\@ifundefined{BookMailMatrix}{%
+\newenvironment{BookMailMatrix}[1]{%
+  \begingroup\fontsize{7.8bp}{11.2bp}\selectfont
+  \setlength{\tabcolsep}{4.0bp}\renewcommand{\arraystretch}{1.08}\begin{tabular}{#1}\hline
+  }{\end{tabular}\endgroup}%
+\newcommand{\BookMailRow}[1]{#1\\\hline}%
+\newcommand{\BookMailCell}[1]{\multicolumn{1}{|c|}{\textbf{#1}}}%
+}{}
+\@ifundefined{BookMIMETypeMatrix}{%
+\newenvironment{BookMIMETypeMatrix}{%
+  \begin{BookMailMatrix}{|p{.244\linewidth}|p{.320\linewidth}|p{.30\linewidth}|}%
+  \BookMailRow{\BookMailCell{内容类型}&\BookMailCell{子类型举例}&\BookMailCell{说明}}%
+  }{\end{BookMailMatrix}}%
+}{}
+\@ifundefined{BookContinuedTable}{%
+\newenvironment{BookContinuedTable}{%
+  \par\addvspace{3bp}\noindent\hfill{\fontsize{8.6bp}{10bp}\selectfont 续表}\par
+  \centering\ignorespaces}{\par\addvspace{5bp}}%
+}{}
+\@ifundefined{BookBulletDetail}{%
+\newenvironment{BookBulletDetail}{\par}{\par}
+\newcommand{\BookDetailBullet}[1]{\par\indent\(\bullet\)\hspace{.9em}#1\par}%
+}{}
+\@ifundefined{BookBinaryExample}{%
+\newenvironment{BookBinaryExample}{%
+  \par\smallskip\noindent\hspace{.16\linewidth}\begin{tabular}{@{}lcccc@{}}%
+  }{\end{tabular}\par\smallskip}
+\newcommand{\BookBinaryLine}[2]{#1&#2\\}%
+}{}
+\@ifundefined{BookMimeSpecimen}{%
+\newenvironment{BookMimeSpecimen}{\par\smallskip\begingroup\addtolength{\leftskip}{2em}\ignorespaces}{\par\endgroup\smallskip}%
+\newcommand{\BookMimeLine}[1]{\par\noindent#1\par}%
+\newcommand{\BookMimeBlank}{\vskip\baselineskip}%
+\newcommand{\BookMimeDashes}{-\kern0pt -}%
+}{}
+\makeatother

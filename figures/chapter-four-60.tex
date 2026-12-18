@@ -1,0 +1,26 @@
+\input{figures/chapter-four-symbols}
+\begin{tikzpicture}[x=.95cm,y=.61cm,font=\fontsize{7.3bp}{9.1bp}\selectfont]
+\node[cloud,cloud puffs=9,cloud puff arc=115,draw=black!60,fill=black!4,minimum width=2.75cm,minimum height=1.14cm] at (0,0) {};
+\foreach \x/\y/\r/\s/\v in {0/1.24/1/0/1.78,-2.19/0/2/-3.02/0,2.19/0/3/3.02/0,0/-1.27/4/0/-1.79}{
+ \draw (0,0)--(\x,\y)--(\s,\v);
+ \pic at (\x,\y){chapter four router};\node[anchor=east,inner sep=1pt] at (\x-.34,\y+.20) {\(\mathrm R_{\r}\)};
+ \pic at (\s,\v){chapter four switch};
+}
+\foreach \x/\y/\u/\v/\ip/\tx/\ty/\group in {
+ -1.04/2.40/0/1.78/{}/-1.95/2.49/0, .90/2.41/0/1.78/128.56.24.34/1.76/2.48/1,
+ -3.88/.91/-3.02/0/135.27.74.52/-4.28/1.03/1,-3.92/-.89/-3.02/0/{}/-4.94/-.99/0,
+ 3.88/.92/3.02/0/130.12.14.56/4.72/.95/1,3.89/-.87/3.02/0/130.12.14.43/4.87/-.92/1,
+ -.94/-2.45/0/-1.79/{}/-1.93/-2.54/0,.94/-2.45/0/-1.79/{}/1.96/-2.55/0}{
+ \draw (\u,\v)--(\x,\y);
+ \pic at (\x,\y){chapter four pc};
+ \ifnum\group=1
+    \node[above] at (\x,\y+.28) {\ip};
+    \node[align=center,fill=white,inner sep=1.6pt] at (\tx,\ty) {参加多播组\\226.15.37.123};
+    \draw[->,black!65] (\x+.11,\y-.05)--(\u+.04,\v+.02);
+ \else
+    \node[draw,align=center,fill=white,inner sep=2pt] at (\tx,\ty) {未参加\\多播组};
+ \fi
+}
+\node at (.89,1.68) {IGMP};\node at (-2.53,.68) {IGMP};\node at (2.67,.66) {IGMP};\node at (2.67,-.81) {IGMP};
+\node[draw,align=center,fill=white] at (0,0) {多播组\\226.15.37.123};
+\end{tikzpicture}

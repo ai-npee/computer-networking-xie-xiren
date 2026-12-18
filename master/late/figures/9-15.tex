@@ -1,0 +1,10 @@
+\begin{ProofVector}[x=1bp,y=1bp]{ZigBee协议栈自底向上为物理层、MAC层、网络层和应用层。最下两层由IEEE 802.15.4定义；上面两层由ZigBee联盟定义。}
+\foreach \y/\lab in {0/物理层,20/MAC 层,40/网络层,60/应用层}
+ {\draw (0,\y) rectangle (78,{\y+18});\node[inner sep=.3pt] at (39,{\y+9}) {\lab};}
+\draw[decorate,decoration={brace,amplitude=4bp,mirror}] (-2,0)--(-2,78);
+\node[align=center,anchor=east,inner sep=.6pt] at (-8,39) {ZigBee\\协议栈};
+\foreach \y in {0,39,79}{\draw (81,\y)--(151,\y);}
+\draw[<->] (116,0)--(116,39);\draw[<->] (116,39)--(116,79);
+\node[fill=white,inner sep=.8pt] at (116,20) {IEEE 802.15.4 定义};
+\node[fill=white,inner sep=.8pt] at (116,59) {ZigBee 联盟定义};
+\end{ProofVector}

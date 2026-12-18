@@ -1,0 +1,31 @@
+有物理连接，但它们之间仍然有 iBGP 连接（如\bookfigref{fig_ibgp_logical_mesh}所示）。
+\end{BookParagraph}
+\begin{BookFigure}{在 AS 内路由器之间的物理连接与 iBGP 连接}{fig_ibgp_logical_mesh}
+\bookinput{figures/chapter-four-46}
+\end{BookFigure}
+\begin{BookParagraph}
+这里要说明一下。\bookfigref[a]{fig_bgp_external_internal}中的边界路由器 \(\mathrm R_1\) 通告给边界路由器 \(\mathrm R_2\) 的 BGP 路由可能有很多条（在图中只画出了一条）。但 \(\mathrm R_2\) 根据本 AS 管理员所规定的策略，可以拒绝某些路由（收到这种路由后即删除掉），而在 iBGP 连接上仅转发符合规定策略的 BGP 路由。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们还需要指出，虽然 eBGP 和 iBGP 的最后一个字母 P 是代表“协议(Protocol)”，但 \textbf{eBGP 和 iBGP 并不是两个不同的协议}。根据 RFC 4271，\textbf{eBGP 是在不同 AS} 的两个对等端之间的 \textbf{BGP 连接}，而 \textbf{iBGP 是同一 AS} 的两个对等端之间的 \textbf{BGP 连接}。在这两种不同连接上传送的 BGP 报文，都遵循同样的协议 BGP，使用同样的报文格式和具有同样的属性类型。唯一的不同点就是在发送 BGP 路由通告时的规则有所不同。这就是，从 eBGP 对等端收到的 BGP 路由，可通过 iBGP 告诉同一 AS 内的对等端。反过来也是可以的，即从 iBGP 对等端收到的 BGP 路由，可通过 eBGP 告诉在不同 AS 的对等端。但是，从 iBGP 对等端收到 BGP 路由，不能转告给同一个 AS 内不同 iBGP 的对等端。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_bgp_over_internal_external}形象地说明了 eBGP 和 iBGP 的作用。图中画出了四个自治系统 AS，每一个 AS 都必须运行本 AS 选择的内部网关协议 IGP，例如 OSPF 或 RIP。而协议 BGP 是在 iBGP 连接和 eBGP 连接之上运行的。
+\end{BookParagraph}
+\begin{BookFigure}{协议 BGP 在 iBGP 和 eBGP 之上运行}{fig_bgp_over_internal_external}
+\bookinput{figures/chapter-four-47}
+\end{BookFigure}
+\begin{BookParagraph}
+后面我们经常要讲到 BGP 路由，因此下面介绍一下 BGP 路由的一般格式。前面例子中的 BGP 路由正是按照这种格式书写的。
+\end{BookParagraph}
+\begin{BookBoxedNotation}
+BGP 路由 = “前缀, BGP 属性” = “前缀, AS-PATH, NEXT-HOP”
+\end{BookBoxedNotation}
+\begin{BookParagraph}
+\textbf{前缀}的意思很明确，就是通告的 BGP 路由\textbf{终点}（子网前缀）。\par
+BGP 属性有好几种类型，但最重要两个就是这里列出的 AS-PATH 和 NEXT-HOP。\par
+AS-PATH（\textbf{自治系统路径}）是通告的 BGP 路由所经过的自治系统。BGP 路由每经过一个 AS，就将其\textbf{自治系统号} ASN 加入到 AS-PATH 中（本节在举例中没有使用具体的 ASN 数字号码，而是用 \(\mathrm{AS}_1\)、\(\mathrm{AS}_2\) 等符号来表示不同的 AS）。从这里可以清楚地看出，“BGP 路由”必须指出通过哪些自治系统 AS，但不指出路由中途要通过哪些路由器。\par
+NEXT-HOP（\textbf{下一跳}）是通告的 BGP 路由\textbf{起点}。
+\end{BookParagraph}
+\begin{BookParagraph}
+细心的读者会发现，路由问题并未都解决完。例如，在\bookfigref{fig_bgp_route_next_hop}中 \(\mathrm{AS}_2\) 内的路由器 \(\mathrm R_4\) 在收到 BGP 路由“\(\mathrm X,\ \mathrm{AS}_1,\ \mathrm R_1\)”后，知道了“从 \(\mathrm R_1\) 出发就能到达 \(\mathrm{AS}_1\) 中的前缀 X”。但路由器%

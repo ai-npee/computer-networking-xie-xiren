@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.4bp}{10bp}\selectfont]
+\coordinate (h1) at (17,52);\coordinate (h2) at (11,11);
+\coordinate (r1) at (56,36);\coordinate (r2) at (97,57);\coordinate (r3) at (97,14);\coordinate (r4) at (131,36);
+\coordinate (h3) at (205,36);
+\draw[thin] (h1)--(r1)--(h2) (r1)--(r2)--(r4)--(r3)--(r1) (r4)--(h3);
+\node[cloud,draw=black!24,fill=white,cloud puffs=8,aspect=1.8,minimum width=39bp,minimum height=20bp] at (168,36){};
+\foreach \n/\c in {1/h1,2/h2,3/h3}{
+ \pic[scale=1.08,transform shape] at (\c){cnhost};
+ \node[inner sep=0pt,font=\tiny] at ([yshift=5.3bp]\c){$\mathrm H_{\n}$};
+}
+\foreach \n in {1,2,3,4}{
+ \pic at (r\n){cnrouter};\node[above=4bp,inner sep=0pt] at (r\n){$\mathrm R_{\n}$};
+}
+\foreach \n/\x/\y in {1/44/43,2/45/27,3/64/24,4/68/37}
+ \node[inner sep=0pt,font=\tiny] at (\x,\y){\n};
+\node at (166,52){128.1.2.16/29};
+\node[anchor=west] at (218,41){128.1.2.18};
+\end{tikzpicture}

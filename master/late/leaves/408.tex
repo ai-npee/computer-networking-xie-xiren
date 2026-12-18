@@ -1,0 +1,25 @@
+% Physical 419, original printed 408.
+收到两个接入点的信号。这时，移动站 A 可以选择和信号较强的一个接入点联系。当移动站漫游到位置 A$_2$ 时，就只能和接入点 AP$_2$ 联系了。移动站只要能够和其中一个接入点联系上，就一直可保持与另一个移动站 B 的通信。基本服务集的服务范围是由移动站所发射的电磁波的辐射范围确定的。在\bookfigref{fig:9-1}中用一个虚线椭圆来表示基本服务区的范围。由于实际地形条件可能是多种多样的，一个服务区的覆盖范围可能是很不规则的几何形状。
+
+802.11 标准并没有定义如何实现漫游，但定义了一些基本的工具。例如，一个移动站若要加入一个基本服务集 BSS，就必须先与某个接入点 AP 建立\textbf{关联}(association)。建立关联就表示这个移动站加入了选定的 AP 所属的子网，并和这个接入点 AP 创建了一个虚拟线路。只有已关联的 AP 才向这个移动站发送数据帧，而这个移动站也只有通过关联的 AP 才能向其他站点发送数据帧。这和手机开机后必须和附近的某个基站建立关联的概念是相似的。
+
+移动站与接入点 AP 建立关联的方法有两种。一种是被动扫描（如\bookfigref[a]{fig:9-2}所示），其过程如下：
+\begin{BookItems}
+\begin{BookCircledItem}{} 接入点 AP 周期性发出（例如每秒 10 次）\textbf{信标帧}(beacon frame)，其中包含有若干系统参数（如服务集标识符 SSID 以及支持的速率等）。\bookfigref[a]{fig:9-2}表示移动站 A 收到了两个接入点发出的信标帧。\end{BookCircledItem}
+\begin{BookCircledItem}{} 移动站 A 扫描 11 个信道，选择愿意加入接入点 AP$_2$ 所在的基本服务集 BSS$_2$，于是向 AP$_2$ 发出\textbf{关联请求帧}(Association Request frame)。\end{BookCircledItem}
+\begin{BookCircledItem}{} 接入点 AP$_2$ 同意移动站 A 发来的关联请求，向移动站 A 发送\textbf{关联响应帧}(Association Response frame)。\end{BookCircledItem}
+\end{BookItems}
+这样，移动站 A 和接入点 AP$_2$ 的关联就建立了。
+\begin{BookFigure}{被动扫描(a)与主动扫描(b)}{fig:9-2}
+\input{master/late/figures/9-2}
+\end{BookFigure}
+另一种建立关联的方法是主动扫描（如\bookfigref[b]{fig:9-2}所示），其步骤如下：
+\begin{BookItems}
+\begin{BookCircledItem}{} 移动站 A 主动发出广播的\textbf{探测请求帧}(Probe Request frame)，让所有能够收到此帧的接入点都能够知道有移动站要求建立关联（见\bookfigref[b]{fig:9-2}中的多个虚线箭头）。\end{BookCircledItem}
+\begin{BookCircledItem}{} 现在两个接入点都回答\textbf{探测响应帧}(Probe Response frame)。\end{BookCircledItem}
+\begin{BookCircledItem}{} 移动站 A 向 AP$_2$ 发出\textbf{关联请求帧}。\end{BookCircledItem}
+\begin{BookCircledItem}{} 接入点 AP$_2$ 向移动站 A 发送\textbf{关联响应帧}，与移动站 A 建立了关联。\end{BookCircledItem}
+\end{BookItems}
+为了使一个基本服务集 BSS 能够为更多的移动站提供服务，往往在一个 BSS 内安装有多个接入点 AP。有时一个移动站也可以收到本服务集以外的 AP 信号。移动站只能在多个 AP 中选择一个建立关联。通常可以选择信号最强的一个 AP。但有时也可能该 AP 提供的信道都已被其他移动站占用了。在这种情况下，也只能与信号强度稍差些的 AP 建立关联。
+
+此后，这个移动站就和选定的 AP 互相使用 802.11 关联协议进行对话。移动站还要%

@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=.019cm,y=-.019cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\input{figures/figure_network_endpoint_symbols}
+\tikzset{
+router/.pic={\draw[fill=black!51] (-11,0) arc (180:360:11 and 3.5)--(11,4) arc (0:180:11 and 3.5)--cycle;\draw[fill=black!12] (0,0) ellipse (11 and 3.5);\draw[white,line width=.42pt] (-5,-2)--(5,2) (-5,2)--(5,-2);},
+swcloud/.style={draw,fill=white,cloud,cloud puffs=10,cloud puff arc=115,minimum height=29mm,minimum width=36mm},
+network/.style={draw,fill=black!18,cloud,cloud puffs=7,cloud puff arc=111,minimum width=5.0mm,minimum height=4.2mm,inner sep=0pt}}
+\foreach \s/\role in {0/a,305/b}{
+  \begin{scope}[xshift={.019cm*\s}]
+  \node[swcloud] at (145,125) {};
+  \node at (146,8) {网络核心部分};\draw (146,15)--(149,48);
+  \foreach \a/\x/\y/\xx/\yy in {1/22/122/80/122,2/94/34/106/69,3/110/213/142/164,4/186/33/165/60,5/232/186/190/108,6/247/86/190/108}{
+    \draw (\x,\y)--(\xx,\yy);\pic at (\x,\y) {bookendpoint};
+    \node[font=\fontsize{7.7bp}{10bp}\selectfont] at ({\x+(\a==1 ? -17 : (\a==4 ? 11 : -9))},{\y-(\a==1 ? 0 : 12)}) {\(\mathrm{H}_{\a}\)};
+  }
+  \draw[line width=.82pt] (80,122)--(106,69)--(165,60)--(190,108)--(142,164)--(80,122) (106,69)--(190,108) (106,69)--(142,164);
+  \foreach \x/\y in {80/122,106/69,165/60,190/108,142/164}{\pic at (\x,\y) {router};}
+  \node[anchor=west] at (22,56) {路由器};\draw (57,57)--(95,68);
+  \node[anchor=west] at (8,104) {主机};\draw (21,106)--(21,113);
+  \node at (159,247) {(\role)};
+  \end{scope}
+}
+\foreach \x/\y in {60/122,94/52,99/93,131/61,177/46,177/78,146/85,124/116,103/142,124/184,173/138,207/145,217/109}{\node[network] at (\x,\y) {};}
+\node[anchor=west] at (25,79) {网络};\draw (52,79)--(90,91);
+\begin{scope}[xshift={.019cm*305}]
+\foreach \s/\x/\y in {A/73/105,B/109/53,D/151/48,E/197/99,C/150/179}{
+  \node[font=\fontsize{7.8bp}{9bp}\selectfont] at (\x,\y) {\s};
+}
+\foreach \x/\y in {39/111,51/111,93/109,101/89,128/71,145/78,161/86,176/94,211/125,221/139}{\draw[fill=white] (\x,\y) rectangle ++(7,7);}
+\foreach \x/\y in {43/128,55/128,97/129,120/142,152/153,165/139,177/126,193/115,210/131,220/150}{\fill[black] (\x,\y) rectangle ++(7,7);}
+\node[align=center] at (43,190) {发送的\\分组};\draw (47,175)--(53,139);
+\end{scope}
+\node at (160,267) {(a) 核心部分中的路由器把许多网络互连起来};
+\node at (453,267) {(b) 核心部分中的网络可用一条链路表示};
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.2bp}{10bp}\selectfont]
+\draw[dashed,line width=.7bp] (153,73) ellipse (103bp and 58bp);
+\node at (151,122) {MPLS 域};
+\coordinate (A) at (56,72);\coordinate (B) at (136,95);
+\coordinate (C) at (195,78);\coordinate (D) at (253,72);
+\coordinate (E) at (109,34);\coordinate (F) at (151,24);
+\draw[line width=1.05bp] (A)--(B)--(C)--(D);
+\draw[thin] (A)--(E)--(F)--(B) (E)--(C)--(F) (A)--(1,72) (D)--(307,72);
+\draw[cnflow,dashed] ([shift={(9,6)}]A)--node[above,sloped]{LDP}([shift={(-9,6)}]B);
+\draw[cnflow,dashed] ([shift={(8,5)}]B)--node[above,sloped]{LDP}([shift={(-8,6)}]C);
+\draw[cnflow,dashed] ([shift={(8,5)}]C)--node[above]{LDP}([shift={(-9,7)}]D);
+\foreach \router in {A,B,C,D,E,F}{\pic at (\router) {cnlsr};}
+\draw[thin] (1,73)--(1,109) (307,73)--(307,107);
+\pic at (1,117){cnhost};\pic at (307,115){cnhost};\pic at (1,72){cnrouter};\pic at (307,72){cnrouter};
+\foreach \t/\loc in {A/{58,85},B/{136,108},C/{195,91},D/{246,85},0/{125,95},1/{146,96},2/{136,81}}
+  \node at (\loc){\t};
+\node[cnbox] (in) at (37,112){打上标签};
+\node[cnbox] (out) at (272,112){去除标签};
+\draw[cnflow] (in.south east)--(56,81);
+\draw[cnflow] (out.south west)--(253,81);
+\node[align=center] (incoming) at (32,32){MPLS\\入口节点};
+\node[align=center] (outgoing) at (267,32){MPLS\\出口节点};
+\draw[thin] (incoming.north)--(52,64) (outgoing.north)--(256,65);
+\foreach \x/\y/\rot/\lab in {102/76/16/3,163/78/-16/1,221/67/-6/2} {
+\begin{scope}[shift={(\x,\y)},rotate=\rot]
+  \draw (0,0) rectangle (25,-5);
+  \node[cnbox,minimum width=4.5bp,minimum height=5bp,inner sep=.2bp,font=\tiny] at (27.7,-2.5){\lab};
+  \node[align=center] at (12,-16){打上标签\\的分组};
+\end{scope}}
+\foreach \x/\y in {24/65,280/65}{\draw[thin] (\x,\y) rectangle ++(16,-4);\draw[cnflow] (\x,{\y-7})--++(16,0);}
+\draw[thin] (-8,2) rectangle ++(16,4.5); \node[anchor=west] at (10,4){普通 IP 分组};
+\draw[thin] (63,2) rectangle ++(14,4.5); \draw[fill=black!18] (75,2) rectangle ++(3,4.5);
+\node[anchor=west] at (79,4){打上标签的分组};
+\pic at (161,4){cnrouter};\node[anchor=west] at (172,4){普通路由器};
+\pic at (233,4){cnlsr};\node[anchor=west] at (241,4){标签交换路由器 LSR};
+\end{tikzpicture}

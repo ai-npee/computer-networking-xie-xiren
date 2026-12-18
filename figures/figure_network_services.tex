@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.030cm,y=-.030cm,font=\fontsize{8.45bp}{10.5bp}\selectfont,line width=.41pt,>=stealth]
+\input{figures/figure_network_layer_symbols}
+\newcommand{\netsvcgraph}{%
+ \draw (66,47)--(111,10)--(144,34)--(191,49)--(128,69)--(66,47)
+ (66,47)--(144,34) (111,10)--(191,49) (37,37)--(66,47) (191,49)--(221,37);
+ \netstack{8}{6}{37}\netstack{248}{9}{-37}
+ \nethost{43}{36}\nethost{214}{37}
+ \netrouter{66}{47}\netrouter{111}{10}\netrouter{144}{34}\netrouter{191}{49}\netrouter{128}{69}
+}
+\netsvcgraph
+\draw[->,black!68,line width=2.2pt,rounded corners=3pt] (25,29)--(60,48)--(67,48)--(130,40)--(188,50)--(195,48)--(225,29);
+\node[below] at (134,43) {虚电路};
+\node at (128,88) {(a) 虚电路服务（所有的数据都在此虚电路上传送）};
+\begin{scope}[shift={(0,107)}]
+\netsvcgraph
+\foreach \x/\y/\d in {46/42/-22,79/35/25,95/23/39,128/14/-32,130/22/-30,155/31/-35,158/42/-33,177/45/2,200/43/29,80/54/-20,157/60/14}{
+ \begin{scope}[shift={(\x,\y)},rotate=\d]\draw[fill=black!60] (-2,-1) rectangle (3,1);\end{scope}
+}
+\draw[dashed,->] (25,29)--(66,47)--(111,10)--(191,49)--(226,30);
+\draw[dashed,->] (66,47)--(144,34)--(191,49);
+\draw[dashed,->] (66,47)--(115,65);
+\node[draw,starburst,starburst points=9,fill=white,inner sep=.25bp] at (115,65) {};
+\node[anchor=west] at (120,63) {丢失};\node[anchor=west] at (45,12) {IP 数据报};
+\node at (128,88) {(b) 数据报服务（数据传送的路径是不确定的）};
+\end{scope}
+\end{tikzpicture}

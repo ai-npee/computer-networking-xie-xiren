@@ -1,0 +1,40 @@
+\begin{BookFigure}{ICMPv6 报文的分类}{fig_icmpv6_message_classes}
+\bookinput{figures/chapter-four-38}
+\end{BookFigure}
+\begin{BookParagraph}
+关于 ICMPv6 的进一步讨论可参阅[FORO10]，这里从略。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{互联网的路由选择协议}{sec_internet_routing_protocols}
+\begin{BookParagraph}
+本节将讨论几种常用的路由选择协议，也就是要讨论转发表中的路由是怎样得出的。按照\bookreftext{sub_network_planes}{4.1.2 节}所述的观点，路由选择协议属于网络层控制层面的内容。不过本节仍然按传统的思路进行讨论，也就是说，路由选择协议规定了互联网中有关的路由器应如何相互交换信息并生成出路由表。
+\end{BookParagraph}
+\begin{BookSubsection}{有关路由选择协议的几个基本概念}{sec_routing_protocol_basics}
+\begin{BookRunInHeading}{理想的路由算法}{topic_ideal_routing_algorithms}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+路由选择协议的核心就是路由算法，即需要何种算法来获得路由表中的各项目。一个理想的路由算法应具有如下的一些特点[BELL86]：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{算法必须是正确的和完整的}。这里，“正确”的含义是：沿着各路由表所指引的路由，分组一定能够最终到达目的网络和目的主机。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{算法在计算上应简单}。路由选择的计算不应使网络通信量增加太多的额外开销。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{算法应能适应通信量和网络拓扑的变化}，这就是说，要有\textbf{自适应性}。当网络中的通信量发生变化时，算法能自适应地改变路由以均衡各链路的负载。当某个或某些节点、链路发生故障不能工作，或者修理好了再投入运行时，算法也能及时地改变路由。有时称这种自适应性为“\textbf{稳健性}”(robustness)。\booknote{robustness 一词在自动控制界的标准译名是“鲁棒性”，但在[MINGCI94]则译为“稳健性”。}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{算法应具有稳定性}。在网络通信量和网络拓扑相对稳定的情况下，路由算法应收敛于一个可以接受的解，而不应使得出的路由不停地变化。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{算法应是公平的}。路由选择算法应对所有用户（除对少数优先级高的用户）都是平等的。例如，若仅仅使某一对用户的端到端时延为最小，但却不考虑其他的广大用户，这就明显地不符合公平性的要求。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{算法应是最佳的}。路由选择算法应当能够找出最好的路由，使得分组平均时延最小而网络的吞吐量最大。虽然我们希望得到“最佳”的算法，但这并不总是最重要的。对于某些网络，网络的可靠性有时要比最小的分组平均时延或最大吞吐量更加重要。因此，\textbf{所谓“最佳”只能是相对于某一种特定要求下得出的较为合理的选择而已}。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+一个实际的路由选择算法，应尽可能接近于理想的算法。在不同的应用条件下，对以%

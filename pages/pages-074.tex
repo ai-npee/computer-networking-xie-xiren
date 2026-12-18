@@ -1,0 +1,14 @@
+\begin{BookRunInHeading}{封装成帧}{topic_datalink_framing}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{封装成帧}(framing)就是在一段数据的前后分别添加首部和尾部，这样就构成了一个帧。接收端在收到物理层上交的比特流后，就能根据首部和尾部的标记，从收到的比特流中识别帧的开始和结束。\bookfigref{fig_data_frame}表示用帧首部和帧尾部封装成帧的一般概念。我们知道，分组交换的一个重要概念就是：所有在互联网上传送的数据都以分组（即 IP 数据报）为传送单位。网络层的 IP 数据报传送到数据链路层就成为帧的数据部分。在帧的数据部分的前面和后面分别添加上首部和尾部，构成了一个完整的帧。这样的帧就是数据链路层的数据传送单元。一个帧的帧长等于帧的数据部分长度加上帧首部和帧尾部的长度。首部和尾部的一个重要作用就是进行\textbf{帧定界}（即确定帧的界限）。此外，首部和尾部还包括许多必要的控制信息。在发送帧时，是从帧首部开始发送的。各种数据链路层协议都对帧首部和帧尾部的格式有明确的规定。显然，为了提高帧的传输效率，应当使帧的数据部分长度尽可能地大于首部和尾部的长度。但是，每一种链路层协议都规定了所能传送的帧的\textbf{数据部分长度上限——最大传送单元 MTU} (Maximum Transfer Unit)。\bookfigref{fig_data_frame}给出了帧的首部和尾部的位置，以及帧的数据部分与 MTU 的关系。
+\end{BookParagraph}
+\begin{BookFigure}{用帧首部和帧尾部封装成帧}{fig_data_frame}
+\input{figures/figure_data_frame}
+\end{BookFigure}
+\begin{BookParagraph}
+当数据是由可打印的 ASCII 码组成的文本文件时，帧定界可以使用特殊的\textbf{帧定界符}。我们知道，ASCII 码是 7 位编码，一共可组合成 128 个不同的 ASCII 码，其中可打印的有 95 个\booknote{“可打印的字符”就是“可以从键盘上输入的字符”（因而也是可打印出的）。我们使用的标准键盘有 47 个键可输入 94 个字符（包括使用 Shift 键），加上空格键，一共可输入 95 个可打印字符。}，而不可打印的控制字符有 33 个。\bookfigref{fig_soh_eot}的例子可说明帧定界的概念。控制字符 SOH (Start Of Header)放在一帧的最前面，表示帧的首部开始。另一个控制字符 EOT (End Of Transmission)表示帧的结束。请注意，SOH 和 EOT 都是控制字符的名称。它们的十六进制编码分别是 01（二进制是 00000001）和 04（二进制是 00000100）。SOH（或 EOT）并不是 S, O, H（或 E, O, T）三个字符。此外，为了强调帧定界符的作用，与帧定界符无关的控制信息在\bookfigref{fig_soh_eot}中都省略了。
+\end{BookParagraph}
+\begin{BookFigure}{用控制字符进行帧定界的方法举例}{fig_soh_eot}
+\input{figures/figure_soh_eot}
+\end{BookFigure}

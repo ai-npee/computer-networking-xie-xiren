@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.026cm,y=-.026cm,font=\fontsize{8.45bp}{10bp}\selectfont,line width=.42pt,>=stealth]
+\newcommand{\hfcbox}[3]{\filldraw[fill=black!17] (#1-8,#2-7) rectangle (#1+8,#2+7);
+ \filldraw[fill=black!38] (#1+8,#2-7)--(#1+14,#2-12)--(#1+14,#2+2)--(#1+8,#2+7)--cycle;
+ \filldraw[fill=black!9] (#1-8,#2-7)--(#1-2,#2-12)--(#1+14,#2-12)--(#1+8,#2-7)--cycle;
+ \node at (#1,#2) {#3};}
+\newcommand{\hfctinyhouse}[2]{\filldraw[fill=black!11] (#1-5,#2-13)--(#1-5,#2-21)--(#1,#2-25)--(#1+5,#2-21)--(#1+5,#2-13);
+ \draw[thick] (#1-7,#2-21)--(#1,#2-26)--(#1+7,#2-21);\draw (#1,#2-13)..controls (#1-8,#2-12) and (#1+4,#2-5)..(#1,#2);}
+\draw[double] (30,75)--(78,29) (30,75)--(102,75) (30,75)--(74,114);
+\draw[double] (102,75)--(190,31) (102,75)--(190,75) (102,75)--(190,114);
+\hfcbox{30}{75}{头端}
+\begin{scope}[line width=.45pt]
+  \filldraw[fill=black!15] (19,65)--(17,62)--(32,58)--(29,65)--cycle;
+  \draw (24,62)--(24,54) (25,61)--(16,52);
+  \draw[fill=black!20] (16,49) to[out=8,in=230] (31,55) to[out=175,in=320] (16,49);
+\end{scope}
+\hfcbox{78}{29}{} \hfcbox{74}{114}{} \hfcbox{102}{75}{}
+\foreach \y in {31,75,114}{
+ \draw[thick] (190,\y)--(370,\y);
+ \begin{scope}[shift={(190,\y)},scale=.62]\hfcbox{0}{0}{}\end{scope}
+}
+\foreach \x in {226,260,292}{\hfctinyhouse{\x}{31}}
+\foreach \x in {226,260,292,324,357}{\hfctinyhouse{\x}{75}}
+\foreach \x in {226,260}{\hfctinyhouse{\x}{114}}
+\node at (39,14) {高带宽光纤};\draw[->] (43,20)--(53,49);
+\node at (126,25) {光纤};\draw[->] (130,31)--(150,50);
+\node at (160,4) {光纤节点};\draw[->] (160,11)--(184,23);
+\node at (355,4) {同轴电缆};\draw[->] (350,11)--(336,29);
+\draw[<->] (45,148)--(190,148);\draw[<->] (190,148)--(386,148);\draw (190,141)--(190,154);
+\node at (117,137) {光纤};\node at (291,137) {同轴电缆};
+\end{tikzpicture}

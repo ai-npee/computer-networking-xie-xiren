@@ -1,0 +1,28 @@
+请注意，这里没有对报文 \(X\) 进行加密，而是对很短的散列 \(H(X)\) 进行 \(D\) 运算，因此这种运算仍然是很快的。A 把已签名的非固定长度的报文鉴别码 MAC，拼接在报文 \(X\) 后面，构成扩展的报文发送给 B。
+\end{BookParagraph}
+\begin{BookParagraph}
+B 收到扩展的报文后，先进行报文分离。虽然 B 不知道已签名的报文鉴别码的长度，但由于报文 \(X\) 是明文，其结束处可以设有标记，因此分离出 MAC 不困难。分离后，B 对报文 \(X\) 进行散列函数运算，同时用 A 的公钥对分离出的已经签名的报文鉴别码 MAC 进行 \(E\) 运算（也可以说成是用公钥进行解密）。最后对这两个运算结果 \(H(X)\) 进行比较。如相等，就说明一切正确。由于入侵者没有 A 的私钥，因此不可能伪造出 A 发出的报文。这里我们假定 B 事先知道 A 的公钥。
+\end{BookParagraph}
+\begin{BookParagraph}
+不难看出，采用这种方法得到的扩展的报文，不仅是不可伪造的，也是不可否认的。\bookfigref{fig_auth_signed_digest} 所示的过程，可简称为：“A 用自己的私钥进行签名，B 用 A 的公钥进行鉴别”。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{实体鉴别}{sec_security_entity_auth}
+\begin{BookParagraph}
+实体鉴别和报文鉴别不同。报文鉴别是对每一个收到的报文都要鉴别报文的发送者，而实体鉴别是在系统接入的全部持续时间内对和自己通信的对方实体只需验证一次。
+\end{BookParagraph}
+\begin{BookParagraph}
+最简单的实体鉴别过程如\bookfigref{fig_entity_symmetric} 所示。A 向远端的 B 发送带有自己身份 A（例如，A 的姓名）和口令的报文，并且使用双方约定好的共享对称密钥 \(K_{\mathrm{AB}}\) 进行加密。B 收到此报文后，用共享对称密钥 \(K_{\mathrm{AB}}\) 进行解密，从而鉴别了实体 A 的身份。
+\end{BookParagraph}
+\begin{BookFigure}{仅使用对称密钥传送鉴别实体身份的报文}{fig_entity_symmetric}
+\input{figures/figure_entity_symmetric}
+\end{BookFigure}
+\begin{BookSafetyNote}
+原书此处的重放及地址冒充操作演示未照录。仅用对称密钥保护内容并不证明鉴别报文来自当前会话。防御上要校验会话的新鲜性，例如采用一次性随机数，拒绝重复的鉴别数据；不能仅凭网络地址确认身份。
+\end{BookSafetyNote}
+\begin{BookParagraph}
+为了对付重放攻击，可以使用\textbf{不重数}(nonce)。不重数就是一个\textbf{不重复使用的大随机数}，即\textbf{“一次一数”}。在鉴别过程中不重数可以使 B 能够把重复的鉴别请求和新的鉴别请求区分开。\bookfigref{fig_entity_nonce} 给出了这个过程。
+\end{BookParagraph}
+\begin{BookFigure}{使用不重数进行鉴别}{fig_entity_nonce}
+\input{figures/figure_entity_nonce}
+\end{BookFigure}

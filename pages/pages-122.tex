@@ -1,0 +1,25 @@
+\begin{BookParagraph}
+在图中画出了源主机、目的主机以及各路由器的协议栈。我们注意到，主机的协议栈共有五层，但路由器的协议栈只有下三层。图中还画出了数据在各协议栈中流动的方向（用黑色粗线表示）。我们还可注意到，在 \(\mathrm R_4\) 和 \(\mathrm R_5\) 之间使用了卫星链路，而 \(\mathrm R_5\) 所连接的是个无线局域网（\(\mathrm R_5\) 和主机 \(\mathrm H_2\) 都在同一个局域网中）。在 \(\mathrm R_1\) 到 \(\mathrm R_4\) 之间的三个网络则可以是任意类型的网络。总之，这里强调的是：\textbf{互联网可以由多种异构网络互连组成}。
+\end{BookParagraph}
+\begin{BookParagraph}
+有时可以把问题简化。我们可以想象 IP 数据报就在网络层中传送，传输路径可省略路由器之间的网络以及连接在这些网络上的许多无关主机。\bookfigref{fig_ip_packet_hops}表示了这样的传输路径。
+\end{BookParagraph}
+\begin{BookFigure}{源主机 \(\mathrm H_1\) 向目的主机 \(\mathrm H_2\) 发送分组}{fig_ip_packet_hops}
+\input{figures/figure_ip_packet_hops}
+\end{BookFigure}
+\begin{BookParagraph}
+在互联网的词汇中，分组在传送途中的每一次转发都称为一\textbf{“跳(hop)”}。也有人把 hop 译为\textbf{跃点}。路由器在转发分组时也常常使用\textbf{“下一跳(next hop)”}的说法。例如，\(\mathrm R_1\) 的下一跳是 \(\mathrm R_2\)，而 \(\mathrm R_4\) 的下一跳是 \(\mathrm R_5\)。对于本例，\(\mathrm H_1\) 向 \(\mathrm H_2\) 发送分组需要经过 6 跳。我们还注意到，每一跳两端的两个节点都必定直接连接在同一个网络上。例如，在\bookfigref{fig_ip_packet_hops}中从 \(\mathrm R_2\) 到 \(\mathrm R_3\) 的一跳，其两端的两个节点 \(\mathrm R_2\) 和 \(\mathrm R_3\) 都是连接在同一个网络上的。在上面所举的例子中，前 5 跳都是间接交付，只有最后一跳是直接交付。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{IP 地址}{sub_ip_addresses}
+\begin{BookParagraph}
+在 TCP/IP 体系中，IP 地址是一个最基本的概念。一个连接在互联网上的设备，如果没有 IP 地址，就无法和网上的其他设备进行通信。因此应当首先学好有关 IP 地址的内容。
+\end{BookParagraph}
+\begin{BookRunInHeading}{IP 地址及其表示方法}{topic_ip_address_notation}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+整个的互联网就是一个\textbf{单一的、抽象的网络}。IP 地址就是给连接到互联网上的每一台主机（或路由器）的\textbf{每一个接口}，分配一个在全世界范围内是唯一的 32 位的标识符。IP 地址的结构使我们可以在互联网上很方便地进行寻址。IP 地址现在由\textbf{互联网名字和数字分配机构 ICANN} (Internet Corporation for Assigned Names and Numbers)进行分配\booknote{IP 地址要按级申请分配。互联网号码分配机构 IANA 把大块 IP 地址按地区先分配给全球五个信息中心。中国互联网信息中心 CNNIC 再向其中的\textbf{亚太网络信息中心 APNIC} (Asia Pacific Network Information Center)申请地址。我国的 ISP 则必须向 CNNIC 申请地址。IP 地址都是有偿租用的。}。
+\end{BookParagraph}
+\begin{BookParagraph}
+对主机或路由器来说，IP 地址都是 32 位的二进制代码。为了提高可读性，我们常常把 32 位的 IP 地址中的每隔 8 位插入一个空格（\textbf{但在机器中并没有这样的空格}）。为了便于人们书写和记忆，常用其等效的十进制数字表示，并且在每段数字之间加上一个小数点。这就叫作\textbf{点分十进制记法}(dotted decimal notation)。\bookfigref{fig_dotted_decimal}是一个 IP 地址表示方法的例子。显然，把 IP 地址用 4 段十进制数字来表示是个很好的方法。
+\end{BookParagraph}

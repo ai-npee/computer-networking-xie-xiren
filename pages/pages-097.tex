@@ -1,0 +1,33 @@
+据时，两种记法都是按照字节的顺序发送，但每一个字节中先发送哪一位则不同：第一种记法先发送最低位，但第二种记法则先发送最高位。
+\end{BookParagraph}
+\begin{BookParagraph}
+IEEE 还考虑到可能有人并不愿意向 IEEE 的 RA 购买 OUI。为此，IEEE 把地址字段第一字节的最低第二位规定为 G/L 位，表示 Global/Local。当 G/L 位为 0 时是\textbf{全球管理}（保证在全球没有相同的地址），厂商向 IEEE 购买的 OUI 都属于\textbf{全球管理}。当地址字段的 G/L 位为 1 时是\textbf{本地管理}，这时用户可任意分配网络上的地址。采用 2 字节地址字段时全部是本地管理。但应当指出，以太网几乎不理会这个 G/L 位。
+\end{BookParagraph}
+\begin{BookParagraph}
+这样，在全球管理时，对每一个站的地址可用 46 位的二进制数字来表示（最低位和最低第二位均为 0 时）。剩下的 46 位组成的地址空间可以有 \(2^{46}\) 个地址，已经超过 70 万亿个，可保证世界上的每一个适配器都可有一个唯一的地址。当然，非无限大的地址空间总有用完的时候。但据测算，至少在近期还不需要考虑 MAC 地址耗尽的问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+当路由器通过适配器连接到局域网时，适配器上的硬件地址就用来标志路由器的某个接口。路由器如果同时连接到两个网络上，那么它就需要两个适配器和两个硬件地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们知道适配器有\textbf{过滤功能}。当适配器从网络上每收到一个 MAC 帧就先用硬件检查 MAC 帧中的目的地址。如果是发往本站的帧则收下，然后再进行其他的处理。否则就将此帧丢弃，不再进行其他的处理。这样做就不浪费主机的处理机和内存资源了。这里“发往本站的帧”包括以下三种帧：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{单播}(unicast)帧（一对一），即收到的帧的 MAC 地址与本站的 MAC 地址相同。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{广播}(broadcast)帧（一对全体），即发送给本局域网上所有站点的帧（全 1 地址）。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{多播}(multicast)帧（一对多），即发送给本局域网上一部分站点的帧。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+所有的适配器都至少应当能够识别前两种帧，即能够识别单播和广播地址。有的适配器可用编程方法识别多播地址。当操作系统启动时，它就把适配器初始化，使适配器能够识别某些多播地址。显然，只有目的地址才能使用广播地址和多播地址。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网适配器还可设置为一种特殊的工作方式，即\textbf{混杂方式}(promiscuous mode)。工作在混杂方式的适配器只要“听到”有帧在以太网上传输就悄悄地接收下来，而不管这些帧发往哪个站。请注意，这样做实际上是“窃听”其他站点的通信而并不中断其他站点的通信。网络上的黑客(hacker 或 cracker)常利用这种方法非法获取网上用户的口令。因此，以太网上的用户不愿意网络上有工作在混杂方式的适配器。
+\end{BookParagraph}
+\begin{BookParagraph}
+但混杂方式有时却非常有用。例如，网络维护和管理人员需要用这种方式来监视和分析以太网上的流量，以便找出提高网络性能的具体措施。有一种很有用的网络工具叫作\textbf{嗅探器}(Sniffer)就使用了设置为混杂方式的网络适配器。此外，这种嗅探器还可帮助学习网络的人员更好地理解各种网络协议的工作原理。因此，混杂方式就像一把双刃剑，是利是弊要看你怎样使用它。
+\end{BookParagraph}
+\begin{BookRunInHeading}{MAC 帧的格式}{topic_mac_frame}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+常用的以太网 MAC 帧格式有两种标准，一种是 DIX Ethernet V2 标准（即以太网 V2 标准），另一种是 IEEE 的 802.3 标准。这里只介绍使用得最多的以太网 V2 的 MAC 帧格式（如\bookfigref{fig_ethernet_v2_frame}所示）。图中假定网络层使用的是 IP 协议。实际上使用其他的协议也是可以的。
+\end{BookParagraph}

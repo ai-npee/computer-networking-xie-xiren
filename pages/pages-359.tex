@@ -1,0 +1,27 @@
+左边还有一个\textbf{安全锁} \BookTLSLock{} 的标志。在 http 后面加上的 s 代表 security，表明是使用 HTTPS，即提供\textbf{安全服务}的 HTTP 协议（TCP 的 HTTPS 端口号是 443，而不是 HTTP 使用的端口号 80）。这时我们就可以放心和这样的网站进行通信，因为这个网站已经被鉴别了是真正的百度网站，并且之后在浏览器和百度服务器之间的所有交互报文都是加密的，因而通信的机密性得到了保证。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在我们使用某些主流浏览器访问不安全的网站时，浏览器会向用户发出“不安全”的警告。下面给出当我们键入桔梗网的网址 shu.jiegeng.com 后所看到的响应：
+\end{BookParagraph}
+\begin{BookTLSBrowserPanels}
+谷歌 Chrome 浏览器指出“不安全” & 火狐 Firefox 浏览器提示无安全锁 \\
+\BookTLSInfo\ \textcolor{black!65}{不安全}\,\textcolor{black!45}{\textbar}\,shu.jiegeng.com & \BookTLSShield\,\BookTLSUnsecure\,shu.jiegeng.com
+\end{BookTLSBrowserPanels}
+\begin{BookParagraph}
+这就提醒我们在上网时要注意信息的安全。
+\end{BookParagraph}
+\begin{BookParagraph}
+协议 TLS 具有双向鉴别的功能。但大多数情况下使用的是单向鉴别，即客户端（浏览器）需要鉴别服务器。也就是说，浏览器 A 要确信即将访问的网站服务器 B 是安全和可信的。这必须要有两个前提。首先，服务器 B 必须能够证明本身是安全和可信的。因此服务器 B 需要有一个证书来证明自己。现在我们假定服务器 B 已经持有了有效的 CA 证书。这正是运输层安全协议 TLS 的基石。其次，浏览器 A 应具有一些手段来证明服务器 B 是安全和可信的。下面就来讨论这一点。
+\end{BookParagraph}
+\begin{BookParagraph}
+生产电脑操作系统的厂商为了方便用户，把当前获得公众信任的许多主流认证中心 CA 的根证书，都已内置在其操作系统中。这些根证书上都有认证中心 CA 的公钥 \(\mathrm{PK}_{\mathrm{CA}}\)，而且根证书都用 CA 的私钥 \(\mathrm{SK}_{\mathrm{CA}}\) 进行了自签名（防止伪造）。用户为了验证要访问的服务器是否安全和可信，只要打开电脑中的浏览器（操作系统自带的或用户自己装上的），就可查到操作系统收藏的某个根认证中心的根 CA 证书，并可以利用证书上的公钥 \(\mathrm{PK}_{\mathrm{CA}}\) 对 B 的证书进行验证。若服务器 B 的证书是证书链上的某个中间 CA 签发的，那么浏览器 A 也可用类似方法验证 B 的证书的真实性。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于浏览器与服务器的通信方式就是以前讲过的“客户-服务器方式”，因此下面就用客户代表浏览器。
+\end{BookParagraph}
+\begin{BookParagraph}
+如\bookfigref{fig_tls_session} 所示，在客户与服务器双方已经建立了 TCP 连接后，就可开始执行协议 TLS。根据 RFC 8446，这里主要有两个阶段，即\textbf{握手阶段}和\textbf{会话阶段}。在握手阶段，TLS 使用其中的握手协议，而在会话阶段，TLS 使用其中的记录协议。下面讨论协议 TLS 的要点。
+\end{BookParagraph}
+\begin{BookFigure}{TLS 建立安全会话的工作原理}{fig_tls_session}
+\input{figures/figure_tls_session}
+\end{BookFigure}

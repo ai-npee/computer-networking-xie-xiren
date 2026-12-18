@@ -1,0 +1,34 @@
+\begin{BookParagraph}
+末梢 AS 是比较小的 AS（如图中的 \(\mathrm{AS}_4\)、\(\mathrm{AS}_5\) 和 \(\mathrm{AS}_6\)），其特点是这些 AS 或者把分组发送给其直接连接的 AS，或者从其直接连接的 AS 接收分组，但不会把来自其他 AS 的分组再转发到另一个 AS。末梢 AS 必须向所连接的 AS 付费才能发送或接收分组。图中链路旁边的人民币符号¥表示需要对转发分组付费。
+\end{BookParagraph}
+\begin{BookParagraph}
+末梢 AS 也可以同时连接到两个或两个以上的 AS（如\bookfigref{fig_bgp_as_relationships}中的 \(\mathrm{AS}_5\)）。这种末梢 AS 就称为\textbf{多归属 AS} (multihomed AS)。多归属 AS 可以增加连接的可靠性，因为若有一条连接出现故障，那么还有另一条连接可用。作为末梢 AS 的 \(\mathrm{AS}_5\) 不能把 \(\mathrm{AS}_3\) 发送过来的分组转发到 \(\mathrm{AS}_2\)。同理，\(\mathrm{AS}_5\) 也不能把 \(\mathrm{AS}_2\) 发送过来的分组转发到 \(\mathrm{AS}_3\)。这就是说，末梢 AS 不是穿越 AS，它不允许分组穿越自己的自治系统。末梢 \(\mathrm{AS}_5\) 也不能把（\(\mathrm{AS}_5\to\mathrm{AS}_2\to\mathrm{AS}_4\)）这样的 BGP 路由信息通告给 \(\mathrm{AS}_3\)。如果 \(\mathrm{AS}_3\) 有分组要转发给 \(\mathrm{AS}_4\)，可以通过对等 \(\mathrm{AS}_2\) 转发，但不能通过末梢 \(\mathrm{AS}_5\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+如\bookfigref{fig_bgp_as_relationships}所示的穿越 \(\mathrm{AS}_1\) 往往是拥有很好的高速通信干线的主干 AS，其任务就是为其他的 AS 有偿转发分组。通常都会有很多的 AS 连接到穿越 AS 上。
+\end{BookParagraph}
+\begin{BookParagraph}
+对等 AS（如\bookfigref{fig_bgp_as_relationships}中的 \(\mathrm{AS}_2\) 和 \(\mathrm{AS}_3\)）是经过事先协商的两个 AS，彼此之间的发送或接收分组都不收费，这样大家转发分组都比较方便。
+\end{BookParagraph}
+\begin{BookParagraph}
+这里我们要强调一下，BGP 路由必须避免\textbf{兜圈子}的出现。现观看\bookfigref{fig_bgp_as_relationships}所示的几个自治系统 AS。\(\mathrm{AS}_3\) 向 \(\mathrm{AS}_1\) 通告可到达 \(\mathrm{AS}_6\) 的 BGP 路由中的属性 AS-PATH 是\([\mathrm{AS}_3\ \mathrm{AS}_6]\)，\(\mathrm{AS}_1\) 在收到的 BGP 路由的属性 AS-PATH 中的最前面，添加上自己的 AS，通报给 \(\mathrm{AS}_2\)：\([\mathrm{AS}_1\ \mathrm{AS}_3\ \mathrm{AS}_6]\)。\(\mathrm{AS}_2\) 收到 BGP 路由后，向 \(\mathrm{AS}_3\) 通报 BGP 路由属性 AS-PATH 是\([\mathrm{AS}_2\ \mathrm{AS}_1\ \mathrm{AS}_3\ \mathrm{AS}_6]\)。当 \(\mathrm{AS}_3\) 收到 BGP 路由后，检查属性 AS-PATH 序列中已经有了自己的 \(\mathrm{AS}_3\)，如果 \(\mathrm{AS}_3\) 接受这个路由，并添加上本 AS 号，则将在属性 AS-PATH 中出现两个 \(\mathrm{AS}_3\)（见有灰色底纹的两个 \(\mathrm{AS}_3\)）：[\bookshaded{\(\mathrm{AS}_3\)}\ \(\mathrm{AS}_2\ \mathrm{AS}_1\)\ \bookshaded{\(\mathrm{AS}_3\)}\ \(\mathrm{AS}_6\)]。这就构成了一个兜圈子的 BGP 路由，因此 \(\mathrm{AS}_3\) 应立即删除此 BGP 路由，因而避免了兜圈子路由的出现。请记住，在属性 AS-PATH 中不允许出现相同的 AS。
+\end{BookParagraph}
+\begin{BookParagraph}
+\(\mathrm{AS}_3\) 还可向 \(\mathrm{AS}_2\) 通报可到达 \(\mathrm{AS}_6\) 的另一条 BGP 路由，其 AS-PATH 是\([\mathrm{AS}_3\ \mathrm{AS}_6]\)。因此 \(\mathrm{AS}_2\) 知道有两条 BGP 路由可到达 \(\mathrm{AS}_6\)，其 AS-PATH 是\([\mathrm{AS}_2\ \mathrm{AS}_1\ \mathrm{AS}_3\ \mathrm{AS}_6]\)和\([\mathrm{AS}_2\ \mathrm{AS}_3\ \mathrm{AS}_6]\)。
+\end{BookParagraph}
+\begin{BookRunInHeading}{BGP 的路由选择}{topic_bgp_path_selection}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+假如从一个 AS 到另外一个 AS 中的前缀 X 只有一条 BGP 路由，那么就不存在选择 BGP 路由的问题，因为这时 BGP 路由是唯一的。
+\end{BookParagraph}
+\begin{BookParagraph}
+但如果到前缀 X 有两条或更多的 BGP 路由可供选择，那么就应当根据以下的原则，按照这里给出的先后顺序，选择一条\textbf{较好}的 BGP 路由。
+\end{BookParagraph}
+\begin{BookBulletTopic}
+\textbf{本地偏好} LOCAL-PREF (LOCAL PREFerence)\textbf{值最高}的路由要首先选择。
+\end{BookBulletTopic}
+\begin{BookParagraph}
+在 BGP 路由中的属性里面有一个选项叫作\textbf{本地偏好}，在属性中记为 LOCAL-PREF。本地偏好也就是本地优先，“本地”的意思是指，从\textbf{本 AS 开始的、到同一个前缀}的不同 BGP 路由中，挑选一个较好的（即偏好值最高的）路由。这可由路由器管理员或网络管理员根据政治上或经济上的策略来设置。
+\end{BookParagraph}
+\begin{BookParagraph}
+例如在\bookfigref{fig_bgp_local_pref}中，\(\mathrm{AS}_1\) 分别用高速和低速链路连接到 \(\mathrm{AS}_2\) 和 \(\mathrm{AS}_3\)，并从这两个 AS 获悉，可通过 \(\mathrm{AS}_2\) 或 \(\mathrm{AS}_3\) 到达 \(\mathrm{AS}_4\)。但 \(\mathrm{AS}_1\) 认为，若有分组要从 \(\mathrm{AS}_1\) 转发到 \(\mathrm{AS}_4\)，应优先选择路由器 \(\mathrm R_1\) 离开 \(\mathrm{AS}_1\)。于是就把从 \(\mathrm R_1\) 离开 \(\mathrm{AS}_1\) 的 BGP 路由的属性 LOCAL-PREF 值设为 300，而%

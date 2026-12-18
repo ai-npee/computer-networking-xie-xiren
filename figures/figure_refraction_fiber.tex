@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.024cm,y=-.024cm,font=\fontsize{8.4bp}{11bp}\selectfont]
+\path[draw,fill=black!16] (15,35)--(66,35) arc[start angle=-90,end angle=90,x radius=8,y radius=32]--(15,99) arc[start angle=90,end angle=270,x radius=8,y radius=32]--cycle;
+\draw[fill=white] (68,67) ellipse (8 and 32);
+\draw[fill=white] (69,53)--(98,53) arc[start angle=-90,end angle=90,x radius=5,y radius=14]--(69,81);
+\draw (98,67) ellipse (5 and 14);
+\node at (43,17) {包层};\draw (43,22)--(43,35);
+\node at (102,23) {纤芯};\draw (98,30)--(86,53);
+\draw (131,38) rectangle (287,98) (131,55)--(287,55) (131,82)--(287,82);
+\draw[dashed] (162,13)--(162,82) (234,13)--(234,82);
+\draw[thick,->] (141,81)--(163,55)--(184,42);
+\draw[thick,->] (194,73)--(234,55)--(280,70);
+\draw (162,69) arc[start angle=90,end angle=138,radius=14] (162,41) arc[start angle=-90,end angle=-35,radius=14];
+\draw (234,41) arc[start angle=-90,end angle=-28,radius=14];
+\node at (227,12) {折射角};\draw (220,17)--(174,45);
+\node at (188,78) {入射角};\draw (179,76)--(164,68);
+\node[anchor=west] at (300,26) {包层（低折射率的媒体）};\draw (303,32)--(275,47);
+\node[anchor=west] at (310,65) {纤芯（高折射率的媒体）};\draw (310,69)--(288,70);
+\node[anchor=west] at (310,96) {包层（低折射率的媒体）};\draw (311,92)--(288,87);
+\end{tikzpicture}

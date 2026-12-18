@@ -1,0 +1,28 @@
+\begin{ProofVector}[x=1bp,y=1bp]{UE依次到位置1、2、3、4，起初使用TAL1所列TA1、TA2、TA3；到TA4后向MME报告，获得包含TA3与TA4的TAL2。}
+\foreach \x/\y/\id in {0/86/a,0/40/b,39/108/c,39/63/d,39/18/e,78/86/f,78/40/g,117/108/h,117/63/i,117/18/j,156/86/k,156/40/l}{
+ \coordinate (\id) at (\x,\y);\ProofHex[densely dotted]{\id}{26}
+ \ProofTower{tower\id}{\x,\y-7}{.54}
+}
+\foreach \group in {1}{
+\draw[line width=.65bp] (-26,86)--(-13,108.5)--(13,108.5)--(26,86)--(13,63.5)--(-13,63.5)--cycle;
+\draw[line width=.65bp] (-26,40)--(-13,62.5)--(13,62.5)--(26,40)--(52,40)--(65,18)--(52,-4.5)--(26,-4.5)--(13,17.5)--(-13,17.5)--cycle;
+\draw[line width=.65bp] (13,108.5)--(26,130.5)--(52,130.5)--(65,108.5)--(91,108.5)--(104,86)--(91,63.5)--(104,40)--(91,17.5)--(65,17.5)--(52,40)--(26,40)--(13,62.5)--(26,85.5)--cycle;
+\draw[line width=.65bp] (91,108.5)--(104,130.5)--(130,130.5)--(143,108.5)--(169,108.5)--(182,86)--(169,63.5)--(182,40)--(169,17.5)--(143,17.5)--(130,-4.5)--(104,-4.5)--(91,17.5)--(104,40)--(91,63.5)--(104,86)--cycle;
+}
+\node[inner sep=.1pt] at (-15,91) {TA$_1$};\node[inner sep=.1pt] at (13,24) {TA$_2$};\node[inner sep=.1pt] at (64,81) {TA$_3$};\node[inner sep=.1pt] at (138,82) {TA$_4$};
+\ProofPhone{ue}{1,68}
+\node[anchor=east,inner sep=.3pt] at (-2,71) {UE};
+\foreach \x/\y/\n in {9/71/❶,20/41/❷,81/69/❸,112/93/❹}{\node[inner sep=.2pt] (pos\y) at (\x,\y) {\ProofStepNumber{\n}};}
+\draw[->] (pos71)--(pos41);\draw[->] (pos41)--(pos69);\draw[->] (pos69)--(pos93);
+\draw[densely dashed,->] (pos93)--(202,121);\draw[densely dashed,<-] ([yshift=-2bp]pos93.center)--(202,109);
+\node[anchor=west,inner sep=.5pt] at (204,122) {UE 向 MME 发送 TA 更新报文};
+\node[anchor=west,inner sep=.5pt] at (204,109) {MME 向 UE 发送更新的 TAL$_2$};
+\node at (257,92) {UE 的跟踪区列表 TAL};
+\foreach \x/\idx/\ls in {206/1/{TA$_1$\\TA$_2$\\TA$_3$},284/2/{TA$_3$\\TA$_4$}}{
+ \draw (\x,36) rectangle ({\x+37},80);\draw (\x,66)--({\x+37},66);
+ \node at ({\x+18.5},73) {TAL$_{\idx}$};
+ \node[anchor=north,align=center,inner sep=2pt] at ({\x+18.5},66) {\ls};}
+\draw[->] (248,72)--node[above,inner sep=.6pt]{更新} (280,72);
+\node[align=center,anchor=north,inner sep=.6pt] at (225,34) {在位置\ProofStepNumber{❶}时\\在位置\ProofStepNumber{❷}时\\在位置\ProofStepNumber{❸}时};
+\node[align=center,anchor=north,inner sep=.6pt] at (302,34) {在位置\ProofStepNumber{❹}时};
+\end{ProofVector}

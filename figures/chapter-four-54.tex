@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.95cm,y=.63cm,font=\fontsize{7.65bp}{9.45bp}\selectfont,sub/.style={draw,fill=white,inner sep=2.65pt}]
+\draw[fill=black!6] (-1.24,4.39) rectangle (1.25,6.44);
+\node at (0,6.13) {路由选择处理机};
+\node[sub] (rp) at (0,5.61) {路由选择协议};
+\node[sub] (rt) at (0,4.95) {路由表};
+\draw[->] (rp.south)--(rt.north);
+\draw[fill=black!7] (-1.24,.59) rectangle (1.25,3.22);
+\draw[fill=white] (-.96,1.37) rectangle (.96,2.99);
+\node at (0,2.56) {分组处理};
+\node[sub] (ft) at (0,1.98) {转发表};
+\node at (0,.96) {交换结构};
+\draw[<->,double] (0,3.22)--(0,4.39);
+\draw[densely dotted] (-4.15,4.02)--(5.05,4.02);
+\foreach \x/\n/\d in {-2.66/输入端口/1,2.66/输出端口/-1}{
+ \foreach \y in {2.78,1.01}{
+  \draw[fill=black!8] (\x-1.22,\y-.32) rectangle (\x+1.22,\y+.33);
+  \node[above] at (\x,\y+.33) {\n};
+  \foreach \k/\offset in {1/-.80,2/0,3/.80}
+     \node[sub,minimum width=.48cm] (box\k) at (\x+\d*\offset,\y) {\k};
+  \draw[-latex] (\x-1.46,\y)--(\x-1.03,\y) (\x-.56,\y)--(\x-.25,\y) (\x+.24,\y)--(\x+.55,\y) (\x+1.03,\y)--(\x+1.40,\y);
+  \ifnum\d=1
+   \draw[densely dashed,-latex] (-1.24,5.64)--(-1.86,5.64)--(-1.86,\y+.27);
+   \draw[densely dashed,-latex] (ft.west)--(box3.south);
+  \fi
+ }
+ \node at (\x,1.89) {\(\vdots\)};
+}
+\draw[<->] (4.99,4.02)--(4.99,6.40) node[midway,fill=white,align=center] {路由选择、管理\\控制层面（软件）};
+\draw[<->] (4.99,.62)--(4.99,4.02) node[midway,fill=white,align=center] {分组转发\\数据层面（硬件）};
+\end{tikzpicture}

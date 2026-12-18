@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.020cm,y=-.020cm,font=\fontsize{8.5bp}{11bp}\selectfont]
+\draw[thick,fill=black!5] (184,12)--(208,28)--(208,199)--(184,214)--cycle;
+\draw[thick,fill=black!5] (400,28)--(424,12)--(424,214)--(400,199)--cycle;
+\node[align=center] at (196,116) {复\\用\\器};
+\node[align=center] at (412,116) {分\\用\\器};
+\node at (112,15) {光调制器};
+\node at (494,15) {光解调器};
+\node[draw,align=center] (leftgrid) at (51,114) {\(8\times2.5\) Gbit/s\\1310 nm};
+\node[draw,align=center] (rightgrid) at (566,114) {\(8\times2.5\) Gbit/s\\1310 nm};
+\foreach \i in {0,...,7}{
+ \pgfmathsetmacro\y{46+19*\i}
+ \pgfmathtruncatemacro\n{1550+\i}
+ \draw (88,\y)--(183,\y) (426,\y)--(531,\y);
+ \node[draw,fill=white,minimum width=6mm,minimum height=1.7mm,inner sep=0pt] at (115,\y) {};
+ \node[draw,fill=white,minimum width=6mm,minimum height=1.7mm,inner sep=0pt] at (498,\y) {};
+ \node at (95,\y-8) {\i};\node at (516,\y-8) {\i};
+ \node at (152,\y-8) {\n\ nm};\node at (454,\y-8) {\n\ nm};
+}
+\draw[->,semithick] (208,120)--(400,120);
+\foreach \x in {236,300,365}{\draw[fill=white,thick] (\x,111)--(\x,129)--(\x+17,120)--cycle;}
+\node at (276,75) {20 Gbit/s};\draw[->] (272,82)--(264,120);
+\node at (331,87) {EDFA};\draw[->] (323,93)--(308,112);
+\draw[<->] (244,141)--node[below]{120 km}(307,141);
+\draw[->] (leftgrid.east)--(83,114);\draw[->] (532,114)--(rightgrid.west);
+\end{tikzpicture}

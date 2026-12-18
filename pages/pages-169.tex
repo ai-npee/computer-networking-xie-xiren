@@ -1,0 +1,21 @@
+略是为了找出较好的路由而不是最佳路由。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于上述情况，边界网关协议 BGP 只能是力求\textbf{选择}出一条能够到达目的网络前缀且\textbf{比较好}的路由（不能兜圈子），而并非要\textbf{计算}出一条最佳路由。这里所说的 BGP 路由，是指经过哪些自治系统 AS 可以到达目的网络前缀。当然，这选择出的比较好的路由，也有时不严格地称为\textbf{最佳路由}。BGP 采用了\textbf{路径向量}(path vector)\textbf{路由选择协议}，它与距离向量协议（如 RIP）和链路状态协议（如 OSPF）都有很大的区别。
+\end{BookParagraph}
+\begin{BookRunInHeading}{BGP 路由}{topic_bgp_routes}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在一个自治系统 AS 中有两种不同功能的路由器，即\textbf{边界路由器}（或\textbf{边界网关}）和\textbf{内部路由器}。一个 AS 至少要有一个边界路由器和相邻 AS 的边界路由器直接相连。在讨论协议 BGP 时，应特别注意边界路由器的作用。正是由于有了边界路由器，AS 之间才能利用协议 BGP 交换可达性路由信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+当两个边界路由器（例如\bookfigref[a]{fig_bgp_external_internal}中的 \(\mathrm R_1\) 和 \(\mathrm R_2\)）进行通信时，必须先建立 TCP 连接（端口号为 179，TCP 连接将在第 5 章中学习），这种 TCP 连接又称为半永久性连接（即双方交换完信息后仍然保持着连接状态）。像 \(\mathrm R_1\) 和 \(\mathrm R_2\) 之间的这种连接称为 \textbf{eBGP 连接}，但通常就简称为 eBGP，e 表示外部 external。现在，边界路由器 \(\mathrm R_1\) 可通过 eBGP 向对等端 \(\mathrm R_2\) 发送 BGP 路由“\(\mathrm X,\ \mathrm{AS}_1,\ \mathrm R_1\)”，意思是“从 \(\mathrm R_1\) 经 \(\mathrm{AS}_1\) 可到达 X”。这样，通过 eBGP 连接，\(\mathrm{AS}_2\) 中的边界路由器 \(\mathrm R_2\) 就知道了到达 \(\mathrm{AS}_1\) 中的前缀 X 的 BGP 路由。
+\end{BookParagraph}
+\begin{BookFigure}{AS 之间的 eBGP 连接(a)和 AS 内部的 iBGP 连接(b)}{fig_bgp_external_internal}
+\bookinput{figures/chapter-four-45}
+\end{BookFigure}
+\begin{BookParagraph}
+但是，仅有边界路由器 \(\mathrm R_2\) 知道“到 \(\mathrm{AS}_1\) 的前缀 X 的 BGP 路由”是远远不够的。边界路由器 \(\mathrm R_2\) 应当把获得的 BGP 路由，再转发给 AS 内部的其他路由器。为此，协议 BGP 规定，在 AS 内部，两个路由器之间还需要建立 iBGP（也就是 \textbf{iBGP 连接}，i 表示内部 internal），iBGP 也使用 TCP 连接传送 BGP 报文。\bookfigref[b]{fig_bgp_external_internal}中表示边界路由器 \(\mathrm R_2\) 在三个 iBGP 连接上，向 \(\mathrm{AS}_2\) 内部的其他三个路由器转发自己收到的 BGP 路由。至此，\(\mathrm{AS}_2\) 内的所有路由器都知道了这条 BGP 路由信息。由此可见，协议 BGP 并非仅运行在 AS 之间，而且也要运行在 AS 的内部。
+\end{BookParagraph}
+\begin{BookParagraph}
+协议 BGP 规定，在一个 AS 内部所有的 iBGP 必须是\textbf{全连通的}。即使两个路由器之间没%

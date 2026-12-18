@@ -1,0 +1,25 @@
+绍 IP 电话的信令协议 H.323 和\textbf{会话发起协议} SIP。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{实时运输协议 RTP}{sec_media_rtp}
+\begin{BookParagraph}
+\textbf{实时运输协议} RTP (Real-time Transport Protocol) 是 IETF 的 AVT 工作组(Audio/Video Transport WG)开发的协议，现已成为互联网标准[RFC 3550，STD64] [RFC 3551，STD65]。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{RTP 为实时应用提供端到端的运输，但不提供任何服务质量的保证}。需要发送的多媒体数据块（音频/视频）经过压缩编码处理后，先送给 RTP 封装成为 RTP 分组（也可称为 RTP 报文\booknote{按惯例，在运输层或应用层的协议数据单元应当叫作报文。但相关 RFC 文档中都是使用 RTP packet 这一名词的。为了和 RFC 文档一致，这里也使用“RTP 分组”。下一节的 RTCP 也按同样方法处理。}）。RTP 分组装入运输层的 UDP 用户数据报后，再向下递交给 IP 层。RTP 现已成为互联网正式标准，并且已被广泛使用。RTP 同时也是 ITU-T 的标准（H.225.0）。实际上，RTP 是一个\textbf{协议框架}，因为它只包含了实时应用的一些共同功能。RTP 自己并不对多媒体数据块做任何处理，而只是向应用层提供一些附加的信息，让应用层知道应当如何进行处理。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_rtp_application_stack} 把 RTP 协议画在应用层。这是因为从应用开发者的角度看，RTP 应当是\textbf{应用层的一部分}。在应用程序的发送端，开发者必须编写用 RTP 封装分组的程序代码，然后把 RTP 分组交给 UDP 套接字接口。在接收端，RTP 分组通过 UDP 套接字接口进入应用层后，还要利用开发者编写的程序代码从 RTP 分组中把应用数据提取出来。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而 RTP 的名称又隐含地表示它是一个\textbf{运输层协议}。这样划分也是可以的，因为 RTP 封装了多媒体应用的数据块，并且由于 RTP 向多媒体应用程序提供了服务（如时间戳和序号），因此也可以把 RTP 看成是在 UDP 之上的一个\textbf{运输层子层的协议}。
+\end{BookParagraph}
+\begin{BookParagraph}
+RTP 还有两点值得注意。首先，RTP 分组只包含 RTP 数据，而控制是由另一个配套使用的 RTCP 协议提供的（这在下一节介绍）。其次，RTP 在端口号 1025 到 65535 之间选择一个未使用的偶数 UDP 端口号，而在同一次会话中的 RTCP 则使用下一个奇数 UDP 端口号。但端口号 5004 和 5005 则分别用作 RTP 和 RTCP 的默认端口号。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_rtp_header_fields} 给出了 RTP 分组的首部格式，下面进行简单的介绍。
+\end{BookParagraph}
+\begin{BookFigure}{RTP 分组的首部格式}{fig_rtp_header_fields}
+\input{figures/figure_rtp_header_fields}
+\end{BookFigure}

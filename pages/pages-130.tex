@@ -1,0 +1,20 @@
+样的小圆圈可以不必画出。
+\end{BookParagraph}
+\begin{BookFigure}{需要 IP 地址的地方用小圆圈表示}{fig_interfaces_have_ip_addresses}
+\bookinput{figures/chapter-four-14}
+\end{BookFigure}
+\begin{BookParagraph}
+我们应当注意到：
+\end{BookParagraph}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+\item 在同一个局域网上的主机或路由器的 IP 地址中的\textbf{网络前缀必须是同样的}，即必须具有\textbf{同样的网络号}。
+\item 图中的网络地址（用粗体字加下画线表示）里面的主机号必定是全 0。例如，\(\mathrm{LAN}_1\) 的网络地址 1.1.1.0/29 = \underline{00000001 00000001 00000001 00000}000，在二进制表示的 IP 地址中，前 29 位有下画线的数字是网络前缀，最后 3 位为主机号，是全 0。
+\item \bookfigref{fig_interfaces_have_ip_addresses}中的所有设备都有自己的 MAC 地址（都未画出）。请注意，图中以太网交换机连线上画出的小圆圈，是主机或路由器的 IP 地址，并不是以太网交换机的 IP 地址。以太网交换机是链路层设备，只有 MAC 地址。
+\item 用以太网交换机（它只在链路层工作）连接的几个网段合起来仍然是一个局域网，只使用同样的网络前缀，例如 \(\mathrm{LAN}_2\)。
+\item 路由器总是具有两个或两个以上的 IP 地址。即路由器每个接口的 IP 地址的\textbf{网络前缀都不同}。
+\item 当两个路由器直接相连时（例如通过一条租用线路），在连线两端的接口处，可以分配也可以不分配 IP 地址。如分配了 IP 地址，则这一段连线就构成了一种只包含一段线路的特殊“网络”（如图中的 \(\mathrm N_1\)、\(\mathrm N_2\) 和 \(\mathrm N_3\)）。之所以叫作“网络”，是因为它有 IP 地址。这种网络仅需两个 IP 地址，因此这里就使用了/31 地址块。这种地址块专门为点对点链路的两端使用[RFC 3021]，主机号（只有 1 位）可以是 0 或 1。但为了节省 IP 地址资源，对于点对点链路构成的特殊“网络”，现在也常常不分配 IP 地址。通常把这样的特殊网络叫作\textbf{无编号网络}(unnumbered network)或\textbf{匿名网络}(anonymous network)[COME06]。
+\end{itemize}
+\end{BookSubsection}
+\begin{BookSubsection}{IP 地址与 MAC 地址}{sec_ip_and_mac_addresses}
+\begin{BookParagraph}
+在学习 IP 地址时，很重要的一点就是要弄懂主机的 IP 地址与 MAC 地址的区别。在局域网中，由于 MAC 地址已固化在网卡上的 ROM 中，因此常常将 MAC 地址称为\textbf{硬件地址}或\textbf{物理地址}。在本书中，物理地址、硬件地%

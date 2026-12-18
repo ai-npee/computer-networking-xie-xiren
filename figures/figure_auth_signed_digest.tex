@@ -1,0 +1,45 @@
+\begin{tikzpicture}[authdiagram]
+  \pic[scale=.43] at (-7.06,2.17) {doccomputer};
+  \pic[scale=.43] at (4.36,2.17) {doccomputer};
+  \node[left,inner sep=1.4pt] at (-7.32,2.16) {A};
+  \node[left,inner sep=1.4pt] at (4.08,2.16) {B};
+  \node[authpacket] (Xa) at (-6.93,1.31) {报文 \(X\)};
+  \node[authconcat] (pa) at (-3.83,1.31) {\(+\)};
+  \node[above,left,inner sep=1.2pt] at (-3.99,1.55) {拼接};
+  \node[authdark,anchor=west] (Ma) at (-3.17,1.31) {MAC};
+  \node[above,align=center,inner sep=1.1pt] at (Ma.north) {已签名的非固定长度\\的报文鉴别码};
+  \node[authpacket,anchor=west] (Xe) at (Ma.east) {报文 \(X\)};
+  \node[authcloud] (net) at (.92,1.31) {发送};
+  \node[above,align=center,inner sep=1.1pt] at (net.north) {不安全的\\互联网};
+  \node[authdark,anchor=west] (Mr) at (2.52,1.31) {MAC};
+  \node[authpacket,anchor=west] (Xb) at (Mr.east) {报文 \(X\)};
+  \node[authengine] (Hs) at (-7.02,-1.20) {\(H(X)\)};
+  \node[authengine] (Ds) at (-5.44,-1.20) {\(D\) 运算};
+  \node[authdark] (Ms) at (-3.83,-1.20) {MAC};
+  \pic[scale=.77] at (-4.98,.13) {booksecuritykey};
+  \draw (-5.12,-.18) rectangle (-4.84,.25);
+  \node[left,inner sep=2.3pt] at (-5.11,.08) {A 的私钥};
+  \node[authengine] (Ev) at (2.98,-.13) {\(E\) 运算};
+  \pic[scale=.74] at (1.79,-.03) {booksecuritykey};
+  \node[left,inner sep=1.3pt] at (1.66,-.10) {A 的公钥};
+  \node[authengine] (Hb) at (5.74,-1.20) {\(H(X)\)};
+  \node[authengine] (Hv) at (2.98,-1.20) {\(H(X)\)};
+  \node[authcompare] (cv) at (4.30,-1.20) {\(\stackrel{?}{=}\)};
+  \node[above,inner sep=1.15pt] at (cv.north) {比较};
+  \node[below,align=center,inner sep=1.25pt] at (Hs.south) {固定长度\\散列};
+  \node[below,align=center,inner sep=1.25pt] at (Ms.south) {已签名的非固定长度\\的报文鉴别码};
+  \node[below,align=center,inner sep=1.25pt] at (Hv.south) {固定长度\\散列};
+  \node[below,align=center,inner sep=1.25pt] at (Hb.south) {固定长度\\散列};
+  \draw[->,semithick] (Xa.east)--(pa.west) (pa.east)--(Ma.west);
+  \draw[->,semithick] (Xe.east)--(net.west) (net.east)--(Mr.west);
+  \coordinate (pairbase) at (0,.76);
+  \draw[<->] (Ma.west |- pairbase)--(Xe.east |- pairbase)
+    node[midway,fill=white,inner sep=.8pt] {扩展的报文};
+  \draw[->] (Xa.south)--(Hs.north) node[midway,left,align=center,inner sep=1.4pt] {散列\\运算};
+  \draw[->] (-5.44,-.02)--(Ds.north);
+  \draw[->] (Hs.east)--(Ds.west) (Ds.east)--(Ms.west) (Ms.north)--(pa.south);
+  \draw[->] (Mr.south)--(Ev.north) (Ev.south)--(Hv.north);
+  \draw[->] (Xb.east)--(5.74,1.31)--(Hb.north)
+    node[midway,right,align=center,inner sep=1.4pt] {散列\\运算};
+  \draw[->] (Hv.east)--(cv.west) (Hb.west)--(cv.east);
+\end{tikzpicture}

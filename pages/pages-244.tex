@@ -1,0 +1,24 @@
+\begin{BookParagraph}
+采用快重传算法可以\textbf{让发送方尽早知道发生了个别报文段的丢失}。快重传算法首先要求接收方不要等待自己发送数据时才进行捎带确认，而是要\textbf{立即发送确认}，即使收到了\textbf{失序的报文段}也要立即发出对已收到的报文段的重复确认。如\bookfigref{fig_tcp_fast_retransmit}所示，接收方收到了 \(\mathrm M_1\) 和 \(\mathrm M_2\) 后都分别及时发出了确认。现假定接收方没有收到 \(\mathrm M_3\) 但却收到了 \(\mathrm M_4\)。本来接收方可以什么都不做。但按照快重传算法，\textbf{接收方必须立即发送对 \(\mathrm M_2\) 的重复确认}，以便让发送方及早知道接收方没有收到报文段 \(\mathrm M_3\)。发送方接着发送 \(\mathrm M_5\) 和 \(\mathrm M_6\)。接收方收到后也仍要再次分别发出对 \(\mathrm M_2\) 的重复确认。这样，发送方共收到了接收方的 4 个对 \(\mathrm M_2\) 的确认，其中后 3 个都是重复确认。快重传算法规定，发送方只要\textbf{一连收到 3 个重复确认}，就可知道现在并未出现网络拥塞，而只是接收方少收到一个报文段 \(\mathrm M_3\)，因而\textbf{立即进行重传} \(\mathrm M_3\)（即“快重传”）。使用快重传可以使整个网络的吞吐量提高约 20\%。
+\end{BookParagraph}
+\begin{BookFigure}{快重传的示意图}{fig_tcp_fast_retransmit}
+\input{figures/figure_tcp_fast_retransmit}
+\end{BookFigure}
+\begin{BookParagraph}
+因此，在\bookfigref{fig_tcp_cwnd_evolution}中的点\bookplotref{point_tcp_cwnd_four}，发送方知道现在只是丢失了个别的报文段。于是不启动慢开始，而是执行\textbf{快恢复}算法。这时，发送方第 2 次调整门限值，使 \(\mathrm{ssthresh}=\mathrm{cwnd}/2=8\)，同时设置拥塞窗口 \(\mathrm{cwnd}=\mathrm{ssthresh}=8\)（见\bookfigref{fig_tcp_cwnd_evolution}中的点\bookplotref{point_tcp_cwnd_five}），并开始执行拥塞避免算法。
+\end{BookParagraph}
+\begin{BookParagraph}
+在\bookfigref{fig_tcp_cwnd_evolution}中还标注有“TCP Reno 版本”，表示区别于老的 TCP Tahao 版本。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，也有的快恢复实现是把快恢复开始时的拥塞窗口 cwnd 值再增大一些（增大 3 个报文段的长度），即等于新的 \(\mathrm{ssthresh}+3\times\mathrm{MSS}\)。这样做的理由是：既然发送方收到 3 个重复的确认，就表明有 3 个分组已经离开了网络。这 3 个分组不再消耗网络的资源而是停留在接收方的缓存中（接收方发送出 3 个重复的确认就证明了这个事实）。可见现在网络中并不是堆积了分组而是减少了 3 个分组。因此可以适当把拥塞窗口扩大些。
+\end{BookParagraph}
+\begin{BookParagraph}
+从\bookfigref{fig_tcp_cwnd_evolution}可以看出，在拥塞避免阶段，拥塞窗口是按照线性规律增大的，这就是前面提到过的\textbf{加法增大} AI。而一旦出现超时或 3 个重复的确认，就要把门限值设置为当前拥塞窗口值的一半，并大大减小拥塞窗口的数值。这常称为“\textbf{乘法减小}”MD (Multiplicative Decrease)。二者合在一起就是所谓的 AIMD 算法。
+\end{BookParagraph}
+\begin{BookParagraph}
+采用这样的拥塞控制方法使得 TCP 的性能有明显的改进[STEV94][RFC 5681]。
+\end{BookParagraph}
+\begin{BookParagraph}
+根据以上所述，TCP 的拥塞控制可以归纳为\bookfigref{fig_tcp_congestion_flowchart}的流程图。这个流程图就比\bookfigref{fig_tcp_cwnd_evolution}所示的特例要更加全面些。例如，\bookfigref{fig_tcp_cwnd_evolution}没有说明在慢开始阶段如果出现了超时（即出现了网络拥塞）或出现 3-ACK，发送方应采取什么措施。但从\bookfigref{fig_tcp_congestion_flowchart}的流程图就可以很明确地知道发送方应采取的措施。
+\end{BookParagraph}

@@ -1,0 +1,27 @@
+\begin{BookSafetyNote}
+上一页身份冒充操作示例的结尾未照录，以下接原书的防御性讨论。
+\end{BookSafetyNote}
+\begin{BookParagraph}
+那么，有没有可靠的方法来获得 B 的公钥，并且能确信公钥是真的？
+\end{BookParagraph}
+\begin{BookParagraph}
+有一种非常可靠的方法，就是公司 A 派人亲自去公司 B，直接向公司 B 索要其公钥。这样拿到的 B 的公钥当然是可信任的。但这种很不方便的办法显然不能普遍推广使用。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在流行的办法，这就是找一个可信任的第三方机构（第三方机构既不是需要 B 的公钥的公司 A，也不是拥有公钥的公司 B），给拥有公钥的实体发一个具有数字签名的\textbf{数字证书}(digital certificate)，有时也可简称为\textbf{证书}。数字证书就是对公钥与其对应的实体（人或机器）进行\textbf{绑定}(binding)一个证明。因此它常称为\textbf{公钥证书}。这种签发证书的机构就叫作\textbf{认证中心} CA (Certification Authority)，它由政府或知名公司出资建立（这样就可以得到大家的信任）。每个证书中写有公钥及其拥有者的标识信息（人名、地址、电子邮件地址或 IP 地址等）。更重要的是，证书中有 CA 使用自己私钥的\textbf{数字签名}，这就是认证中心 CA 把 B 的未签名的证书进行散列函数运算，再用 CA 的私钥对散列值进行 \(D\) 运算（也就是\textbf{对散列值进行签名}）。这样就得到了 CA 的数字签名。把 \underline{CA 的数字签名和未签名的 B 的证书放在一起}，就最后构成了\underline{已签名的 B 的数字证书}（如\bookfigref{fig_security_cert_sign} 所示）。图中的数字证书只给出了最重要的几个项目。这样的证书无法伪造。任何用户都可从可信任的地方（如代表政府的报纸）获得认证中心 CA 的公钥，以验证证书的真伪。这种数字证书是公开的，不需要加密。现在我国的认证中心已有不少，例如，在金融领域，\textbf{中国金融认证中心} CFCA (China Financial Certification Authority)是由中国人民银行牵头，联合 14 家全国性商业银行共同建立的金融认证机构，其权威性是毋庸置疑的。在国际上，威瑞信公司 VeriSign 是发行数字证书产品的一家具有权威性的公司。
+\end{BookParagraph}
+\begin{BookFigure}{已签名的 B 的数字证书的产生过程}{fig_security_cert_sign}
+\input{figures/figure_security_cert_sign}
+\end{BookFigure}
+\begin{BookParagraph}
+公司 A 拿到 B 的数字证书后，可以对 B 的数字证书的真实性进行核实。A 使用数字证书上给出的 CA 的公钥，对数字证书中 CA 的数字签名进行 \(E\) 运算，得出一个数值。再对 B 的数字证书（把 CA 的数字签名除外的部分）进行散列运算，又得出一个数值。比较这两个数值。若一致，则数字证书是真的。当 A 收到包含有 B 的数字签名的订货单时，也能用类似的方法，对订单的真实性进行核实（使用 B 的数字证书中给出的 B 的公钥）。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了使 CA 发布的数字证书在各行各业中能够通用，数字证书的格式就必须标准化。为此，ITU-T 制定了 X.509 协议标准，后来 IETF 采用了现在的版本，即 X.509 V3 [RFC 5280]，作为互联网的建议标准（147 页）。X.509 又称为互联网\textbf{公钥基础结构} PKI (Public Key Infrastructure)。
+\end{BookParagraph}
+\begin{BookParagraph}
+X.509 规定了一个数字证书必须包括以下这些重要字段：
+\end{BookParagraph}
+\begin{BookCertificateFields}
+\item X.509 的版本
+\item 数字证书名称及序列号

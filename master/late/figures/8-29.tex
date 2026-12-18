@@ -1,0 +1,10 @@
+\begin{ProofVector}[x=17.25bp,y=15.3bp]{时间为横坐标、累计分组数为纵坐标。发送在整数时刻1至8每次增加1；到达数分别在8时为1、9时为2、12时为5、15时为7、16时为8。}
+\draw[->] (0,0)--(16.85,0) node[right,inner sep=0.5pt] {$t$};
+\draw[->] (0,0)--(0,8.48) node[right,inner sep=1.3pt] {分组数};
+\foreach \p in {1,...,16}{\draw (\p,-.10)--(\p,.10);\node[below,inner sep=1.9pt] at (\p,-.10) {\p};}
+\foreach \p in {1,...,8}{\draw (-.10,\p)--(.10,\p);\node[left,inner sep=1.2pt] at (-.10,\p) {\p};}
+\draw[line width=.62bp] (0,0)--(1,0) \foreach \p in {1,...,7}{-- (\p,\p) -- ({\p+1},\p)} -- (8,8.14);
+\draw[line width=.62bp] (8,0)--(8,1)--(9,1)--(9,2)--(12,2)--(12,5)--(15,5)--(15,7)--(16,7)--(16,8.16);
+\draw[-{Stealth[length=4bp]}] (3.45,5.30) node[above left,inner sep=0.3pt]{发送的分组} -- (4.93,4.39);
+\draw[-{Stealth[length=4bp]}] (9.62,4.47) node[above left,inner sep=0.3pt]{到达的分组} -- (11.95,2.97);
+\end{ProofVector}

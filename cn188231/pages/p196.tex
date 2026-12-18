@@ -1,0 +1,16 @@
+% PDF physical 207, original printed 196.
+\cnStartFragmentPage{196}
+\begin{cnContinuation}\textbf{段值}（又称为\textbf{匹配字段}）、\textbf{计数器}和\textbf{动作}。下面解释这三个字段的意思。\end{cnContinuation}
+\begin{cnFigure}{OpenFlow 1.0 版本的流表和分组的首部匹配字段}{fig:cn-openflow-match-fields}\input{cn188231/figures/fig4-72}\end{cnFigure}
+\textbf{首部字段值：}这是一组字段，用来使入分组（incoming packet）的对应首部与之相匹配，因此又称为\textbf{匹配字段}。匹配不上的分组就被丢弃，或发送到远程控制器做更多的处理。图\,\ref{fig:cn-openflow-match-fields} 所示的匹配字段有 11 个项目涉及三个层次的首部。这就是说，OpenFlow 的匹配抽象与我们以前讲过的分层的原则明显不同。在 OpenFlow 交换机中，既可以处理链路层的帧，也可以处理网络层的 IP 分组和运输层的报文。
+
+\textbf{计数器：}这是一组计数器，可包括已经与该表项匹配的分组数量，以及从该表项上次更新到现在经历的时间。
+
+\textbf{动作：}这是一组动作，例如，当分组匹配某个流表项时把分组转发到指明的端口，或丢弃该分组，或把分组进行复制后再从多个端口转发出去，或重写分组的首部字段（第二、三和四层的首部字段）。
+
+为了更好地理解流表的匹配与动作，我们讨论下面几个例子[KURO17]。图\,\ref{fig:cn-openflow-match-network} 给出的简单网络有 6 台主机（$\mathrm{H}_1\sim\mathrm{H}_6$），其 IP 地址标注在主机旁边，还有 3 台分组交换机（$\mathrm{S}_1\sim\mathrm{S}_3$）。每台交换机有 4 个端口（即接口，编号为 1 至 4）。还有 1 台 OpenFlow 控制器来控制这些分组交换机的“匹配 + 动作”。
+\begin{cnFigure}{OpenFlow “匹配 + 动作”网络}{fig:cn-openflow-match-network}\input{cn188231/figures/fig4-73}\end{cnFigure}
+\begin{cnMinor}{简单转发的例子}
+我们设定的转发规则是：来自 $\mathrm{H}_5$ 或 $\mathrm{H}_6$ 发往 $\mathrm{H}_3$ 或 $\mathrm{H}_4$ 的分组，都先从 $\mathrm{S}_3$ 转发到 $\mathrm{S}_1$，然后再从 $\mathrm{S}_1$ 转发到 $\mathrm{S}_2$，但不通过 $\mathrm{S}_3$ 到 $\mathrm{S}_2$ 的链路。根据这个转发规则，可以得出交换机 $\mathrm{S}_3$ 的流表项是：
+\end{cnMinor}
+\cnEndFragmentPage

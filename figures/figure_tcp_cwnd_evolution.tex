@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.373cm,y=.139cm,line width=.46pt,font=\fontsize{7.6bp}{10bp}\selectfont,>=stealth]
+  \draw[->] (0,0)--(27.25,0) node[right,inner sep=2pt]{往返时延 RTT};
+  \draw[->] (0,0)--(0,26.40) node[above,inner sep=1.5pt]{拥塞窗口 cwnd};
+  \foreach \x in {0,2,...,24}{\node[below,inner sep=1pt] at (\x,0) {\x};}
+  \foreach \y in {0,4,8,12,16,24}{\node[left,inner sep=1.5pt] at (0,\y) {\y};}
+  \draw[densely dotted] (0,8)--(22,8) (0,12)--(17,12) (0,16)--(21,16)
+    (0,24)--(12,24) (4,0)--(4,16) (12,0)--(12,24)
+    (17,0)--(17,12) (21,0)--(21,16) (22,0)--(22,8);
+  \draw (0,1)--(1,2)--(2,4)--(3,8)--(4,16)--(5,17)--(6,18)--(7,19)--(8,20)--(9,21)--(10,22)--(11,23)--(12,24)
+    --(13,1)--(14,2)--(15,4)--(16,8)--(17,12)--(18,13)--(19,14)--(20,15)--(21,16)
+    --(22,8)--(23,9)--(24,10)--(25,11)--(26,12);
+  \foreach \x/\y in {0/1,1/2,2/4,3/8,4/16,5/17,6/18,7/19,8/20,9/21,10/22,11/23,12/24,13/1,14/2,15/4,16/8,17/12,18/13,19/14,20/15,21/16,22/8,23/9,24/10,25/11,26/12}{
+    \fill (\x,\y) circle (1.35pt);
+  }
+  \node[above,inner sep=1pt] at (3.92,16.64) {\BookPlotPoint{point_tcp_cwnd_one}};
+  \node[above right,inner sep=1pt] at (12.11,24.40) {\BookPlotPoint{point_tcp_cwnd_two}};
+  \node[above left,inner sep=1pt] at (16.88,12.35) {\BookPlotPoint{point_tcp_cwnd_three}};
+  \node[above left,inner sep=1pt] at (20.96,16.51) {\BookPlotPoint{point_tcp_cwnd_four}};
+  \node[below,inner sep=1pt] at (21.90,7.35) {\BookPlotPoint{point_tcp_cwnd_five}};
+  \node[draw,fill=white,inner sep=2.4pt] (slowone) at (-3.7,3.10) {慢开始};
+  \draw[->] (slowone.east)--(-.36,1.42);
+  \node[draw,fill=white,inner sep=2.4pt] (slowtwo) at (9.87,3.48) {慢开始};
+  \draw[->] (slowtwo.east)--(12.65,1.56);
+  \node[align=right,inner sep=1pt] (first) at (-3.22,15.89) {ssthresh\\的初始值};
+  \draw[->] (first.east)--(-1.28,16);
+  \node[above,rotate=30,inner sep=1pt] at (7.23,19.94) {拥塞避免};
+  \node[above,rotate=30,inner sep=1pt] at (18.15,13.92) {拥塞避免};
+  \node[above,rotate=30,inner sep=1pt] at (23.62,10.12) {拥塞避免};
+  \node[right,inner sep=1pt] at (13.00,25.80) {超时（网络发生拥塞，执行慢开始算法）};
+  \node[right,inner sep=1pt] (adjustfirst) at (12.83,23.92) {第1次调整 ssthresh};
+  \draw[->] (adjustfirst.south)--(13.98,12.14);
+  \node[right,inner sep=1pt] at (21.52,18.33) {3-ACK（执行快恢复算法）};
+  \node[right,inner sep=1pt] at (26.56,12.57) {TCP Reno 版本};
+  \node[right,inner sep=1pt] (adjustsecond) at (22.80,4.75) {第2次调整 ssthresh};
+  \draw[->] (adjustsecond.north)--(24.28,8.70);
+\end{tikzpicture}

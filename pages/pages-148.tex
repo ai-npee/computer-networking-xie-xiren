@@ -1,0 +1,25 @@
+主机发出的询问。收到此报文的主机必须给源主机或路由器发送 ICMP 回送回答报文。这种询问报文用来测试目的站是否可达以及了解其有关状态。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{时间戳请求或时间戳回答}\quad 在 ICMP 时间戳请求报文发出后，就能够收到对方响应的 ICMP 时间戳回答报文。利用在报文中记录的时间戳（如报文的发送时间和接收时间），发送方很容易计算出当前网络的往返时延。
+\end{BookRunInItem}
+\end{BookItems}
+\end{BookSubsection}
+\begin{BookSubsection}{ICMP 的应用举例}{sec_icmp_examples}
+\begin{BookParagraph}
+ICMP 的一个重要应用就是分组网间探测 \textbf{PING} (Packet InterNet Groper)，用来测试两台主机之间的连通性。PING 使用了 ICMP 回送请求与回送回答报文。PING 是应用层直接使用网络层 ICMP 的一个例子。它没有通过运输层的 TCP 或 UDP。
+\end{BookParagraph}
+\begin{BookParagraph}
+Windows 操作系统的用户可在接入互联网后转入 MS DOS（点击“开始”，点击“运行”，再键入“cmd”）。看见屏幕上的提示符后，就键入“ping hostname”（这里的 hostname 是要测试连通性的主机名或它的 IP 地址），按回车键后就可看到结果。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_icmp_ping_output}给出了从南京的一台 PC 到新浪网的邮件服务器 mail.sina.com.cn 的连通性的测试结果。PC 一连发出 4 个 ICMP 回送请求报文。如果邮件服务器 mail.sina.com.cn 正常工作而且响应这个 ICMP 回送请求报文（有的主机为了防止恶意攻击就不理睬外界发送过来的这种报文），那么它就发回 ICMP 回送回答报文。由于往返的 ICMP 报文上都有时间戳，因此很容易得出往返时间。最后显示出的是统计结果：发送到哪个机器（IP 地址），发送的、收到的和丢失的分组数（但不给出分组丢失的原因），以及往返时间的最小值、最大值和平均值。从得到的结果可以看出，第三个测试分组丢失了。
+\end{BookParagraph}
+\begin{BookFigure}{用 PING 测试主机的连通性}{fig_icmp_ping_output}
+\bookinput{figures/chapter-four-30}
+\end{BookFigure}
+\begin{BookParagraph}
+另一个非常有用的应用是 traceroute（这是 UNIX 操作系统中的命令），用来跟踪一个分组从源点到终点的路径。在 Windows 操作系统中这个命令是 tracert。下面简单介绍这个命令的工作原理。
+\end{BookParagraph}
+\begin{BookParagraph}
+traceroute 从源主机向目的主机发送一连串的 IP 数据报，数据报中封装的是无法交付的 UDP 用户数据报\booknote{无法交付的 UDP 用户数据报使用了非法的端口号（见下一章\bookreftext{sec_udp_header}{5.2.2 节}）。}。第一个数据报 \(\mathrm P_1\) 的生存时间 TTL 设置为 1。当 \(\mathrm P_1\) 到达路径上的第一个%

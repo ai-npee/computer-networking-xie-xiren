@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.4bp}{11bp}\selectfont,
+sysmodem/.pic={\draw[fill=black!12] (-20,-4)--(-8,-12)--(24,-12)--(24,4)--(13,12)--(-20,12)--cycle;\draw (-20,-4)--(13,-4)--(13,12) (13,-4)--(24,-12);\foreach \a in {-11,-4,3}{\fill[black!55] (\a,5) circle [radius=.9];}},
+sysbox/.pic={\path[draw,fill=black!6] (-27,-17)--(-22,-22)--(30,-22)--(30,17)--(25,23)--(-27,23)--cycle;\draw[fill=white] (-27,-17) rectangle (25,23);\draw (25,-17)--(30,-22);}]
+\input{figures/figure_network_endpoint_symbols}
+\draw[<->] (20,12)--node[fill=white,inner sep=3pt]{数据通信系统}(545,12);
+\draw[thick] (68,76)--(113,76) (154,76)--(221,76) (341,76)--(408,76) (449,76)--(510,76);
+\pic[scale=1.5] at (63,70) {bookendpoint};\pic at (136,76) {sysmodem};
+\pic at (430,76) {sysmodem};\pic[scale=1.5] at (514,70) {bookendpoint};
+\node[draw,cloud,cloud puff arc=112,cloud puffs=10,minimum width=26mm,minimum height=12mm,fill=white,align=center] (phonecloud) at (282,79) {公用电话网};
+\foreach \x/\text in {22/输入汉字,104/数字比特流,188/模拟信号,375/模拟信号,483/数字比特流,552/显示汉字}{\node at (\x,42) {\text};}
+\foreach \x/\text in {63/计算机,136/调制解调器,430/调制解调器,514/计算机}{\node at (\x,106) {\text};}
+\foreach \x in {87,264,456}{\draw (\x,63)--++(5,0)--++(0,-7)--++(6,0)--++(0,7)--++(6,0)--++(0,-7)--++(6,0)--++(0,7)--++(6,0)--++(0,-7)--++(6,0)--++(0,7)--++(6,0);}
+\draw[domain=0:37,samples=83,thin] plot (\x+166,{62+5*sin(\x*58)});
+\draw[domain=0:37,samples=83,thin] plot (\x+351,{62+5*sin(\x*58)});
+\draw[<->] (20,147)--node[fill=white,inner sep=2.5pt]{源系统}(211,147);
+\draw[<->] (211,147)--node[fill=white,inner sep=2.5pt]{传输系统}(361,147);
+\draw[<->] (361,147)--node[fill=white,inner sep=2.5pt]{目的系统}(551,147);
+\draw[densely dotted] (211,78)--(211,204) (361,79)--(361,204);
+\foreach \x/\word in {65/源点,155/发送器,285/传输系统,420/接收器,508/终点}{\pic at (\x,202) {sysbox};\node at (\x,203) {\word};}
+\foreach \start/\end/\name in {3/38/{输入\\信息},95/128/{输入\\数据},184/258/发送的信号,313/393/接收的信号,449/481/{输出\\数据},538/575/{输出\\信息}}{
+ \draw[->] (\start,204)--node[below,align=center,inner sep=1.5pt]{\name}(\end,204);
+}
+\end{tikzpicture}

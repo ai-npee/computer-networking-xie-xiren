@@ -1,0 +1,59 @@
+\begin{tikzpicture}[x=.95cm,y=.91cm,font=\fontsize{8.25bp}{10bp}\selectfont,>=stealth,line width=.45pt]
+  \tikzset{ftpProcess/.style={draw,ellipse,fill=white,align=center,minimum width=1.80cm,minimum height=.48cm,inner sep=1.1pt}}
+  \path[draw,fill=black!9] (-3.87,-1.23) rectangle (-1.62,2.00);
+  \path[draw,fill=black!9] (3.62,-1.23) rectangle (5.90,1.22);
+  \node[ftpProcess] (ui) at (-2.75,1.54) {用户界面};
+  \node[ftpProcess] (cpc) at (-2.75,.53) {控制进程};
+  \node[ftpProcess] (dpc) at (-2.75,-.63) {数据传送\\进程};
+  \node[ftpProcess] (cps) at (4.74,.53) {控制进程};
+  \node[ftpProcess] (dps) at (4.74,-.63) {数据传送\\进程};
+  \draw[semithick,->] (ui.south)--(cpc.north);
+  \draw[semithick] (cpc.south)--(dpc.north) (cps.south)--(dps.north);
+  \draw[<->,semithick] (cpc.east)--(cps.west);
+  \draw[<->,semithick] (dpc.east)--(dps.west);
+  \path[draw,fill=white]
+    (-.72,-.22) .. controls (-1.01,-.12) and (-.94,.09) .. (-.74,.18)
+    .. controls (-.81,.39) and (-.63,.57) .. (-.49,.54)
+    .. controls (-.53,.74) and (-.35,.84) .. (-.21,.79)
+    .. controls (-.15,1.02) and (.16,1.01) .. (.27,.91)
+    .. controls (.41,1.18) and (.67,1.11) .. (.79,.97)
+    .. controls (1.01,1.22) and (1.27,1.08) .. (1.33,.90)
+    .. controls (1.52,1.20) and (1.80,1.06) .. (1.87,.86)
+    .. controls (2.10,.98) and (2.32,.80) .. (2.34,.64)
+    .. controls (2.58,.67) and (2.78,.50) .. (2.68,.31)
+    .. controls (2.93,.22) and (2.95,.02) .. (2.76,-.08)
+    .. controls (2.93,-.20) and (2.82,-.53) .. (2.60,-.53)
+    .. controls (2.65,-.77) and (2.44,-.91) .. (2.27,-.85)
+    .. controls (2.30,-1.04) and (2.06,-1.16) .. (1.87,-1.04)
+    .. controls (1.78,-1.23) and (1.51,-1.29) .. (1.40,-1.12)
+    .. controls (1.22,-1.36) and (.89,-1.36) .. (.75,-1.19)
+    .. controls (.59,-1.42) and (.30,-1.34) .. (.18,-1.17)
+    .. controls (-.04,-1.31) and (-.32,-1.13) .. (-.33,-.94)
+    .. controls (-.54,-1.05) and (-.76,-.85) .. (-.67,-.68)
+    .. controls (-.88,-.63) and (-.93,-.43) .. (-.77,-.35)--cycle;
+  \node at (.94,-.13) {互联网};
+  \node (control) at (.90,1.58) {TCP 控制连接};
+  \node (data) at (.99,-1.80) {TCP 数据连接};
+  \draw (control.south west)--(-1.07,.54) (control.south east)--(3.04,.54);
+  \draw (data.north west)--(-.88,-.63) (data.north east)--(3.09,-.63);
+  \node[below] at (-2.74,-1.28) {FTP 客户端};
+  \node[below] at (4.72,-1.28) {FTP 服务器端};
+  \tikzset{disk/.pic={
+    \path[draw,fill=black!14] (-.39,0) arc (180:360:.39cm and .12cm)--(.39,-.75)
+      arc (0:-180:.39cm and .12cm)--cycle;
+    \draw[fill=white] (0,0) ellipse (.39cm and .12cm);
+  }}
+  \pic at (-5.01,-.30) {disk}; \pic at (7.04,-.30) {disk};
+  \draw[<->] (-4.60,-.64)--(dpc.west) (dps.east)--(6.61,-.64);
+  \path[draw,fill=black!14] (-5.02,1.51) rectangle (-4.56,1.85);
+  \draw (-5.00,1.55) rectangle (-4.58,1.81) (-4.79,1.51)--(-4.79,1.44) (-5.01,1.44)--(-4.57,1.44);
+  \draw[<->] (-4.56,1.65)--(ui.west);
+  \fill[black!72] (-5.32,1.81) circle (.12cm);
+  \path[fill=black!56] (-5.49,1.60)
+    .. controls (-5.44,1.75) and (-5.31,1.75) .. (-5.23,1.57)
+    --(-5.12,1.26)--(-5.28,1.20)--(-5.45,1.38)--cycle;
+  \draw[line width=2pt,black!75] (-5.29,1.51)--(-5.12,1.41)--(-4.96,1.46)
+    (-5.27,1.20)--(-5.03,1.17)--(-4.99,.86);
+  \draw (-5.56,1.48)--(-5.52,1.14)--(-5.17,1.14) (-5.41,1.13)--(-5.41,.94)
+     (-5.41,.94)--(-5.62,.79) (-5.41,.94)--(-5.21,.79);
+\end{tikzpicture}

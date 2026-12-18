@@ -1,0 +1,26 @@
+\begin{BookRunInHeading}{利用率}{head_utilization}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+\textbf{利用率}有信道利用率和网络利用率两种。信道利用率指出某信道有百分之几的时间是被利用的（有数据通过）。完全空闲的信道的利用率是零。网络利用率则是全网络的信道利用率的加权平均值。信道利用率并非越高越好。这是因为，根据排队论的理论，当某信道的利用率增大时，该信道引起的时延也就迅速增加。这和高速公路的情况有些相似。当高速公路上的车流量很大时，由于在公路上的某些地方会出现堵塞，因此行车所需的时间就会变长。网络也有类似的情况。当网络的通信量很少时，网络产生的时延并不大。但在网络通信量不断增大的情况下，由于分组在网络节点（路由器或节点交换机）进行处理时需要排队等候，因此网络引起的时延就会增大。如果令 \(D_0\) 表示网络空闲时的时延，\(D\) 表示网络当前的时延（现在的网络利用率为 \(U\)），那么在适当的假定条件下，可以用下面的简单公式\eqref{eq_delay_utilization}来表示 \(D\) 与 \(D_0\) 以及利用率 \(U\) 之间的关系：
+\begin{BookEquation}{eq_delay_utilization}
+D=\frac{D_0}{1-U}
+\end{BookEquation}
+这里 \(U\) 是网络利用率，数值在 0 到 1 之间。当网络利用率达到其容量的 1/2 时，时延就要加倍。特别值得注意的就是：当网络利用率接近最大值 1 时，网络产生的时延就趋于无穷大。因此我们必须有这样的概念：\textbf{信道利用率或网络利用率过高就会产生非常大的时延}。\bookfigref{fig_delay_utilization} 给出了上述概念的示意图。因此，一些拥有较大主干网的 ISP 通常控制信道利用率不超过 50\%。如果超过了就要准备扩容，增大线路的带宽。
+\end{BookParagraph}
+\begin{BookFigure}{时延与利用率的关系}{fig_delay_utilization}
+\input{figures/figure_delay_utilization}
+\end{BookFigure}
+\end{BookSubsection}
+\begin{BookSubsection}{计算机网络的非性能特征}{sub_network_nonperformance}
+\begin{BookParagraph}
+计算机网络还有一些非性能特征也很重要。这些非性能特征与前面介绍的性能指标有很大的关系。下面简单地加以介绍。
+\end{BookParagraph}
+\begin{BookRunInHeading}{费用}{head_network_cost}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+网络的价格（包括设计和实现的费用）总是必须考虑的，因为网络的性能与其价格密切相关。一般说来，网络的速率越高，其价格也越高。
+\end{BookParagraph}
+\begin{BookRunInHeading}{质量}{head_network_quality}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+网络的质量取决于网络中所有构件的质量，以及这些构件是怎样组成网络的。网络的质量影响到很多方面，如网络的可靠性、网络管理的简易性，以及网络的一些性能。但网络的性能与网络的质量并不是一回事。例如，有些性能一般的网络，运行一段时间后就出现了%

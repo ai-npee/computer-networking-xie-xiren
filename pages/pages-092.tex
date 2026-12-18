@@ -1,0 +1,30 @@
+\begin{BookParagraph}
+以太网还规定了\textbf{帧间最小间隔}为 9.6 μs，相当于 96 比特时间。这样做是为了使刚刚收到数据帧的站的接收缓存来得及清理，做好接收下一帧的准备。
+\end{BookParagraph}
+\begin{BookParagraph}
+根据以上所讨论的，可以把 CSMA/CD 协议的要点归纳如下：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{csma_step_prepare}准备发送：适配器从网络层获得一个分组，加上以太网的首部和尾部（见后面的 3.4.3 节），组成以太网帧，放入适配器的缓存中。但在发送之前，必须\textbf{先检测信道}。\end{BookRunInItem}
+\begin{BookRunInItem}{csma_step_sense}检测信道：若检测到信道忙，则继续不停地检测，一直等到信道转为空闲。此时若在 96 比特时间内信道保持空闲（保证了帧间最小间隔），就发送这个帧。\end{BookRunInItem}
+\begin{BookRunInItem}{}在发送过程中仍不停地检测信道，即网络适配器要\textbf{边发送边监听}。这里只有两种可能性：
+\begin{BookItems}
+\begin{BookCircledItem}{}发送成功：如果在争用期内一直未检测到碰撞，就认为发送成功（如果接收方收到了有差错的帧，就丢弃它，后续的工作由高层来处理）。发送完毕后，其他什么也不做。然后回到\hyperref[csma_step_prepare]{(\ref*{csma_step_prepare})}。\end{BookCircledItem}
+\begin{BookCircledItem}{}发送失败：在争用期内检测到碰撞。这时立即停止发送数据，并按规定发送人为干扰信号。适配器接着就执行指数退避算法，等待 \(r\) 倍 512 比特时间后，返回到步骤\hyperref[csma_step_sense]{(\ref*{csma_step_sense})}，继续检测信道。但若重传达 16 次仍不能成功，则停止重传而向上报错。\end{BookCircledItem}
+\end{BookItems}
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+以太网每发送完一帧，一定要把已发送的帧暂时保留一下。如果在争用期内检测出发生了碰撞，那么还要在推迟一段时间后再把这个暂时保留的帧重传一次。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{使用集线器的星形拓扑}{sub_star_hub}
+\begin{BookParagraph}
+传统以太网最初使用粗同轴电缆，后来演进到使用比较便宜的细同轴电缆，最后发展为使用更便宜和更灵活的双绞线。这种以太网采用星形拓扑，在星形的中心则增加了一种可靠性非常高的设备，叫作\textbf{集线器}(hub)，如\bookfigref{fig_ethernet_hub_star}所示。双绞线以太网总是和集线器配合使用的。每个站需要用两对无屏蔽双绞线（放在一根电缆内），分别用于发送和接收。双绞线的两端使用 RJ-45 插头。由于集线器使用了大规模集成电路芯片，因此集线器的可靠性就大大提高了。1990 年 IEEE 制定出星形以太网 10BASE-T 的标准 802.3i。“10”代表 10 Mbit/s 的数据率，BASE 表示连接线上的信号是基带信号，T 代表双绞线。实践证明，这比使用具有大量机械接头的无源电缆要可靠得多。由于使用双绞线电缆的以太网价格便宜和使用方便，因此粗缆和细缆以太网现在都已成为历史，并已从市场上消失了。
+\end{BookParagraph}
+\begin{BookFigure}{使用集线器的双绞线以太网}{fig_ethernet_hub_star}
+\input{figures/figure_ethernet_hub_star}
+\end{BookFigure}
+\begin{BookParagraph}
+但 10BASE-T 以太网的通信距离稍短，每个站到集线器的距离不超过 100 m。这种性价比很高的\textbf{10BASE-T 双绞线以太网的出现，是局域网发展史上的一个非常重要的里程碑}，从此以太网的拓扑就从总线型变为更加方便的星形网络，而以太网也就在局域网中占据了统治地位。
+\end{BookParagraph}

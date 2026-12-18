@@ -1,0 +1,27 @@
+\begin{BookParagraph}
+为什么要使用这种三级结构呢？这是因为互联网必须能够让连接到互联网的所有用户都可以相互通信。但是一个普通的校园网或企业网单靠本身力量并不可能做到这一点，因为要实现如此多的连接需要巨大的投资。于是就出现了上面两层的地区网和主干网。地区网可以完成本地区管辖范围内各校园网或企业网之间的相互通信，而主干网可以使不同地区之间的用户相互通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+第三阶段的特点是逐渐形成了\textbf{全球范围的多层次 ISP 结构的互联网}。从 1993 年开始，由美国政府资助的 NSFNET 逐渐被若干个商用的\textbf{互联网主干网}替代，而政府机构不再负责互联网的运营。这样就出现了一个新的名词：\textbf{互联网服务提供者 ISP} (Internet Service Provider)。在许多情况下，互联网服务提供者 ISP 就是一个进行商业活动的公司，因此 ISP 又常译为\textbf{互联网服务提供商}。例如，中国电信、中国联通和中国移动等公司都是我国最有名的 ISP。
+\end{BookParagraph}
+\begin{BookParagraph}
+互联网服务提供者 ISP 可以从互联网管理机构申请到很多 IP 地址（互联网上的主机都必须有 IP 地址才能上网，这一概念我们将在第 4 章的 4.2.2 节详细讨论），同时拥有通信线路（大 ISP 自己建造通信线路，小 ISP 则向电信公司租用通信线路）以及路由器等连网设备，因此任何机构和个人只要向某个 ISP 交纳规定的费用，就可从该 ISP 获取所需 IP 地址的租用权，并可通过该 ISP 接入互联网。所谓“上网”就是指“（通过某 ISP 获得的 IP 地址）接入互联网”。IP 地址的管理机构不会把单个的 IP 地址零星地分配给单个用户，而是把整块的 IP 地址有偿租赁给经审查合格的 ISP。由此可见，现在的互联网已不是某个单个组织所拥有而是全世界无数大大小小的 ISP 所共同拥有的，这就是互联网也称为“\textbf{网络的网络}”的原因。
+\end{BookParagraph}
+\begin{BookParagraph}
+根据提供服务的覆盖面积大小以及所拥有的 IP 地址数目的不同，ISP 也分为不同层次的 ISP：主干 ISP、地区 ISP 和本地 ISP。目前已经覆盖全球的互联网，其主干 ISP 只有十几个，但本地 ISP 有好几十万个。
+\end{BookParagraph}
+\begin{BookParagraph}
+主干 ISP 由几个专门的公司创建和维护，服务面积最大（一般都能够覆盖国家范围），并且还拥有高速主干网（例如 10 Gbit/s 或更高）。不同的网络运营商都有自己的主干 ISP 网络，并且可以彼此互通。
+\end{BookParagraph}
+\begin{BookParagraph}
+地区 ISP 是一些较小的 ISP。这些地区 ISP 通过一个或多个主干 ISP 连接起来。它们位于等级中的第二层，数据率也低一些。
+\end{BookParagraph}
+\begin{BookParagraph}
+本地 ISP 给用户提供直接的服务（这些用户有时也称为端用户，强调是末端的用户）。本地 ISP 可以连接到地区 ISP，也可直接连接到主干 ISP。绝大多数的用户都是连接到本地 ISP 的。本地 ISP 可以是一个仅仅提供互联网服务的公司，也可以是一个拥有网络并向自己的雇员提供服务的企业，或者是一个运行自己的网络的非营利机构（如学院或大学）。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_isp_hierarchy} 是具有三层 ISP 结构的互联网的概念示意图，但这种示意图并不表示各 ISP 的地理位置关系。图中给出了主机 A 经过许多不同层次的 ISP 与主机 B 通信的示意图。
+\end{BookParagraph}
+\begin{BookParagraph}
+随着互联网上数据流量的急剧增长，人们开始研究如何更快地转发分组，以及如何更加有效和更加经济地利用网络资源。于是，\textbf{互联网交换点 IXP} (Internet eXchange Point)就应运而生了。
+\end{BookParagraph}

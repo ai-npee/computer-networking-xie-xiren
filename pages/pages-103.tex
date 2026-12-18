@@ -1,0 +1,48 @@
+的方法了。
+\end{BookParagraph}
+\begin{BookParagraph}
+考虑到有时可能要在交换机的端口更换主机，或者主机要更换其网络适配器，这就需要及时更改交换表中的项目。为此，当交换表中写入一个项目时就记下当时的时间，只要超过预先设定的时间（例如 300 秒），该项目就自动被删除。用这样的方法保证交换表中的数据都符合当前网络的实际状况。这就是说，\bookfigref{fig_switch_forwarding_table}中的交换表实际上是有三列，即 MAC 地址、端口和写入时间。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网交换机的这种自学习方法使得以太网交换机能够即插即用，不必人工进行配置，因此非常方便。
+\end{BookParagraph}
+\begin{BookParagraph}
+但有时为了增加网络的可靠性，在使用以太网交换机组网时，往往会增加一些冗余的链路。在这种情况下，自学习的过程就可能导致以太网帧在网络的某个环路中无限制地兜圈子。我们用\bookfigref{fig_switch_loop}的简单例子来说明这个问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+在\bookfigref{fig_switch_loop}中，假定一开始主机 A 通过端口交换机\#1 向主机 B 发送一帧❶。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于交换表目前是空的，因此交换机\#1 收到帧❶后就向本交换机的所有其他端口进行广播发送。我们现在观察其中一个帧的走向：
+\end{BookParagraph}
+\begin{BookParagraph}
+离开交换机\#1 端口 3 的帧❷到达交换机\#2 端口 1，然后向交换机\#2 所有其他端口广播发送；
+\end{BookParagraph}
+\begin{BookParagraph}
+广播发送的帧中有一个帧❸到达交换机\#2 端口 2；
+\end{BookParagraph}
+\begin{BookParagraph}
+交换机\#2 端口 2 把这个帧（帧❹）发送到交换机\#1 端口 4，接着又向交换机\#1 所有其他端口广播发送帧；
+\end{BookParagraph}
+\begin{BookParagraph}
+广播发送的帧中有一个帧❺到达交换机\#1 端口 3；
+\end{BookParagraph}
+\begin{BookParagraph}
+……
+\end{BookParagraph}
+\begin{BookParagraph}
+上述过程就这样无限制地循环兜圈子（❷\(\to\)❸\(\to\)❹\(\to\)❺）。显然，这就白白消耗了网络资源。
+\end{BookParagraph}
+\begin{BookFigure}{在两个交换机之间兜圈子的帧}{fig_switch_loop}
+\input{figures/figure_switch_loop}
+\end{BookFigure}
+\begin{BookParagraph}
+为了解决这种兜圈子问题，IEEE 的 802.1D 标准制定了一个\textbf{生成树协议 STP} (Spanning Tree Protocol)。其要点就是不改变网络的实际拓扑，但在逻辑上则切断某些链路，使得从一台主机到所有其他主机的路径是\textbf{无环路的树状结构}，从而消除了兜圈子现象。
+\end{BookParagraph}
+\begin{BookRunInHeading}{从总线以太网到星形以太网}{topic_from_bus_to_star}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+大家知道，传统的电话网是星形结构，其中心就是电话交换机。那么在 20 世纪 70 年代中期出现的局域网，为什么不采用这种星形结构呢？这是因为在当时的技术条件下，还很难用廉价的方法制造出高可靠性的以太网交换机。所以那时的以太网就采用无源的总线结构。这种总线式以太网一问世就受到广大用户的欢迎，并获得了很快的发展。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而随着以太网上站点数目的增多，使得总线结构以太网的可靠性下降。与此同时，大规模集成电路以及专用芯片的发展，使得星形结构的以太网交换机可以做得既便宜又可靠。在这种情况下，采用以太网交换机的星形结构就成为以太网的首选拓扑，而传统的总线以太%

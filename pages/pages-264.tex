@@ -1,0 +1,18 @@
+际上是一个倒过来的树，在最上面的是\textbf{根}，但\textbf{没有对应的名字}。根下面一级的节点\booknote{根据[MINGCI94]，对于树这样的数据结构，它的 node 应当译为“节点”（不是结点）。}就是最高一级的顶级域名（由于根没有名字，所以在根下面一级的域名就叫作顶级域名）。顶级域名可往下划分子域，即二级域名。再往下划分就是三级域名、四级域名，等等。\bookfigref{fig_dns_domain_tree}列举了一些域名作为例子。凡是在顶级域名 com 下注册的单位都获得了一个二级域名。图中给出的例子有：中央电视台 cctv，以及 IBM 和华为等公司。在顶级域名 cn（中国）下面举出了几个二级域名，如：bj, edu 以及 com。在某个二级域名下注册的单位就可以获得一个三级域名。图中给出的在 edu 下面的三级域名有：tsinghua（清华大学）和 pku（北京大学）。一旦某个单位拥有了一个域名，它就可以自己决定是否要进一步划分其下属的子域，并且不必由其上级机构批准。图中 cctv（中央电视台）和 tsinghua（清华大学）都分别划分了自己的下一级的域名 mail 和 www（分别是三级域名和四级域名）\booknote{为了便于记忆，人们愿意把用作邮件服务器的计算机取名为 mail，而把用作网站服务器的计算机取名为 www。}。域名树的树叶就是单台计算机的名字，它不能再继续往下划分子域了。
+\end{BookParagraph}
+\begin{BookFigure}{互联网的域名空间}{fig_dns_domain_tree}
+\input{figures/figure_dns_domain_tree}
+\end{BookFigure}
+\begin{BookParagraph}
+应当注意，虽然中央电视台和清华大学都各有一台计算机取名为 mail，但它们的域名并不一样，因为前者是 mail.cctv.com，而后者是 mail.tsinghua.edu.cn。因此，即使在世界上还有很多单位的计算机取名为 mail，但是它们在互联网中的域名都必须是唯一的。
+\end{BookParagraph}
+\begin{BookParagraph}
+这里还要强调指出，互联网的名字空间是按照机构的组织来划分的，与物理的网络无关，与 IP 地址中的“子网”也没有关系。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{域名服务器}{sec_dns_servers}
+\begin{BookParagraph}
+上面讲述的域名体系是抽象的。但具体实现域名系统则是使用分布在各地的域名服务器。从理论上讲，可以让每一级的域名都有一个相对应的域名服务器，使所有的域名服务器构成和\bookfigref{fig_dns_domain_tree}相对应的“域名服务器树”的结构。但这样做会使域名服务器的数量太多，使域名系统的运行效率降低。因此 DNS 就采用划分区的办法来解决这个问题。
+\end{BookParagraph}
+\begin{BookParagraph}
+一个服务器所负责管辖的（或有权限的）范围叫作\textbf{区}(zone)。各单位根据具体情况来划分自己管辖范围的区。但在一个区中的所有节点必须是能够连通的。每一个区设置相应的\textbf{权限域名服务器}(authoritative name server)，用来保存该区中的所有主机的域名到 IP 地址的映射。总之，DNS 服务器的管辖范围不是以“域”为单位，而是以“区”为单位的。区是 DNS%

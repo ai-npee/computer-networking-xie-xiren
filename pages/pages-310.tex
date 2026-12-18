@@ -1,0 +1,39 @@
+\begin{BookTable}{几种最主要的简单类型}{tab_smi_simple_types}
+\begin{BookMailMatrix}{|p{.23\linewidth}|p{.09\linewidth}|p{.58\linewidth}|}
+\BookMailRow{\BookMailCell{类型}&\BookMailCell{大小}&\BookMailCell{说明}}
+\BookMailRow{INTEGER&4 字节&在 \(-2^{31}\) 到 \(2^{31}-1\) 之间的整数}
+\BookMailRow{Integer32&4 字节&和 INTEGER 相同}
+\BookMailRow{Unsigned32&4 字节&在 0 到 \(2^{32}-1\) 之间的无符号数}
+\BookMailRow{OCTET STRING&可变&不超过 65535 字节长的字符串}
+\BookMailRow{OBJECT IDENTIFIER&可变&对象标识符}
+\BookMailRow{IPAddress&4 字节&由 4 个整数组成的 IP 地址}
+\BookMailRow{Counter32&4 字节&可从 0 增加到 \(2^{32}\) 的整数；当它到达最大值时就返回到 0}
+\BookMailRow{TimeTicks&4 字节&记录时间的计数值，以 1/100 秒为单位}
+\BookMailRow{BITS&—&比特串}
+\BookMailRow{Opaque&可变&不解释的串}
+\end{BookMailMatrix}
+\end{BookTable}
+\begin{BookParagraph}
+SMI 定义了两种结构化数据类型，即 sequence 和 sequence of。
+\end{BookParagraph}
+\begin{BookParagraph}
+数据类型 sequence 类似于 C 语言中的 struct 或 record，它是一些简单数据类型的组合（不一定要相同的类型）。而数据类型 sequence of 类似于 C 语言中的 array，它是同样类型的简单数据类型的组合，或同样类型的 sequence 数据类型的组合。
+\end{BookParagraph}
+\begin{BookRunInHeading}{编码方法}{head_smi_encoding}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+SMI 使用 ASN.1 制定的\textbf{基本编码规则 BER} (Basic Encoding Rule)进行数据的编码。BER 指明了每种数据的类型和值。在发送端用 BER 编码，可把用 ASN.1 所表述的报文转换成唯一的比特序列。在接收端用 BER 进行解码，就可得到该比特序列所表示的 ASN.1 报文。
+\end{BookParagraph}
+\begin{BookParagraph}
+初看起来，或许用两个字段就能表示类型和值。但由于表示值可能需要多个字节，因此还需要一个指出“要用多少字节表示值”的长度字段。因此 ASN.1 把所有的数据元素都表示为 T-L-V 三个字段组成的序列（见\bookfigref{fig_smi_tlv}）。T 字段(Tag)\textbf{定义数据的类型}，L 字段(Length)\textbf{定义 V 字段的长度}，而 V 字段(Value)\textbf{定义数据的值}。
+\end{BookParagraph}
+\begin{BookFigure}{用 TLV 方法进行编码}{fig_smi_tlv}
+\input{figures/figure_smi_tlv}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+T 字段又叫作\textbf{标记字段}，占 1 字节。T 字段比较复杂，因为它要定义的数据类型较多。T 字段又再分为以下三个子字段：
+\end{BookRunInItem}
+\begin{BookBulletDetail}
+\BookDetailBullet{\textbf{类别}（2 位）共四种：通用类(00)，即 ASN.1 定义的类型；应用类(01)，即 SMI 定义的类型；上下文类(10)，即上下文所定义的类型；专用类(11)，保留为特定厂商定义的类型。}
+\BookDetailBullet{\textbf{格式}（1 位）共两种，指出数据类型的种类：简单数据类型(0)，结构化数据类型(1)。}

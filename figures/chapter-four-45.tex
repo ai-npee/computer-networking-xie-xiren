@@ -1,0 +1,42 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.95cm,y=.60cm,font=\fontsize{7.6bp}{9.25bp}\selectfont]
+\foreach \yy/\k in {4.23/1,-.15/2}{
+\begin{scope}[shift={(0,\yy)}]
+ \node[bgp area,minimum width=3.45cm,minimum height=1.36cm] at (-3.02,-.53) {};
+ \node[bgp area,minimum width=2.48cm] at (3.54,-.15) {\hphantom{BGP 路由}};
+ \node[bgp area] at (4.76,-.31) {X};
+ \draw (.93,0)--(-.91,0);
+ \draw[thick,-latex] (.99,.03)--(-1.01,.03);
+ \draw[-latex] (1.12,.06) .. controls (2.15,.26) and (3.94,.35) .. (4.50,-.10);
+ \node at (3.0,-.20) {BGP 路由};
+ \node at (3.31,.71) {\(\mathrm{AS}_1\)};
+ \node at (-3.62,1.01) {\(\mathrm{AS}_2\)};
+ \node at (-.03,-.38) {eBGP};
+ \foreach \x/\y/\n/\p in {1.10/0/1/above,-.96/0/2/above,-2.55/1.08/3/above,-4.48/0/4/below,-2.88/-1.18/5/left}{
+    \pic at (\x,\y) {chapter four router};
+    \node[\p,inner sep=1pt] at (\x,\y+.10) {\(\mathrm R_{\n}\)};
+ }
+ \ifnum\k=1
+ \node[anchor=east] at (-5.28,.05) {(a)};
+ \draw (-4.29,.06)--(-2.62,1.05)--(-1.11,.06) (-4.29,-.06)--(-3.04,-1.12);
+ \node[bgp detail] (q) at (1.0,1.46) {X, \(\mathrm{AS}_1\), \(\mathrm R_1\)};
+ \node[above] at (q.north) {BGP 路由};
+ \node[bgp smallnum] at (-.05,1.46) {1};
+ \draw[->] (q.south west)--(.25,.16);
+ \draw[double,->] (.62,.16)--(-.10,.16);
+ \node at (-.02,-1.48) {边界路由器};\draw[->] (-.69,-1.19)--(-.94,-.14);\draw[->] (.65,-1.19)--(1.08,-.15);
+ \node[below] at (4.89,-1.21) {前缀};\draw[->] (4.89,-1.18)--(4.81,-.54);
+ \else
+ \node[anchor=east] at (-5.28,.05) {(b)};
+ \foreach \x/\y in {-4.22/0,-2.42/1.04,-2.76/-1.09}
+  \draw[dashed,thick] (-1.15,0)--(\x,\y) node[pos=.67,above,fill=white,inner sep=.48pt]{iBGP};
+ \foreach \x/\y in {-2.19/.07,-1.87/.56,-1.96/-.45}
+  \draw[double,->] (-1.18,.04)--(\x,\y);
+ \node[bgp detail] (q) at (-.33,1.70) {X, \(\mathrm{AS}_1\), \(\mathrm R_1\)};
+ \node[above] at (q.north) {BGP 路由};
+ \node[bgp smallnum] at (-1.37,1.70) {2};
+ \draw[->] (q.south west)--(-1.32,.51);
+ \fi
+\end{scope}
+}
+\end{tikzpicture}

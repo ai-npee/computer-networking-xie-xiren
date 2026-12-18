@@ -1,0 +1,17 @@
+% PDF physical 204, original printed 193.
+\cnStartFragmentPage{193}
+\cnRestoreMasterLeading\end{BookSubsection}\begin{BookSubsection}{MPLS 首部的位置与格式}{sec:cn-mpls-header}\cnApplyFragmentLeading
+MPLS 并不要求下层的网络都使用面向连接的技术。因此一对 MPLS 路由器之间的物理连接，既可以由一个专用电路组成，如 OC-48 线路，也可以使用像以太网这样的网络。但是这些网络并不提供打标签的手段，而 IPv4 数据报首部也没有多余的位置存放 MPLS 标签。这就需要使用一种封装技术：在把 IP 数据报封装成以太网帧之前，先要插入一个 MPLS 首部。从层次的角度看，MPLS 首部就处在第二层和第三层之间（如图\,\ref{fig:cn-mpls-header-position} 所示）。在把加上 MPLS 首部的 IP 数据报封装成以太网帧时，以太网的类型字段在单播的情况下设置为 $8847_{16}$（下标 16 表示这是十六进制的数字），而在多播的情况下为 $8848_{16}$。这样，接收方可以用帧的类型来判决这个帧是携带了 MPLS 标签还是一个常规的 IP 数据报。
+\begin{cnFigure}{MPLS 首部的位置}{fig:cn-mpls-header-position}\input{cn188231/figures/fig4-68}\end{cnFigure}
+图\,\ref{fig:cn-mpls-header-format} 给出了 MPLS 首部的格式。可见“给 IP 数据报打上标签”其实就是在以太网的帧首部和 IP 数据报的首部之间插入一个 4 字节的 MPLS 首部。具体的标签就在“标签值”这个字段中。
+\begin{cnFigure}{MPLS 首部的格式}{fig:cn-mpls-header-format}\input{cn188231/figures/fig4-69}\end{cnFigure}
+MPLS 首部共包括以下四个字段：
+\begin{cnPoints}
+\cnPoint \textbf{标签值}\quad 占 20 位。由于一个 MPLS 标签占 20 位，因此从理论上讲，在设置 MPLS 时可以使用标签的所有 20 位，因而可以同时容纳高达 $2^{20}$ 个流（即 1048576 个流）。但是，实际上几乎没有哪个 MPLS 实例会使用很大数目的流，因为通常需要管理员人工管理和设置每条交换路径。
+\cnPoint \textbf{试验}\quad 占 3 位，目前保留用于试验。
+\cnPoint \textbf{S}\quad 占 1 位，S（Stack）表示\textbf{栈}，在有“标签栈”时使用。
+\cnPoint \textbf{生存时间 TTL}\quad 占 8 位，用来防止 MPLS 分组在 MPLS 域中兜圈子。
+\end{cnPoints}
+\cnRestoreMasterLeading\end{BookSubsection}\begin{BookSubsection}{新一代的 MPLS}{sec:cn-mpls-new}\cnApplyFragmentLeading
+MPLS 问世后就在互联网中得到了大量的部署。虽然 MPLS 能够更快捷地转发分组，但其有关的控制协议（如 LDP）却比较复杂，其扩展性差，运行维护也较困难。协议 LDP 也无法做到基于时延或带宽等要求的流量调度。为了根据需要灵活地选择流量的转发路径，就还需要再使用\textbf{资源预留协议 RSVP}（见\,\cnRef{sec:cn-rsvp}{8.4.3}\,节）。但 RSVP 的信令非常复杂，每个节点都要维护一个庞大的链路信息数据库。此外，RSVP 不支持\textbf{等价多路径路由选择 ECMP}（Equal-Cost Multipath Routing），而只会选择一条最优路径进行转发。
+\cnEndFragmentPage

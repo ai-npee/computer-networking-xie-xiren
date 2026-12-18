@@ -1,0 +1,15 @@
+% PDF physical 221; printed 210. The printed host condition in 4-69 is kept, including the apparent internal inconsistency.
+\cnStartFragmentPage{210}
+\begin{cnQuestions}
+\cnQCont
+\begin{cnQRules}
+\item 任何来自 $\mathrm H_4$ 并到达输入端口 2 的且发往 $\mathrm H_1,\mathrm H_2,\mathrm H_5$ 或 $\mathrm H_6$ 的分组，应逆时针转发出去。
+\end{cnQRules}
+\noindent 试给出交换机 $\mathrm S_2$ 的流表项（即每一行的“匹配 + 动作”）。
+\cnQ SDN OpenFlow 网络\hyperref[q:cn-4-67]{同上题}。在交换机 $\mathrm S_1$ 和 $\mathrm S_3$ 有这样的规定：从源地址 $\mathrm H_3$ 或 $\mathrm H_4$ 到来的分组，将按照分组首部中的目的地址进行转发。试给出交换机 $\mathrm S_1$ 和 $\mathrm S_3$ 的流表。
+\cnQ SDN OpenFlow 网络\hyperref[q:cn-4-68]{同上题}。假定我们把交换机 $\mathrm S_2$ 作为防火墙。防火墙的行为有以下两种：
+\cnPart 对于目的地址为 $\mathrm H_3$ 和 $\mathrm H_4$ 的分组，仅可转发从 $\mathrm H_1$ 和 $\mathrm H_6$ 发出的分组，也就是说，从 $\mathrm H_1$ 和 $\mathrm H_5$ 发出的分组应当被阻挡。
+\cnPart 仅对于目的地址为 $\mathrm H_3$ 的分组才交付，也就是说，所有发往 $\mathrm H_4$ 的分组均被阻挡。
+\par\noindent 试分别对上述的每一种情况给出交换机 $\mathrm S_2$ 的流表。对于发往其他路由器的分组可不用管。
+\end{cnQuestions}
+\cnEndFragmentPage

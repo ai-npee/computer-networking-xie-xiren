@@ -1,0 +1,15 @@
+\input{figures/chapter-four-port-symbols}
+\begin{tikzpicture}[x=1cm,y=.61cm,font=\fontsize{7.8bp}{9.55bp}\selectfont,process/.style={draw,fill=white,align=center,inner sep=3pt}]
+\draw[fill=black!9] (-3.45,-1.40) rectangle (4.27,2.00);
+\node[above] at (.41,2.04) {输入端口的处理};
+\node[process,minimum width=1.53cm,minimum height=.6cm] (phy) at (-2.12,.12) {物理层处理};
+\node[process,minimum width=1.60cm,minimum height=1.01cm] (d) at (0,.12) {数据链路层\\处理};
+\draw[fill=white] (1.57,-.97) rectangle (3.75,1.60);
+\node[align=center] at (2.65,1.11) {网络层处理\\分组排队};
+\pic at (2.65,.17) {router port queue};
+\node at (2.65,-.62) {查表和转发};
+\draw[thick] (4.77,-1.63)--(4.77,2.17);
+\draw[-latex] (-3.74,.12)--(phy.west) (phy.east)--(d.west) (d.east)--(1.57,.12) (3.75,.12)--(4.77,.12);
+\node[align=center] at (-3.97,.12) {从\\线\\路\\接\\收\\分\\组};
+\node[align=center,anchor=west] at (4.91,.12) {交\\换\\结\\构};
+\end{tikzpicture}

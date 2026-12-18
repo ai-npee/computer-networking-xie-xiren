@@ -1,0 +1,19 @@
+的互联网中进行转发，从源点安全地转发到终点。所谓“安全数据报”是指数据报的数据部分是经过加密的，并能够被鉴别的。通常把数据报的数据部分称为数据报的\textbf{有效载荷}(payload)。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于目前使用最多的就是隧道方式，因此下面的讨论只限于隧道方式。
+\end{BookParagraph}
+\begin{BookRunInHeading}{安全关联}{sec_ipsec_sa}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+在发送 IP 安全数据报之前，在源实体和目的实体之间必须创建一条网络层的逻辑连接，即\textbf{安全关联} SA (Security Association)。这样，\textbf{传统的互联网中无连接的网络层就变为了具有逻辑连接的一个层}。安全关联是从源点到终点的\textbf{单向连接}，它能够提供安全服务。如要进行双向安全通信，则两个方向都需要建立安全关联。假定某公司有一个公司总部和一个在外地的分公司。总部需要和这个分公司以及在各地出差的 \(n\) 个员工进行双向安全通信。在这种情况下，一共需要创建\((2+2n)\)条安全关联 SA。在这些安全关联 SA 上传送的就是 IP 安全数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[a]{fig_ipsec_sa}是安全关联 SA 的示意图。公司总部和分公司都有一个负责收发 IP 数据报的路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\)（通常就是公司总部和分公司的防火墙中的路由器），而公司总部与分公司之间的安全关联 SA 就是在路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\) 之间建立的。当然，路由器 \(\mathrm R_1\) 和 \(\mathrm R_2\) 都必须预先装有 IPsec。现假定公司总部的主机 \(\mathrm H_1\) 要和分公司的主机 \(\mathrm H_2\) 通过互联网进行安全通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+公司总部主机 \(\mathrm H_1\) 发送给分公司主机 \(\mathrm H_2\) 的 IP 数据报，必须先经过公司总部的路由器 \(\mathrm R_1\)。然后经 IPsec 的加密处理后，成为 IP 安全数据报。这样就把原始的 IP 数据报隐藏在 IP 安全数据报中了。IP 安全数据报经过互联网中很多路由器的转发，最后到达分公司的路由器 \(\mathrm R_2\)。路由器 \(\mathrm R_2\) 对 IP 安全数据报解密，还原出原始的数据报，传送到终点主机 \(\mathrm H_2\)。从逻辑上看，IP 安全数据报在安全关联 SA 上传送，就好像通过一个安全的隧道。这就是\textbf{“隧道方式”}这一名词的来源。如果总部的主机 \(\mathrm H_1\) 要和总部的另一台主机 \(\mathrm H_3\) 通信，由于都在公司内部，不需要加密，因此不需要建立安全关联。\(\mathrm H_1\) 发出的 IP 数据报只需通过总部内部的路由器 \(\mathrm R_1\) 转发一次即可送到 \(\mathrm H_3\)。如果 \(\mathrm H_1\) 要上网查看天气预报，同样不需要建立安全关联，而是发送 IP 数据报，经过路由器 \(\mathrm R_1\) 转发到互联网中的下一个路由器，最后到达互联网中预报气象的服务器。
+\end{BookParagraph}
+\begin{BookFigure}{安全关联 SA 的示意图}{fig_ipsec_sa}
+\input{figures/figure_ipsec_sa}
+\end{BookFigure}

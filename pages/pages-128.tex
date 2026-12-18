@@ -1,0 +1,42 @@
+\begin{BookContinuedTable}
+\begin{tabular}{|>{\centering\arraybackslash}p{.17\linewidth}|>{\centering\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.30\linewidth}|}
+\hline
+\textbf{网络前缀长度}&\textbf{点分十进制}&\textbf{包含的地址数}&\textbf{相当于包含分类的网络数}\\\hline
+/24&255.255.255.0&256&1 个 C 类\\\hline
+/25&255.255.255.128&128&1/2 个 C 类\\\hline
+/26&255.255.255.192&64&1/4 个 C 类\\\hline
+/27&255.255.255.224&32&1/8 个 C 类\\\hline
+\end{tabular}
+\end{BookContinuedTable}
+\begin{BookParagraph}
+CIDR 地址中还有三个特殊地址块，即：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+前缀 \(n=32\)，即 32 位 IP 地址都是前缀，没有主机号。这其实就是一个 IP 地址。这个特殊地址用于\textbf{主机路由}（见\bookreftext{sec_longest_prefix_match}{4.3.2 节}）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+前缀 \(n=31\)，这个地址块中只有两个 IP 地址，其主机号分别为 0 和 1。这个地址块用于\textbf{点对点链路}（见后面的\bookreftext{topic_ip_address_features}{第 4 小节}）。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+前缀 \(n=0\) 同时 IP 地址也是全 0，即 0.0.0.0/0。这用于\textbf{默认路由}（见\bookreftext{sec_longest_prefix_match}{4.3.2 节}）。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+从\booktableref{tab_common_cidr_blocks}可看出，每一个 CIDR 地址块中的地址数一定是 2 的整数次幂。除最后几行外，CIDR 地址块都\textbf{包含了多个 C 类地址}（是一个 C 类地址的 \(2^n\) 倍，\(n\) 是整数），因此在文献中有时称 CIDR 编址为“\textbf{构造超网}”。
+\end{BookParagraph}
+\begin{BookParagraph}
+使用 CIDR 的一个好处是可以更加有效地分配 IP 地址空间，可根据客户的需要分配适当大小的 CIDR 地址块。然而在使用分类地址时，向一个部门分配 IP 地址，就只能以/8、/16 或/24 为单位来分配。这显然是很不灵活的。
+\end{BookParagraph}
+\begin{BookParagraph}
+一个大的 CIDR 地址块中往往包含很多小地址块，所以在路由器的转发表中就利用较大的一个 CIDR 地址块来代替许多较小的地址块。这种方法称为\textbf{路由聚合}(route aggregation)，它使得转发表中只用一个项目就可以表示原来传统分类地址的很多个（例如上千个）路由项目，因而大大压缩了转发表所占的空间，减少了查找转发表所需的时间。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_cidr_allocation}给出的是 CIDR 地址块灵活分配的例子。假定某 ISP 已拥有地址块 206.0.64.0/18（相当于有 64 个 C 类网络）。现在某大学需要 800 个 IP 地址。ISP 可以给该大学分配一个地址块 206.0.68.0/22，它包括 1024（即 \(2^{10}\)）个 IP 地址，相当于 4 个连续的 C 类/24 地址块，占该 ISP 拥有的地址空间的 1/16。这个大学可灵活地对本校各系继续分配地址块，而各系还可再划分本系各教研室的小地址块。CIDR 的地址块的地址范围有时不易看清，这是因为网络前缀和主机号的界限不是恰好出现在整数字节处。但只要写出地址的二进制表示，弄清网络前缀的位数，就能够知道地址块的范围。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_cidr_allocation}表示这个 ISP 共拥有 64 个 C 类网络。如果不采用 CIDR 技术，则在与该 ISP 的路由器交换路由信息的每一个路由器的转发表中，就需要有 64 行，每一行指出了到哪一个网络的下一跳。但采用地址聚合后，在转发表中只需要用一行来指出到 206.0.64.0/18 地址块的下一跳。这个大学共有 4 个系。在 ISP 内的路由器的转发表中，也仅需用 206.0.68.0/22 这一个项目，就能把外部发送到这个大学各系的所有分组，都转发到大学的路由器。这个路由器好比是大学的收发室。凡需给大学任何一个系的邮件，邮递员都不必送到大学的各个系，而是把这些邮件集中投递到大学的收发室，然后由大学的收发室再进行下一步的分发。这样就加快了邮递员的投递工作（相当于缩短了转发表的查找时间）。
+\end{BookParagraph}
+\begin{BookParagraph}
+从\bookfigref{fig_cidr_allocation}的表格中可看出，\textbf{网络前缀越短的地址块所包含的地址数就越多}。
+\end{BookParagraph}

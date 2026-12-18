@@ -1,0 +1,26 @@
+\begin{BookParagraph}
+常用的一些协议和相应的协议字段值如下[W-IANA]\booknote{原来如协议字段值这样的数值都是由互联网号码管理机构 IANA 负责指派，并公布在有关的 RFC 文档中的。IANA 由美国政府建立，开始由 Jon Postel 负责管理。由于 Jon Postel 于 1998 年去世，同时也由于互联网的商业化和国际化，许多国家希望由一个新的、私营的、非营利的国际公司——\textbf{互联网名称与数字地址分配机构} ICANN [W-ICANN]取代 IANA。但后来 ICANN 并没有取代 IANA，而是保留了 IANA，并且和 IANA 进行了分工。因此现在就出现了 IANA/ICANN 或 ICANN/IANA 这样的写法。这两个机构都负责 IP 地址和一些重要参数的管理。现在有关互联网的重要参数已经不在 RFC 文档公布[RFC 3232]，而改为在网址 www.iana.org 上查询在线的数据库。从 2016 年起，开始进行 IANA 的管理权逐步向 ICANN 转移的工作。}：
+\end{BookParagraph}
+\begin{BookUnnumberedTable}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{协议名}&ICMP&IGMP&IP\footnotemark&TCP&EGP&IGP&UDP&IPv6&ESP&AH&ICMP-IPv6&OSPF\\\hline
+\textbf{协议字段值}&1&2&4&6&8&9&17&41&50&51&58&89\\\hline
+\end{tabular}
+\end{BookUnnumberedTable}
+\footnotetext{注：这里的 IP 表示特殊的 IP 数据报——IP 数据报再封装到 IP 数据报中（IP Encapsulation within IP）。}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{首部检验和}\quad 占 16 位。这个字段\textbf{只检验数据报的首部，但不包括数据部分}。这是因为数据报每经过一个路由器，路由器都要重新计算一下首部检验和（一些字段，如生存时间、标志、片偏移等都可能发生变化）。不检验数据部分可减少计算的工作量。为了进一步减少计算检验和的工作量，IP 首部的检验和不采用复杂的 CRC 检验码而采用下面的简单计算方法：在发送方，先把 IP 数据报首部划分为许多 16 位字的序列，并把检验和字段置零。用反码算术运算\booknote{两个数进行二进制反码求和的运算很简单。它的规则是从低位到高位逐列进行计算。0 和 0 相加是 0，0 和 1 相加是 1，1 和 1 相加是 0 但要产生一个进位 1，加到下一列。若最高位相加后产生进位，则最后得到的结果要在最低位加 1。请注意，\textbf{反码}（one’s complement）和\textbf{补码}(two’s complement)是不一样的。}把所有 16 位字相加后，将得到的和的反码写入检验和字段。接收方收到数据报后，把首部的所有 16 位字再使用反码算术运算相加一次。将得到的和取反码，即得出接收方检验和的计算结果。若首部未发生任何变化，则此结果必为 0，于是就保留这个数据报；否则即认为出差错，并将此数据报丢弃。\bookfigref{fig_ipv4_header_checksum}说明了 IP 数据报首部检验和的计算过程。
+\end{BookRunInItem}
+\begin{BookFigure}{IP 数据报首部检验和的计算过程}{fig_ipv4_header_checksum}
+\bookinput{figures/chapter-four-22}
+\end{BookFigure}
+\begin{BookRunInItem}{}
+\textbf{源地址}\quad 占 32 位。发送 IP 数据报的主机的 IP 地址。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{目的地址}\quad 占 32 位。接收 IP 数据报的主机的 IP 地址。
+\end{BookRunInItem}
+\end{BookItems}

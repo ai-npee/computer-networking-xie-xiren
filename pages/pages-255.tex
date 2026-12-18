@@ -1,0 +1,54 @@
+\begin{BookExercise}{ex_transport_ports_first}
+为什么在 TCP 首部中要把 TCP 的端口号放入最开始的 4 个字节？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_tcp_header_length}
+为什么在 TCP 首部中有一个首部长度字段，而 UDP 的首部中就没有这个字段？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_segment_length}
+一个 TCP 报文段的数据部分最多为多少个字节？为什么？如果用户要传送的数据的字节长度超过 TCP 报文段中的序号字段可能编出的最大序号，问还能否用 TCP 来传送？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_reply_ports}
+主机 A 向主机 B 发送 TCP 报文段，首部中的源端口是 \(m\) 而目的端口是 \(n\)。当 B 向 A 发送回信时，其 TCP 报文段的首部中的源端口和目的端口分别是什么？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_missing_ack}
+在使用 TCP 传送数据时，如果有一个确认报文段丢失了，也不一定会引起与该确认报文段对应的数据的重传。试说明理由。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_window_throughput}
+设 TCP 使用的最大窗口为 65535 字节，而传输信道不产生差错，带宽也不受限制。若报文段的平均往返时间为 20 ms，问所能得到的最大吞吐量是多少？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_window_utilization}
+通信信道带宽为 1 Gbit/s，端到端传播时延为 10 ms。TCP 的发送窗口为 65535 字节。试问：可能达到的最大吞吐量是多少？信道的利用率是多少？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_karn}
+什么是 Karn 算法？在 TCP 的重传机制中，若不采用 Karn 算法，而是在收到确认时都认为是对重传报文段的确认，那么由此得出的往返时间样本和重传时间都会偏小。试问：重传时间最后会减小到什么程度？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_rto_estimation}
+假定 TCP 在开始建立连接时，发送方设定超时重传时间 \(\mathrm{RTO}=6\) 秒。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_rto_estimation_part_1}
+当发送方收到对方的连接确认报文段时，测量出 RTT 样本值为 1.5 秒。试计算现在的 RTO 值。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_rto_estimation_part_2}
+当发送方发送数据报文段并收到确认时，测量出 RTT 样本值为 2.5 秒。试计算现在的 RTO 值。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_rtt_smoothing}
+已知第一次测得 TCP 的往返时间 RTT 是 30 ms。接着收到了三个确认报文段，用它们测量出的往返时间样本 RTT 分别是：26 ms, 32 ms 和 24 ms。设 \(\alpha=0.1\)。试计算每一次新的加权平均往返时间值 \(\mathrm{RTT}_{\mathrm S}\)。讨论所得出的结果。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_slow_start_file}
+用 TCP 通过速率为 1 Gbit/s 的链路传送一个 10 MB 的文件。假定链路的往返时延 \(\mathrm{RTT}=50\) ms。TCP 选用了窗口扩大选项，使窗口达到可选用的最大值。在接收端，TCP 的接收窗口为 1 MB（保持不变），而发送端采用拥塞控制算法，从慢开始传送。假定拥塞窗口以分组为单位计算，在一开始发送 1 个分组，而每个分组长度都是 1 KB。假定网络不会发生拥塞和分组丢失，并且发送端发送数据的速率足够快，因此发送时延可以忽略不计，而接收端每一次收完一批分组后就立即发送确认 ACK 分组。
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_slow_start_file_part_1}
+经过多少个 RTT 后，发送窗口大小达到 1 MB？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_slow_start_file_part_2}
+发送端把整个 10 MB 文件传送成功共需要经过多少个 RTT？传送成功是指发送完整个文件，并收到所有的确认。TCP 扩大的窗口够用吗？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_slow_start_file_part_3}
+根据整个文件发送成功所花费的时间（包括收到所有的确认），计算此传输链路的有效吞吐率。链路带宽的利用率是多少？
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_aimd_plot}
+假定 TCP 采用一种仅使用线性增大和乘法减小的简单拥塞控制算法，而不使用慢开始。发送窗口不采用字节为计算单位，而是使用分组 pkt 为计算单位。在一开始时发送窗口为 1 pkt。假定分组的发送时延非常小，可以忽略不计。所有产生的时延就是传播时延。假定发送窗口总是小于接收窗口。接收端每收到一组分组后，就立即发回确认 ACK。假定分组的编号为 \(i\)，在一开始发送的是 \(i=1\) 的分组。以后当 \(i=9,25,\)%

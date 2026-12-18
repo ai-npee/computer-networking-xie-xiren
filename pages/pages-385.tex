@@ -1,0 +1,25 @@
+\begin{BookParagraph}
+在 RTP 分组的首部中，前 12 个字节是必需的，而 12 字节以后的部分则是可选的。下面按照各字段重要性的顺序来进行介绍。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{有效载荷类型}(payload type)\quad 占 7 位。这个字段指出后面的 RTP 数据属于何种格式的应用。收到 RTP 分组的应用层就根据此字段指出的类型进行处理。例如，对于音频有效载荷（每一种格式后面括弧中的数字就表示其有效载荷类型的编码）：\(\mu\) 律 PCM (0)，GSM (3)，LPC (7)，A 律 PCM (8)，G.722 (9)，G.728 (15)等。对于视频有效载荷：活动 JPEG (26)，H.261 (31)，MPEG1 (32)，MPEG2 (33)等。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{序号}\quad 占 16 位。对每一个发送出的 RTP 分组，其序号加 1。在一次 RTP 会话开始时的初始序号是随机选择的。序号使接收端能够发现丢失的分组，同时也能将失序的 RTP 分组重新按序排列好。例如，在收到序号为 60 的 RTP 分组后又收到了序号为 65 的 RTP 分组。那么就可推断出，中间还缺少序号为 61 至 64 的 4 个 RTP 分组。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{时间戳}\quad 占 32 位。时间戳反映了 RTP 分组中数据的第一个字节的采样时刻。在一次会话开始时时间戳的初始值也是随机选择的。即使在没有信号发送时，时间戳的数值也要随时间而不断地增加。接收端使用时间戳可准确知道应当在什么时间还原哪一个数据块，从而消除时延的抖动。时间戳还可以用来使视频应用中声音和图像同步。在 RTP 协议中并没有规定时间戳的粒度，这取决于有效载荷的类型。因此 RTP 的时间戳又称为\textbf{媒体时间戳}，以强调这种时间戳的粒度取决于信号的类型。例如，对于 8 kHz 采样的话音信号，若每隔 20 ms 构成一个数据块，则一个数据块中包含有 160 个样本（\(0.02\times8000=160\)）。因此发送端每发送一个 RTP 分组，其时间戳的值就增加 160。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{同步源标识符}\quad 占 32 位。\textbf{同步源标识符} SSRC (Synchronous SouRCe identifier)是一个数，用来标志 RTP 流(stream)的来源。SSRC 与 IP 地址无关，在新的 RTP 流开始时随机地产生。由于 RTP 使用 UDP 传送，因此可以有多个 RTP 流（例如，使用几个摄像机从不同角度拍摄同一个节目所产生的多个 RTP 流）复用到一个 UDP 用户数据报中。SSRC 可使接收端的 UDP 能够将收到的 RTP 流送到各自的终点。两个 RTP 流恰好都选择同一个 SSRC 的概率是极小的。若发生这种情况，这两个源就都重新选择另一个 SSRC。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{参与源标识符}\quad 这是选项，最多可有 15 个。\textbf{参与源标识符} CSRC (Contributing SouRCe identifier)也是一个 32 位数，用来标志来源于不同地点的 RTP 流。在多播环境中，可以用中间的一个站（叫作\textbf{混合站} mixer）把发往同一个地点的多个 RTP 流混合成一个流（可节省通信资源），在目的站再根据 CSRC 的数值把不同的 RTP 流分开。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{参与源数}\quad 占 4 位。这个字段给出后面的参与源标识符的数目。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{版本}\quad 占 2 位。当前使用的是版本 2。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{填充} P\quad 占 1 位。在某些特殊情况下需要对应用数据块加密，这往往要求每一个数据块有确定的长度。如不满足这种长度要求，就需要进行填充。这时就把 P 位置 1，表示这个 RTP 分组的数据有若干填充字节。在数据部分的最后一个字节用来表示所填充的字节数。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{扩展} X\quad 占 1 位。X 置 1 表示在此 RTP 首部后面还有扩展首部。扩展首部很少使用，这里不再讨论。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{标记} M\quad 占 1 位。M 置 1 表示这个 RTP 分组具有特殊意义。例如，在传送视频流时用来表示每一帧的开始。\end{BookRunInItem}
+\end{BookItems}

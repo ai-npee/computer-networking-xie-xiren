@@ -1,0 +1,39 @@
+定 A 还要和 B 继续通信。A 在其 ARP 高速缓存中查找到 B 原先的 MAC 地址，并使用该 MAC 地址向 B 发送数据帧。但 B 原先的 MAC 地址已经失效了，因此 A 无法找到主机 B。但是过了一段不长的生存时间，A 的 ARP 高速缓存中已经删除了 B 原先的 MAC 地址，于是 A 重新广播发送 ARP 请求分组，又找到了 B。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，ARP 用于解决\textbf{同一个局域网}上的主机或路由器的 IP 地址和 MAC 地址的映射问题。如果所要找的主机和源主机不在同一个局域网上，例如，在前面的\bookfigref{fig_ip_mac_end_to_end}中，主机 \(\mathrm H_1\) 就无法解析出另一个局域网上主机 \(\mathrm H_2\) 的 MAC 地址（实际上主机 \(\mathrm H_1\) 也不需要知道远程主机 \(\mathrm H_2\) 的 MAC 地址）。主机 \(\mathrm H_1\) 发送给 \(\mathrm H_2\) 的 IP 数据报首先需要通过与主机 \(\mathrm H_1\) 连接在同一个局域网上的路由器 \(\mathrm R_1\) 来转发，因此主机 \(\mathrm H_1\) 必须知道路由器 \(\mathrm R_1\) 的 IP 地址。于是 \(\mathrm H_1\) 使用 ARP 把路由器 \(\mathrm R_1\) 的 IP 地址 \(\mathrm{IP}_3\) 解析为 MAC 地址 \(\mathrm{MAC}_3\)，然后把 IP 数据报传送到路由器 \(\mathrm R_1\)。以后，\(\mathrm R_1\) 从转发表知道应把 IP 数据报转发到路由器 \(\mathrm R_2\)，再使用 ARP 解析出 \(\mathrm R_2\) 的 MAC 地址 \(\mathrm{MAC}_5\)，把 IP 数据报转发到路由器 \(\mathrm R_2\)。路由器 \(\mathrm R_2\) 用同样方法解析出目的主机 \(\mathrm H_2\) 的 MAC 地址 \(\mathrm{MAC}_2\)，使 IP 数据报最终交付主机 \(\mathrm H_2\)。
+\end{BookParagraph}
+\begin{BookParagraph}
+从 IP 地址到 MAC 地址的解析是自动进行的，\textbf{主机的用户对这种地址解析过程是不知道的}。只要主机或路由器要和本网络上的另一个已知 IP 地址的主机或路由器进行通信，协议 ARP 就会自动地把这个 IP 地址解析为链路层所需要的 MAC 地址，然后插入到 MAC 帧中。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面我们归纳出使用 ARP 的四种典型情况（如\bookfigref{fig_arp_four_ordinary_cases}所示）。
+\end{BookParagraph}
+\begin{BookFigure}{使用 ARP 的四种典型情况}{fig_arp_four_ordinary_cases}
+\bookinput{figures/chapter-four-19}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+发送方是主机（如 \(\mathrm H_1\)），要把 IP 数据报发送到同一个网络上的另一台主机（如 \(\mathrm H_2\)）。这时 \(\mathrm H_1\) 发送 ARP 请求分组（在网络 \(\mathrm N_1\) 上广播），找到目的主机 \(\mathrm H_2\) 的 MAC 地址。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+发送方是主机（如 \(\mathrm H_1\)），要把 IP 数据报发送到另一个网络上的一台主机（如 \(\mathrm H_3\) 或 \(\mathrm H_4\)）。这时 \(\mathrm H_1\) 发送 ARP 请求分组（在网络 \(\mathrm N_1\) 上广播），找到 \(\mathrm N_1\) 上的一个路由器 \(\mathrm R_1\) 的 MAC 地址。剩下的工作由路由器 \(\mathrm R_1\) 来完成。\(\mathrm R_1\) 要做的事情是下面的(3)或(4)。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+发送方是路由器（如 \(\mathrm R_1\)），要把 IP 数据报转发到与 \(\mathrm R_1\) 连接在同一个网络 \(\mathrm N_2\) 上的主机（如 \(\mathrm H_3\)）。这时 \(\mathrm R_1\) 发送 ARP 请求分组（在 \(\mathrm N_2\) 上广播），找到目的主机 \(\mathrm H_3\) 的 MAC 地址。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+发送方是路由器（如 \(\mathrm R_1\)），要把 IP 数据报转发到网络 \(\mathrm N_3\) 上的一台主机（如 \(\mathrm H_4\)）。\(\mathrm H_4\) 与 \(\mathrm R_1\) 不是连接在同一个网络上的。这时 \(\mathrm R_1\) 发送 ARP 请求分组（在 \(\mathrm N_2\) 上广播），找到连接在 \(\mathrm N_2\) 上的一个路由器 \(\mathrm R_2\) 的 MAC 地址。剩下的工作由这个路由器 \(\mathrm R_2\) 来完成。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+在许多情况下需要多次使用 ARP，但这只是以上几种情况的反复使用而已。
+\end{BookParagraph}
+\begin{BookParagraph}
+有的读者可能会产生这样的问题：既然在网络链路上传送的帧最终是按照 MAC 地址找到目的主机的，那么为什么我们还要使用两种地址（IP 地址和 MAC 地址），而不直接使用 MAC 地址进行通信？只用一个 MAC 地址进行通信似乎可以免除使用 ARP。
+\end{BookParagraph}
+\begin{BookParagraph}
+这个问题必须弄清楚。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于全世界存在着各式各样的网络，\textbf{它们使用不同的 MAC 地址}。要使这些异构网络%

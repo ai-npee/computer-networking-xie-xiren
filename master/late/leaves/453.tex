@@ -1,0 +1,13 @@
+% Physical 464; original printed 453.
+以使用 TCP，因为 TCP 传输可靠。接收端用 TCP 将话音数据接收完毕后，可以在以后的任何时间进行播放。但假定是实时传输，则必须使用 UDP。\end{ProofAnswer}
+\begin{ProofAnswer}{5-18}{ans:5-18}如\bookfigref{fig:a-5}所示。\end{ProofAnswer}
+\input{master/late/figures/a-5}
+\begin{ProofAnswer}{5-19}{ans:5-19}如\bookfigref{fig:a-6}所示，设发送窗口记为 $W_T$，接收窗口记为 $W_R$。假定用 3 比特进行编号。设接收窗口正好在 7 号分组处（有阴影的分组）。发送窗口 $W_T$ 的位置不可能比②更靠前，也不可能比③更靠后，也可能不是这种极端位置，如①。\par
+对于①和②的情况，在 $W_T$ 的范围内无重复序号，即 $W_T\le 2^n$。\par
+对于③的情况，在 $W_T+W_R$ 的范围内无重复序号，即 $W_T+W_R\le 2^n$。\par
+现在 $W_R=1$，故发送窗口的最大值 $W_T\le 2^n-1$。
+\end{ProofAnswer}
+\input{master/late/figures/a-6}
+\begin{ProofAnswer}{5-20}{ans:5-20}用相对发送时间实现一个链表（见\bookfigref{fig:a-7}）。\end{ProofAnswer}
+\input{master/late/figures/a-7}
+\begin{ProofAnswer}{5-21}{ans:5-21}(1) 序号到 4 为止的分组都已收到。若这些确认都已到达发送方，则发送窗口的范围是[5, 7]。假定所有的确认都丢失了，发送方没有收到这些确认。这时，发送窗口应为[2, 4]。因此，发送窗口可以是[2, 4], [3, 5], [4, 6], [5, 7]中的任何一个。\end{ProofAnswer}

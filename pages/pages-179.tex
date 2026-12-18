@@ -1,0 +1,21 @@
+在转发到同一个输出端口），那么后到达的分组就必须在输入端口排队等待。采用这种交换方式的路由器例子如思科公司的 12000 系列交换路由器，其互连网络的速率达 60 Gbit/s。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\begin{BookSection}{IP 多播}{sec_ip_multicast}
+\begin{BookSubsection}{IP 多播的基本概念}{sec_ip_multicast_basics}
+\begin{BookParagraph}
+1988 年 Steve Deering 首次在其博士学位论文中提出 IP 多播的概念。1992 年 3 月 IETF 在互联网范围首次试验 IETF 会议声音的多播，当时有 20 个网点可同时听到会议的声音。IP 多播是需要在互联网上增加更多的智能才能提供的一种服务。现在 IP 多播（multicast，以前曾译为组播）已成为互联网的一个热门课题。这是由于有许多的应用需要由一个源点发送到许多个终点，即一对多的通信。例如，实时信息的交付（如新闻、股市行情等）、软件更新、交互式会议等。随着互联网的用户数目的急剧增加，以及多媒体通信的开展，有更多的业务需要多播来支持。
+\end{BookParagraph}
+\begin{BookParagraph}
+与单播相比，在一对多的通信中，多播可大大节约网络资源。\bookfigref[a]{fig_unicast_multicast_comparison}是视频服务器用单播方式向 90 台主机传送同样的视频节目。为此，需要发送 90 个单播，即同一个视频分组要发送 90 个副本。\bookfigref[b]{fig_unicast_multicast_comparison}是视频服务器用多播方式向属于同一个多播组的 90 个成员传送节目。这时，视频服务器只需把视频分组当作多播数据报来发送，并且\textbf{只需发送一次}。路由器 \(\mathrm R_1\) 在转发分组时，需要把收到的分组\textbf{复制}成 3 个副本，分别向 \(\mathrm R_2\)、\(\mathrm R_3\) 和 \(\mathrm R_4\) 各转发 1 个副本。当分组到达目的局域网时，由于局域网具有硬件多播功能，因此\textbf{不需要复制分组}，在局域网上的多播组成员都能收到这个视频分组。
+\end{BookParagraph}
+\begin{BookFigure}{单播与多播的比较}{fig_unicast_multicast_comparison}
+\bookinput{figures/chapter-four-58}
+\end{BookFigure}
+\begin{BookParagraph}
+当多播组的主机数很大时（如成千上万个），采用多播方式就可明显减轻网络中各种资源的消耗。在互联网范围的多播要靠路由器来实现，这些路由器必须增加一些能够识别多播数据报的软件。能够运行多播协议的路由器称为\textbf{多播路由器}(multicast router)。多播路由器当然也可以转发普通的单播 IP 数据报。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了适应交互式音频和视频信息的多播，从 1992 年起，在互联网上开始试验虚拟的\textbf{多播主干网} MBONE (Multicast Backbone On the InterNEt)。MBONE 可把分组传播给地点分散但属于一个组的许多台主机。现在多播主干网已经有了相当大的规模。
+\end{BookParagraph}

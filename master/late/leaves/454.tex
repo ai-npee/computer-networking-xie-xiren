@@ -1,0 +1,14 @@
+% Physical 465; original printed 454.
+\begin{ProofAnswerContinuation}(2) 接收方期望收到序号 5 的分组，说明序号为 2, 3, 4 的分组都已收到，并且发送了确认。对序号为 1 的分组的确认肯定被发送方收到了，否则发送方不可能发送 4 号分组。可见，对序号为 2, 3, 4 的分组的确认有可能仍滞留在网络中。这些确认用来确认序号为 2, 3, 4 的分组。\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{5-22}{ans:5-22}(1) $L$ 的最大值是 4 GB，$\mathrm{G}=2^{30}$。\par (2) 发送的总字节数是 4489123390 字节。\par 发送 4489123390 字节所需时间为：3591.3 秒，即 59.85 分，约 1 小时。\end{ProofAnswer}
+\begin{ProofAnswer}{5-23}{ans:5-23}(1) 第一个报文段的数据序号是 70 到 99，共 30 字节的数据。\par (2) 确认号应为 100。\par (3) 80 字节。\par (4) 70。\end{ProofAnswer}
+\begin{ProofAnswer}{5-24}{ans:5-24}设发送窗口 $=W$ (bit)。发送端连续发送完窗口内的数据所需的时间 $=T$。\par 有两种情况（见\bookfigref{fig:a-8}）。\par
+(a) 接收端在收完一批数据的最后才发出确认，因此发送端经过($256\ \mathrm{ms}+T$)后才能发送下一个窗口的数据。\par
+(b) 接收端每收到一个很小的报文段后就发回确认，因此发送端经过比 256 ms 略多一些的时间即可再发送数据。因此每经过 256 ms 就能发送一个窗口的数据。\end{ProofAnswer}
+\input{master/late/figures/a-8}
+\begin{ProofAnswerContinuation}
+对于(a)：\par $W=57825.88$ bit，约为 7228 字节。\par 对于(b)：\par $W=30720\ \mathrm{bit}=3840\ \mathrm{B}$
+\end{ProofAnswerContinuation}
+\begin{ProofAnswer}{5-25}{ans:5-25}在 ICMP 的差错报文中（见图 4-28）要包含 IP 首部后面的 8 个字节的内容，而这里面有 TCP 首部中的源端口和目的端口。当 TCP 收到 ICMP 差错报文时需要用这两个端口来确定是哪条连接出了差错。\end{ProofAnswer}
+\begin{ProofAnswer}{5-26}{ans:5-26}TCP 首部除固定长度部分外，还有选项，因此 TCP 首部长度是可变的。UDP 首部长度是固定的。\end{ProofAnswer}
+\begin{ProofAnswer}{5-27}{ans:5-27}65495 字节。此数据部分加上 TCP 首部的 20 字节，再加上 IP 首部的 20 字节，正好是 IP 数据报的最大长度。当然，若 IP 首部包含了选择，则 IP 首部长度超过 20 字节，\end{ProofAnswer}

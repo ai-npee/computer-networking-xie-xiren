@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.96cm,y=.91cm,font=\fontsize{8.5bp}{10bp}\selectfont]
+  \draw[thin,->] (-.28,0)--(8.18,0) node[above left,inner xsep=0pt] {时间};
+  \draw[very thick,->] (0,.02)--(0,.74) node[above] {发送报文段};
+  \draw[very thick,->] (2.80,.02)--(2.80,.76) node[above] {重传报文段};
+  \draw[very thick,<-] (6.55,.02)--(6.55,.84) node[right] {收到确认};
+  \draw[thin,<->] (.05,.29)--(2.74,.29);
+  \node[fill=white,inner xsep=3pt] at (1.39,.29) {超时重传};
+  \draw[thin] (0,-.12)--(0,-.92) (2.80,-.07)--(2.80,-.48) (6.55,-.10)--(6.55,-.92);
+  \draw[thin,<->] (2.80,-.30)--(6.55,-.30);
+  \node[fill=white,inner xsep=3pt] at (4.66,-.30) {往返时间 RTT?};
+  \draw[thin,<->] (0,-.77)--(6.55,-.77);
+  \node[fill=white,inner xsep=3pt] at (3.13,-.77) {往返时间 RTT?};
+  \draw[gray,semithick,->] (6.51,1.00) .. controls (4.84,2.54) and (2.53,2.64) .. (.24,1.17);
+  \draw[gray,semithick,->] (6.51,1.00) .. controls (5.34,1.94) and (4.14,1.93) .. (3.01,1.20);
+  \node[align=center] at (6.05,2.02) {对哪一个报文段\\的确认？};
+\end{tikzpicture}

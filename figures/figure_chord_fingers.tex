@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=9.3mm,y=9.1mm,>=stealth,line width=.50pt,font=\fontsize{7.5bp}{9bp}\selectfont]
+  \BookChordBase{f}
+  \draw[->,thin] (fpos4)--(fpos7) (fpos4)--(fpos10) ([xshift=-1.55pt]fpos4)--([xshift=-1.55pt]fpos20)
+    ([xshift=1.5pt]fpos20)--([xshift=1.5pt]fpos4);
+  \draw[->,thin] (fpos20)--(fpos26) (fpos20)--(fpos30);
+  \BookChordNodes{f}{4,7,10,20,26,30}
+  \BookChordKey{f}{31}{(1.31,2.60)}{4}
+  \BookChordKey{f}{2}{(1.91,2.51)}{4}
+  \BookChordKey{f}{8}{(2.85,-.77)}{10}
+  \BookChordKey{f}{12}{(-1.96,-2.20)}{20}
+  \BookChordKey{f}{23}{(-2.87,.38)}{26}
+  \BookChordKey{f}{29}{(-1.95,1.99)}{30}
+  \node[draw,inner sep=2.1pt,font=\fontsize{6.45bp}{7.45bp}\selectfont] at (-3.77,1.82) {\BookChordLegend};
+  \node[inner sep=1pt] at (-4.20,-.35) {N20 的指针表};
+  \node[inner sep=1pt] at (4.14,2.17) {N4 的指针表};
+  \node[inner sep=0pt,font=\fontsize{7bp}{8.2bp}\selectfont] at (-4.20,-1.47) {%
+      \begin{tabular}{|l|l|}\hline
+      N20 + 1 & N26\\ \hline
+      N20 + 2 & N26\\ \hline
+      N20 + 4 & N26\\ \hline
+      N20 + 8 & N30\\ \hline
+      N20 + 16 & N4\\ \hline
+      \end{tabular}%
+    };
+  \node[inner sep=0pt,font=\fontsize{7bp}{8.2bp}\selectfont] at (4.14,1.03) {%
+      \begin{tabular}{|l|l|}\hline
+      N4 + 1 & N7\\ \hline
+      N4 + 2 & N7\\ \hline
+      N4 + 4 & N10\\ \hline
+      N4 + 8 & N20\\ \hline
+      N4 + 16 & N20\\ \hline
+      \end{tabular}%
+    };
+\end{tikzpicture}

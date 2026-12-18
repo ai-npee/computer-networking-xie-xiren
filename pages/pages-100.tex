@@ -1,0 +1,25 @@
+主机之间的距离不超过 200 m），否则主机发送的信号经过铜线的传输就会衰减到使 CSMA/CD 协议无法正常工作。在过去广泛使用粗缆或细缆以太网时，常使用工作在物理层的转发器来扩展以太网的地理覆盖范围。那时，两个网段可用一个转发器连接起来。IEEE 802.3 标准还规定，任意两个站之间最多可以经过三个电缆网段。但随着双绞线以太网成为以太网的主流类型，扩展以太网的覆盖范围已很少使用转发器了。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在，扩展主机和集线器之间的距离的一种简单方法就是使用光纤（通常是一对光纤）和一对光纤调制解调器，如\bookfigref{fig_ethernet_fiber_extension}所示。
+\end{BookParagraph}
+\begin{BookFigure}{主机使用光纤和一对光纤调制解调器连接到集线器}{fig_ethernet_fiber_extension}
+\input{figures/figure_ethernet_fiber_extension}
+\end{BookFigure}
+\begin{BookParagraph}
+光纤调制解调器的作用就是进行电信号和光信号的转换。由于光纤带来的时延很小，并且带宽很宽，因此使用这种方法可以很容易地使主机和几公里以外的集线器相连接。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果使用多个集线器，就可以连接成覆盖更大范围的多级星形结构的以太网。例如，一个学院的三个系各有一个 10BASE-T 以太网（如\bookfigref[a]{fig_ethernet_extended_hubs}所示），可通过一个主干集线器把各系的以太网连接起来，成为一个更大的以太网（如\bookfigref[b]{fig_ethernet_extended_hubs}所示）。
+\end{BookParagraph}
+\begin{BookFigure}{用多个集线器连成更大的以太网}{fig_ethernet_extended_hubs}
+\input{figures/figure_ethernet_extended_hubs}
+\end{BookFigure}
+\begin{BookParagraph}
+这样做可以有以下两个好处。第一，使这个学院不同系的以太网上的计算机能够进行跨系的通信。第二，扩大了以太网覆盖的地理范围。例如，在一个系的 10BASE-T 以太网中，主机与集线器的距离是 100 m，因而两台主机之间的最大距离是 200 m。但在通过主干集线器相连接后，不同系的主机之间的距离就可扩展了，因为集线器之间的距离可以是 100 m（使用双绞线）或更远（如使用光纤）。
+\end{BookParagraph}
+\begin{BookParagraph}
+但这种多级结构的集线器以太网也带来了一些缺点。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}如\bookfigref[a]{fig_ethernet_extended_hubs}所示的例子，在三个系的以太网互连起来之前，每一个系的 10BASE-T 以太网是一个独立的\textbf{碰撞域}(collision domain，又称为\textbf{冲突域})，即在任一时刻，在每一个碰撞域中只能有一个站在发送数据。每一个系的以太网的最大吞吐量是 10 Mbit/s，因此三个系总的最大吞吐量是 30 Mbit/s。在三个系的以太网通过集线器互连起来后就把三个碰撞域变成一个碰撞域（范围扩大到三个系），如\bookfigref[b]{fig_ethernet_extended_hubs}所示，而这时的最大吞吐量仍然是一个系的吞吐量 10 Mbit/s。这就是说，当某个系的两个站在通信时所传送的数据会通过所有的集线器进行转发，使得其他系的内部在这时都不能通信（一发送数据就会碰撞）。\end{BookRunInItem}

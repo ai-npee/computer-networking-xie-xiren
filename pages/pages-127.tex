@@ -1,0 +1,45 @@
+码}(address mask)能够从 IP 地址迅速算出网络地址。
+\ifdefined\BookEndAfterMaskIntro\expandafter\endinput\fi
+\begin{BookParagraph}
+地址掩码（常简称为\textbf{掩码}）由一连串 1 和接着的一连串 0 组成，而 1 的个数就是网络前缀的长度。地址掩码又称为\textbf{子网掩码}\booknote{子网(subnet 或 subnetwork)是很常用的一个名词。某个网络的一部分就可以称为其子网。一个网络对整个互联网来说，就可以看成是一个子网。在本书中，“子网”和“网络”常常被认为是同义词，经常混用。}。在 CIDR 记法中，\textbf{斜线后面的数字就是地址掩码中 1 的个数}。例如，/20 地址块的地址掩码是：11111111 11111111 11110000 00000000（20 个连续的 1 和接着的 12 个连续的 0）。这个掩码用 CIDR 记法表示就是 255.255.240.0/20。
+\end{BookParagraph}
+\begin{BookParagraph}
+对于早期使用的分类 IP 地址，其地址掩码是固定的，常常不用专门指出。例如：
+\end{BookParagraph}
+\begin{BookParagraph}
+A 类网络，地址掩码为 255.0.0.0 或 255.0.0.0/8。\par
+B 类网络，地址掩码为 255.255.0.0 或 255.255.0.0/16。\par
+C 类网络，地址掩码为 255.255.255.0 或 255.255.255.0/24。
+\end{BookParagraph}
+\begin{BookParagraph}
+把二进制的 IP 地址和地址掩码进行\textbf{按位 AND 运算}，即可得出网络地址。\bookfigref{fig_ip_address_and_mask}说明了 AND 运算的过程。AND 运算就是逻辑乘法运算，其规则是：\(1\ \mathrm{AND}\ 1=1\)，\(1\ \mathrm{AND}\ 0=0\)，\(0\ \mathrm{AND}\ 0=0\)。点分十进制的 IP 地址是 128.14.35.7/20，前缀长度是 20（见图中的灰色背景）。请注意，从点分十进制的 IP 地址\textbf{并不容易看出}其网络地址。要使用二进制地址来运算。在本例中把二进制 IP 地址的前 20 位保留不变，剩下的 12 位全写为 0，即可得出网络地址。
+\end{BookParagraph}
+\begin{BookFigure}{从 IP 地址算出网络地址}{fig_ip_address_and_mask}
+\bookinput{figures/chapter-four-12}
+\end{BookFigure}
+\begin{BookParagraph}
+{\rightskip=0pt plus 1.5em 从上面的运算结果可以知道，IP 地址 128.14.35.7/20 所在的网络地址是 128.14.32.0/20。\par}
+\end{BookParagraph}
+\begin{BookParagraph}
+\booktableref{tab_common_cidr_blocks}给出了最常用的 CIDR 地址块。表中的 K 表示 \(2^{10}\) 即 1024。网络前缀长度在 13 到 27 之间是最常用的。在“包含的地址数”中把全 1 和全 0 的主机号都计算在内了。
+\end{BookParagraph}
+\begin{BookTable}{常用的 CIDR 地址块}{tab_common_cidr_blocks}
+\fontsize{8.1bp}{10.7bp}\selectfont
+\begin{tabular}{|>{\centering\arraybackslash}p{.17\linewidth}|>{\centering\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.2\linewidth}|>{\centering\arraybackslash}p{.30\linewidth}|}
+\hline
+\textbf{网络前缀长度}&\textbf{点分十进制}&\textbf{包含的地址数}&\textbf{相当于包含分类的网络数}\\\hline
+/13&255.248.0.0&512 K&8 个 B 类或 2048 个 C 类\\\hline
+/14&255.252.0.0&256 K&4 个 B 类或 1024 个 C 类\\\hline
+/15&255.254.0.0&128 K&2 个 B 类或 512 个 C 类\\\hline
+/16&255.255.0.0&64 K&1 个 B 类或 256 个 C 类\\\hline
+/17&255.255.128.0&32 K&128 个 C 类\\\hline
+/18&255.255.192.0&16 K&64 个 C 类\\\hline
+/19&255.255.224.0&8 K&32 个 C 类\\\hline
+/20&255.255.240.0&4 K&16 个 C 类\\\hline
+/21&255.255.248.0&2 K&8 个 C 类\\\hline
+/22&255.255.252.0&1 K&4 个 C 类\\\hline
+/23&255.255.254.0&512&2 个 C 类\\\hline
+\end{tabular}
+\end{BookTable}
+\end{BookRunInItem}
+\end{BookItems}

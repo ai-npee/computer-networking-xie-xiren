@@ -1,0 +1,21 @@
+\begin{BookParagraph}
+请读者注意：为了方便，在本书中，“网络”往往就是“计算机网络”的简称，而不是表示电信网或有线电视网。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{计算机网络}（简称为\textbf{网络}）由若干\textbf{节点}(node)\booknote{根据[MINGCI94]第 112 页，名词 node 的标准译名是：节点 08.078，结点 12.023。再查一下 12.023 这一节是\textbf{计算机网络}，因此，在计算机网络领域，node 显然应当译为结点，而不是节点。但不知由于何种原因，在网络领域中，标准译名“结点”一直未得到推广。考虑到与大多数中文资料中的 node 译名保持一致，本书从第 8 版起也采用“节点”这个非标准译名。}和连接这些节点的\textbf{链路}(link)组成。网络中的节点可以是计算机、集线器、交换机或路由器等（在后续的两章我们将会介绍集线器、交换机和路由器等设备的作用）。\bookfigref[a]{fig_network_basics}给出了一个具有四个节点和三条链路的网络。我们看到，有三台计算机通过三条链路连接到一个集线器上。这是一个非常简单的计算机网络（可简称为网络）。又如，在\bookfigref[b]{fig_network_basics}中，有多个网络通过一些路由器相互连接起来，构成了一个覆盖范围更大的计算机网络。这样的网络称为\textbf{互连网}(internetwork 或 internet)。因此互连网是\textbf{“网络的网络”}(network of networks)。用一朵云表示一个网络的好处，就是可以先不考虑每一个网络中的细节，而是集中精力讨论与这个互连网有关的一些问题。
+\end{BookParagraph}
+\begin{BookFigure}{简单的网络(a)和由网络构成的互连网(b)}{fig_network_basics}
+\input{figures/figure_network_basics}
+\end{BookFigure}
+\begin{BookParagraph}
+请读者注意，当我们使用一朵云来表示网络时，可能会有两种不同的情况。一种情况如\bookfigref[a]{fig_network_basics}所示，用云表示的网络已经包含了网络中的计算机。但有时为了讨论问题的方便（例如，要讨论几个计算机之间如何进行通信），也可以把有关的计算机画在云的外面，如\bookfigref{fig_network_hosts} 所示。习惯上，与网络相连的计算机常称为主机(host)。在互连网中不可缺少的路由器，是一种特殊的计算机（有中央处理器、存储器、操作系统等），但不能称为主机。
+\end{BookParagraph}
+\begin{BookFigure}{互连网与所连接的主机}{fig_network_hosts}
+\input{figures/figure_network_hosts}
+\end{BookFigure}
+\begin{BookParagraph}
+这样，我们初步建立了下面的基本概念：
+\end{BookParagraph}
+\begin{BookDefinition}
+网络把许多计算机连接在一起，而互连网则把许多网络通过一些路由器连接在一起。与网络相连的计算机常称为主机。
+\end{BookDefinition}

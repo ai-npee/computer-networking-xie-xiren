@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.033cm,y=-.033cm,font=\fontsize{8.4bp}{10.4bp}\selectfont,line width=.43pt,>=stealth]
+\input{figures/figure_switch_pc_shapes}
+\foreach \x/\j in {42/1,116/2}{
+ \begin{scope}[shift={(\x,0)}]
+  \draw (0,34) rectangle (52,79);
+  \node[align=center] at (26,19) {以太网\\交换机\#\j};
+  \foreach \a/\b/\p in {7/46/1,7/66/2,45/46/3,45/66/4}
+   \node[draw,inner sep=1pt,minimum width=4mm,fill=white] at (\a,\b) {\p};
+ \end{scope}
+}
+\foreach \x/\y/\a/\b/\k in {11/42/42/46/A,11/73/42/66/C,196/42/168/46/B,196/73/168/66/D}{
+ \draw (\x,\y)--(\a,\b);
+ \switchpc{\x}{\y}
+ \node at ({\x+(\x<50?-11:11)},\y-6) {\k};
+}
+\draw[->] (21,39)--(43,45); \node at (35,35) {❶};
+\draw[->] (94,46)--(115,46); \node at (104,40) {❷};
+\draw[->] (137,45) to[out=55,in=-50] (137,68); \node at (146,57) {❸};
+\draw[->] (115,66)--(94,66); \node at (107,74) {❹};
+\draw[->] (73,67) to[out=228,in=135] (73,45); \node at (66,57) {❺};
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=9.5mm,y=7.3mm,font=\fontsize{7.25bp}{8.8bp}\selectfont,>=stealth,line width=.49pt,
+  mflag/.style={draw,ellipse,fill=white,inner xsep=1.45pt,inner ysep=.24pt}]
+  \tikzset{snmprouter/.pic={
+    \draw[fill=black!40] (-.53,0) arc[start angle=180,end angle=360,x radius=.53,y radius=.17]--(.53,.23)
+      arc[start angle=0,end angle=180,x radius=.53,y radius=.17]--cycle;
+    \draw[fill=black!18] (0,.23) ellipse[x radius=.53,y radius=.17];
+    \draw[white,->] (-.32,.16)--(.27,.29);
+    \draw[white,->] (.31,.15)--(-.27,.30);
+   }}
+  \node[documentarycloud,inner sep=5pt] (net) at (-4.76,3.13) {互联网};
+  \draw[line width=1.05pt] (-3.75,1.39)--(4.56,1.39);
+  \fill (-3.75,1.39) rectangle ++(.09,.09) (4.51,1.36) rectangle ++(.1,.1);
+  \draw (net.east) --(-2.26,2.49);
+  \draw (-2.26,1.39)--(-2.26,2.38) (-2.54,1.39)--(-2.54,.80)
+    (-.07,1.39)--(-.07,2.25) (1.07,1.39)--(1.07,.66)
+    (2.25,1.39)--(2.25,2.28) (2.25,2.44)--(4.35,2.49);
+  \pic at (-2.27,2.49) {snmprouter};
+  \pic[scale=.62] at (-.08,2.55) {doccomputer};
+  \pic at (2.27,2.48) {snmprouter};
+  \pic[scale=.65] at (4.39,2.57) {doccomputer};
+  \pic[scale=.63] at (-2.61,.18) {docserver};
+  \pic[scale=.68] at (1.13,.34) {doccomputer};
+  \node[above] at (-2.27,2.97) {被管设备};
+  \node[above] at (-.07,3.12) {被管设备};
+  \node[above] at (2.28,2.97) {被管设备};
+  \node[above] at (4.38,3.12) {被管设备};
+  \node[left] at (-2.95,.39) {被管设备};
+  \node[left] at (.70,.16) {管理站};
+  \node[mflag] (a) at (-2.00,2.59) {A};
+  \node[mflag] (b) at (0,2.49) {A};
+  \node[mflag] (c) at (2.05,2.59) {A};
+  \node[mflag] (e) at (4.30,2.63) {A};
+  \node[mflag] (f) at (-2.48,-.04) {A};
+  \node[mflag] (m) at (1.22,.61) {M};
+  \foreach \t in {a,b,c,e,f}{\draw[densely dashed,gray,line width=.69pt] (m)--(\t);}
+  \node[rotate=13] at (-.70,.53) {网管协议};
+  \path[fill=black!77] (1.97,1.00) circle (.13);
+  \path[fill=black!15,draw] (1.89,.82)--(1.68,.48)--(1.48,.14)--(1.94,.04)--(2.15,.47)--(2.08,.79)--cycle;
+  \draw[line width=2pt,black!62] (1.91,.08)--(1.70,-.26)--(1.78,-.76)
+         (1.97,.06)--(1.97,-.34)--(1.90,-.76);
+  \draw (1.48,-.04)--(1.34,-.10)--(1.27,-.63)--(1.96,-.63)--(2.05,.21);
+  \node[right,align=left] at (2.37,.31) {网络\\管理员};
+  \node[mflag] (lm) at (-6.25,-.85) {M};
+  \node[mflag] (la) at (-6.25,-1.39) {A};
+  \draw (lm.east)--(-5.52,-.85) (la.east)--(-5.52,-1.39);
+  \node[right,inner sep=2pt] at (-5.52,-.85) {管理程序（运行 SNMP 客户程序）};
+  \node[right,inner sep=2pt] at (-5.52,-1.39) {代理程序（运行 SNMP 服务器程序）};
+\end{tikzpicture}

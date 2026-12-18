@@ -1,0 +1,30 @@
+\begin{BookSection}{动态主机配置协议 DHCP}{sec_application_dhcp}
+\begin{BookParagraph}
+为了把协议软件做成通用的和便于移植的，协议软件的编写者不会把所有的细节都固定在源代码中。相反，他们把协议软件参数化。这就使得在很多台计算机上有可能使用同一个经过编译的二进制代码。一台计算机和另一台计算机的许多区别，都可以通过一些不同的参数来体现。在协议软件运行之前，必须给每一个参数赋值。
+\end{BookParagraph}
+\begin{BookParagraph}
+在协议软件中给这些参数赋值的动作叫作\textbf{协议配置}。一个协议软件在使用之前必须是已正确配置的。具体的配置信息有哪些则取决于协议栈。例如，连接到互联网的计算机的协议软件需要配置的项目包括：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}IP 地址；\end{BookRunInItem}
+\begin{BookRunInItem}{}子网掩码；\end{BookRunInItem}
+\begin{BookRunInItem}{}默认路由器的 IP 地址；\end{BookRunInItem}
+\begin{BookRunInItem}{}域名服务器的 IP 地址。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为了省去给计算机配置 IP 地址的麻烦，我们能否在计算机的生产过程中，事先给每一台计算机配置好一个唯一的 IP 地址呢（如同每一个以太网适配器拥有一个唯一的 MAC 地址）？这显然是不行的。这是因为 IP 地址不仅包括了主机号，而且还包括了网络号。一个 IP 地址指出了一台计算机连接在哪一个网络上。当计算机还在生产时，无法知道它在出厂后将被连接到哪一个网络上。因此，需要连接到互联网的计算机，必须对 IP 地址等项目进行协议配置。
+\end{BookParagraph}
+\begin{BookParagraph}
+用人工进行协议配置很不方便，而且容易出错。因此，应采用自动协议配置的方法。
+\end{BookParagraph}
+\begin{BookParagraph}
+互联网上在广泛使用的是\textbf{动态主机配置协议} DHCP (Dynamic Host Configuration Protocol)，它提供了一种机制，称为\textbf{即插即用连网}(plug-and-play networking)。这种机制允许一台计算机加入新的网络和获取 IP 地址而不用手工参与。DHCP 最新的 RFC 文档还是互联网草案标准[RFC 2131—2132]。
+\end{BookParagraph}
+\begin{BookParagraph}
+DHCP 对运行客户软件和服务器软件的计算机都适用。当运行客户软件的计算机移至一个新的网络时，就可使用 DHCP 获取其配置信息而不需要手工干预。DHCP 给运行服务器软件而位置固定的计算机指派一个永久地址，而当这计算机重新启动时其地址不改变。
+\end{BookParagraph}
+\begin{BookParagraph}
+DHCP 使用客户服务器方式。需要 IP 地址的主机在启动时就向 DHCP 服务器广播发送\textbf{发现报文}(DHCPDISCOVER)（将目的 IP 地址置为全 1，即 255.255.255.255），这时该主机就成为 DHCP 客户。发送广播报文是因为现在还不知道 DHCP 服务器在什么地方，因此要发现(DISCOVER)DHCP 服务器的 IP 地址。这台主机目前还没有自己的 IP 地址，因此它将 IP 数据报的源 IP 地址设为全 0。这样，在本地网络上的所有主机都能够收到这个广播报文，但只有 DHCP 服务器才对此广播报文进行回答。DHCP 服务器先在其数据库中查找该计算机的配置信息。若找到，则返回找到的信息。若找不到，则从服务器的 IP 地址池(address pool)中取一个地址分配给该计算机。DHCP 服务器的回答报文叫作\textbf{提供报文}(DHCPOFFER)，表示“提供”了 IP 地址等配置信息。
+\end{BookParagraph}
+\begin{BookParagraph}
+但是我们并不愿意在每一个网络上都设置一个 DHCP 服务器，因为这样会使 DHCP 服务器的数量太多。因此现在是使每一个网络至少有一个 DHCP \textbf{中继代理}(relay agent)（通常是一台路由器，如\bookfigref{fig_dhcp_relay} 所示），它配置了 DHCP 服务器的 IP 地址信息。当 DHCP 中继代理收到主机 A 以广播形式发送的发现报文后，就以单播方式向 DHCP 服务器转发此报文，%

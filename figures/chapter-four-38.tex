@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=.49cm,font=\fontsize{8.25bp}{10.2bp}\selectfont,b/.style={draw,fill=black!3,minimum height=.54cm,minimum width=1.63cm}]
+\node[b] (root) at (0,1.55) {ICMPv6 报文};
+\draw (root.south)--(0,.74) (-3.66,.74)--(3.90,.74);
+\foreach \x/\label/\desc in {-3.66/差错报文/,-1.19/信息报文/,1.27/邻站发现报文/ND 协议,3.90/组成员关系报文/MLD 协议}{
+ \node[b] (part) at (\x,-.07) {\label};\draw (\x,.74)--(part.north);\node[below] at (part.south) {\desc};
+}
+\end{tikzpicture}

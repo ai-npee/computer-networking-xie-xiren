@@ -1,0 +1,23 @@
+% Local streamable semantic blocks used in Chapter 6 proofs.
+\makeatletter
+\@ifundefined{BookUnnumberedDiagram}{%
+  \newenvironment{BookUnnumberedDiagram}{\par\addvspace{4bp}\centering}{\par\addvspace{4bp}}%
+}{}
+\@ifundefined{BookDNSProcedures}{%
+  \newcounter{bookdnsprocedure}
+  \newcounter{bookdnsproceduregroup}
+  \providecommand{\theHbookdnsprocedure}{\arabic{bookdnsproceduregroup}.\arabic{bookdnsprocedure}}
+  \newenvironment{BookDNSProcedures}{\par\stepcounter{bookdnsproceduregroup}\setcounter{bookdnsprocedure}{0}}{\par}
+  \newenvironment{BookDNSProcedure}[1]{\par\refstepcounter{bookdnsprocedure}\label{#1}\indent\BookPlotMark{\value{bookdnsprocedure}}\hspace{.48em}\ignorespaces}{\par}
+}{}
+\@ifundefined{BookDNSPanel}{%
+  \newcounter{bookdnspanel}[figure]
+  \newcounter{bookdnsdiagramstep}[bookdnspanel]
+  \providecommand{\theHbookdnspanel}{\theHfigure.\arabic{bookdnspanel}}
+  \providecommand{\theHbookdnsdiagramstep}{\theHbookdnspanel.\arabic{bookdnsdiagramstep}}
+  \newcommand{\BookDNSPanel}{\stepcounter{bookdnspanel}}
+  \newcommand{\BookDNSPanelName}{(\alph{bookdnspanel})}
+  \newcommand{\BookDNSDiagramStep}[1]{\refstepcounter{bookdnsdiagramstep}\label{#1}\BookPlotMark{\value{bookdnsdiagramstep}}}
+  \newcommand{\bookdnsstepref}[1]{\hyperref[#1]{\ifcsname r@#1\endcsname\BookPlotMark{\getrefnumber{#1}}\else??\fi}}
+}{}
+\makeatother

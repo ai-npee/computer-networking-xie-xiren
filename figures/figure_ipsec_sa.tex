@@ -1,0 +1,58 @@
+\begin{tikzpicture}[ipsecdrawing,y=5.45mm]
+ \foreach \y/\panel/\descr/\outer in {0/a/{公司总部与分公司的安全通信}/0,-5.03/b/{公司总部与业务员的安全通信}/1}{
+  \begin{scope}[shift={(0,\y)}]
+   \draw[ipscope] (-7.45,-1.52) rectangle (-3.40,1.30);
+   \node[above,inner sep=1.9pt] at (-5.45,1.30) {公司总部};
+   \pic[scale=.70] at (-6.62,-.04) {doccomputer};
+   \node[left,inner sep=1.3pt] at (-6.96,.12) {\(\mathrm H_1\)};
+   \node[ipbox] (local) at (-5.51,.83) {从 \(\mathrm H_1\) 到 \(\mathrm H_2\)};
+   \draw[->] (-6.19,-.025)--(-4.71,-.025);
+   \draw[fill=white] (-5.96,-.19) rectangle (-5.52,.13);
+   \draw[fill=black] (-5.52,-.19) rectangle (-5.35,.13);
+   \draw (local.south)--(-5.58,.13);
+   \pic[scale=.78] at (-3.94,-.17) {iprouter};
+   \node[above,inner sep=1.2pt] at (-3.94,.14) {\(\mathrm R_1\)};
+   \node[ipbox] (lsec) at (-4.55,-1.10) {装有 IPsec};
+   \draw (lsec.north)--(-3.97,-.32);
+   \node[ipnetcloud] (cloud) at (0,-.20) {\phantom{IP 安全数据报}};
+   \node[above,inner sep=1.0pt] at (0,1.34) {互联网};
+   \ifnum\outer=0\relax
+     \draw (-6.50,-.53)--(-4.23,-.24);
+     \pic[scale=.79] at (-6.82,-1.15) {iplaptop};
+     \node[left,inner sep=1pt] at (-6.95,-.76) {\(\mathrm H_3\)};
+     \draw[ipscope] (3.46,-1.52) rectangle (7.46,1.30);
+     \node[above,inner sep=1.9pt] at (5.53,1.30) {分公司};
+     \pic[scale=.78] at (4.03,-.17) {iprouter};
+     \node[above,inner sep=1.2pt] at (4.03,.14) {\(\mathrm R_2\)};
+     \pic[scale=.70] at (6.60,-.04) {doccomputer};
+     \node[right,inner sep=1.3pt] at (6.96,.12) {\(\mathrm H_2\)};
+     \node[ipbox] (rightpkt) at (5.47,.83) {从 \(\mathrm H_1\) 到 \(\mathrm H_2\)};
+     \draw[->] (4.66,-.025)--(6.14,-.025);
+     \draw[fill=white] (5.05,-.19) rectangle (5.49,.13);
+     \draw[fill=black] (5.49,-.19) rectangle (5.66,.13);
+     \draw (rightpkt.south)--(5.30,.13);
+     \node[ipbox] (rsec) at (4.57,-1.10) {装有 IPsec};
+     \draw (rsec.north)--(4.03,-.32);
+     \coordinate (tend) at (3.68,-.25); \def\endpoint{\mathrm R_2}
+   \else
+     \pic[scale=.75] at (5.11,-.63) {iplaptop};
+     \node[right] at (5.24,-1.07) {业务员};
+     \node[left,inner sep=.85pt] at (5.09,-.59) {\(\mathrm H_2\)};
+     \node[ipbox] (rsec) at (5.48,.55) {装有 IPsec};
+     \draw (rsec.south)--(5.25,-.01);
+     \coordinate (tend) at (4.69,-.76); \def\endpoint{\mathrm H_2}
+   \fi
+   \draw[black!65,line width=4.0pt,line cap=round] (-3.58,-.25)--(tend);
+   \draw[white,line width=2.7pt,line cap=round] (-3.58,-.25)--(tend);
+   \draw[black!60,densely dashed] (-3.51,-.25)--(tend);
+   \node[fill=white,inner sep=1.1pt] at (0,-.81) {SA：\(\mathrm R_1\to \endpoint\)};
+   \node[above,inner sep=1pt] at (-.42,.30) {IP 安全数据报};
+   \draw[fill=white] (-1.89,-.09) rectangle (1.45,.35);
+   \draw[fill=black] (-.54,.00) rectangle (-.24,.23);
+   \draw[->] (1.45,.13)--(2.38,.13);
+   \node[ipbox] (outerpkt) at (2.27,.93) {从 \(\mathrm R_1\) 到 \(\endpoint\)};
+   \draw (outerpkt.south)--(1.28,.35);
+   \node at (0,-2.51) {(\panel) \descr};
+  \end{scope}
+ }
+\end{tikzpicture}

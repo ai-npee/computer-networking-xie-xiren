@@ -1,0 +1,45 @@
+% Semantic layouts shared by the document/search/mail proof.
+\makeatletter
+\@ifundefined{BookHTMLExample}{%
+  \newenvironment{BookHTMLExample}{\par\smallskip\noindent\fontsize{8.2bp}{10.9bp}\selectfont\begin{tabular}{@{\hspace{1.2em}}p{.49\linewidth}p{.45\linewidth}@{}}\hline}{\hline\end{tabular}\par\smallskip}
+  \newcommand{\BookHTMLLine}[3]{\hspace{#1em}#2&\{#3\}\\}
+}{}
+\@ifundefined{BookScreenPanel}{%
+  \newcounter{bookscreenpanel}[figure]
+  \renewcommand{\thebookscreenpanel}{\alph{bookscreenpanel}}
+  \renewcommand{\theHbookscreenpanel}{\theHfigure.\arabic{bookscreenpanel}}
+  \newcommand{\BookScreenPanel}[1]{\refstepcounter{bookscreenpanel}\label{#1}(\thebookscreenpanel)}
+  \newcommand{\bookfigpanelref}[2]{\hyperref[#2]{图\,\ref*{#1}(\ref*{#2})}}
+}{}
+\@ifundefined{BookCircleNote}{%
+  \newenvironment{BookCircleNote}[1]{\par\indent\bookplotref{#1}\hspace{.4em}\ignorespaces}{\par}
+}{}
+\makeatother
+\usetikzlibrary{shapes.symbols,shapes.geometric}
+\tikzset{
+ docpaper/.pic={
+   \draw[fill=white] (-.34,-.55)--(-.34,.55)--(.10,.55)--(.34,.30)--(.34,-.55)--cycle;
+   \draw (.095,.53)--(.095,.28)--(.325,.28);
+   \draw[line width=.46pt] (-.23,-.40)--(.22,-.40) (-.23,-.26)--(.22,-.26);
+ },
+ doccomputer/.pic={
+   \draw[fill=black!12] (-.53,-.18) rectangle (.47,.67);
+   \draw[fill=white] (-.43,-.08) rectangle (.36,.56);
+   \draw[fill=black!24] (-.53,-.18)--(-.65,-.43)--(.60,-.43)--(.47,-.18)--cycle;
+   \foreach \y in {.04,.20,.35}{\draw[black!60] (-.36,\y)--(.27,\y);}
+ },
+ docdatabase/.pic={
+   \path[draw,fill=white] (-.41,.20)--(-.41,-.18) arc[start angle=180,end angle=360,x radius=.41,y radius=.11]--(.41,.20)--cycle;
+   \draw[fill=white] (0,.20) ellipse[x radius=.41,y radius=.11];
+ },
+ docserver/.pic={
+   \draw[fill=black!15] (-.56,-.65) rectangle (.31,1.02);
+   \draw[fill=black!24] (.31,-.65)--(.85,-.27)--(.85,1.38)--(.31,1.02)--cycle;
+   \draw[fill=black!9] (.31,1.02)--(.85,1.38)--(-.03,1.38)--(-.56,1.02)--cycle;
+   \draw (-.43,.80)--(.14,.80) (-.43,.63)--(.14,.63) (-.43,-.31)--(.14,-.31);
+ },
+ doctrineplate/.style={draw,fill=white,inner xsep=2.7pt,inner ysep=1.6pt},
+ docprocess/.style={draw,ellipse,fill=white,minimum width=7mm,minimum height=2.5mm,inner sep=0pt},
+ documentarycloud/.style={cloud,cloud puffs=12,cloud puff arc=112,aspect=2.9,draw,fill=white,inner xsep=15pt,inner ysep=9pt},
+ docsuite/.style={x=9.6mm,y=7mm,font=\fontsize{7.1bp}{8.5bp}\selectfont,>=stealth,line width=.5pt}
+}

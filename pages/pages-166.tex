@@ -1,0 +1,48 @@
+的代价。这种灵活性是 RIP 所没有的。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+如果到同一个目的网络有多条相同代价的路径，那么可以将通信量分配给这几条路径。这叫作多路径间的\textbf{负载均衡}(load balancing)。在代价相同的多条路径上分配通信量是通信量工程中的简单形式。RIP 只能找出到某个网络的一条路径。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+所有在 OSPF 路由器之间交换的分组（例如，链路状态更新分组）都具有\textbf{鉴别}的功能，因而保证了仅在可信赖的路由器之间交换链路状态信息。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+OSPF 支持可变长度的子网划分和无分类的编址 CIDR。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+由于网络中的链路状态可能经常发生变化，因此 OSPF 让每一个链路状态都带上一个 32 位的\textbf{序号}，序号越大状态就越新。OSPF 规定，链路状态序号增长的速率不得超过每 5 秒钟 1 次。这样，全部序号空间在 600 年内不会产生重复号。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookRunInHeading}{OSPF 的五种分组类型}{topic_ospf_packet_types}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+OSPF 共有以下五种分组类型：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{类型 1，问候}(Hello)分组，用来发现和维持邻站的可达性。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{类型 2，数据库描述}(Database Description)分组，向邻站给出自己的链路状态数据库中的所有链路状态项目的摘要信息。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{类型 3，链路状态请求}(Link State Request)分组，向对方请求发送某些链路状态项目的详细信息。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{类型 4，链路状态更新}(Link State Update)分组，用洪泛法对全网更新链路状态。这种分组是最复杂的，也是 OSPF 协议最核心的部分。路由器使用这种分组将其链路状态通知给邻站。链路状态更新分组共有五种不同的链路状态[RFC 2328]，这里从略。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{类型 5，链路状态确认}(Link State Acknowledgment)分组，对链路更新分组的确认。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+OSPF 分组是作为 IP 数据报的数据部分来传送的（如\bookfigref{fig_ospf_ip_encapsulation}所示）。OSPF 不用 UDP 而是\textbf{直接用 IP 数据报传送}（其 IP 数据报首部的协议字段值为 89）。OSPF 构成的数据报很短。这样做可减少路由信息的通信量。数据报很短的另一好处是可以不必将长的数据报分片传送。分片传送的数据报只要丢失一个，就无法组装成原来的数据报，而整个数据报就必须重传。
+\end{BookParagraph}
+\begin{BookFigure}{OSPF 分组用 IP 数据报传送}{fig_ospf_ip_encapsulation}
+\bookinput{figures/chapter-four-43}
+\end{BookFigure}
+\begin{BookParagraph}
+OSPF 规定，每两个相邻路由器每隔 10 秒钟要交换一次问候分组。这样就能确知哪些邻站是可达的。对相邻路由器来说，“可达”是最基本的要求，因为只有可达邻站的链路状态信息才存入链路状态数据库（路由表就是根据链路状态数据库计算出来的）。在正常情况下，网络中传送的绝大多数 OSPF 分组都是问候分组。若有 40 秒钟没有收到某个相邻路由器发来的问候分组，则可认为该相邻路由器是不可达的，应立即修改链路状态数据库，并重新计算路由表。
+\end{BookParagraph}
+\begin{BookParagraph}
+其他的四种分组都是用来进行链路状态数据库的同步。所谓\textbf{同步}就是指不同路由器的%

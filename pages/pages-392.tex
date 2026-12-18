@@ -1,0 +1,24 @@
+拒绝进入网络（当所需的服务质量不能得到满足时）。
+\end{BookParagraph}
+\begin{BookParagraph}
+上面简单地说明了为使互联网能够提供一定的服务质量，应当设法增加一些机制，即：分组的类别、管制、调度以及呼叫接纳。在后面的几节我们将陆续讨论这些问题。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{调度和管制机制}{sec_media_qos_scheduling}
+\begin{BookParagraph}
+调度和管制机制是使互联网能够提供服务质量的重要措施[STAL10]。下面先讨论调度机制。
+\end{BookParagraph}
+\begin{BookRunInHeading}{调度机制}{head_qos_scheduling}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+这里所说的“调度”就是指\textbf{排队的规则}。如果不采用专门的调度机制，那么在路由器的队列采用的默认排队规则就是\textbf{先进先出} FIFO (First In First Out)。当队列已满时，后到达的分组就被丢弃。先进先出的最大缺点就是\textbf{不能区分时间敏感分组和一般数据分组}，并且也不公平，因为这使得排在长分组后面的短分组要等待很长的时间。就像在机场办理登机卡时，正巧排在你前面的一个人代表 20 个人的团队来办理登机卡，这时你只能耐心等待。
+\end{BookParagraph}
+\begin{BookParagraph}
+在先进先出的基础上增加\textbf{按优先级排队}，就能使优先级高的分组优先得到服务。\bookfigref{fig_qos_priority} 是按优先级排队的例子。图中假定优先级分为两种，因此有两个队列：高优先级队列和低优先级队列。
+\end{BookParagraph}
+\begin{BookFigure}{按优先级排队的例子}{fig_qos_priority}
+\input{figures/figure_qos_priority}
+\end{BookFigure}
+\begin{BookParagraph}
+假定分组的到达是按照编号从小到大的顺序。在到达路由器后就由\textbf{分类器}（又称为\textbf{分类程序}）对其进行优先级分类，然后按照类别进入相应的队列。图中的圆圈表示调度，其作用是从队列中取走排在队首的分组。“调度”相当于排队论中的服务员。只要高优先级队列中有分组在内，就从高优先级队列中按照链路速率取出排在队首的分组。只有当高优先级队列已空时，才能轮到低优先级队列中的分组输出到链路上。在\bookfigref{fig_qos_priority} 的下方给出了三个高优先级的分组（灰色方块）与两个低优先级的分组（白色方块）交替地到达路由器。但在分组离开路由器时，高优先级的分组 3 和 5 都提前得到服务。请注意，低优先级的分组 2 仍然比高优先级的分组 5 先得到服务。这是因为在分组 2 得到服务时，分组 5 还没有到达路由器。当高优先级的分组 5 到达时，路由器正在发送分组 2，因此分组 5 必须等待分组 2 离开路由器后才能得到服务。
+\end{BookParagraph}

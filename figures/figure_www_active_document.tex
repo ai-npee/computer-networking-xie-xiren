@@ -1,0 +1,32 @@
+\begin{tikzpicture}[docsuite]
+  \pic at (-3.18,2.64) {doccomputer};
+  \pic at (2.72,2.59) {docserver};
+  \node[above,align=center] at (-3.18,3.36) {万维网\\客户端};
+  \node[above] at (2.77,3.98) {万维网服务器};
+  \node[documentarycloud] at (-.13,2.47) {};
+  \node[above] at (-.17,3.19) {互联网};
+  \node[docprocess] (bc) at (-2.91,2.35) {};
+  \node[docprocess] (sr) at (2.36,2.35) {};
+  \draw[densely dashed] (bc.east)--(sr.west) node[midway,above,inner sep=1pt] {HTTP};
+  \draw[<-] (bc.north east)--(-2.31,2.93) node[right,align=left] {浏览器\\程序};
+  \draw[<-] (sr.north west)--(1.71,2.92) node[left,align=right] {服务器\\程序};
+  \pic at (4.36,2.08) {docdatabase};
+  \draw (sr.east)--(3.95,2.08);
+  \pic at (4.35,3.12) {docpaper};
+  \node[font=\fontsize{6.6bp}{7.6bp}\selectfont] at (4.35,3.06) {程序};
+  \node[anchor=west,align=left] at (4.85,2.64) {程序事先被编译\\成二进制代码，\\存放为文件};
+  \draw (-3.20,1.26)--(-3.20,-.75) (2.62,1.26)--(2.62,-.75);
+  \draw[densely dashed,->] (-3.20,.84)--(2.62,.84);
+  \node[above right,inner sep=1pt] at (-3.20,.84) {\BookPlotPoint{fig_active_request} 请求文档};
+  \node[doctrineplate,anchor=west] (rq) at (-1.54,.84) {HTTP 请求报文};
+  \draw[->,line width=.65pt] (rq.east)--(1.29,.84);
+  \draw[densely dashed,<-] (-3.20,-.22)--(2.62,-.22);
+  \node[doctrineplate,anchor=east] (rp) at (1.65,-.22) {HTTP 响应报文};
+  \draw[->,line width=.65pt] (rp.west)--(-1.33,-.22);
+  \pic at (2.08,-.22) {docpaper};
+  \node[font=\fontsize{6.6bp}{7.6bp}\selectfont] at (2.05,-.27) {程序};
+  \node[anchor=west] at (2.62,-.13) {\BookPlotPoint{fig_active_program} 响应程序};
+  \node[anchor=east,align=left] at (-3.55,-.49) {\BookPlotPoint{fig_active_create} 此程序在\\客户端创建\\出活动文档};
+  \pic at (-3.24,-1.19) {docpaper};
+  \node[font=\fontsize{6.6bp}{7.6bp}\selectfont] at (-3.28,-1.18) {文档};
+\end{tikzpicture}

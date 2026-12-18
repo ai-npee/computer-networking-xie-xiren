@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8bp}{9.4bp}\selectfont]
+\draw[line width=1.7bp] (1,0)--(140,0);
+\draw[line width=1bp] (15,0)--(15,12) (8,0)--(8,-20);
+\pic at (15,15) {cnhost}; \pic at (8,-22) {cnhost}; \pic at (140,0) {cnrouter};
+\draw[line width=.7bp] (143,0)--(241,0);
+\node[draw,cloud,cloud puffs=12,aspect=1.55,minimum width=83bp,minimum height=54bp,fill=black!3] at (259,7) {};
+\node[draw,cloud,cloud puffs=12,aspect=1.35,minimum width=82bp,minimum height=52bp,fill=white] at (251,9) {};
+\node at (257,-9){互联网};
+\draw[thin] (288,21)--(310,29) (295,4)--(323,1) (287,-9)--(306,-26);
+\pic at (308,30){cnhost};\pic at (326,0){cnhost};\pic at (306,-28){cnhost};
+\draw[cnheavy] (201,6) to[out=-1,in=-153] (301,30);
+\draw[cnheavy] (303,23) to[out=-154,in=4] (208,-5);
+\node[anchor=south] at (308,42){213.18.2.4};\node[anchor=west] at (314,32){B};
+\node[anchor=east] at (8,15){A};\node at (11,28){192.168.0.3};\node at (4,-36){192.168.0.4};
+\node at (46,52){专用网 192.168.0.0/16};
+\node[align=center,inner sep=1bp] at (135,17) {NAT\\路由器};
+\foreach \id/\x/\y/\n in {a/51/6/1,b/173/6/2,c/191/-5/3,d/69/-5/4}{
+  \node[cnpacket] (\id) at (\x,\y){};
+  \ifnum\n<3\relax \draw[cnflow] (\id.east)--++(5,0);\node[anchor=west,inner sep=1.1bp] at ([xshift=6bp]\id.east){\cnDarkCircle{\n}};
+  \else \draw[cnflow] (\id.west)--++(-5,0);\node[anchor=east,inner sep=1.1bp] at ([xshift=-6bp]\id.west){\cnDarkCircle{\n}};\fi
+}
+\node[cnbox,align=left,inner sep=2bp] (A1) at (86,32){S = 192.168.0.3\\D = 213.18.2.4};
+\node[cnbox,align=left,inner sep=2bp] (A2) at (204,32){S = 172.38.1.5\\D = 213.18.2.4};
+\node[cnbox,align=left,inner sep=2bp] (A3) at (205,-29){S = 213.18.2.4\\D = 172.38.1.5};
+\node[cnbox,align=left,inner sep=2bp] (A4) at (77,-31){S = 213.18.2.4\\D = 192.168.0.3};
+\draw[thin] (A1.south)--(a.east) (A2.south)--(b.east) (A3.north)--(c.west) (A4.north)--(d.west);
+\node[cnbox,inner sep=2bp] (ext) at (153,-35){全球 IP 地址\\172.38.1.5};
+\draw[thin] (ext.north)--(153,0);\filldraw[fill=black!25] (153,0) circle[radius=1.8bp];
+\node[cnbox,inner sep=1.5bp] (mapping) at (168,74) {\renewcommand\arraystretch{.98}\begin{tabular}{c|c}
+\multicolumn{2}{c}{NAT 转换表}\\\hline
+专用网地址&全球 IP 地址\\\hline
+192.168.0.3&172.38.1.5\\[-1.6bp]
+\(\cdots\)&\(\cdots\)
+\end{tabular}};
+\draw[thin] (mapping.south)--(145,2);
+\end{tikzpicture}

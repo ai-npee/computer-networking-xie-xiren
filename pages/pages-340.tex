@@ -1,0 +1,43 @@
+\begin{BookEquation}{eq_security_public_encrypt}
+Y=E_{\mathrm{PK}_{\mathrm{B}}}(X)
+\end{BookEquation}
+\begin{BookParagraph}
+B 用自己的私钥 \(\mathrm{SK}_{\mathrm{B}}\) 通过 \(D\) 运算进行解密，恢复出明文，即
+\end{BookParagraph}
+\begin{BookEquation}{eq_security_private_decrypt}
+D_{\mathrm{SK}_{\mathrm{B}}}(Y)=D_{\mathrm{SK}_{\mathrm{B}}}\bigl(E_{\mathrm{PK}_{\mathrm{B}}}(X)\bigr)=X
+\end{BookEquation}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+虽然在计算机上可以容易地产生成对的 \(\mathrm{PK}_{\mathrm{B}}\) 和 \(\mathrm{SK}_{\mathrm{B}}\)，但从已知的 \(\mathrm{PK}_{\mathrm{B}}\) 实际上不可能推导出 \(\mathrm{SK}_{\mathrm{B}}\)，即从 \(\mathrm{PK}_{\mathrm{B}}\) 到 \(\mathrm{SK}_{\mathrm{B}}\) 是\textbf{“计算上不可能的”}。这就是说，除了 B 以外，其他任何人都无法解密出明文 \(X\)。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+虽然公钥可用来加密，但却不能用来解密，即
+\begin{BookEquation}{eq_security_public_not_decrypt}
+D_{\mathrm{PK}_{\mathrm{B}}}\bigl(E_{\mathrm{PK}_{\mathrm{B}}}(X)\bigr)\ne X
+\end{BookEquation}
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+先后对 \(X\) 进行 \(D\) 运算和 \(E\) 运算或进行 \(E\) 运算和 \(D\) 运算，结果都是一样的：
+\begin{BookEquation}{eq_security_public_private_order}
+E_{\mathrm{PK}_{\mathrm{B}}}\bigl(D_{\mathrm{SK}_{\mathrm{B}}}(X)\bigr)=D_{\mathrm{SK}_{\mathrm{B}}}\bigl(E_{\mathrm{PK}_{\mathrm{B}}}(X)\bigr)=X
+\end{BookEquation}
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+请注意，通常都是先加密然后再解密。但仅从运算的角度看，\(D\) 运算和 \(E\) 运算的先后顺序则可以是任意的。对某个报文进行 \(D\) 运算，并不表明是要对其解密。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_security_publickey} 给出了用公钥密码体制进行加密的过程。
+\end{BookParagraph}
+\begin{BookFigure}{公钥密码体制}{fig_security_publickey}
+\input{figures/figure_security_publickey}
+\end{BookFigure}
+\begin{BookParagraph}
+公开密钥与对称密钥在使用通信信道方面有很大的不同。在使用对称密钥时，由于双方使用同样的密钥，因此在通信信道上可以进行\textbf{一对一的双向保密通信}，每一方既可用此密钥加密明文，并发送给对方，也可接收密文，用同一密钥对密文解密。这种保密通信仅限于持有此密钥的双方（如再有第三方就不保密了）。但在使用公钥密码体制时，在通信信道上可以是\textbf{多对一的单向保密通信}。例如在\bookfigref{fig_security_publickey} 中，可以有很多人同时持有 B 的公钥，并各自用此公钥对自己的报文加密后发送给 B。只有 B 才能够用其私钥对收到的多个密文一一进行解密。但使用这对密钥进行反方向的保密通信则是不行的。在现实生活中，这种多对一的单向保密通信是很常用的。例如，在网购时，很多顾客同时向同一个网站发送各自的信用卡信息，就属于这种情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+请注意，任何加密方法的安全性取决于\textbf{密钥的长度}，以及\textbf{攻破密文所需的计算量}，而不是简单地取决于加密的体制（公钥密码体制或传统加密体制）。我们还要指出，公钥密码体制并没有使传统密码体制被弃用，因为目前公钥加密算法的\textbf{开销较大}，在可见的将来还不会放弃传统加密方法。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}

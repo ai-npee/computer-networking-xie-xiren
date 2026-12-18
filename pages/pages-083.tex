@@ -1,0 +1,35 @@
+\begin{BookParagraph}
+当用户个人电脑通过调制解调器呼叫路由器时（通常是在屏幕上用鼠标点击一个连接按钮），路由器就能够检测到调制解调器发出的载波信号。在双方建立了物理层连接后，PPP 就进入\textbf{“链路建立”} (Link Establish)状态，其目的是建立链路层的 LCP 连接。
+\end{BookParagraph}
+\begin{BookParagraph}
+这时 LCP 开始协商一些\textbf{配置选项}，即发送 LCP 的\textbf{配置请求帧}(Configure-Request)。这是个 PPP 帧，其协议字段置为 LCP 对应的代码，而信息字段包含特定的配置请求。链路的另一端可以发送以下几种响应中的一种：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{配置确认帧} (Configure-Ack)：所有选项都接受。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{配置否认帧} (Configure-Nak)：所有选项都理解但不能接受。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{配置拒绝帧} (Configure-Reject)：选项有的无法识别或不能接受，需要协商。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+LCP 配置选项包括链路上的最大帧长、所使用的\textbf{鉴别协议}(Authentication Protocol)的规约（如果有的话），以及不使用 PPP 帧中的地址和控制字段（因为这两个字段的值是固定的，没有任何信息量，可以在 PPP 帧的首部中省略这两个字节）。
+\end{BookParagraph}
+\begin{BookParagraph}
+协商结束后双方就建立了 LCP 链路，接着就进入“鉴别”(Authenticate)状态。在这一状态，只允许传送 LCP 协议的分组、鉴别协议的分组以及监测链路质量的分组。若使用\textbf{口令鉴别协议 PAP} (Password Authentication Protocol)，则需要发起通信的一方发送身份标识符和口令。系统可允许用户重试若干次。如果需要有更好的安全性，则可使用更加复杂的\textbf{口令握手鉴别协议 CHAP} (Challenge-Handshake Authentication Protocol)。若鉴别身份失败，则转到\textbf{“链路终止”} (Link Terminate)状态。若鉴别成功，则进入“网络层协议” (Network-Layer Protocol)状态。
+\end{BookParagraph}
+\begin{BookParagraph}
+在“网络层协议”状态，PPP 链路两端的网络控制协议 NCP 根据网络层的不同协议互相交换网络层特定的网络控制分组。这个步骤是很重要的，因为现在的路由器都能够同时支持多种网络层协议。总之，PPP 协议两端的网络层可以运行不同的网络层协议，但仍然可使用同一个 PPP 协议进行通信。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果在 PPP 链路上运行的是 IP 协议，则对 PPP 链路的每一端配置 IP 协议模块（如分配 IP 地址）时就要使用 NCP 中支持 IP 的协议——\textbf{IP 控制协议 IPCP} (IP Control Protocol)。IPCP 分组也封装成 PPP 帧（其中的协议字段为 0x8021）在 PPP 链路上传送。在低速链路上运行时，双方还可以协商使用压缩的 TCP 和 IP 首部，以减少在链路上发送的比特数。
+\end{BookParagraph}
+\begin{BookParagraph}
+当网络层配置完毕后，链路就进入可进行数据通信的\textbf{“链路打开”} (Link Open)状态。链路的两个 PPP 端点可以彼此向对方发送分组。两个 PPP 端点还可发送\textbf{回送请求} LCP 分组(Echo-Request)和\textbf{回送回答} LCP 分组(Echo-Reply)，以检查链路的状态。
+\end{BookParagraph}
+\begin{BookParagraph}
+数据传输结束后，可以由链路的一端发出\textbf{终止请求} LCP 分组(Terminate-Request)请求终止链路连接，在收到对方发来的\textbf{终止确认} LCP 分组(Terminate-Ack)后，转到\textbf{“链路终止”}状态。如果链路出现故障，也会从\textbf{“链路打开”}状态转到\textbf{“链路终止”}状态。当调制解调器的载波停止后，则回到\textbf{“链路静止”}状态。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref{fig_ppp_states}右方的灰色方框给出了对 PPP 协议的几个状态的说明。从设备之间无链路开始，到先建立物理链路，再建立链路控制协议 LCP 链路。经过鉴别后再建立网络控制协议 NCP 链路，然后才能交换数据。由此可见，PPP 协议已不是纯粹的数据链路层的协议，它还包含了物理层和网络层的内容。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\ifdefined\BookEndAfterPPP\expandafter\endinput\fi

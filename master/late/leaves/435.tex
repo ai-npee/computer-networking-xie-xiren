@@ -1,0 +1,10 @@
+% Physical 446; original printed 435.
+MME 可以在整个的 LTE 网络中广播寻呼 UE，但这样付出的代价太大。网络运营商在建造 LTE 网络时，就把整个覆盖范围划分为很多的\textbf{跟踪区 TA} (Tracking Area)。网络运营商赋予每个 TA 一个\textbf{跟踪区标识 TAI} (Tracking Area Identity)，作为 TA 在全球的唯一标识（这里包括国家代码、网络运营商代码以及 TA 代码）。跟踪区 TA 是 LTE 系统中位置更新和寻呼的基本单位。一个跟踪区 TA 可以覆盖多个小区。当处于待机状态的 UE 必须收听邻近 eNB 的广播，以便知道自己位于哪个 TA 中。UE 必须周期性向核心网的 MME 报告自己的跟踪区标识 TAI，以便 MME 能够寻呼到自己。为了避免 UE 在 TA 区域间频繁切换时造成核心网信令负荷过重，MME 就把一组（1～16 个）TA 写入一个\textbf{跟踪区列表 TAL} (Tracking Area List)，发送给 UE。当 UE 在这个 TAL 范围内跨 TA 漫游时，就不必向 MME 发送 TA 更新报文。如果这时 MME 需要寻呼 UE，只需在一个 TAL 的小范围内进行寻呼。\bookfigref{fig:9-22}说明了 UE 的跟踪区列表 TAL 更新的过程。我们看到，不同的 TA 可以包含不同数量的小区。例如，TA$_1$ 只包含一个小区，但 TA$_4$ 则包含 5 个小区。假定最初 UE 在位置\ProofStepNumber{❶}，属于跟踪区 TA$_1$。UE 把这个位置信息报告给 MME，然后 MME 向 UE 发送一个跟踪区列表 TAL$_1$。\bookfigref{fig:9-22}指出 TAL$_1$ 包含 TA$_1$, TA$_2$ 和 TA$_3$ 共三个跟踪区。当 UE 漫游到位置\ProofStepNumber{❷}和\ProofStepNumber{❸}时，其位置仍在跟踪区列表 TAL$_1$ 中，因此 UE 不向 MME 发送 TA 更新报文。但当 UE 漫游到位置\ProofStepNumber{❹}时，发现新到达的 TA$_4$ 不在自己的跟踪区列表 TAL$_1$ 中，因此就向 MME 发送 TA 更新报文。MME 接着就把更新的 TAL$_2$ 发送给 UE。这时只要 UE 在 TAL$_2$ 内漫游（即在 TA$_3$ 和 TA$_4$ 的范围中），就可以不向 MME 发送 TA 更新报文，这样就减小了对核心网的信令压力。请注意，一个跟踪区 TA 可以属于多个跟踪区列表 TAL，例如，TA$_3$ 既在 TAL$_1$ 中，也在 TAL$_2$ 中。
+\begin{BookFigure}{UE 的跟踪区列表的更新}{fig:9-22}
+\input{master/late/figures/9-22}
+\end{BookFigure}
+因此，MME 对 UE 进行寻呼时，不必在整个 LTE 网络范围内广播，而只需向 UE 所在的跟踪区列表 TAL 内数量不太多的基站 eNB 发送寻呼报文。当某个基站 eNB 寻呼到 UE 后，UE 就在小区响应寻呼，触发 eNB 建立与 S-GW 之间的 GTP-U 隧道。之后，S-GW 把刚才缓存的 IP 分组转发给 eNB，再转发给 UE。
+
+由于分组交换流量的突发性，同时为了节省无线空口资源，UE 经常会处于空闲状态，因此可能会发生频繁的寻呼。
+
+当用户设备 UE 在空口链路已建立的情况下进行漫游时，UE 就要在漫游中不断测量小区导频信号强度，并将测量结果上报给基站 eNB。若 eNB 发现有更合适的小区，会触发 UE 进行切换，并在新小区建立空口链路和释放旧小区的空口链路，同时也把 eNB 和 S-GW 之间的 GTP-U 隧道从旧小区切换到新小区。由于 S-GW 覆盖范围很大，通常 S-GW 和 P-GW 之间的 GTP-U 隧道并不会重新建立。在切换过程中，数据通信不会中断。

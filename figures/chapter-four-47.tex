@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.90cm,y=.58cm,font=\fontsize{7.7bp}{9.4bp}\selectfont]
+\draw[black!58,rounded corners=4pt,densely dashed,fill=black!5] (.02,1.20) rectangle (10.44,2.97);
+\node[above] at (5.18,2.60) {BGP 协议};
+\foreach \x/\r in {0/1,2.72/2,5.44/3,8.16/4}{
+ \draw (\x,1.83)--(\x,.20)--++(2.26,0)--++(0,1.61);
+ \draw[<->] (\x+.08,1.24)--(\x+2.18,1.24) node[midway,above] {iBGP 连接};
+ \draw[<->] (\x+.08,.63)--(\x+2.18,.63) node[midway,above,inner sep=1.45pt] {IGP 协议};
+ \node at (\x+1.13,-.09) {\(\mathrm{AS}_{\r}\)};
+}
+\foreach \x in {2.49,5.21,7.93}{
+ \draw[<->] (\x-.52,1.78) to[out=51,in=129] (\x+.52,1.78);
+ \node at (\x,2.22) {eBGP 连接};
+}
+\end{tikzpicture}

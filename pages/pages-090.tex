@@ -1,0 +1,36 @@
+\begin{BookParagraph}
+由此可见，\textbf{每一个站在自己发送数据之后的一小段时间内，存在着遭遇碰撞的可能性}。这一小段时间是\textbf{不确定的}，它取决于另一个发送数据的站到本站的距离。因此，以太网\textbf{不能保证在检测到信道空闲后的某一时间内}，一定能够把自己的数据帧成功地发送出去（因为存在产生碰撞的可能）。以太网的这一特点称为\textbf{发送的不确定性}。如果希望在以太网上发生碰撞的机会很小，必须使整个以太网的平均通信量远小于以太网的最高数据率。
+\end{BookParagraph}
+\begin{BookParagraph}
+从\bookfigref{fig_csma_collision_timing}可看出，最先发送数据帧的 A 站，在发送数据帧后\textbf{至多}经过时间 \(2\tau\) 就可知道所发送的数据帧是否遭受了碰撞。这就是 \(\delta\to0\) 的情况。因此以太网的端到端往返时间 \(2\tau\) 称为\textbf{争用期}(contention period)，它是一个很重要的参数。争用期又称为\textbf{碰撞窗口}(collision window)。这是因为一个站在发送完数据后，只有通过争用期的“考验”，即\textbf{经过争用期这段时间还没有检测到碰撞，才能肯定这次发送不会发生碰撞}。这时，就可以放心把这一帧数据顺利发送完毕。
+\end{BookParagraph}
+\begin{BookParagraph}
+以太网使用\textbf{截断二进制指数退避}(truncated binary exponential backoff)算法来确定碰撞后重传的时机。截断二进制指数退避算法并不复杂。这种算法让发生碰撞的站在停止发送数据后，不是等待信道变为空闲后就立即再发送数据，而是\textbf{退避}一个随机的时间。这点很容易理解，因为几个发生碰撞的站将会同时检测到信道变成了空闲。如果大家都同时重传，必然接连发生碰撞。如果采用退避算法，生成了最小退避时间的站将最先获发送权。以后其余的站的退避时间到了，但发送数据之前监听到信道忙，就不会马上发送数据了。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了尽可能减少重传时再次发生冲突的概率，退避算法有如下具体的规定：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}基本退避时间为争用期 \(2\tau\)，具体的\textbf{争用期时间是 51.2 μs}。对于 10 Mbit/s 以太网，在争用期内可发送 512 比特，即 64 字节。也可以说争用期是 512 \textbf{比特时间}。1 比特时间就是发送 1 比特所需的时间。所以这种时间单位与数据率密切相关。为了方便，也可以\textbf{直接使用比特作为争用期的单位}。争用期是 512 比特，即争用期是发送 512 比特所需的时间。\end{BookRunInItem}
+\begin{BookRunInItem}{}从离散的整数集合 \(\{0,1,\ldots,(2^k-1)\}\) 中随机取出一个数，记为 \(r\)。重传应推后的时间就是 \(r\) 倍的争用期。上面的参数 \(k\) 按下面的公式\eqref{eq_csma_backoff}计算：
+\begin{BookEquation}{eq_csma_backoff}
+k=\mathrm{Min}[\text{重传次数},\,10]
+\end{BookEquation}
+可见当重传次数不超过 10 时，参数 \(k\) 等于重传次数；但当重传次数超过 10 时，\(k\) 就不再增大而一直等于 10。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}当重传达 16 次仍不能成功时（这表明同时打算发送数据的站太多，以致连续发生冲突），则丢弃该帧，并向高层报告。\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+例如，在第 1 次重传时，\(k=1\)，随机数 \(r\) 从整数 \(\{0,1\}\) 中选一个数。因此重传的站可选择的重传推迟时间是 0 或 \(2\tau\)，在这两个时间中随机选择一个。
+\end{BookParagraph}
+\begin{BookParagraph}
+若再发生碰撞，则在第 2 次重传时，\(k=2\)，随机数 \(r\) 就从整数 \(\{0,1,2,3\}\) 中选一个数。因此重传推迟的时间是在 \(0,2\tau,4\tau\) 和 \(6\tau\) 这 4 个时间中随机地选取一个。
+\end{BookParagraph}
+\begin{BookParagraph}
+同样，若再发生碰撞，则重传时 \(k=3\)，随机数 \(r\) 就从整数 \(\{0,1,2,3,4,5,6,7\}\) 中选一个数。依此类推。
+\end{BookParagraph}
+\begin{BookParagraph}
+若连续多次发生冲突，就表明可能有较多的站参与争用信道。但使用上述退避算法可使重传需要推迟的平均时间随重传次数而增大（这也称为\textbf{动态退避}），因而减小发生碰撞的概率，有利于整个系统的稳定。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们还应注意到，适配器每发送一个新的帧，就要执行一次 CSMA/CD 算法。适配器%

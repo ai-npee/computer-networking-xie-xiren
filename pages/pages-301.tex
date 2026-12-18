@@ -1,0 +1,58 @@
+\BookDetailBullet{将制表符 tab 转换为若干个空格。}
+\end{BookBulletDetail}
+\begin{BookParagraph}
+于是在这种情况下就提出了\textbf{通用互联网邮件扩充 MIME} [RFC 2045–2049，前三个文档是草案标准]。MIME 并没有改动或取代 SMTP。MIME 的意图是继续使用原来的邮件格式，但增加了邮件主体的结构，并定义了传送非 ASCII 码的编码规则。也就是说，MIME 邮件可在现有的电子邮件程序和协议下传送。\bookfigref{fig_mime_smtp} 表示 MIME 和 SMTP 的关系。
+\end{BookParagraph}
+\begin{BookFigure}{MIME 和 SMTP 的关系}{fig_mime_smtp}
+\input{figures/figure_mime_smtp}
+\end{BookFigure}
+\begin{BookParagraph}
+MIME 主要包括以下三部分内容：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+5 个新的邮件首部字段，它们可包含在原来的邮件首部中。这些字段提供了有关邮件主体的信息。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+定义了许多邮件内容的格式，对多媒体电子邮件的表示方法进行了标准化。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+定义了传送编码，可对任何内容格式进行转换，而不会被邮件系统改变。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+为适应于任意数据类型和表示，每个 MIME 报文包含告知收件人数据类型和使用编码的信息。MIME 把增加的信息加入到原来的邮件首部中。
+\end{BookParagraph}
+\begin{BookParagraph}
+下面是 MIME 增加的 5 个新的邮件首部的名称及其意义（有的可以是选项）。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+MIME-Version：标志 MIME 的版本。现在的版本号是 1.0。若无此行，则为英文文本。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+Content-Description：这是可读字符串，说明此邮件主体是否是图像、音频或视频。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+Content-Id：邮件的唯一标识符。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+Content-Transfer-Encoding：在传送时邮件的主体是如何编码的。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+Content-Type：说明邮件主体的数据类型和子类型。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+上述的前三项的意思很清楚，因此下面只对后两项进行介绍。
+\end{BookParagraph}
+\begin{BookRunInHeading}{内容传送编码}{head_mime_transfer_encoding}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+下面介绍三种常用的\textbf{内容传送编码} (Content-Transfer-Encoding)。
+\end{BookParagraph}
+\begin{BookParagraph}
+最简单的编码就是 7 位 ASCII 码，而每行不能超过 1000 个字符。MIME 对这种由 ASCII 码构成的邮件主体不进行任何转换。
+\end{BookParagraph}
+\begin{BookParagraph}
+另一种编码称为 quoted-printable，这种编码方法适用于所传送的数据中只有少量的非 ASCII 码，例如汉字。这种编码方法的要点就是对于所有可打印的 ASCII 码，除特殊字符等号“=”外，\textbf{都不改变}。等号“=”和不可打印的 ASCII 码以及非 ASCII 码的数据的编码方法是：先将每个字节的二进制代码用两个十六进制数字表示，然后在前面再加上一个等号“=”。例如，汉字的“系统”的二进制编码是：11001111 10110101 11001101 10110011（共有 32 位，但这四个字节都不是 ASCII 码），其十六进制数字表示为：CFB5CDB3。用 quoted-printable 编码表示为：=CF=B5=CD=B3，这 12 个字符都是可打印的 ASCII 字符，它%

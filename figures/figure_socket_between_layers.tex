@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.88cm,y=.62cm,font=\fontsize{8bp}{9.1bp}\selectfont,>=stealth,line width=.48pt]
+  \BookDiagramField{-4.21}{0}{-2.18}{1.31}{TCP}
+  \BookDiagramField{2.18}{0}{4.21}{1.31}{TCP}
+  \BookDiagramField{-4.21}{1.83}{-2.18}{2.60}{应用进程}
+  \BookDiagramField{2.18}{1.83}{4.21}{2.60}{应用进程}
+  \node[draw,fill=white,inner sep=2.3pt] at (-3.18,1.58) {套接字};
+  \node[draw,fill=white,inner sep=2.3pt] at (3.18,1.58) {套接字};
+  \node[documentarycloud,inner xsep=11pt,inner ysep=8pt] (net) at (0,1.08) {互联网};
+  \draw[<->,semithick] (-2.18,.73)--(2.18,.73);
+  \pic[scale=.45] at (-3.18,2.91) {doccomputer};
+  \pic[scale=.45] at (3.18,2.91) {doccomputer};
+  \node[above] at (-3.18,3.21) {客户};
+  \node[above] at (3.18,3.21) {服务器};
+  \draw[densely dotted] (-6.73,1.95)--(-4.21,1.95) (-6.73,1.36)--(-4.21,1.36);
+  \draw[fill=white] (-5.20,1.95)--(-5.20,2.92)--(-5.38,2.92)--(-5.10,3.29)--(-4.82,2.92)--(-5.0,2.92)--(-5.0,1.95)--cycle;
+  \draw[fill=black!12] (-5.20,1.36)--(-5.20,.32)--(-5.38,.32)--(-5.10,-.05)--(-4.82,.32)--(-5.0,.32)--(-5.0,1.36)--cycle;
+  \node[align=center] at (-6.42,2.66) {由应用程序\\控制};
+  \node[align=center] at (-6.42,.63) {由操作系统\\控制};
+\end{tikzpicture}

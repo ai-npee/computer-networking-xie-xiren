@@ -1,0 +1,50 @@
+\begin{BookFigure}{A 的发送窗口内的序号都属于已发送但未被确认}{fig_tcp_send_window_full}
+\input{figures/figure_tcp_send_window_full}
+\end{BookFigure}
+\begin{BookParagraph}
+我们在前面的\bookfigref{fig_tcp_stream_service}中曾给出了这样的概念：发送方的应用进程把字节流写入 TCP 的发送缓存，接收方的应用进程从 TCP 的接收缓存中读取字节流。下面我们就进一步讨论前面讲的窗口和缓存的关系。\bookfigref{fig_tcp_sliding_receive}画出了发送方维持的发送缓存和发送窗口，以及接收方维持的接收缓存和接收窗口。这里首先要明确两点：
+\end{BookParagraph}
+\begin{BookFigure}{TCP 的缓存和窗口的关系}{fig_tcp_sliding_receive}
+\input{figures/figure_tcp_sliding_receive}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookOrdinalItem}{item_tcp_buffer_circular}
+缓存空间和序号空间都是有限的，并且都是循环使用的。最好是把它们画成圆环状的。但这里为了画图的方便，我们还是把它们画成了长条状的。
+\end{BookOrdinalItem}
+\begin{BookOrdinalItem}{item_tcp_buffer_schematic}
+由于缓存或窗口中实际的字节数可能很大，因此\bookfigref{fig_tcp_sliding_receive}仅仅是个示意图，没有标出具体的数值。但用这样的图来说明缓存和发送窗口以及接收窗口的关系是很清楚的。
+\end{BookOrdinalItem}
+\end{BookItems}
+\begin{BookParagraph}
+我们先看一下\bookfigref{fig_tcp_sliding_receive}(a)所示的发送方的情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+发送缓存用来暂时存放：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_tcp_send_buffer_input}
+发送应用程序传送给发送方 TCP 准备发送的数据；
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tcp_send_buffer_pending}
+TCP 已发送出但尚未收到确认的数据。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+发送窗口通常只是发送缓存的一部分。已被确认的数据应当从发送缓存中删除，因此发送缓存和发送窗口的后沿是重合的。发送应用程序最后写入发送缓存的字节减去最后被确认的字节，就是还保留在发送缓存中的被写入的字节数。发送应用程序必须控制写入缓存的速率，不能太快，否则发送缓存就会没有存放数据的空间。
+\end{BookParagraph}
+\begin{BookParagraph}
+再看一下\bookfigref{fig_tcp_sliding_receive}(b)所示的接收方的情况。
+\end{BookParagraph}
+\begin{BookParagraph}
+接收缓存用来暂时存放：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{item_tcp_receive_buffer_inorder}
+按序到达的、但尚未被接收应用程序读取的数据；
+\end{BookRunInItem}
+\begin{BookRunInItem}{item_tcp_receive_buffer_outoforder}
+未按序到达的数据。
+\end{BookRunInItem}
+\end{BookItems}
+\begin{BookParagraph}
+如果收到的分组被检测出有差错，则要丢弃。如果接收应用程序来不及读取收到的数据，接收缓存最终就会被填满，使接收窗口减小到零。反之，如果接收应用程序能够及时从接收缓存中读取收到的数据，接收窗口就可以增大，但最大不能超过接收缓存的大小。%

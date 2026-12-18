@@ -1,0 +1,33 @@
+\input{figures/chapter-four-symbols}
+\begin{tikzpicture}[x=.88cm,y=.58cm,font=\fontsize{7.45bp}{9bp}\selectfont,port/.style={fill=white,draw,line width=.45pt}]
+\draw[dashed,black!58,rotate around={25:(-1.11,4.42)}] (-1.11,4.42) ellipse[x radius=2.58cm,y radius=.75cm];
+\draw[dashed,black!58] (1.73,1.54) ellipse[x radius=2.69cm,y radius=.81cm];
+\draw[dashed,black!58] (-3.18,.77) ellipse[x radius=1.23cm,y radius=1.51cm];
+\foreach \x/\y in {-3.04/3.88,.76/5.48,3.17/2.13,3.23/1.13,-2.92/1.85,-3.17/-.51} \pic at (\x,\y) {chapter four pc};
+\foreach \x/\y in {-1.23/4.16,.67/2.01,-3.08/.75} \pic at (\x,\y) {chapter four switch};
+\foreach \x/\y in {.68/2.96,-1.24/.77} \pic at (\x,\y) {chapter four router};
+\draw[semithick] (-3.04,3.77)--(-1.23,4.17)--(.75,5.36) (-1.23,4.16)--(.65,3.03)--(.65,2.07)--(3.17,2.05)
+(.65,2.07)--(3.22,1.01) (.65,2.01)--(-1.24,.77)--(-3.08,.75)--(-2.92,1.75)
+(-3.08,.75)--(-3.17,-.58);
+\foreach \x/\y/\l/\tx/\ty in {.34/5.11/128.1.2.194/-.70/5.12,.34/3.20/128.1.2.193/-.66/3.29,
+.65/2.45/128.1.2.129/-.22/2.49,2.68/1.22/128.1.2.132/2.42/.85,-.78/1.08/128.1.2.130/.25/1.00,
+-1.88/.77/128.1.3.65/-1.92/.35,-3.13/.02/128.1.3.66/-4.01/.08}{
+ \draw[port] (\x,\y) circle[radius=.047cm];\node at (\tx,\ty) {\l};
+}
+\node at (.98,3.27) {0};\node at (.85,2.50) {1};\node at (-1.12,1.12) {0};\node at (-1.92,.97) {1};
+\node at (1.25,2.96) {\(\mathrm R_1\)};\node at (-.66,.62) {\(\mathrm R_2\)};\node at (-2.54,-.57) {\(\mathrm H_3\)};
+\node[align=center] at (-3.45,5.02) {子网前缀 \(\mathrm N_1\)\\128.1.2.192/26};
+\node[align=center] at (6.25,1.67) {\(\mathrm N_2\)\quad 子网前缀\\128.1.2.128/26};
+\node[align=center] at (-4.45,1.88) {\(\mathrm N_3\)\\子网前缀\\128.1.3.64/26};
+\node[draw,fill=white,anchor=west] at (1.08,5.59) {源主机 \(\mathrm H_1\)};
+\node[draw,fill=white,anchor=west] at (3.49,1.11) {目的主机 \(\mathrm H_2\)};
+\draw[densely dotted,-latex,black!50] (.86,5.32) to[out=-61,in=151] (3.02,1.49);
+\node at (5.23,5.58) {\(\mathrm R_1\) 的部分转发表};
+\node[anchor=north,inner sep=1.4pt] at (5.23,5.39) {
+ \setlength{\tabcolsep}{3pt}\begin{tabular}{|l|l|}\hline
+ \multicolumn{1}{|c|}{前缀匹配}&\multicolumn{1}{c|}{下一跳}\\\hline
+ 128.1.2.192/26&直接，接口 0\\
+ 128.1.2.128/26&直接，接口 1\\
+ 128.1.3.64/26&\(\mathrm R_2\)\\\hline
+ \end{tabular}};
+\end{tikzpicture}

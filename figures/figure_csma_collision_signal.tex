@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.033cm,y=-.033cm,font=\fontsize{8.45bp}{10.6bp}\selectfont,line width=.42pt,>=stealth]
+\draw (34,10)--(277,10) (34,10)--(34,147) (277,10)--(277,147);
+\draw[dashed] (34,143)--(277,143);
+\path[fill=black!13,draw] (34,75)--(277,119)--(277,143)--(34,99)--cycle;
+\draw (34,10)--(277,54);\draw[very thick] (34,75)--(277,36);
+\node at (33,2) {A};\node at (281,2) {B};
+\node[draw,rounded corners=2bp,fill=white] at (220,26) {B 开始发送数据};
+\node[starburst,draw,starburst points=12,align=center,fill=white,minimum width=11mm,minimum height=9mm,inner sep=1bp] at (63,55) {A 检测\\到冲突};
+\node[starburst,draw,starburst points=12,fill=white,minimum width=11mm,minimum height=9mm,inner sep=1bp] at (229,74) {开始冲突};
+\draw[->] (229,59)--(229,45);
+\node[single arrow,draw,fill=white,minimum width=12mm,minimum height=6mm,rotate=-12] at (147,49) {A 发送的数据};
+\node[single arrow,draw,fill=white,minimum width=17mm,minimum height=6mm,rotate=-10] at (177,108) {人为干扰信号};
+\draw[->] (5,16)--(5,120);\node at (5,131) {\(t\)};
+\foreach \a/\b/\n in {10/75/{T_{\mathrm B}},75/99/{T_{\mathrm J}},99/143/{\tau}}{
+ \draw (16,\a)--(32,\a) (16,\b)--(32,\b);
+ \draw[<->] (20,\a)--(20,\b);\node[fill=white,inner sep=.6pt] at (20,{(\a+\b)/2}) {\(\n\)};
+}
+\draw (277,10)--(314,10) (277,143)--(314,143) (279,54)--(297,54);
+\draw[<->] (288,10)--(288,54);\node[fill=white,inner sep=.5pt] at (288,32) {\(\tau\)};
+\draw[<->] (308,10)--(308,143);\node[align=center,fill=white,inner sep=1pt] at (308,81) {信\\道\\占\\用\\时\\间};
+\end{tikzpicture}

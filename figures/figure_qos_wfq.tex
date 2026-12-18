@@ -1,0 +1,19 @@
+\begin{tikzpicture}[qosfig,y=4.9mm]
+ \draw (-4.25,-2.30) rectangle (5.65,2.50);
+ \node[below left,inner sep=3pt] at (5.65,2.49){路由器};
+ \draw (-3.45,-.51)--(-3.45,.49)--(-2.35,-.01)--cycle;
+ \node[above,inner sep=1.4pt] at (-2.96,.63){分类器};
+ \draw[qosflow] (-6.65,-.01)--(-3.45,-.01);
+ \node[above,inner sep=2pt] at (-6.26,.04){分组到达路由器};
+ \node[qosscheduler] (sched) at (4.52,0){调度};
+ \foreach \y/\i in {1.53/1,0/2,-1.52/3}{
+  \draw[qosflow] (-2.19,0)--(-1.0,\y);
+  \BookQOSQueue{-.96}{\y}{2.58}{.40}{8}
+  \node[above left,inner sep=1.0pt] at (-.98,{\y+.18}){\i};
+  \draw (1.62,\y)--(sched.west);
+  \node[above,inner sep=1.1pt] at (2.02,{\y*.81+.08}){\(w_{\i}\)};
+ }
+ \draw[qosflow] (2.73,1.48) .. controls (2.74,-2.77) and (3.22,-1.73) .. (3.31,.87);
+ \draw[qosflow] (sched.east)--(7.88,0);
+ \node[above,inner sep=2pt] at (7.25,.04){分组离开路由器};
+\end{tikzpicture}

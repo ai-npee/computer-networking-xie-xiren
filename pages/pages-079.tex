@@ -1,0 +1,22 @@
+\begin{BookFigure}{用户到 ISP 的链路使用 PPP 协议}{fig_ppp_isp}
+\input{figures/figure_ppp_isp}
+\end{BookFigure}
+\begin{BookParagraph}
+PPP 协议是 IETF 在 1992 年制定的。经过 1993 年和 1994 年的修订，现在的 PPP 协议在 1994 年就已成为互联网的正式标准[RFC 1661, STD51]。
+\end{BookParagraph}
+\begin{BookRunInHeading}{PPP 协议应满足的需求}{topic_ppp_requirements}
+\end{BookRunInHeading}
+\begin{BookParagraph}
+IETF 认为，在设计 PPP 协议时必须考虑以下多方面的需求[RFC 1547]：
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{简单}\quad IETF 在设计互联网体系结构时把其中最复杂的部分放在 TCP 协议中，而网际协议 IP 则相对比较简单，它提供的是不可靠的数据报服务。在这种情况下，数据链路层没有必要提供比 IP 协议更多的功能。因此，对数据链路层的帧，不需要纠错，不需要序号，也不需要流量控制。IETF 把“简单”作为\textbf{首要的需求}。\par
+简单的设计还可使协议在实现时不容易出错，从而使不同厂商在协议的不同实现上的\textbf{互操作性提高了}。我们知道，协议标准化的一个主要目的就是提高协议的互操作性。\par
+总之，这种数据链路层的协议非常简单：接收方每收到一个帧，就进行 CRC 检验。如 CRC 检验正确，就收下这个帧；反之，就丢弃这个帧，\textbf{其他什么也不做}。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{封装成帧}\quad PPP 协议必须规定特殊的字符作为\textbf{帧定界符}（即标志一个帧的开始和结束的字符），以便使接收端从收到的比特流中能准确地找出帧的开始和结束位置。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{透明性}\quad PPP 协议必须保证数据传输的透明性。这就是说，如果数据中碰巧出现了和帧定界符一样的比特组合时，就要采取有效的措施来解决这个问题（见\hyperref[sub_ppp_frame]{\ref*{sub_ppp_frame} 节}）。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{多种网络层协议}\quad PPP 协议必须能够\textbf{在同一条物理链路上同时支持多种网络层协议}（如 IP 和 IPX 等）的运行。当点对点链路所连接的是局域网或路由器时，PPP 协议必须同时支持在链路所连接的局域网或路由器上运行的各种网络层协议。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{多种类型链路}\quad 除了要支持多种网络层的协议外，PPP 还必须能够在多种类型的链路上运行。例如，串行的（一次只发送一个比特）或并行的（一次并行地发送多个比特），同步的或异步的，低速的或高速的，电的或光的，交换的（动态的）或非交换的（静态的）点对点链路。\par
+这里特别要提到的是在 1999 年公布的在以太网上运行的 PPP，即 PPP over Ethernet，简称为\textbf{PPPoE} [RFC 2516]，这是 PPP 协议能够适应多种类型链路的一个典型例子。PPPoE 是为宽带上网的主机使用的链路层协议。这个协议把 PPP 帧再封装在以太网帧中（当然还要增加一些能够识别各用户的功能）。宽带上网时由于数据传输速率较高，因此可以让多个连接在以太网上的用户共享一条到 ISP 的宽带链路。现在，即使只有一个用户利用 ADSL 进行宽带上网（并不和其他人共享到 ISP 的宽带链路），也是使用 PPPoE 协议，见后面的 \bookreftext{sub_ethernet_broadband}{3.5.4 节}的讨论。
+\end{BookRunInItem}

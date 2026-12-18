@@ -1,0 +1,20 @@
+的传送速率增高时，可以采用\textbf{屏蔽双绞线}（Shielded Twisted Pair，简称为 STP）。如果是对整条双绞线电缆进行屏蔽，则标记为 x/UTP。若 x 为 F (Foiled)，则表明采用铝箔屏蔽层（\bookfigref[b]{fig_twisted_pair}）；若 x 为 S (braid Screen)，则表明采用金属编织层进行屏蔽（这种电缆的弹性较好，便于弯曲，通常使用铜编织层）；若 x 为 SF，则表明在铝箔屏蔽层外面再加上金属编织层进行屏蔽。更好的办法是给电缆中的每一对双绞线都加上铝箔屏蔽层（记为 FTP 或 U/FTP，U 表明对整条电缆不另增加屏蔽层）。如果在此基础上再对整条电缆添加屏蔽层，则有 F/FTP（整条电缆再加上铝箔屏蔽层）或 S/FTP（整条电缆再加上金属编织层进行屏蔽）。所有的屏蔽双绞线都必须有接地线。\bookfigref[c]{fig_twisted_pair}表示 5 类线具有比 3 类线更高的绞合度（3 类线的绞合长度是 7.5～10 cm，而 5 类线的绞合长度则是 0.6～0.85 cm）。绞合度越高的双绞线能够用越高的数据率传送数据。\bookfigref[d]{fig_twisted_pair}所示的是三种 10GBASE-T 电缆，在抗干扰能力上，U/FTP 比 F/UTP 好，而 F/FTP 则是最好的。
+\end{BookParagraph}
+\begin{BookFigure}{几种不同的双绞线}{fig_twisted_pair}
+\input{figures/figure_twisted_pair}
+\end{BookFigure}
+\begin{BookParagraph}
+1991 年，美国电子工业协会 EIA (Electronic Industries Association)和电信行业协会 TIA (Telecommunications Industries Association)联合发布了标准 EIA/TIA-568，其名称是“商用建筑物电信布线标准” (Commercial Building Telecommunications Cabling Standard)。这个标准规定了用于室内以及在建筑物之间传送数据的各种电缆的有关标准。有时，在标准的制定单位前面还加上美国国家标准协会 ANSI (American National Standards Institute)。为了适应技术的发展，每隔数年就要更新一次标准。2017 年颁布的新标准是 ANSI/EIA-568-D，新的标准还包括了连接局域网所用的光缆。在 5 类线问世后就不断研制出具有更高绞合度的双绞线。现在最新的 8 类线的带宽已达到 2000 MHz，可用于 40 吉比特以太网的连接。\booktableref{tab_cable_types} 给出了常用的绞合线的类别、带宽和典型应用。
+\end{BookParagraph}
+\begin{BookLongTable}{常用的绞合线的类别、带宽和典型应用}{tab_cable_types}{|p{.127\textwidth}|p{.102\textwidth}|p{.33\textwidth}|p{.303\textwidth}|}{4}
+\hline
+\textbf{绞合线类别} & \textbf{带宽} & \textbf{线缆特点} & \textbf{典型应用}\\\hline
+\endfirsthead
+\multicolumn{4}{r}{续表}\\\hline
+\textbf{绞合线类别} & \textbf{带宽} & \textbf{线缆特点} & \textbf{典型应用}\\\hline
+\endhead
+3 & 16 MHz & 2 对 4 芯双绞线 & 模拟电话；传统以太网（10 Mbit/s）\\\hline
+5 & 100 MHz & 与 3 类相比增加了绞合度 & 传输速率 100 Mbit/s（距离 100 m）\\\hline
+5E（超 5 类） & 125 MHz & 与 5 类相比衰减更小 & 传输速率 1 Gbit/s（距离 100 m）\\\hline
+6 & 250 MHz & 改善了串扰等性能，可使用屏蔽双绞线 & 传输速率 10 Gbit/s（距离 35～55 m）\\\hline
+6A & 500 MHz & 改善了串扰等性能，可使用屏蔽双绞线 & 传输速率 10 Gbit/s（距离 100 m）\\\hline

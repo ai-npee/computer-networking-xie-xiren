@@ -1,0 +1,66 @@
+\begin{tikzpicture}[x=8.5mm,y=7.2mm,>=stealth,line width=.48pt,font=\fontsize{7.15bp}{8.8bp}\selectfont]
+  \tikzset{mailcloset/.style={draw,minimum width=10.8mm,minimum height=22mm,inner sep=0pt},
+   mailprocess/.style={draw,circle,align=center,minimum size=8mm,inner sep=.5pt},
+   mailagent/.style={font=\fontsize{6.6bp}{8bp}\selectfont,align=center},
+   mailqueue/.pic={\draw[fill=white] (-.40,-.38) rectangle (.40,.39);
+      \foreach \a in {-.23,-.08,.08,.23}{\draw (-.40,\a)--(.40,\a) (\a,-.38)--(\a,.39);}},
+   mailenvelope/.pic={\draw[fill=white] (-.34,-.22) rectangle (.34,.22);
+      \draw (-.34,.22)--(0,-.05)--(.34,.22) (-.34,-.22)--(-.08,.00) (.34,-.22)--(.08,.00);},
+   mailperson/.pic={
+     \fill[black!68] (0,.44) circle (.10);
+     \draw[black!61,line width=2.2pt] (-.04,.28)--(-.06,-.13)--(.22,-.21)--(.36,-.49);
+     \draw[black!61,line width=1.1pt] (0,.21)--(.19,.05)--(.38,.14);
+     \draw (.18,-.17)--(.52,-.17) (.30,-.18)--(.30,-.51) (.50,-.17)--(.50,-.50);
+     \path[draw,fill=black!15] (.38,.14)--(.62,.14)--(.67,.48)--(.44,.48)--cycle;
+     \draw (-.19,.11)--(-.19,-.25)--(.01,-.25) (-.12,-.25)--(-.12,-.52) (-.22,-.53)--(.03,-.53);
+   }}
+  \node[mailcloset] at (-5.35,4.70) {};
+  \node[mailcloset] at (-3.15,4.70) {};
+  \node[mailcloset] at (3.15,4.70) {};
+  \node[mailcloset] at (5.35,4.70) {};
+  \node[above,align=center] at (-5.35,6.23) {发件人\\用户代理};
+  \node[above,align=center] at (-3.15,6.23) {发送方\\邮件服务器};
+  \node[above,align=center] at (3.15,6.23) {接收方\\邮件服务器};
+  \node[above,align=center] at (5.35,6.23) {收件人\\用户代理};
+  \node[mailprocess] (ac) at (-5.35,5.44) {SMTP\\客户};
+  \node[mailprocess] (ss) at (-3.15,5.44) {SMTP\\服务器};
+  \node[mailprocess] (sc) at (-3.15,4.13) {SMTP\\客户};
+  \node[mailprocess] (rs) at (3.15,4.13) {SMTP\\服务器};
+  \node[mailprocess] (ps) at (3.15,5.44) {POP3\\服务器};
+  \node[mailprocess] (pc) at (5.35,5.44) {POP3\\客户};
+  \draw[->,semithick] (ac.east)--(ss.west) node[midway,above,inner sep=1pt,align=center] {发送\\邮件\\SMTP} node[midway,below,inner sep=2pt,align=center] {TCP\\连接};
+  \draw[->,semithick] (sc.east)--(rs.west) node[midway,above] {发送邮件 SMTP} node[midway,below] {TCP 连接};
+  \draw[->,semithick] (ps.east)--(pc.west) node[midway,above,inner sep=1pt,align=center] {读取\\邮件\\POP3} node[midway,below,inner sep=2pt,align=center] {TCP\\连接};
+  \pic at (-5.65,.80) {mailperson};
+  \pic[xscale=-1] at (5.65,.80) {mailperson};
+  \node[above] at (-5.62,1.55) {发送方};
+  \node[above] at (5.61,1.55) {接收方};
+  \node[below] at (-5.55,.05) {用户代理};
+  \node[below] at (5.50,.05) {用户代理};
+  \node[draw,circle,minimum size=16mm,inner sep=0pt] (send) at (-3.25,.92) {};
+  \node[draw,circle,minimum size=16mm,inner sep=0pt] (receive) at (3.25,.92) {};
+  \pic at (-3.25,1.30) {mailqueue};
+  \pic at (3.25,1.30) {mailqueue};
+  \draw (-3.72,.35) rectangle (-2.77,.90);
+  \draw (2.77,.35) rectangle (3.72,.90);
+  \pic at (-3.28,.60) {mailenvelope};
+  \pic at (3.22,.60) {mailenvelope};
+  \node[documentarycloud] (net) at (0,.91) {互联网};
+  \draw (send.east)--(net.west) (net.east)--(receive.west);
+  \draw[->,line width=1.18pt] (-5.35,1.01).. controls(-4.66,1.53)and(-4.23,1.45)..(-3.69,.72);
+  \draw[->,line width=1.28pt] (-3.12,.93).. controls(-.90,2.32)and(1.38,2.48)..(2.85,1.39);
+  \draw[->,line width=1.18pt] (3.68,1.38).. controls(4.48,2.11)and(4.97,1.72)..(5.26,1.05);
+  \node at (-5.28,1.65) {\BookPlotPoint{fig_mail_step_compose}};
+  \node at (-4.43,1.53) {\BookPlotPoint{fig_mail_step_submit}};
+  \node at (-3.23,.11) {\BookPlotPoint{fig_mail_step_queue}};
+  \node at (-1.43,1.99) {\BookPlotPoint{fig_mail_step_send}};
+  \node at (2.76,1.58) {\BookPlotPoint{fig_mail_step_store}};
+  \node at (4.02,1.96) {\BookPlotPoint{fig_mail_step_read}};
+  \node[align=center] at (-4.32,2.35) {（发送邮件）\\SMTP};
+  \node at (-.06,2.28) {（发送邮件）SMTP};
+  \node at (2.47,2.05) {用户邮箱};
+  \node[align=center] at (4.37,2.57) {（读取邮件）\\POP3};
+  \draw (-3.58,.51)--(-4.12,-.37) node[below] {邮件缓存};
+  \draw (-2.96,.10)--(-2.42,-.38) node[below,align=center] {发送方\\邮件服务器};
+  \draw (3.04,.10)--(2.58,-.39) node[below,align=center] {接收方\\邮件服务器};
+\end{tikzpicture}

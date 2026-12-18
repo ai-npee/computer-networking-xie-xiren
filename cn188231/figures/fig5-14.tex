@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{8bp}{10bp}\selectfont]
+\cnFullBay{10}{31}{50}{允许发送的序号}
+\cnSeqStrip{10}{30}{60}{60}{60}
+\draw[dashed,thin] (50,7)--(50,47) (254,7)--(254,47);
+\cnWinSpan{31}{50}{34}{A 的发送窗口 \(=20\)}
+\draw[cnflow] (212,-14)--(269,-14) node[right] {时间};
+\node[align=center] (heading) at (15,38){字节的\\序号};
+\draw[cnflow] (heading.south)--(16,19);
+\draw[cnheavy] (55,-11)--(55,8.5);
+\node[align=center,anchor=north] at (56,-11){B 期望\\收到的序号};
+\node[align=center,anchor=north] at (27,7){已发送并\\收到确认};
+\node[anchor=north] at (283,9){不允许发送};
+\node[above] at (51,49){后沿};
+\node[above] at (254,49){前沿};
+\node[anchor=west] at (67,43){前移};
+\node[anchor=west] at (269,43){前移};
+\node at (221,52){不允许收缩};
+\node[inner sep=0pt,font=\fontsize{12bp}{12bp}\selectfont] at (229,44){\(\boldsymbol{\times}\)};
+\draw[fill=white,thin] (51,42)--(62,42)--(62,40)--(67,43.5)--(62,47)--(62,45)--(51,45)--cycle;
+\draw[fill=white,thin] (254,42)--(265,42)--(265,40)--(270,43.5)--(265,47)--(265,45)--(254,45)--cycle;
+\draw[fill=black!45,thin] (253,42)--(242,42)--(242,40)--(237,43.5)--(242,47)--(242,45)--(253,45)--cycle;
+\end{tikzpicture}

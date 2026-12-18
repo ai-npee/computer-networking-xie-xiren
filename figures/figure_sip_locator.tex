@@ -1,0 +1,24 @@
+\begin{tikzpicture}[rtpfig,x=7.05mm,y=5.35mm]
+ \pic[scale=.80] at (-6.62,5.59){mediatelepc};
+ \pic[scale=.70] at (-3.22,5.63){docserver};
+ \pic[scale=.70] at (1.03,5.63){docserver};
+ \pic[scale=.80] at (6.80,5.59){mediatelepc};
+ \node[above,inner sep=1.5pt] at (-6.62,6.15){主叫方};
+ \node[above,align=center,inner sep=1.5pt] at (-3.22,6.59){SIP 代理\\服务器};
+ \node[above,inner sep=1.5pt] at (1.03,6.59){SIP 登记器};
+ \node[above,inner sep=1.5pt] at (6.80,6.15){被叫方};
+ \foreach \x/\bottom in {-6.62/-.47,-3.22/2.08,1.03/4.11,6.80/-.47}{
+   \draw[rtpflow] (\x,5.25)--(\x,\bottom) node[below right,inner sep=.85pt]{\(t\)};
+ }
+ \BookSIPExchange{-6.62}{-3.22}{4.88}{INVITE}
+ \BookSIPExchange{-3.22}{1.03}{4.81}{查找}
+ \BookSIPExchange{1.03}{-3.22}{4.29}{回答}
+ \BookSIPExchange{-3.22}{6.80}{3.84}{INVITE}
+ \BookSIPExchange{6.80}{-3.22}{3.20}{OK}
+ \BookSIPExchange{-3.22}{-6.62}{3.03}{OK}
+ \BookSIPExchange{-6.62}{-3.22}{2.48}{ACK}
+ \BookSIPExchange{-3.22}{6.80}{2.42}{ACK}
+ \BookSIPTalk{-6.62}{6.80}{1.32}
+ \node at (0,1.30){电话交谈};
+ \BookSIPExchange{-6.62}{6.80}{.10}{BYE}
+\end{tikzpicture}

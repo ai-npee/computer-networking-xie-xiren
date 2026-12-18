@@ -1,0 +1,12 @@
+\begin{ProofVector}[x=1bp,y=1bp]{物理层上是802.11的MAC层。必需的DCF基于CSMA/CA提供争用服务；可选的PCF提供无争用服务。}
+\draw (0,0) rectangle (227,20);\draw (0,20) rectangle (227,55);\draw (0,55) rectangle (105,84);
+\node at (113.5,10) {物理层};
+\node[align=center] at (113.5,38) {分布协调功能 DCF\\(Distributed Coordination Function)\\(CSMA/CA)};
+\node[align=center] at (52.5,68.5) {点协调功能 PCF\\(Point Coordination Function)};
+\draw[<->] (-16,21)--(-16,84);
+\node[fill=white,inner sep=1.2pt] at (-16,52) {MAC 层};
+\draw[fill=white] (40,84)--(40,95)--(34,95)--(45,101)--(56,95)--(50,95)--(50,84)--cycle;
+\draw[fill=white] (166,54)--(166,79)--(159,79)--(172,89)--(185,79)--(178,79)--(178,54)--cycle;
+\node[above,inner sep=.9pt] at (61,101) {无争用服务（选用）};
+\node[above,inner sep=1pt] at (174,90) {争用服务（必须实现）};
+\end{ProofVector}

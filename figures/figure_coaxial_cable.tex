@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.025cm,y=-.025cm,font=\fontsize{8.5bp}{11bp}\selectfont]
+\path[draw,fill=black!80] (10,38)--(125,38) arc[start angle=-90,end angle=90,x radius=12,y radius=24]--(10,86) arc[start angle=90,end angle=270,x radius=12,y radius=24]--cycle;
+\draw[white,thin] (10,50)--(119,50);
+\path[draw,fill=black!12] (125,44)--(187,44) arc[start angle=-90,end angle=90,x radius=9,y radius=18]--(125,80) arc[start angle=90,end angle=270,x radius=9,y radius=18]--cycle;
+\begin{scope}\clip (118,44) rectangle (176,80);
+\foreach \x in {92,103,...,180}{\draw[thin] (\x,45)--(\x+34,80) (\x,80)--(\x+34,45);}
+\end{scope}
+\path[draw,fill=white] (177,49)--(229,49) arc[start angle=-90,end angle=90,x radius=8,y radius=13]--(177,75) arc[start angle=90,end angle=270,x radius=8,y radius=13]--cycle;
+\draw[fill=white] (229,62) ellipse (7 and 13);\draw[fill=black!19] (230,59) rectangle (260,65);
+\node at (61,18) {绝缘保护套层};\draw (61,24)--(65,37);
+\node at (150,17) {外导体屏蔽层};\draw (150,24)--(151,44);
+\node at (238,17) {绝缘层};\draw (232,23)--(212,50);
+\node[anchor=west] at (264,62) {内导体};
+\end{tikzpicture}

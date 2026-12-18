@@ -1,0 +1,32 @@
+\begin{ProofVector}[x=1bp,y=1bp]{三站与接入点关系及预约时序。发送者A经DIFS发RTS，接入点回CTS，A发DATA，接入点回ACK；各发送间留SIFS。三条NAV分别对应听到RTS、CTS和DATA的站。}
+\ProofMobile{a}{19,146}{A}
+\ProofMobile{b}{19,116}{B}
+\ProofMobile{c}{234,133}{C（隐蔽站）}
+\ProofAP{ap}{124,131}{AP}
+\foreach \p in {a,b}{\draw[<->,shorten >=8bp,shorten <=7bp] (\p)--(ap);}
+\draw[densely dashed,->,shorten >=7bp,shorten <=7bp] (ap)--(c);
+\ProofLane{A}{84}{0}{309}
+\ProofLane{收到 RTS 帧的站}{47}{0}{309}
+\ProofLane{}{7}{0}{309}
+\node[anchor=east,inner sep=1.2bp] at (0,74) {AP};
+\draw[->] (6,84)--(6,96);
+\ProofDuration{DIFS}{6}{36}{99}
+\ProofFrame{RTS}{36}{49}{84}{12}
+\ProofDuration{SIFS}{49}{71}{99}
+\ProofFrame{CTS}{71}{86}{70}{13}
+\ProofDuration{SIFS}{86}{108}{99}
+\ProofFrame{DATA}{108}{200}{84}{13}
+\ProofDuration{SIFS}{200}{220}{99}
+\ProofFrame{ACK}{220}{239}{70}{13}
+\ProofDuration{DIFS}{239}{264}{99}
+\ProofSlots{264}{289}{84}{10}{12}
+\node[above,inner sep=.4pt] at (277,94) {CW};
+\draw[<-] (264,83)--(264,71);\node[below] at (264,72) {开始争用};
+\ProofFrame{NAV：A 在 RTS 帧中填写的时间}{49}{239}{47}{12}
+\ProofFrame{NAV：AP 在 CTS 帧中填写的时间}{86}{239}{34}{12}
+\ProofFrame{NAV：A 在 DATA 帧中填写的时间}{108}{239}{21}{12}
+\node[anchor=east,inner sep=2pt] at (86,38) {收到 CTS 帧的站};
+\node[anchor=east,inner sep=1.5pt] at (108,25) {收到 DATA 帧的站};
+\foreach \x in {49,86,108,239}{\draw[densely dashed] (\x,70)--(\x,45);}
+\foreach \x/\lab in {36/{$t_1$},62/{$t_2$}}{\draw[->] (\x,7)--(\x,20);\node[below,inner sep=.5pt] at (\x,7) {\lab};}
+\end{ProofVector}

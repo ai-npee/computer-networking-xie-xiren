@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\fontsize{8.6bp}{10bp}\selectfont]
+\begin{scope}
+\cnTimeline{129}
+\foreach \n/\s in {1/120,2/86,3/52}{
+ \draw[cnpacketarrow] (0,\s)--(52,{\s-14}); \draw[cnflow] (52,{\s-16})--(0,{\s-32});
+ \node[anchor=east,inner sep=1.3bp] at (-1,\s){发送 \cnMsg{\n}};
+ \node[anchor=west,inner sep=1.3bp] at (53,{\s-16}){确认 \cnMsg{\n}};
+}
+\node at (26,1){(a) 无差错情况};
+\end{scope}
+\begin{scope}[xshift=172bp]
+\cnTimeline{129}
+\draw[cnpacketarrow] (0,120)--(33,111.2);
+\draw[dashed] (34,111)--(52,106.3) (52,104)--(0,91);
+\node[font=\large] at (34,111){×};
+\node[anchor=east,inner sep=1.4bp] at (-9,121){发送 \cnMsg{1}};
+\cnWaitMark{121}{80}
+\draw[cnpacketarrow] (0,81)--(52,67); \draw[cnflow] (52,65)--(0,49);
+\draw[cnpacketarrow] (0,47)--(52,33);
+\node[anchor=east,inner sep=1bp] at (-8,81){超时重传 \cnMsg{1}};
+\node[anchor=east,inner sep=1pt] at (-1,46){发送 \cnMsg{2}};
+\node[anchor=west,inner sep=1pt] at (55,64){确认 \cnMsg{1}};
+\node[cnoutline] at (82,102){丢弃有差错\\的报文};
+\node at (26,1){(b) 超时重传};
+\end{scope}
+\end{tikzpicture}

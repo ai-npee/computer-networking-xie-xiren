@@ -1,0 +1,13 @@
+% Physical 436; original printed 425.
+是 ZigBee 网络中的路由器。RFD 节点只能与处在该星形网中心的 FFD 节点交换数据。在一个 ZigBee 网络中有一个 FFD 充当该网络的\textbf{协调器}(coordinator)。协调器负责维护整个 ZigBee 网络的节点信息，同时还可以与其他 ZigBee 网络的协调器交换数据。通过各网络协调器的相互通信，可以得到覆盖更大范围、超过 65000 个节点的 ZigBee 网络。
+\begin{BookFigure}{ZigBee 的组网方式}{fig:9-16}
+\input{master/late/figures/9-16}
+\end{BookFigure}
+\begin{BookRunInHeading}{高速 WPAN}{topic:high-wpan}\end{BookRunInHeading}
+高速 WPAN 的标准是 IEEE 802.15.3，是专为在便携式多媒体装置之间传送数据而制定的。这个标准支持 11～55 Mbit/s 的数据率。这在个人使用的数码设备日益增多的情况下特别方便。例如，使用高速 WPAN 可以不用连接线就能把计算机和在同一间屋子里的打印机、扫描仪、外接硬盘，以及各种消费电子设备\booknote{\textbf{消费电子设备 CE} (Consumer Electronics)指电视机、数码相机、数码摄像机、MP3 播放器等电子设备。在这些设备之间快速传送数据的需求促进了无线个人区域网的发展。}连接起来。别人使用数码摄像机拍摄的视频节目，可以不用连接线就能复制到你的数码摄像机的存储卡上。在会议厅中的便携式计算机可以不用连接线就能通过投影机把制作好的幻灯片投影到大屏幕上。IEEE 802.15.3a 工作组还提出了更高数据率的物理层标准的\textbf{超高速} WPAN。这种网络使用\textbf{超宽带 UWB} (Ultra-Wide Band)技术。根据第 2 章所介绍的香农公式，我们知道信道的极限传输速率与信道的带宽成正比。因此，超宽带技术工作在 3.1～10.6 GHz 微波频段就是为了得到非常高的信道带宽。现在的超宽带信号的带宽，应超过信号中心频率的 25\%以上，或者信号的绝对带宽超过 500 MHz。UWB 规定为：超宽带技术使用了瞬间高速脉冲，因此信号的频带就很宽，就是指可支持 100～400 Mbit/s 的数据率，可用于小范围内高速传送图像或 DVD 质量的多媒体视频文件。
+\begin{BookSection}{蜂窝移动通信网}{sec:cellular}\end{BookSection}
+\begin{BookSubsection}{蜂窝无线通信技术的发展简介}{sec:cellular-history}\end{BookSubsection}
+\begin{BookRunInHeading}{蜂窝移动通信系统问世}{topic:1g}\end{BookRunInHeading}
+移动通信的种类很多，如蜂窝移动通信、卫星移动通信、集群移动通信、无绳电话通信等，但目前使用最多的是蜂窝移动通信，它又称为\textbf{小区制}移动通信。
+
+蜂窝无线通信网发展非常迅速，其信号的覆盖面已远远超过 Wi-Fi 无线局域网的覆盖面。蜂窝无线通信最初只是用来打电话，这和本书讨论的计算机网络并无关联。但随着技术的发%

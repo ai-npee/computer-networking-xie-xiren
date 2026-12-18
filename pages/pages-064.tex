@@ -1,0 +1,14 @@
+宽都远远大于上行（从用户到 ISP）带宽。“非对称”这个名词就是这样得出的。
+\end{BookParagraph}
+\begin{BookParagraph}
+ADSL 的传输距离取决于数据率和用户线的线径（用户线越细，信号传输时的衰减就越大）。例如，0.5 mm 线径的用户线，传输速率为 1.5～2.0 Mbit/s 时可传送 5.5 km；但当传输速率提高到 6.1 Mbit/s 时，传输距离就缩短为 3.7 km。如果把用户线的线径减小到 0.4 mm，那么在 6.1 Mbit/s 的传输速率下就只能传送 2.7 km。此外，ADSL 所能得到的最高数据传输速率还与实际的用户线上的信噪比密切相关。
+\end{BookParagraph}
+\begin{BookParagraph}
+ADSL 在用户线（铜线）的两端各安装一个 ADSL 调制解调器。这种调制解调器的实现方案有许多种。我国采用的方案是\textbf{离散多音调 DMT}（Discrete Multi-Tone）调制技术。这里的“多音调”就是“多载波”或“多子信道”的意思。DMT 调制技术采用频分复用的方法，把 40 kHz 以上一直到 1.1 MHz 的高端频谱划分为许多子信道，其中 25 个子信道用于上行信道，而 249 个子信道用于下行信道，并使用不同的载波（即不同的音调）进行数字调制。这种做法相当于在一对用户线上使用许多小的调制解调器\textbf{并行}地传送数据。由于用户线的具体条件往往相差很大（距离、线径、受到相邻用户线的干扰程度等都不同），因此 ADSL 采用自适应调制技术使用户线能够传送尽可能高的数据率。当 ADSL 启动时，用户线两端的 ADSL 调制解调器就测试可用的频率、各子信道受到的干扰情况，以及在每一段频率上测试信号的传输质量。这样就使 ADSL 能够选择合适的调制方案以获得尽可能高的数据率。可见 ADSL \textbf{不能保证固定的数据率}。对于质量很差的用户线甚至无法开通 ADSL。因此电信局需要定期检查用户线的质量，以保证能够提供向用户承诺的最高的 ADSL 数据率。\bookfigref{fig_dmt_spectrum}显示的是 DMT 技术的频谱分布。
+\end{BookParagraph}
+\begin{BookFigure}{DMT 技术的频谱分布}{fig_dmt_spectrum}
+\input{figures/figure_dmt_spectrum}
+\end{BookFigure}
+\begin{BookParagraph}
+基于 ADSL 的接入网由以下三大部分组成：\textbf{数字用户线接入复用器 DSLAM} (DSL Access Multiplexer)、用户线和用户家中的一些设施（见\bookfigref{fig_adsl_access}）。数字用户线接入复用器包括许多 ADSL 调制解调器。ADSL 调制解调器又称为\textbf{接入端接单元 ATU} (Access Termination Unit)。由于 ADSL 调制解调器必须成对使用，因此把在电话端局（或远端站）和用户家中所用的 ADSL 调制解调器分别记为 ATU-C（C 代表\textbf{端局}(Central Office)）和 ATU-R（R 代表\textbf{远端}(Remote)）。用户电话通过\textbf{电话分离器}(Splitter)和 ATU-R 连在一起，经用户线到端局，并再次经过一个电话分离器把电话连到本地电话交换机。电话分离器是无源的，它利用低通滤波器将电话信号与数字信号分开。将电话分离器做成无源的是为了在停电时不影响传统电话的使用。一个 DSLAM 可支持多达 500～1000 个用户。若按每户 6 Mbit/s 计算，则具有 1000 个端口的 DSLAM（这就需要用 1000 个 ATU-C）应有高达 6 Gbit/s 的转发能力。由于 ATU-C 要使用数字信号处理技术，因此 DSLAM 的价格较高。
+\end{BookParagraph}

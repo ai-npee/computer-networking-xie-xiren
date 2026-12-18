@@ -1,0 +1,18 @@
+\input{figures/chapter-four-bgp-symbols}
+\begin{tikzpicture}[x=.95cm,y=.54cm,font=\fontsize{7.75bp}{9.5bp}\selectfont]
+\node[bgp area,minimum width=2.60cm] (a) at (0,2.86) {\(\mathrm{AS}_1\)};
+\node[bgp area,minimum width=1.49cm] (b) at (-2.53,1.26) {\(\mathrm{AS}_2\)};
+\node[bgp area,minimum width=1.49cm] (c) at (2.60,1.26) {\(\mathrm{AS}_3\)};
+\node[bgp area] (d) at (-2.64,-.26) {\(\mathrm{AS}_4\)};
+\node[bgp area] (e) at (.07,-.26) {\(\mathrm{AS}_5\)};
+\node[bgp area] (f) at (2.72,-.26) {\(\mathrm{AS}_6\)};
+\draw (a.south west)--(b.north east) node[midway,above] {¥} (a.south east)--(c.north west) node[midway,above] {¥}
+ (b.south)--(d.north) node[midway,right] {¥} (c.south)--(f.north) node[midway,right] {¥}
+ (b.south east)--(e.north west) node[midway,above] {¥} (c.south west)--(e.north east) node[midway,above] {¥};
+\draw (b.east)--(c.west);
+\draw[<->] (-1.61,1.56)--(1.63,1.56) node[midway,fill=white] {对等 AS（免费）};
+\draw (a.north west)--++(-.90,.17) (a.north east)--++(1.04,.13);
+\node at (1.56,3.35) {穿越 AS};\node[anchor=east] at (-3.15,-.27) {末梢 AS};
+\node[anchor=east] at (-.41,-.27) {末梢 AS};\node[anchor=west] at (.58,-.27) {多归属 AS};
+\node[anchor=west] at (3.18,-.27) {末梢 AS};
+\end{tikzpicture}

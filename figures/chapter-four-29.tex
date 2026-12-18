@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=.53cm,font=\fontsize{7.65bp}{9.4bp}\selectfont]
+\draw[fill=white] (-1.82,3.44) rectangle (5.08,4.35);
+\draw (0,3.44)--(0,4.35);\draw[densely dotted] (.67,3.44)--(.67,4.35);
+\node[align=center] at (-.91,3.88) {IP 数据报\\首部};\node[align=center] at (.33,3.88) {8\\字节};
+\node[anchor=east] at (-1.97,3.88) {收到的 IP 数据报};
+\draw[decorate,decoration={brace,amplitude=3.5pt}] (0,4.49)--(5.08,4.49) node[above,midway,yshift=2pt] {IP 数据报的数据字段};
+\draw[fill=black!9] (-3.30,1.98) rectangle (.67,2.90);
+\draw (-1.82,1.98)--(-1.82,2.90);\draw[densely dotted] (0,1.98)--(0,2.90);
+\node[align=center] at (-2.55,2.43) {ICMP 的\\前 8 字节};\node[align=center] at (-.91,2.43) {IP 数据报\\首部};\node[align=center] at (.33,2.43) {8\\字节};
+\node[anchor=west] at (.81,2.44) {ICMP 差错报告报文};
+\draw[->,double] (-.91,3.44)--(-.91,2.86) (.33,3.44)--(.33,2.86);
+\draw[fill=black!9] (-4.08,.54) rectangle (.67,1.42);
+\draw (-3.30,.54)--(-3.30,1.42);
+\node at (-3.69,.99) {首部};\node at (-1.32,.99) {ICMP 差错报告报文};
+\node[anchor=west] at (.81,.99) {装入 ICMP 报文的 IP 数据报};
+\draw[->,double] (-1.30,1.98)--(-1.30,1.37);\draw[->,double] (-4.08,.99)--(-4.49,.99);
+\draw[<->] (-4.08,.20)--(.67,.20) node[midway,fill=white] {IP 数据报};
+\end{tikzpicture}

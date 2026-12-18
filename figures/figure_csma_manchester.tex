@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.028cm,y=-.028cm,font=\fontsize{8.55bp}{10.75bp}\selectfont,line width=.45pt]
+\foreach \x in {0,72,144,216,288}{\fill[black!8] (\x,0) rectangle (\x+36,91);}
+\foreach \x in {0,36,...,324}{\draw[densely dashed,black!75] (\x,0)--(\x,91);}
+\foreach \b [count=\i from 0] in {1,0,0,0,1,0,0,1,1,1}{
+ \node[font=\sffamily\bfseries\small] at ({18+36*\i},13) {\b};
+}
+\node[anchor=east] at (-8,13) {比特流};
+\node[anchor=east] at (-8,48) {曼彻斯特};
+\node[anchor=east] at (-8,77) {差分曼彻斯特};
+% The book diagram uses the high-to-low convention for code 1.
+\foreach \x/\high/\next in {0/1/0,36/0/0,72/0/0,108/0/1,144/1/0,180/0/0,216/0/1,252/1/1,288/1/1,324/1/0}{
+ \draw (\x,{56-20*\high})--(\x+18,{56-20*\high})--(\x+18,{36+20*\high})--(\x+36,{36+20*\high})--(\x+36,{56-20*\next});
+}
+\foreach \x/\high/\next in {0/1/1,36/1/1,72/1/1,108/1/0,144/0/0,180/0/0,216/0/1,252/1/0,288/0/1,324/1/0}{
+ \draw (\x,{90-20*\high})--(\x+18,{90-20*\high})--(\x+18,{70+20*\high})--(\x+36,{70+20*\high})--(\x+36,{90-20*\next});
+}
+\end{tikzpicture}

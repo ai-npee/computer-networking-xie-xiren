@@ -1,0 +1,27 @@
+\begin{BookContinuedTable}
+\begin{BookSNMPPduMatrix}
+\BookMailRow{1（A1）&GetNextRequest&管理者从代理读取 MIB 树上的下一个变量的值（即使不知道此变量名也行）。此操作可反复进行，特别是按顺序一一读取列表中的值很方便}
+\BookMailRow{2（A2）&Response&代理向管理者或管理者向管理者发送对五种 Request 报文的响应，并提供差错码、差错状态等信息}
+\BookMailRow{3（A3）&SetRequest&管理者对代理的一个或多个 MIB 变量的值进行设置}
+\BookMailRow{5（A5）&GetBulkRequest&管理者从代理读取大量数据的值（如大的列表中的值）}
+\BookMailRow{6（A6）&InformRequest&管理者从另一远程管理者读取该管理者控制的代理中的变量值}
+\BookMailRow{7（A7）&SNMPv2Trap&代理向管理者报告代理中发生的异常事件}
+\BookMailRow{8（A8）&Report&在管理者之间报告某些类型的差错，目前尚未定义}
+\end{BookSNMPPduMatrix}
+\end{BookContinuedTable}
+\begin{BookParagraph}
+和大多数 TCP/IP 协议不一样，SNMP 报文没有固定的字段。相反，它们使用标准 ASN.1 编码。因此，SNMP 报文用人工进行编码和理解时都比较困难。为此，在\bookfigref{fig_snmp_message} 中给出了 SNMPv1 的报文格式。可以看出，一个 SNMP 报文共由四个部分组成，即\textbf{版本、首部、安全参数}和 SNMP 报文的\textbf{数据部分}。目前最新版本是版本 3。首部包括报文标识(message identification)、最大报文长度、报文标志(message flag)。报文标志占 1 字节，其中的每一位定义安全类型或其他信息。安全参数用来产生报文摘要（见下一章的 \BookOutsideSection{sec_security_digest}{7.3.1} 节）。
+\end{BookParagraph}
+\begin{BookFigure}{SNMP 的报文格式}{fig_snmp_message}
+\input{figures/figure_snmp_message}
+\end{BookFigure}
+\begin{BookParagraph}
+从\bookfigref{fig_snmp_message} 可以看出，在 SNMP PDU 前面还有两个有关加密信息的字段。这是当数据部分需要加密时才使用的两个字段。与网络管理直接相关的是后面的 SNMP PDU 部分。对于\booktableref{tab_snmp_pdu} 给出的前四种 PDU 的格式都是相同的，即由 \textbf{PDU 类型、请求 ID、差错状态、差错索引}以及\textbf{变量绑定}这几个字段组成。PDU 的各种类型以及类型的编号和 T 字段的编码已在\booktableref{tab_snmp_pdu} 中给出。下面简单介绍一下其他字段的作用。
+\end{BookParagraph}
+\begin{BookItems}
+\begin{BookRunInItem}{}
+\textbf{请求 ID} (request ID)\qquad 由管理进程设置的 4 字节整数值。代理进程在发送响应报文时也要返回此请求 ID。由于管理进程可同时向许多代理发出请求读取变量值的报文，因此设置了请求 ID 可使管理进程能够识别返回的响应是对应于哪一个请求报文。
+\end{BookRunInItem}
+\begin{BookRunInItem}{}
+\textbf{差错状态}(error status)\qquad 在请求报文中，这个字段是零。当代理进程响应时，就填入 0～18 中的一个数字。例如 0 表示 noError（一切正常），1 表示 tooBig（代理无法把回答装入到一个 SNMP 报文之中），2 表示 noSuchName（操作指明了一个不存在的变量），3 表示 badValue（无效值或无效语法），等等[RFC 3416]。
+\end{BookRunInItem}

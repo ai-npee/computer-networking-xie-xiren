@@ -1,0 +1,20 @@
+个波段进行通信。紫外线和更高的波段目前还不能用于通信。\bookfigref{fig_electromagnetic_spectrum} 的最下面一行还给出了 ITU 对波段取的正式名称。例如，LF 波段的波长是从 1 km～10 km（对应于 30 kHz～300 kHz）。LF, MF 和 HF 的中文名字分别是低频、中频(300 kHz～3 MHz)和高频(3 MHz～30 MHz)。更高的频段中的 V, U, S 和 E 分别对应于 Very, Ultra, Super 和 Extremely，相应的频段的中文名字分别是\textbf{甚高频}(30 MHz～300 MHz)、\textbf{特高频}(300 MHz～3 GHz)、\textbf{超高频}(3 GHz～30 GHz)和\textbf{极高频}(30 GHz～300 GHz)，最高的一个频段中的 T 是 Tremendously，目前尚无标准译名。在低频 LF 的下面其实还有几个更低的频段，如甚低频 VLF、特低频 ULF、超低频 SLF 和极低频 ELF 等，因不用于一般的通信，故未画在图中。
+\end{BookParagraph}
+\begin{BookParagraph}
+无线电微波通信在当前的数据通信中占有特殊重要的地位。微波的频率范围为 300 MHz～300 GHz（波长 1 m～1 mm），但主要使用 2 GHz～40 GHz 的频率范围。微波在空间主要是直线传播，由于地球表面是个曲面，因此其传播距离受到限制，一般只有 50 km 左右。但若采用 100 m 高的天线塔，则传播距离可增大到 100 km。微波会穿透电离层而进入宇宙空间，因此它不像短波那样可以经电离层反射传播到地面上很远的地方。
+\end{BookParagraph}
+\begin{BookParagraph}
+在使用微波频段的无线蜂窝通信系统中，有时基站向手机发送的信号被障碍物阻挡了（如\bookfigref{fig_multipath_effect} 中的虚线所示），无法直接到达手机。但基站发出的信号可以经过多个障碍物的数次反射到达手机，如图中所示的❶\(\rightarrow\)❷和❸\(\rightarrow\)❹\(\rightarrow\)❺\(\rightarrow\)❻这样的两条路径。多条路径的信号叠加后一般都会产生很大的失真，这就是所谓的\textbf{多径效应}，必须设法解决（见第 9 章的 9.3.1 节）。
+\end{BookParagraph}
+\begin{BookFigure}{多径效应的影响}{fig_multipath_effect}
+\input{figures/figure_multipath_effect}
+\end{BookFigure}
+\begin{BookParagraph}
+短波通信（即高频通信）主要靠电离层的反射。但电离层的不稳定所产生的衰落现象，以及电离层反射所产生的多径效应，使得短波信道的通信质量较差。
+\end{BookParagraph}
+\begin{BookParagraph}
+当利用无线信道传送数字信号时，必须使误码率（即比特错误率）不大于可容许的范围。\bookfigref{fig_snr_ber} 中的曲线是根据通信理论计算出的，我们这里只需知道有关的三个基本概念。
+\end{BookParagraph}
+\begin{BookFigure}{理想信道的误码率与信噪比、调制方式、数据率的关系\protect\\（本图取自[KURO17]图 7.3，特此致谢）}{fig_snr_ber}
+\input{figures/figure_snr_ber}
+\end{BookFigure}

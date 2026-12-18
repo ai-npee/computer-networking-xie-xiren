@@ -1,0 +1,43 @@
+两大类：一类就是前面所说的最基本的比特差错，而另一类传输差错则更复杂些，这就是收到的帧并没有出现比特差错，但却出现了\textbf{帧丢失、帧重复}或\textbf{帧失序}。例如，发送方连续传送三个帧：[\#1]-[\#2]-[\#3]。假定接收端收到的每一个帧都没有比特差错，但却出现下面的几种情况：
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{帧丢失}：收到[\#1]-[\#3]（丢失[\#2]）。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{帧重复}：收到[\#1]-[\#2]-[\#2]-[\#3]（收到两个[\#2]）。
+\end{BookParagraph}
+\begin{BookParagraph}
+\textbf{帧失序}：收到[\#1]-[\#3]-[\#2]（后发送的帧反而先到达了接收端，这与一般数据链路层的传输概念不一样）。
+\end{BookParagraph}
+\begin{BookParagraph}
+以上三种情况都属于\textbf{“出现传输差错”}，但都不是这些帧里有“比特差错”。帧丢失很容易理解。但出现帧重复和帧失序的情况则较为复杂，对这些问题我们现在不展开讨论。在学完第 5 章的 5.4 节后，我们就会知道在什么情况下接收端可能会出现帧重复或帧失序。
+\end{BookParagraph}
+\begin{BookParagraph}
+总之，我们应当明确，“无比特差错”与“无传输差错”并不是同样的概念。在数据链路层使用 CRC 检验，能够实现无比特差错的传输，但这还不是可靠传输。
+\end{BookParagraph}
+\begin{BookParagraph}
+我们知道，过去 OSI 的观点是：必须让数据链路层向上提供可靠传输。因此在 CRC 检错的基础上，增加了\textbf{帧编号、确认和重传机制}。收到正确的帧就要向发送端发确认。发送端在一定的期限内若没有收到对方的确认，就认为出现了差错，因而就进行重传，直到收到对方的确认为止。这种方法在历史上曾经起到很好的作用。但现在的通信线路的质量已经大大提高了，由通信链路质量不好引起差错的概率已经大大降低。因此，现在互联网就采取了区别对待的方法：
+\end{BookParagraph}
+\begin{BookParagraph}
+对于通信质量良好的有线传输链路，数据链路层协议不使用确认和重传机制，即不要求数据链路层向上提供可靠传输的服务。如果在数据链路层传输数据时出现了差错并且需要进行改正，那么改正差错的任务就由上层协议（例如，运输层的 TCP 协议）来完成。
+\end{BookParagraph}
+\begin{BookParagraph}
+对于通信质量较差的无线传输链路，数据链路层协议使用确认和重传机制，数据链路层向上提供可靠传输的服务（见第 9 章）。
+\end{BookParagraph}
+\begin{BookParagraph}
+实验证明，这样做可以\textbf{提高通信效率}。
+\end{BookParagraph}
+\begin{BookParagraph}
+可靠传输协议将在第 5 章中讨论。本章介绍的数据链路层协议都不是可靠传输的协议。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\ifdefined\BookEndAfterDatalinkIssues\expandafter\endinput\fi
+\begin{BookSection}{点对点协议 PPP}{sec_ppp}
+\begin{BookParagraph}
+在通信线路质量较差的年代，在数据链路层使用可靠传输协议曾经是一种好办法。因此，能实现可靠传输的\textbf{高级数据链路控制 HDLC} (High-level Data Link Control)就成为当时比较流行的数据链路层协议。但现在 HDLC 已很少使用了。对于点对点的链路，简单得多的\textbf{点对点协议 PPP} (Point-to-Point Protocol)则是目前使用得最广泛的数据链路层协议。
+\end{BookParagraph}
+\begin{BookSubsection}{PPP 协议的特点}{sub_ppp_features}
+\begin{BookParagraph}
+我们知道，互联网用户通常都要连接到某个 ISP 才能接入到互联网。PPP 协议就是用户计算机和 ISP 进行通信时所使用的数据链路层协议（如\bookfigref{fig_ppp_isp}所示）。
+\end{BookParagraph}

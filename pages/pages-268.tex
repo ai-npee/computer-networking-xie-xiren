@@ -1,0 +1,48 @@
+主机 m.xyz.com 打算发送邮件给主机 y.abc.com。这时就必须知道主机 y.abc.com 的 IP 地址。下面是\bookfigref[a]{fig_dns_request_paths}的几个查询步骤：
+\end{BookParagraph}
+\begin{BookDNSProcedures}
+\begin{BookDNSProcedure}{dns_iter_host_local}
+主机 m.xyz.com 先向其本地域名服务器 dns.xyz.com 进行递归查询。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_local_root}
+本地域名服务器采用迭代查询。它先向一个根域名服务器查询。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_root_tld}
+根域名服务器告诉本地域名服务器，下一次应查询的顶级域名服务器 dns.com 的 IP 地址。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_local_tld}
+本地域名服务器向顶级域名服务器 dns.com 进行查询。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_tld_authority}
+顶级域名服务器 dns.com 告诉本地域名服务器，下一次应查询的权限域名服务器 dns.abc.com 的 IP 地址。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_local_authority}
+本地域名服务器向权限域名服务器 dns.abc.com 进行查询。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_authority_answer}
+权限域名服务器 dns.abc.com 告诉本地域名服务器，所查询的主机的 IP 地址。
+\end{BookDNSProcedure}
+\begin{BookDNSProcedure}{dns_iter_local_host}
+本地域名服务器最后把查询结果告诉主机 m.xyz.com。
+\end{BookDNSProcedure}
+\end{BookDNSProcedures}
+\begin{BookParagraph}
+我们注意到，这 8 个步骤总共要使用 8 个 UDP 用户数据报的报文。本地域名服务器经过三次迭代查询后，从权限域名服务器 dns.abc.com 得到了主机 y.abc.com 的 IP 地址，最后把结果返回给发起查询的主机 m.xyz.com。
+\end{BookParagraph}
+\begin{BookParagraph}
+\bookfigref[b]{fig_dns_request_paths}是本地域名服务器采用递归查询的情况。在这种情况下，本地域名服务器只需向根域名服务器查询一次，后面的几次查询都是在其他几个域名服务器之间进行的（步骤\bookdnsstepref{point_dns_rec_three}至\bookdnsstepref{point_dns_rec_six}）。只是在步骤\bookdnsstepref{point_dns_rec_seven}，本地域名服务器从根域名服务器得到了所需的 IP 地址。最后在步骤\bookdnsstepref{point_dns_rec_eight}，本地域名服务器把查询结果告诉主机 m.xyz.com。整个的查询也是使用 8 个 UDP 报文。
+\end{BookParagraph}
+\begin{BookParagraph}
+为了提高 DNS 查询效率，并减轻根域名服务器的负荷和减少互联网上的 DNS 查询报文数量，在域名服务器中广泛地使用了\textbf{高速缓存}（有时也称为高速缓存域名服务器）。高速缓存用来存放最近查询过的域名以及从何处获得域名映射\booknote{映射(mapping)指两个集合元素之间的一种对应规则。}信息的记录。
+\end{BookParagraph}
+\begin{BookParagraph}
+例如，在\bookfigref[a]{fig_dns_request_paths}的查询过程中，如果在不久前已经有用户查询过域名为 y.abc.com 的 IP 地址，那么本地域名服务器就不必向根域名服务器重新查询 y.abc.com 的 IP 地址，而是直接把高速缓存中存放的上次查询结果（即 y.abc.com 的 IP 地址）告诉用户。
+\end{BookParagraph}
+\begin{BookParagraph}
+假定本地域名服务器的缓存中并没有 y.abc.com 的 IP 地址，而是存放着顶级域名服务器 dns.com 的 IP 地址，那么本地域名服务器也可以不向根域名服务器进行查询，而是直接向 com 顶级域名服务器发送查询请求报文。这样不仅可以大大减轻根域名服务器的负荷，而且也能够使互联网上的 DNS 查询请求和回答报文的数量大为减少。
+\end{BookParagraph}
+\begin{BookParagraph}
+由于名字到地址的绑定\booknote{绑定(binding)指一个对象（或事务）与其某种属性建立某种联系的过程。}并不经常改变，为保持高速缓存中的内容正确，域名服务器应为每项内容设置计时器并处理超过合理时间的项目（例如，每个项目只存放两天）。当域名服务器已从缓存中删去某项信息后又被请求查询该项信息，就必须重新到授权管理该项的域名服务器中获取绑定信息。当权限域名服务器回答一个查询请求时，在响应中都指明绑定有效存在的时间值。增加此时间值可减少网络开销，而减少此时间值可提高域名转换的准确性。
+\end{BookParagraph}
+\begin{BookParagraph}
+不但在本地域名服务器中需要高速缓存，在主机中也很需要。许多主机在启动时从本%

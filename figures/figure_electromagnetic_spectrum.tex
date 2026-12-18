@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.73cm,y=-.52cm,font=\fontsize{8.4bp}{11bp}\selectfont]
+\node[anchor=east] at (-.19,.06) {\(f\) (Hz)};
+\foreach \i in {0,...,12}{\pgfmathtruncatemacro\e{2*\i}\node at (\i,0) {\(10^{\e}\)};}
+\draw (0,.42)--(12.85,.42) (0,1.65)--(12.85,1.65);
+\foreach \a/\b/\name in {0/2/低频,2/3.65/无线电,3.65/5.55/微波,5.55/7.30/红外线,8/11.15/X 射线,11.15/12.85/\(\gamma\) 射线}{
+    \draw (\a,.42)--(\a,1.65);\node at ({(\a+\b)/2},1.03) {\name};
+}
+\draw (7.3,.42)--(7.3,1.65) (7.65,.42)--(7.65,1.65);
+\draw[<-] (7.43,1.60)--(6.93,2.60) node[below] {可见光};
+\draw[<-] (7.82,1.60)--(8.19,2.66) node[below] {紫外线};
+\draw[very thin,black!40] (2,1.66)--(0,3.89) (8,1.66)--(12,3.89);
+\node[anchor=east] at (-.19,3.61) {\(f\) (Hz)};
+\foreach \i in {0,...,12}{\pgfmathtruncatemacro\e{4+\i}\node at (\i,3.59) {\(10^{\e}\)};}
+\draw (0,3.94) rectangle (12,9.67);
+\foreach \i in {1,...,11}{\draw (\i,3.94)--(\i,9.67);}
+\foreach \a/\b/\y/\name in {0/2.23/5/双绞线,1.08/5.05/6.2/同轴电缆,4.73/6.68/5.06/卫星,5.15/6.99/6.5/地面微波,9.97/11.01/5.06/光纤}{
+    \draw[<->] (\a,\y)--(\b,\y);\node[above] at ({(\a+\b)/2},\y){\name};
+}
+\foreach \a/\b/\y/\name in {.22/1.22/8.43/{海事\\无线电},1.64/2.40/8.43/{调幅\\无线电},3.67/4.45/8.24/{调频\\无线电},4.73/5.49/8.24/{移动\\无线电},3.83/5.02/9.46/电视}{
+    \draw[<->] (\a,\y)--(\b,\y);\node[above,align=center,inner sep=1pt] at ({(\a+\b)/2},\y){\name};
+}
+\node[anchor=east] at (-.26,10.27) {波段};
+\foreach \x/\b in {.79/LF,1.81/MF,2.83/HF,3.84/VHF,4.88/UHF,5.88/SHF,6.90/EHF,7.91/THF}{\node at (\x,10.27) {\b};}
+\end{tikzpicture}

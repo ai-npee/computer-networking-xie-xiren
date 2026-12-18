@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=.028cm,y=-.0244cm,font=\fontsize{8.65bp}{10.5bp}\selectfont,line width=.4pt,>=stealth]
+\input{figures/figure_network_layer_symbols}
+\newcommand{\numhoststack}[3]{%
+ \foreach \i/\n in {0/5,1/4,2/3,3/2,4/1}{
+  \ifnum\i=2 \fill[black!16] (#1-12,#2+10*\i) rectangle (#1+12,#2+10+10*\i);\fi
+  \draw (#1-12,#2+10*\i) rectangle (#1+12,#2+10+10*\i);
+  \node at (#1,#2+5+10*\i) {\n};
+ }
+ \node at (#1,#2-7) {#3};}
+\newcommand{\numrouterstack}[3]{%
+ \draw[fill=black!12] (#1-15,#2) rectangle (#1+15,#2+10);
+ \node at (#1,#2+5) {3};
+ \foreach \i/\n in {1/2,2/1}{
+  \draw (#1-15,#2+10*\i) rectangle (#1+15,#2+10+10*\i);
+  \draw (#1,#2+10*\i)--(#1,#2+10+10*\i);
+  \node at (#1-7.5,#2+5+10*\i) {\n};\node at (#1+7.5,#2+5+10*\i) {\n};
+ }
+ \node at (#1+1,#2-8) {#3};}
+\numhoststack{37}{8}{\(\mathrm H_1\)}
+\numhoststack{118}{227}{\(\mathrm H_2\)}
+\foreach \x/\y/\i in {126/28/1,221/28/2,319/28/3,317/208/4,184/207/5}{
+ \numrouterstack{\x}{\y}{\(\mathrm R_{\i}\)}
+}
+\draw[black!68,line width=1.7pt,rounded corners=7pt,->] (43,13)--(43,66)--(118,66)--(118,32)--(135,32)--(135,66)--(213,66)--(213,32)--(229,32)--(229,66)--(311,66)--(311,32)--(327,32)--(327,66)--(345,82)--(345,248)--(325,248)--(325,213)--(309,213)--(309,248)--(193,248)--(193,212)--(175,212)--(175,277)--(124,277)--(124,234);
+\draw (17,101)--(132,101);
+\node[align=center] at (14,85) {主机\\\(\mathrm H_1\)};\nethost{36}{89}
+\foreach \x in {39,64,100}{\draw (\x,101)--(\x,119);\nethost{\x}{125}}
+\foreach \x/\i in {126/1,221/2,319/3}{\netrouter{\x}{86}\node[anchor=east] at (\x-9,81) {\(\mathrm R_{\i}\)};}
+\foreach \x/\y/\i in {317/164/4,184/164/5}{
+ \netrouter{\x}{\y}\node[anchor=east] at (\x-9,\y-5) {\(\mathrm R_{\i}\)};
+ \draw[fill=black!16] (\x-5,\y-8)--(\x+4,\y-8)--(\x,\y-15)--cycle;
+ \draw[thick] (\x,\y-13)--(\x-6,\y-19);
+ \draw (\x-6,\y-19) to[out=10,in=285] (\x+2,\y-15);
+}
+\foreach \a/\b in {45/104,147/201,242/291}{
+ \draw[->,thick] (\a,89)--(\b,89);
+ \node[draw,single arrow,fill=white,inner sep=.9pt] at ({(\a+\b)/2},83) {间接交付};
+}
+\draw[->,thick] (316,92)--(312,150);
+\node[draw,single arrow,rotate=-70,fill=white,inner sep=.9pt] at (339,123) {间接交付};
+\draw[->] (310,153)--(253,124);\draw[->] (246,124)--(190,150);
+\draw[fill=black!19] (239,119) rectangle (259,124);
+\draw[fill=black!22] (251,115) rectangle (257,126);
+\node[draw,single arrow,shape border rotate=180,fill=white,inner sep=.9pt] at (248,164) {间接交付};
+\draw (176,165)--(146,165);
+\filldraw[fill=black!32] (118,166)--(137,160)--(149,167)--(130,173)--cycle;
+\draw (127,167)--(123,154);
+\foreach \x/\y in {57/177,79/157,99/195}{\nethost{\x}{\y}\draw[dashed] (\x+7,\y-4)--(119,163);}
+\node at (78,200) {主机 \(\mathrm H_2\)};
+\node[draw,single arrow,shape border rotate=180,fill=white,inner sep=1.1pt] at (124,185) {直接交付};
+\end{tikzpicture}

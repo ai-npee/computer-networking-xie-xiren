@@ -1,0 +1,13 @@
+\newcommand{\bookkeynumber}[1]{\tikz[baseline=-.08em]{\node[circle,fill=black,text=white,minimum size=1.00em,inner sep=0pt,font=\fontsize{7.0bp}{7.0bp}\selectfont\bfseries]{#1};}}
+\newcommand{\bookkeystep}[1]{\hyperref[#1]{\bookkeynumber{\ref*{#1}}}}
+\newenvironment{BookKeyStep}[1]{\par\refstepcounter{bookitem}\label{#1}\indent\bookkeynumber{\arabic{bookitem}}\hspace{.45em}\ignorespaces}{\par}
+\newenvironment{BookCertificateFields}{\begin{list}{\(\bullet\)}{\setlength\topsep{0pt}\setlength\parsep{0pt}\setlength\partopsep{0pt}\setlength\itemsep{0pt}\setlength\leftmargin{3.23em}\setlength\labelsep{.7em}}}{\end{list}}
+\tikzset{
+  kdsequence/.style={x=7.7mm,y=5.8mm,font=\fontsize{7.9bp}{9.0bp}\selectfont,line width=.49pt,>=stealth},
+  kdstep/.style={draw=none,fill=black,text=white,circle,inner sep=.5pt,minimum size=3.0mm,font=\fontsize{6.0bp}{6.0bp}\selectfont\bfseries},
+  kdpkt/.style={authengine,minimum height=4.45mm,inner xsep=4pt,inner ysep=1.25pt},
+  kdbundle/.style={draw,fill=white,rounded corners=0pt},
+  kdfield/.style={draw,rectangle,fill=white,align=left,anchor=west,inner xsep=1.5pt,inner ysep=.6pt,minimum height=3mm},
+  kdcert/.style={draw,fill=white,rectangle,inner sep=1.6pt,align=center},
+  kdthin/.style={thin,black!75}
+}

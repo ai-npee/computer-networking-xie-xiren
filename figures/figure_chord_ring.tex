@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=8mm,y=8mm,>=stealth,line width=.50pt,font=\fontsize{7.0bp}{8.0bp}\selectfont]
+  \begin{scope}[shift={(-3.73,0)}]
+    \BookChordBase{a}
+    \BookChordNodes{a}{4,7,10,20,26,30}
+    \BookChordKey{a}{31}{(1.36,2.62)}{4}
+    \BookChordKey{a}{2}{(1.99,2.53)}{4}
+    \BookChordKey{a}{8}{(2.80,-.75)}{10}
+    \BookChordKey{a}{12}{(-1.98,-2.11)}{20}
+    \BookChordKey{a}{23}{(-2.83,.36)}{26}
+    \BookChordKey{a}{29}{(-1.87,1.98)}{30}
+    \node[below] at (0,-2.48) {\BookScreenPanel{fig_chord_before}\quad KID 和 NID 映射在环上};
+  \end{scope}
+  \begin{scope}[shift={(3.67,0)}]
+    \BookChordBase{b}
+    \BookChordNodes{b}{4,7,10,13,20,30}
+    \BookChordKey{b}{31}{(1.34,2.60)}{4}
+    \BookChordKey{b}{2}{(1.96,2.49)}{4}
+    \BookChordKey{b}{8}{(2.82,-.75)}{10}
+    \BookChordKey{b}{12}{(2.16,-1.93)}{13}
+    \BookChordKey{b}{23}{(-2.77,1.39)}{30}
+    \BookChordKey{b}{29}{(-2.49,1.86)}{30}
+    \node[below] at (0,-2.48) {\BookScreenPanel{fig_chord_after}\quad N13 加入，N26 退出};
+  \end{scope}
+  \node[draw,inner sep=2.7pt,font=\fontsize{6.65bp}{7.45bp}\selectfont] at (0,2.90) {\BookChordLegend};
+\end{tikzpicture}

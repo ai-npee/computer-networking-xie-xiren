@@ -1,0 +1,34 @@
+\input{figures/chapter-four-symbols}
+\begin{tikzpicture}[x=1cm,y=.60cm,font=\fontsize{7.65bp}{9.4bp}\selectfont]
+\pic at (-5.64,3.92) {chapter four pc};\pic at (5.64,3.92) {chapter four pc};
+\node at (-5.64,4.62) {IPv6};\node at (5.64,4.62) {IPv6};
+\node at (-6.10,4.02) {A};\node at (5.22,4.27) {F};
+\draw (-5.42,3.98)--(5.43,3.98);
+\draw[very thick] (-2.79,3.98)--(2.78,3.98);
+\foreach \x/\l in {-2.79/B,-1.02/C,.96/D,2.78/E}{\pic at (\x,3.98) {chapter four router};\node[above] at (\x,4.07) {\l};}
+\foreach \x in {-1.91,-.09,1.90}\node[above] at (\x,3.99) {IPv6 隧道};
+\node[align=center] at (-2.79,5.0) {双协议栈\\IPv6/IPv4};\node[align=center] at (2.78,5.0) {双协议栈\\IPv6/IPv4};
+\node at (0,5.14) {IPv4 网络};
+\draw[black!45] (-2.26,3.79) .. controls (-1.86,2.95) and (-.42,2.83) .. (0,3.12)
+ .. controls (.83,2.73) and (1.98,3.14) .. (2.0,3.81);
+\foreach \x in {-5.40,-2.55,1.28,4.13}
+ \draw[black!45,line width=1.0pt,-latex] (\x,3.29)--++(1.09,0);
+\foreach \x in {-5.62,3.76}{
+ \draw[fill=white] (\x,-.65) rectangle ++(1.83,3.62);
+ \draw (\x,.84)--++(1.83,0);
+ \node[align=left,anchor=north west] at (\x+.10,2.91) {流标号：X\\源地址：A\\目的地址：F\\\(\cdots\cdots\)};
+ \node at (\x+.92,.10) {数据部分};
+ \node[below] at (\x+.92,-.72) {IPv6 数据报};
+}
+\foreach \x in {-2.53,1.03}{
+ \draw[fill=black!7] (\x,.40) rectangle ++(1.78,2.57);
+ \node[align=left,anchor=north west] at (\x+.06,2.94) {源地址：B\\目的地址：E};
+ \node[draw,fill=white,align=center,minimum width=1.50cm,minimum height=.89cm] at (\x+.89,1.30) {IPv6\\数据报};
+ \node[below] at (\x+.89,.30) {IPv4 数据报};
+}
+\draw[->,double] (-3.79,1.35)--(-2.46,1.35) (2.68,1.35)--(3.72,1.35);
+\draw[densely dotted] (-3.79,2.97)--(-2.53,2.10) (-3.79,-.61)--(-2.53,.46) (2.81,2.10)--(3.76,2.97) (2.81,.46)--(3.76,-.62);
+\draw[densely dotted] (-2.85,3.45)--(-2.85,-.95) (3.02,3.45)--(3.02,-.95);
+\draw[<->] (-2.85,-.57)--(3.02,-.57) node[midway,fill=white] {IPv4 网络};
+\node at (0,1.80) {\(\cdots\)};
+\end{tikzpicture}

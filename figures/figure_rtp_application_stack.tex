@@ -1,0 +1,29 @@
+\begin{tikzpicture}[rtpfig]
+ \draw[rtpblock] (-7.24,-.48) rectangle (-2.03,.26);
+ \node at (-4.63,-.12){TCP};
+ \draw[rtpblock] (-1.46,-.48) rectangle (7.10,.26);
+ \node at (2.82,-.12){UDP};
+ \draw[rtpblock] (-7.24,-1.70) rectangle (7.10,-.98);
+ \node at (-.06,-1.34){IPv4/IPv6};
+ \path[fill=black!8] (-7.24,-3.02) rectangle (7.10,-2.26);
+ \node at (-.06,-2.64){底\quad 层\quad 网\quad 络};
+ \draw[rtpflow] (-4.64,-.48)--(-4.64,-.98) (1.18,-.48)--(1.18,-.98)
+   (2.42,-.48)--(2.42,-.98) (-.06,-1.70)--(-.06,-2.24);
+ \node[rtptag] (h) at (-6.18,1.43){H.323};
+ \node[rtptag] (sip) at (-3.68,1.43){SIP};
+ \node[rtptag] (sdp) at (-3.68,2.49){SDP};
+ \node[rtptag] (rtsp) at (-1.20,1.43){RTSP};
+ \node[rtptag] (rsvp) at (1.13,1.43){RSVP};
+ \node[rtptag] (rtcp) at (3.30,1.43){RTCP};
+ \node[rtptag] (rtp) at (5.93,1.43){RTP};
+ \draw[rtpflow] (sdp.south)--(sip.north);
+ \draw[rtpflow] (h.south)--(-6.18,.26) (sip.south east)--(-1.18,.26)
+  (rtsp.south east)--(-.70,.26) (1.42,1.17)--(1.42,.26)
+  (rtcp.south)--(3.30,.26) (rtp.south)--(5.93,.26);
+ \draw[rtpflow,dashed] (sip.south)--(-3.68,.26) (rtsp.south west)--(-2.73,.26) (.91,1.17)--(.91,.26);
+ \draw[rtpbrace] (-.73,2.88)--(-7.02,2.88) node[midway,above,inner sep=3.2pt]{信令};
+ \draw[rtpbrace] (4.13,1.94)--(.26,1.94) node[midway,above,inner sep=3.2pt]{服务质量};
+ \draw[rtpbrace] (-7.40,.24)--(-7.40,2.64) node[midway,left,inner sep=3.3pt]{应用层协议};
+ \draw[fill=white] (5.77,2.57)--(6.10,2.57)--(6.10,1.99)--(6.27,1.99)--(5.94,1.73)--(5.60,1.99)--(5.77,1.99)--cycle;
+ \node at (5.94,2.83){音频/视频};
+\end{tikzpicture}

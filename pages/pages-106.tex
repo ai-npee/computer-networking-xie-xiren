@@ -1,0 +1,37 @@
+VLAN-20）。这问题是互连网络中的通信问题，已经超过了本章数据链路层的范围。这要由属于上面的网络层中的路由器来解决。
+\end{BookParagraph}
+\begin{BookParagraph}
+不过有的交换机中嵌入了一个用专用芯片构成的转发模块，用来在不同的 VLAN 之间转发帧。这样就可以不必再使用另外的路由器，而就在交换机中实现了第 3 层的转发功能（由于使用硬件转发，转发帧的速率提高了，比使用路由器要快）。这种转发功能被称为第 3 层交换，而这种交换机常称为 L3/L2 交换机。
+\end{BookParagraph}
+\begin{BookParagraph}
+有了这种第 3 层交换机，连接到不同交换机的 A 和 F，都能不需要经过另外的路由器而相互通信。更详细的转发过程这里就不继续讨论了。
+\end{BookParagraph}
+\end{BookSubsection}
+\end{BookSection}
+\ifdefined\BookEndAfterEthernetVlan\expandafter\endinput\fi
+\begin{BookSection}{高速以太网}{sec_high_speed_ethernet}
+\begin{BookParagraph}
+随着电子技术的发展，以太网的速率也不断提升。从传统的 10 Mbit/s 以太网一直发展到现在常用的速率为 1 Gbit/s 的吉比特以太网，甚至更快的以太网。下面简单介绍几种高速以太网技术。
+\end{BookParagraph}
+\begin{BookSubsection}{100BASE-T 以太网}{sub_fast_ethernet}
+\begin{BookParagraph}
+100BASE-T 是在双绞线上传送 100 Mbit/s 基带信号的星形拓扑以太网，仍使用 IEEE 802.3 的 CSMA/CD 协议，它又称为\textbf{快速以太网}(Fast Ethernet)。用户只要使用 100 Mbit/s 的适配器和 100 Mbit/s 的集线器或交换机，就可很方便地由 10BASE-T 以太网直接升级到 100 Mbit/s，而不必改变网络的拓扑结构。所有在 10BASE-T 上的应用软件和网络软件都可保持不变。100BASE-T 的适配器有很强的自适应性，能够自动识别 10 Mbit/s 和 100 Mbit/s。1995 年 IEEE 已把 100BASE-T 快速以太网定为正式标准（IEEE 802.3u），是对现行的 IEEE 802.3 标准的补充。
+\end{BookParagraph}
+\begin{BookParagraph}
+100BASE-T 可使用以太网交换机提供很好的服务质量，可在全双工方式下工作而无冲突发生。因此，CSMA/CD 协议对全双工方式工作的快速以太网是不起作用的（但在半双工方式工作时则一定要使用 CSMA/CD 协议）。快速以太网使用的 MAC 帧格式仍然是 IEEE 802.3 标准规定的帧格式。
+\end{BookParagraph}
+\begin{BookParagraph}
+然而 IEEE 802.3u 的标准未包括对同轴电缆的支持。这意味着\textbf{想从细缆以太网升级到快速以太网的用户必须重新布线}。因此，现在 10/100 Mbit/s 以太网都使用无屏蔽双绞线布线。
+\end{BookParagraph}
+\begin{BookParagraph}
+100 Mbit/s 以太网的新标准改动了原 10 Mbit/s 以太网的某些规定。我们知道，以太网有一个重要的参数 \(a\)，它必须保持为很小的数值。在\hyperref[sub_ethernet_utilization]{3.3.4 节}曾给出了参数 \(a\) 的公式\eqref{eq_ethernet_a}：
+\end{BookParagraph}
+\begin{BookRepeatedEquation}{eq_ethernet_a}
+a=\frac{\tau}{T_0}
+\end{BookRepeatedEquation}
+\begin{BookParagraph}
+这里 \(\tau\) 是以太网单程端到端时延，\(T_0\) 是帧的发送时间。我们知道，\(T_0\) 是帧长与发送速率之比，可见为了保持参数 \(a\) 不变，可以使 \(\tau\) 与发送速率的乘积不变。在帧长一定的条件下，若数据率提高到 10 倍，可把网络电缆长度（因而使 \(\tau\)）减小到原有数值的十分之一。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 100 Mbit/s 的以太网中采用的方法是保持最短帧长不变，对于铜缆 100 Mbit/s 以太网，一个网段的最大长度是 100 m，其最短帧长仍为 64 字节，即 512 比特。因此 100 Mbit/s 以太网的争用期是 5.12 μs，帧间最小间隔现在是 0.96 μs，都是 10 Mbit/s 以太网的 1/10。
+\end{BookParagraph}

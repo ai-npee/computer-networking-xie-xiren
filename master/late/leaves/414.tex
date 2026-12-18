@@ -1,0 +1,22 @@
+% Physical 425; original printed 414.
+802.11 局域网在使用 CSMA/CA 的同时，还使用停止等待协议。这是因为无线信道的通信质量远不如有线信道的，因此无线站点每通过无线局域网发送完一帧后，要等到收到对方的确认帧后才能继续发送下一帧。这就是\textbf{链路层确认}。链路层确认也是解决碰撞后重传的手段。
+
+我们在进一步讨论 CSMA/CA 协议之前，先要介绍 802.11 的 MAC 层。
+
+802.11 标准设计了独特的 MAC 层（如\bookfigref{fig:9-6}所示）。它通过\textbf{协调功能}(Coordination Function)来确定在基本服务集 BSS 中的移动站，在什么时间能发送数据或接收数据。802.11 的 MAC 层在物理层的上面，它包括两个子层。
+\begin{BookFigure}{802.11 的 MAC 层}{fig:9-6}
+\input{master/late/figures/9-6}
+\end{BookFigure}
+\begin{BookItems}
+\begin{BookRunInItem}{}\textbf{分布协调功能 DCF} (Distributed Coordination Function)。DCF 不采用任何中心控制，而是在每一个节点使用 CSMA 机制的分布式接入算法，让各个站通过争用信道来获取发送权。因此 DCF 向上提供争用服务。802.11 标准规定，所有的实现都必须有 DCF 功能。为此，定义了两个非常重要的时间间隔，即\textbf{短帧间间隔 SIFS} (Short Inter-Frame Spacing)和\textbf{分布协调功能帧间间隔 DIFS} (DCF IFS)。关于这两个时间间隔后面还要讲到。802.11 标准还定义了其他几种时间间隔，这里从略。\end{BookRunInItem}
+\begin{BookRunInItem}{}\textbf{点协调功能 PCF} (Point Coordination Function)。PCF 是选项，是用接入点 AP 集中控制整个 BSS 内的活动，因此自组网络就没有 PCF 子层。PCF 使用集中控制的接入算法，用类似于探询的方法把发送数据权轮流交给各个站，从而避免了碰撞的产生。对于时间敏感的业务，如分组话音，就应使用提供无争用服务的点协调功能 PCF。\end{BookRunInItem}
+\end{BookItems}
+我们目前大量使用的无线局域网都是使用上述的分布协调功能 DCF。
+
+CSMA/CA 协议比较复杂。IEEE 的 802.11-2007 标准文档共有 1232 页之多。这里介绍 CSMA/CA 协议的要点如下：
+\begin{BookItems}
+\begin{BookRunInItem}{}站点若想发送数据必须先监听信道。若信道在时间间隔 DIFS 内均为空闲，则发送整个数据帧。否则，进行(2)。\end{BookRunInItem}
+\begin{BookRunInItem}{}站点选择一随机数，设置退避计时器。计时器的运行规则是：若信道忙，则冻结退避计时器，继续等待，直至信道变为空闲（这叫作推迟接入）；若信道空闲，并在时间间隔 DIFS 内均为空闲，则开始争用信道，进行倒计时。当退避计时器的时间减到零时（显然这只能发生在信道空闲时），站点就发送数据帧，把一整帧发完。\end{BookRunInItem}
+\begin{BookRunInItem}{}站点若收到接收方发来的确认帧，且还有后续帧要发送，就转到(2)。若在设定时间内未收到确认，则准备重传，并转到(2)，但会在更大的范围内选择一随机数。\end{BookRunInItem}
+\end{BookItems}
+下面详细解释上述协议中的内容。

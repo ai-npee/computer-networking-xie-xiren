@@ -1,0 +1,88 @@
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_connection_time_part_1}
+客户和服务器之间的数据传送速率是 \(R\) 字节/秒，客户与服务器之间的往返时间是 RTT（固定值）。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_connection_time_part_2}
+服务器发送的 TCP 报文段的长度都是 \(M\) 字节，而发送窗口大小是 \(nM\) 字节。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_connection_time_part_3}
+所有传送的报文段都不会出现差错（无重传），客户收到服务器发来的报文段后就及时发送确认。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_connection_time_part_4}
+所有的协议首部开销都可忽略，所有确认报文段和连接建立阶段的报文段的长度都可忽略（即忽略这些报文段的发送时间）。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+试证明，从客户开始发起连接建立到接收服务器发送的整个文件所需的时间 \(T\) 是：
+\begin{BookExerciseMath}
+\begin{alignedat}{3}
+ &T=2\,\mathrm{RTT}+L/R
+ &&\qquad \text{当 }nM>R\,(\mathrm{RTT})+M\\
+ \text{或}\quad &T=2\,\mathrm{RTT}+L/R+(K-1)[M/R+\mathrm{RTT}-nM/R]
+ &&\qquad \text{当 }nM<R\,(\mathrm{RTT})+M
+\end{alignedat}
+\end{BookExerciseMath}
+其中，\(K=\lceil L/nM\rceil\)，符号 \(\lceil x\rceil\) 表示若 \(x\) 不是整数，则把 \(x\) 的整数部分加 1。\par
+（提示：求证的第一个等式发生在发送窗口较大的情况，可以连续把文件发送完。求证的第二个等式发生在发送窗口较小的情况，发送几个报文段后就必须停顿下来，等收到确认后再继续发送。建议先画出双方交互的时间图，然后再进行推导。）
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_segment_lifetime}
+网络允许的最大报文段长度为 128 字节，序号用 8 位表示，报文段在网络中的寿命为 30 秒。求发送报文段的一方所能达到的最高数据率。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_header_hex}
+下面是以十六进制格式存储的一个 UDP 首部：
+\begin{BookExerciseData}
+CB84000D001C001C
+\end{BookExerciseData}
+试问：
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_udp_header_hex_part_1}
+源端口号是什么？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_header_hex_part_2}
+目的端口号是什么？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_header_hex_part_3}
+这个用户数据报的总长度是多少？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_header_hex_part_4}
+数据长度是多少？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_header_hex_part_5}
+这个分组是从客户到服务器方向的，还是从服务器到客户方向的？
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_header_hex_part_6}
+客户进程是什么？
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_checksum_repeat}
+把\bookfigref{fig_transport_udp_checksum}计算 UDP 检验和的例子自己具体演算一下，看是否能够得出书上的计算结果。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_checksum_cases}
+在以下几种情况下，UDP 的检验和在发送时的数值分别是多少？
+\begin{BookExerciseParts}
+\begin{BookExercisePart}{ex_transport_udp_checksum_cases_part_1}
+发送方决定不使用检验和。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_checksum_cases_part_2}
+发送方使用检验和，检验和的数值是全 1。
+\end{BookExercisePart}
+\begin{BookExercisePart}{ex_transport_udp_checksum_cases_part_3}
+发送方使用检验和，检验和的数值是全 0。
+\end{BookExercisePart}
+\end{BookExerciseParts}
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_ip_unreliability}
+UDP 和 IP 的不可靠程度是否相同？请加以解释。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_minimum_length}
+UDP 用户数据报的最小长度是多少？用最小长度的 UDP 用户数据报构成的最短 IP 数据报的长度是多少？
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_transport_efficiency}
+某客户使用 UDP 将数据发送给一服务器，数据共 16 字节。试计算在运输层的传输效率（有用字节与总字节之比）。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_ip_efficiency}
+重做习题~\ref{ex_transport_udp_transport_efficiency}，但在 IP 层计算传输效率。假定 IP 首部无选项。
+\end{BookExercise}
+\begin{BookExercise}{ex_transport_udp_link_efficiency}
+重做习题~\ref{ex_transport_udp_transport_efficiency}，但在数据链路层计算传输效率。假定 IP 首部无选项，在数据链路层使用以太网。
+\end{BookExercise}

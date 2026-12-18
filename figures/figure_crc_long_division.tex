@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.042cm,y=-.042cm,font=\fontsize{8.55bp}{10.5bp}\selectfont,line width=.37pt,>=stealth]
+\node[anchor=east] at (1,21) {\(P\) (除数)\(\to\)};
+\node[font=\ttfamily] at (18,21) {1101};
+\draw (32,26)--(32,14)--(92,14);
+\node[anchor=west,font=\ttfamily] at (32,21) {101001000};
+\node[anchor=west,font=\ttfamily] at (49,6) {110101};
+\node[anchor=west] at (93,6) {\(\leftarrow Q\) (商)};
+\node[anchor=west] at (93,21) {\(\leftarrow 2^nM\) (被除数)};
+\foreach \x/\y/\n in {32/33/1101,38/45/1110,38/57/1101,44/69/0111,44/81/0000,50/93/1110,50/105/1101,56/117/0110,56/129/0000,62/141/1100,62/153/1101,68/165/001}{
+ \node[anchor=west,font=\ttfamily] at (\x,\y) {\n};
+}
+\foreach \x/\y in {34/39,40/63,46/87,52/111,58/135,64/159}{\draw (\x,\y)--(\x+24,\y);}
+\foreach \x/\y in {61/44,67/68,73/92,79/116,85/140,91/164}{\draw[densely dotted,black!60] (\x,25)--(\x,\y);}
+\node[anchor=west] at (93,165) {\(\leftarrow R\) (余数)，作为 FCS};
+\end{tikzpicture}

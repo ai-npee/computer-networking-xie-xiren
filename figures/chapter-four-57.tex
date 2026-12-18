@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=.91cm,y=.56cm,font=\fontsize{7.6bp}{9.3bp}\selectfont,line cap=round]
+\tikzset{ingress bank/.pic={
+ \draw[-latex] (-2.04,0)--(.16,0);
+ \draw[fill=white] (-1.85,-.09) rectangle (-1.54,.09);
+ \draw[fill=white] (-1.32,-.16) rectangle (-1.00,.16);
+ \draw[fill=white] (-.78,-.22) rectangle (-.16,.22);
+ \foreach \x in {-.61,-.50,-.39} \draw[very thick,black!65] (\x,-.12)--(\x,.12);
+},egress bank/.pic={
+ \draw[-latex] (0,0)--(2.04,0);
+ \draw[fill=white] (.16,-.22) rectangle (.78,.22);
+ \foreach \x in {.31,.42,.53} \draw[very thick,black!65] (\x,-.12)--(\x,.12);
+ \draw[fill=white] (1,-.16) rectangle (1.32,.16);
+ \draw[fill=white] (1.54,-.09) rectangle (1.85,.09);
+}}
+\foreach \x/\n/\s in {-3.3/1/{(a) 通过存储器},2.69/2/{(b) 通过总线}}{
+ \begin{scope}[shift={(\x,3.32)}]
+ \foreach \y/\i/\o in {2.09/A/X,1.18/B/Y,.27/C/Z}{
+  \pic at (-.54,\y){ingress bank};
+  \pic at (.54,\y){egress bank};
+  \node[above] at (-.64,\y+.20) {\i};\node[above] at (.64,\y+.20) {\o};
+  \draw (-.52,\y)--(.55,\y);
+ }
+ \ifnum\n=1
+ \draw[fill=white] (-.53,-.26) rectangle (.53,2.62);
+ \node[align=center] at (.03,1.30) {存\\储\\器};
+ \draw[black!55] (-.66,2.11)--(-.28,2.11)--(.45,1.28)--(.75,1.28);
+ \else
+ \draw[<->,double] (0,-.25)--(0,2.61);
+ \node[anchor=west] at (.66,2.59) {总线};\draw (0,2.50)--(.67,2.50);
+ \fi
+ \node at (0,-.72) {\s};
+ \end{scope}
+}
+\foreach \y/\i in {1.91/A,1.03/B,.15/C}{
+ \pic at (-.22,\y){ingress bank};
+ \draw (0,\y)--(2.53,\y); \node[above] at (-.45,\y+.16) {\i};
+}
+\foreach \x/\o in {.53/X,1.43/Y,2.33/Z}{
+ \draw (\x,1.92)--(\x,.08);
+ \foreach \y in {1.91,1.03,.15}\fill (\x,\y) circle[radius=.07cm];
+ \node[below left,inner sep=1pt] at (\x,.09) {\o};
+ \pic[rotate=-90] at (\x,-.18){egress bank};
+}
+\draw[black!55,->,line width=.65pt] (-2.23,2.14)--(1.73,2.14)--(1.73,-2.12);
+\node[anchor=west] (int) at (3.50,1.91) {互连网络};\draw (int.west)--(2.26,1.48);
+\node at (.27,-2.53) {(c) 通过互连网络};
+\end{tikzpicture}

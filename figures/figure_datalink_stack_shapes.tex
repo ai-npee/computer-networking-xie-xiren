@@ -1,0 +1,21 @@
+\newcommand{\dlstack}[3]{%
+ \begin{scope}[shift={(#1,0)}]
+ \pgfmathtruncatemacro{\dlrows}{#2-1}
+ \pgfmathtruncatemacro{\dltop}{-#2*15}
+ \foreach \i/\n in {0/物理层,1/链路层,2/网络层,3/运输层,4/应用层}{
+   \ifnum\i<#2
+    \pgfmathsetmacro{\dlY}{-15*\i}
+    \filldraw[fill=white] (-17,\dlY) rectangle (17,\dlY-15);
+    \draw[fill=black!8] (17,\dlY)--(22,\dlY-5)--(22,\dlY-20)--(17,\dlY-15)--cycle;
+    \node[inner sep=.6pt] at (0,\dlY-7.5) {\n};
+   \fi
+ }
+ \draw[fill=black!5] (-17,\dltop)--(-12,\dltop-5)--(22,\dltop-5)--(17,\dltop)--cycle;
+ \node[inner sep=1pt] at (0,\dltop-12) {#3};
+ \end{scope}
+}
+\newcommand{\dlconnect}{%
+ \foreach \l/\r in {0/84,84/168,168/252,252/336}{
+  \draw (\l,0)--(\l,12)--(\r,12)--(\r,0);
+ }
+}

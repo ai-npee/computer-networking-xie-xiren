@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=.73cm,font=\fontsize{7.9bp}{9.7bp}\selectfont]
+\fill[black!14] (-.99,2.20) rectangle (3.64,2.54);
+\draw[fill=white] (-.99,2.46) rectangle (3.64,3.34);
+\draw (-.19,2.46)--(-.19,3.34);
+\node at (-.59,2.89) {首部};\node at (1.72,2.89) {路由部分};
+\draw (-3.31,.89) rectangle (3.64,1.76);
+\draw (-1.87,.89)--(-1.87,1.76) (-.99,.89)--(-.99,1.76);
+\node[align=center] at (-2.60,1.32) {IP\\首部};\node[align=center] at (-1.44,1.32) {UDP\\首部};
+\draw[<->] (-.99,1.31)--(3.64,1.31) node[midway,fill=white] {RIP 报文};
+\draw[->,double] (1.26,2.46)--(1.26,1.79) (-3.31,1.33)--(-3.75,1.33);
+\draw[<->] (-1.87,.52)--(3.64,.52) node[midway,fill=white] {UDP 用户数据报};
+\draw[<->] (-3.31,.05)--(3.64,.05) node[midway,fill=white] {IP 数据报};
+\draw[black!55] (-3.31,-.09)--(-3.31,.89) (-1.87,.39)--(-1.87,.89) (3.64,-.09)--(3.64,.89);
+\end{tikzpicture}

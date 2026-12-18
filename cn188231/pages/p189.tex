@@ -1,0 +1,23 @@
+% PDF physical 200, original printed 189.
+\cnStartFragmentPage{189}
+\begin{cnContinuation}全球 IP 地址。\end{cnContinuation}
+显然，通过 NAT 路由器的通信必须由专用网内的主机发起。设想如果有专用网上外面的主机要发起通信，当 IP 数据报到达 NAT 路由器时，NAT 路由器就不知道应当把目的 IP 地址转换成专用网内的哪一个本地 IP 地址。这就表明，专用网内部的主机不能直接充当服务器用。
+
+为了更加有效地利用 NAT 路由器上的全球 IP 地址，现在常用的 NAT 转换表把运输层的端口号也利用上。这样，就可以使多个拥有本地地址的主机，共用 NAT 路由器上的一个全球 IP 地址，因而可以同时和互联网上的不同主机进行通信[COME06]。
+
+由于运输层的端口号将在下一章\,\cnRef{sec:cn-transport-port}{5.1.3}\,节讨论，因此，建议在学完运输层的有关内容后，再学习下面的内容。但从系统性方面考虑，把下面的这部分内容放在本章中介绍较为合适。
+
+使用端口号的 NAT 也叫作\textbf{网络地址与端口号转换 NAPT}（Network Address and Port Translation），而不使用端口号的 NAT 就叫作传统的 NAT（traditional NAT）。但在许多文献中并没有这样区分，而是不加区分地都使用 NAT 这个更加简洁的缩写词。表\,\ref{tab:cn-napt-addresses} 说明了 NAPT 的地址转换机制。
+\begin{cnTable}{NAPT 地址转换表举例}{tab:cn-napt-addresses}{|N|K|K|K|}
+\textbf{方向} & \textbf{字段} & \textbf{原先的 IP 地址和端口号} & \textbf{转换后的 IP 地址和端口号} \\\hline
+从专用网发往互联网 & 源 IP 地址:TCP 源端口 & 192.168.0.3:30000 & 172.38.1.5:40001 \\\hline
+从专用网发往互联网 & 源 IP 地址:TCP 源端口 & 192.168.0.4:30000 & 172.38.1.5:40002 \\\hline
+从互联网发往专用网 & 目的 IP 地址:TCP 目的端口 & 172.38.1.5:40001 & 192.168.0.3:30000 \\\hline
+从互联网发往专用网 & 目的 IP 地址:TCP 目的端口 & 172.38.1.5:40002 & 192.168.0.4:30000 \\
+\end{cnTable}
+从表\,\ref{tab:cn-napt-addresses} 可以看出，在专用网内主机 192.168.0.3 向互联网发送 IP 数据报，其 TCP 端口号选择为 30000。NAPT 把源 IP 地址和 TCP 端口号都进行转换（如果使用 UDP，则对 UDP 的端口号进行转换。原理是一样的）。另一台主机 192.168.0.4 也选择了同样的 TCP 端口号 30000。这纯属巧合（端口号仅在本主机中才有意义）。现在 NAPT 把专用网内不同的源 IP 地址都转换为同样的全球 IP 地址。但对源主机所采用的 TCP 端口号（不管相同或不同），则转换为不同的新的端口号。因此，当 NAPT 路由器收到从互联网发来的应答时，就可以从 IP 数据报的数据部分找出运输层的端口号，然后根据不同的目的端口号，从 NAPT 转换表中找到正确的目的主机。
+
+应当指出，从层次的角度看，NAPT 的机制有些特殊。普通路由器在转发 IP 数据报时，对于源 IP 地址或目的 IP 地址都是不改变的。但 NAT 路由器在转发 IP 数据报时，一定要更换其 IP 地址（转换源 IP 地址或目的 IP 地址）。其次，普通路由器在转发分组时是工作在网络层的。但 NAPT 路由器还要查看和转换运输层的端口号，而这本来应当属于运输层的范畴。也正因为这样，NAPT 曾遭受了一些人的批评，认为 NAPT 的操作没有严格按照层次的关系。但不管怎样，NAT（包括 NAPT）已成为互联网的一个重要构件[RFC 3022]。
+\cnRestoreMasterLeading\end{BookSubsection}\ifcnFragmentJoinBefore\end{BookSection}\fi\begin{BookSection}{多协议标签交换 MPLS}{sec:cn-mpls}\cnApplyFragmentLeading
+IETF 于 1997 年成立了 MPLS 工作组，为的是开发出一种新的协议。这种新的协议就是\textbf{多协议标签交换 MPLS}（\textbf{MultiProtocol Label Switching}）。“多协议”表示在 MPLS 的上层可以
+\cnEndFragmentPage

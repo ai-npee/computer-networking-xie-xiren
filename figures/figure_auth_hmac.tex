@@ -1,0 +1,15 @@
+\begin{tikzpicture}[authdiagram]
+  \node[authpacket] (lp) at (-5.07,2.17) {明文};
+  \node[authengine] (lk) at (-2.35,2.17) {密钥 \(K\)};
+  \node[draw,ellipse,align=center,inner xsep=5.3pt,inner ysep=2.2pt] (la) at (-3.65,.88) {计算 MAC\\的算法};
+  \node[authdark] (lo) at (-3.65,-.44) {MAC};
+  \draw[->] (lp.south)--(la.north west) (lk.south)--(la.north east) (la.south)--(lo.north);
+  \node[authpacket] (rp) at (.62,2.17) {明文};
+  \node[authengine] (rk) at (3.37,2.17) {密钥 \(K\)};
+  \node[authpacket,anchor=east] (rcp) at (2.13,1.24) {明文};
+  \node[authengine,anchor=west] (rck) at (2.13,1.24) {密钥 \(K\)};
+  \node[above,inner sep=1pt] at (2.12,1.46) {拼接};
+  \node[draw,ellipse,align=center,inner xsep=5.8pt,inner ysep=1.6pt] (ra) at (1.82,.45) {密码散列算法};
+  \node[authdark] (ro) at (1.82,-.44) {HMAC};
+  \draw[->] (rp.south)--(rcp.north) (rk.south)--(rck.north) (1.82,1.00)--(ra.north) (ra.south)--(ro.north);
+\end{tikzpicture}

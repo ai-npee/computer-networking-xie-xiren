@@ -1,0 +1,43 @@
+\begin{BookSolution}
+如同路由器一样，我们不需要知道该网络的拓扑。\par
+先把\booktableref{tab_rip_initial_r4}中的距离都加 1，并把下一跳路由器都改为 \(\mathrm R_4\)，得出\booktableref{tab_rip_adjusted_r4}。
+\begin{BookTablePanel}{修改后的\booktableref{tab_rip_initial_r4}}{tab_rip_adjusted_r4}
+\begin{tabular}{|>{\centering\arraybackslash}p{.12\linewidth}|>{\centering\arraybackslash}p{.085\linewidth}|>{\centering\arraybackslash}p{.155\linewidth}|}
+\hline \textbf{目的网络}&\textbf{距离}&\textbf{下一跳路由器}\\\hline
+Net1&4&\(\mathrm R_4\)\\\hline
+Net2&5&\(\mathrm R_4\)\\\hline
+Net3&2&\(\mathrm R_4\)\\\hline
+\end{tabular}
+\end{BookTablePanel}
+把这个表的每一行和\booktableref{tab_rip_initial_r6}进行比较。\par
+第一行在\booktableref{tab_rip_initial_r6}中没有，因此要把这一行添加到\booktableref{tab_rip_initial_r6}中。\par
+第二行的 Net2 在\booktableref{tab_rip_initial_r6}中有，且下一跳路由器也是 \(\mathrm R_4\)。因此要更新（距离增大了）。\par
+第三行的 Net3 在\booktableref{tab_rip_initial_r6}中有，但下一跳路由器不同。于是就要比较距离。新的路由信息的距离是 2，小于原来表中的 4，因此要更新。\par
+这样，得出更新后的 \(\mathrm R_6\) 的路由表如\booktableref{tab_rip_updated_r6}所示。
+\begin{BookTablePanel}{路由器 \(\mathrm R_6\) 更新后的路由表}{tab_rip_updated_r6}
+\begin{tabular}{|>{\centering\arraybackslash}p{.12\linewidth}|>{\centering\arraybackslash}p{.085\linewidth}|>{\centering\arraybackslash}p{.155\linewidth}|}
+\hline \textbf{目的网络}&\textbf{距离}&\textbf{下一跳路由器}\\\hline
+Net1&4&\(\mathrm R_4\)\\\hline
+Net2&5&\(\mathrm R_4\)\\\hline
+Net3&2&\(\mathrm R_4\)\\\hline
+\(\cdots\)&\(\cdots\)&\(\cdots\)\\\hline
+\end{tabular}
+\end{BookTablePanel}
+\end{BookSolution}
+\end{BookTablePanels}
+\end{BookExample}
+\begin{BookParagraph}
+协议 RIP 让一个自治系统中的所有路由器都和自己的相邻路由器定期交换路由信息，并不断更新其路由表，使得从\textbf{每一个路由器到每一个目的网络的路由都是最短的}（即跳数最少）。这里还应注意：虽然所有的路由器最终都拥有了整个自治系统的全局路由信息，但由于每一个路由器的位置不同，它们的路由表当然也应当是不同的。
+\end{BookParagraph}
+\begin{BookParagraph}
+现在较新的 RIP 版本是 1998 年 11 月公布的 RIP2 [RFC 2453，STD57]，新版本协议本身并无多大变化，但性能上有些改进。RIP2 可以支持无分类域间路由选择 CIDR。此外，RIP2 还提供简单的鉴别过程支持多播。
+\end{BookParagraph}
+\Needspace{131bp}
+\begin{BookParagraph}
+\bookfigref{fig_rip2_udp_encapsulation}表明 RIP 报文作为运输层用户数据报 UDP 的数据部分进行传送（使用 UDP 的端口 520。端口的意义见\bookreftext{sec_udp_header}{5.2.2 节}）。
+\end{BookParagraph}
+\begin{BookFigure}{RIP2 的报文用 UDP 用户数据报传送}{fig_rip2_udp_encapsulation}
+\bookinput{figures/chapter-four-40}
+\end{BookFigure}
+\begin{BookParagraph}
+RIP 报文由首部和路由部分组成。在路由部分要填入\textbf{自治系统号} ASN (Autonomous %

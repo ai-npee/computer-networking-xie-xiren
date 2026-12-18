@@ -1,0 +1,36 @@
+\begin{tikzpicture}[mediadraw,x=7.1mm,y=4.9mm]
+ \pic[scale=.76] at (-2.95,5.45) {mediatelepc};
+ \pic[scale=.76] at (3.25,5.45) {mediatelepc};
+ \BookMediaCompactCloud{.16}{5.38}{1.47}{1.32}{互联网}
+ \draw (-2.56,5.35)--(-1.38,5.35) (1.66,5.35)--(2.85,5.35);
+ \draw[<->,densely dashed] (-3.07,6.32) .. controls (-2.41,7.38) and (2.70,7.41) .. (3.17,6.32);
+ \node[mediashell] at (.06,6.98) {PC 到 PC};
+
+ \pic[scale=.76] at (-2.95,2.03) {mediatelepc};
+ \BookMediaCompactCloud{-.10}{1.97}{1.42}{1.36}{互联网}
+ \BookMediaCompactCloud{5.52}{2.05}{1.44}{1.35}{公用电话网}
+ \pic[scale=.98] at (7.78,2.06) {medianetphone};
+ \draw[fill=black!21] (1.82,1.83) rectangle (3.38,2.13);
+ \node[align=center] at (2.59,2.94) {IP 电话\\网关};
+ \draw (-2.56,1.97)--(-1.48,1.97) (1.22,1.97)--(1.82,1.97) (3.38,1.97)--(4.08,1.97) (6.92,1.97)--(7.29,1.97);
+ \draw[<->,densely dashed] (-3.07,2.96) .. controls (-2.41,4.38) and (7.20,4.40) .. (7.64,2.89);
+ \node[mediashell] at (2.85,4.09) {PC 到固定电话};
+
+ \pic[scale=.98] at (-7.57,-1.73) {medianetphone};
+ \BookMediaCompactCloud{-5.25}{-1.78}{1.37}{1.35}{公用电话网}
+ \BookMediaCompactCloud{-.10}{-1.78}{1.42}{1.36}{互联网}
+ \BookMediaCompactCloud{5.52}{-1.78}{1.44}{1.35}{公用电话网}
+ \pic[scale=.98] at (7.78,-1.73) {medianetphone};
+ \draw[fill=black!21] (-3.41,-1.94) rectangle (-1.91,-1.64) (1.82,-1.94) rectangle (3.38,-1.64);
+ \node[align=center] at (-2.64,-.88) {IP 电话\\网关};
+ \node[align=center] at (2.60,-.88) {IP 电话\\网关};
+ \draw (-7.09,-1.79)--(-6.63,-1.79) (-3.92,-1.79)--(-3.41,-1.79)
+    (-1.91,-1.79)--(-1.47,-1.79) (1.22,-1.79)--(1.82,-1.79)
+    (3.38,-1.79)--(4.08,-1.79) (6.92,-1.79)--(7.29,-1.79);
+ \draw[<->,densely dashed] (-7.46,-1.03) .. controls (-6.56,.71) and (6.58,.70) .. (7.51,-1.03);
+ \node[mediashell] at (-.33,.31) {固定电话到固定电话};
+ \draw[densely dashed,black!60] (-3.63,1.71)--(-3.63,-3.04) (3.69,2.65)--(3.69,-3.04);
+ \draw[<->] (-8.09,-2.87)--(-3.63,-2.87) node[fill=white,midway,inner sep=1.0pt]{电路交换};
+ \draw[<->] (-3.63,-2.87)--(3.69,-2.87) node[fill=white,midway,inner sep=1.0pt]{分组交换};
+ \draw[<->] (3.69,-2.87)--(8.08,-2.87) node[fill=white,midway,inner sep=1.0pt]{电路交换};
+\end{tikzpicture}

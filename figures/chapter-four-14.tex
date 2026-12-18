@@ -1,0 +1,33 @@
+\input{figures/chapter-four-symbols}
+\begin{tikzpicture}[x=1cm,y=.79cm,line width=.7pt,font=\fontsize{7.2bp}{8.2bp}\selectfont]
+\draw[densely dashed,black!55,rotate around={3:(0,2.9)}] (0,2.9) ellipse[x radius=1.94cm,y radius=.75cm];
+\draw[densely dashed,black!55,rotate around={-40:(-4.44,.85)}] (-4.44,.85) ellipse[x radius=1.37cm,y radius=.75cm];
+\draw[densely dashed,black!55,rotate around={40:(4.16,.52)}] (4.16,.52) ellipse[x radius=2.27cm,y radius=.89cm];
+\foreach \x/\y in {-1.24/3.15,0/3.38,1.48/2.98,-5.15/1.73,-5.27/.63,3.03/-.82,4.00/-.77,5.46/1.02,5.52/1.99} \pic at (\x,\y) {chapter four pc};
+\foreach \x/\y in {0/2.55,-3.8/.50,3.12/.04,4.56/1.06} \pic at (\x,\y) {chapter four switch};
+\foreach \x/\y in {0/2.16,-2.57/-.02,1.27/-.02} \pic at (\x,\y) {chapter four router};
+\draw (-1.23,3.04)--(0,2.56)--(0,3.24) (0,2.56)--(1.48,2.87) (0,2.52)--(0,2.29);
+\draw (-5.12,1.59)--(-3.79,.51)--(-5.23,.50) (-3.83,.47)--(-2.8,.04);
+\draw (-2.57,.06)--(-.17,2.17) (.17,2.17)--(1.27,.10) (-2.36,-.02)--(1.06,-.02) (1.48,-.02)--(3.02,.04);
+\draw (3.18,.08)--(4.51,1.05)--(5.53,1.85) (4.53,1.05)--(5.45,.89);
+\draw (3.06,-.01)--(3.02,-.71) (3.23,.02)--(3.99,-.65);
+\foreach \x/\y/\lab/\dx/\dy in {
+-.96/2.94/1.1.1.3/-.50/-.12,0/2.99/1.1.1.2/.46/.08,1.05/2.78/1.1.1.1/.34/-.22,0/2.39/1.1.1.4/.56/-.11,
+-4.8/1.32/1.1.1.17/-.50/-.16,-4.8/.51/1.1.1.18/-.47/-.25,-3.23/.20/1.1.1.19/-.35/-.26,
+-.39/1.97/1.1.1.26/-.72/.02,.33/1.94/1.1.1.24/.55/.15,-2.20/.39/1.1.1.27/-.44/.10,1.03/.30/1.1.1.25/.60/.11,-1.71/-.02/1.1.1.28/-.19/-.25,.77/-.02/1.1.1.29/.07/-.25,1.93/-.02/1.1.1.13/.20/-.22,
+3.04/-.51/1.1.1.11/-.54/-.02,3.83/-.50/1.1.1.12/.66/-.05,5.08/.95/1.1.1.10/-.02/-.25,5.13/1.55/1.1.1.9/.42/-.15}{
+\draw[fill=white] (\x,\y) circle[radius=.047];\node at ({\x+\dx},{\y+\dy}) {\lab};
+}
+\foreach \x/\y/\n in {-.36/2.10/1,-2.03/.16/3,.91/.15/2}\node[font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] at (\x,\y) {\(\mathrm R_{\n}\)};
+\node[align=center,font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] at (-2.48,3.24) {\(\mathbf{LAN}_1\)\\\underline{1.1.1.0/29}};
+\node[align=center,font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] at (-4.08,2.07) {\(\mathbf{LAN}_3\)\\\underline{1.1.1.16/29}};
+\node[align=center,font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] (lan) at (3.17,1.95) {\(\mathbf{LAN}_2\)\\\underline{1.1.1.8/29}};
+\node[align=center,font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] at (1.56,1.13) {\(\mathrm N_1\)\\\underline{1.1.1.24/31}};
+\node[align=center,font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] at (-.53,1.06) {\(\mathrm N_2\)\\\underline{1.1.1.26/31}};
+\node[font=\fontsize{7.2bp}{8.2bp}\selectfont\bfseries] at (-.49,.31) {\(\mathrm N_3\)\ \underline{1.1.1.28/31}};
+\node (net) at (4.03,3.14) {网络地址};\draw[->] (net.south)--(lan.south east);
+\node (ip) at (5.42,3.05) {IP地址};\draw[->] (ip.south)--(5.13,1.64);
+\draw[black!55] (-3.11,-.71) rectangle (-.27,-1.67);
+\pic at (-2.77,-.96) {chapter four router};\pic at (-2.77,-1.42) {chapter four switch};
+\node[anchor=west] at (-2.30,-.97) {路由器};\node[anchor=west] at (-2.30,-1.43) {以太网交换机};
+\end{tikzpicture}

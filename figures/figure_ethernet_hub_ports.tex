@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.036cm,y=-.036cm,font=\fontsize{8.35bp}{10.4bp}\selectfont,line width=.45pt,>=stealth]
+\draw[thick,fill=black!7] (0,0) rectangle (245,55);
+\node[align=center] at (13,26) {集\\线\\器};
+\foreach \a/\b/\c in {41/59/19,105/123/113,179/197/215}{
+ \draw[fill=white] (\a-6,54)--(\a,40)--(\a+6,54)--cycle;
+ \draw[fill=white] (\b-6,40)--(\b+6,40)--(\b,54)--cycle;
+ \foreach \s in {-2,2}{
+  \draw[decorate,decoration={snake,amplitude=.7pt,segment length=3pt}] (\a+\s,55)--(\c-7+\s,92);
+  \draw[decorate,decoration={snake,amplitude=.7pt,segment length=3pt}] (\b+\s,55)--(\c+7+\s,92);
+ }
+ \draw[thick,fill=black!8] (\c-26,94) rectangle (\c+26,123);
+ \draw[fill=white] (\c-19,95) rectangle (\c+19,109);
+ \node at (\c,102) {适配器};\node at (\c,117) {计算机};
+}
+\draw (41,40)--(41,9)--(197,9)--(197,40);
+\draw (105,40)--(105,16)--(59,16)--(59,40);
+\draw (105,16)--(197,16);
+\draw (179,40)--(179,24)--(123,24)--(123,40);
+\draw (123,24)--(59,24);
+\fill (105,16) circle[radius=1.7] (123,24) circle[radius=1.7] (123,9) circle[radius=1.7];
+\node at (158,70) {双绞线};
+\end{tikzpicture}

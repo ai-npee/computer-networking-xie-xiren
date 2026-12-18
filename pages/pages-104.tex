@@ -1,0 +1,39 @@
+网也很快从市场上消失了。
+\end{BookParagraph}
+\begin{BookParagraph}
+总线以太网使用 CSMA/CD 协议，以半双工方式工作。但以太网交换机不使用共享总线，没有碰撞问题，因此不使用 CSMA/CD 协议，而是以全双工方式工作。既然连以太网的重要协议 CSMA/CD 都不使用了（相关的“争用期”也没有了），为什么还叫作以太网呢？原因就是它的帧结构未改变，\textbf{仍然采用以太网的帧结构}。
+\end{BookParagraph}
+\end{BookSubsection}
+\begin{BookSubsection}{虚拟局域网}{sub_ethernet_vlan}
+\begin{BookParagraph}
+以太网交换机的问世，加速了以太网的普及及应用。一个以太网交换机可以非常方便地连接几十台计算机，构成一个星形以太网。
+\end{BookParagraph}
+\begin{BookParagraph}
+但是，当一个以太网包含的计算机太多时，往往会带来两个缺点。
+\end{BookParagraph}
+\begin{BookParagraph}
+首先，一个以太网是一个广播域。在以太网上经常会出现大量的广播帧。在交换机的交换表的建立过程中要使用许多广播帧。我们经常使用的 ARP 和 DHCP 协议（这将在后面两章中讲到），也都要在以太网中传送很多的广播帧。在一个主机数量很大的以太网上传播广播帧，必然会消耗很多的网络资源。如果网络的配置出了些差错，就有可能发生广播帧在网络中无限制地兜圈子（如\bookfigref{fig_switch_loop}所示那样），形成了“广播风暴”，使整个的网络瘫痪。
+\end{BookParagraph}
+\begin{BookParagraph}
+其次，一个单位的以太网往往为好几个下属部门所共享。但有些部门的信息是需要保密的（例如，财务部门或人事部门）。许多部门共享一个局域网对信息安全不利。
+\end{BookParagraph}
+\begin{BookParagraph}
+如果使每一个小部门各拥有自己的较小的局域网，那么这不但可使局域网的广播域范围缩小，同时也提高了局域网的安全性。在以太网交换机出现后，我们可以很方便灵活地建立\textbf{虚拟局域网 VLAN} (Virtual LAN)。这样就把一个较大的局域网，分割成为一些较小的局域网，而每一个局域网是一个较小的广播域。
+\end{BookParagraph}
+\begin{BookParagraph}
+在 IEEE 802.1Q 标准中，对虚拟局域网 VLAN 是这样定义的：
+\end{BookParagraph}
+\begin{BookParagraph}
+虚拟局域网 VLAN 是由一些局域网网段构成的与物理位置无关的逻辑组，而这些网段具有某些共同的需求。每一个 VLAN 的帧都有一个明确的标识符，指明发送这个帧的计算机属于哪一个 VLAN。
+\end{BookParagraph}
+\begin{BookParagraph}
+虚拟局域网其实只是局域网\textbf{给用户提供的一种服务}，而\textbf{并不是一种新型局域网}。
+\end{BookParagraph}
+\begin{BookParagraph}
+1988 年 IEEE 批准了 802.3ac 标准，这个标准定义了以太网的帧格式的扩展，以便支持虚拟局域网。虚拟局域网协议允许在以太网的帧格式中插入一个 4 字节的标识符（如\bookfigref{fig_vlan_tag}所示），称为\textbf{VLAN 标签}(tag)，用来指明发送该帧的计算机属于哪一个虚拟局域网。插入 VLAN 标签的帧称为 802.1Q 帧。
+\end{BookParagraph}
+\begin{BookFigure}{插入 VLAN 标签后变成了 802.1Q 帧}{fig_vlan_tag}
+\input{figures/figure_vlan_tag}
+\end{BookFigure}
+\begin{BookParagraph}
+VLAN 标签字段的长度是 4 字节，插入在以太网 MAC 帧的源地址字段和类型字段之间。VLAN 标签的前两个字节总是设置为 0x8100（即二进制的 10000001 00000000），称为 IEEE %

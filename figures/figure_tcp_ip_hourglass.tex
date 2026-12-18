@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.022cm,y=-.022cm,font=\fontsize{8.7bp}{11bp}\selectfont,
+protocol/.style={draw,fill=white,minimum width=8mm,minimum height=4.4mm},
+network/.style={protocol,minimum width=16mm,minimum height=6mm}]
+\foreach \y/\t in {20/应用层,66/运输层,111/网际层,154/数据链路层}{\node at (44,\y) {\t};}
+\foreach \y in {43,90,135}{\draw[dotted] (2,\y)--(405,\y);}
+\node[protocol] (http) at (157,20) {HTTP};\node at (192,20) {\(\cdots\)};
+\node[protocol] (smtp) at (226,20) {SMTP};\node[protocol] (dns) at (275,20) {DNS};\node at (310,20) {\(\cdots\)};
+\node[protocol] (rtp) at (346,20) {RTP};
+\node[protocol] (tcp) at (195,66) {TCP};\node[protocol] (udp) at (301,66) {UDP};
+\node[protocol] (ip) at (249,111) {IP};
+\node[network] (n1) at (149,159) {网络 1};\node[network] (n2) at (246,159) {网络 2};
+\node at (296,159) {\(\cdots\)};
+\node[network] (n3) at (356,159) {网络 3};
+\draw[->] (http.south)--(tcp.north west);\draw[->] (smtp.south)--(tcp.north east);
+\draw[->] (dns.south)--(udp.north west);\draw[->] (rtp.south)--(udp.north east);
+\draw[->] (tcp.south)--(ip.north west);\draw[->] (udp.south)--(ip.north east);
+\draw[<->] (ip.south west)--(n1.north);\draw[<->] (ip.south)--(n2.north);\draw[<->] (ip.south east)--(n3.north);
+\end{tikzpicture}

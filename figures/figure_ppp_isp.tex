@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.034cm,y=-.034cm,font=\fontsize{8.7bp}{11bp}\selectfont,line width=.45pt,>=stealth]
+\foreach \y/\r in {10/24,30/35,50/50,70/63,90/76}{
+ \draw (13,\y)--(190,\r);
+ \draw[fill=black!12] (1,\y-7) rectangle (12,\y+1);
+ \draw[fill=white] (2,\y-6) rectangle (11,\y);
+ \draw (6,\y+1)--(6,\y+3);\filldraw[fill=black!28] (0,\y+3) rectangle (13,\y+5);
+}
+\node[align=center] at (-12,49) {用\\[5bp]户};
+\draw (92,46) ellipse (20 and 51);\node[fill=white,inner sep=1pt] at (92,43) {接入网};
+\draw[thick] (190,4) rectangle (286,97);
+\node[align=center] at (238,19) {已从互联网管理机构\\申请到一批 IP 地址};
+\node at (238,51) {ISP};
+\draw[line width=1.6pt] (286,52)--(312,52)--(308,57)--(354,57);
+\node at (331,43) {至互联网};
+\draw[->] (78,111)--(9,111);\draw[->] (114,111)--(189,111);\node at (95,111) {PPP 协议};
+\end{tikzpicture}

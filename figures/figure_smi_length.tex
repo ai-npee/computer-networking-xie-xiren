@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.412cm,y=.50cm,font=\fontsize{7.65bp}{8.9bp}\selectfont,line width=.5pt,>=stealth]
+  \usetikzlibrary{decorations.pathreplacing}
+  \newcommand{\SMIbyte}[3]{%
+    \foreach \b [count=\i from 0] in {#3} {%
+      \path[draw,fill=white] ({#1+\i},#2) rectangle ++(1,.82);
+      \ifnum\i=0\relax
+        \ifdim#1pt=0pt\relax\fill ({#1+\i},#2) rectangle ++(1,.82);
+           \node[text=white] at ({#1+\i+.50},{#2+.41}) {\b};
+        \else\node at ({#1+\i+.50},{#2+.41}) {\b};\fi
+      \else\node at ({#1+\i+.50},{#2+.41}) {\b};\fi
+    }}
+  \SMIbyte{0}{2.78}{0,0,0,0,0,0,1,0}
+  \node[anchor=east] at (-.14,3.18) {单字节的 L 字段};
+  \draw[decorate,decoration={brace,amplitude=1.7pt}] (1.0,3.66)--(8,3.66);
+  \node[above] at (4.5,3.76) {指出 V 字段长度 = 2 字节};
+  \SMIbyte{0}{0}{1,0,0,0,0,0,1,0}
+  \SMIbyte{8.56}{0}{0,0,0,0,0,0,0,1}
+  \SMIbyte{17.12}{0}{0,0,0,0,0,1,1,0}
+  \node[anchor=east] at (-.14,.40) {多字节的 L 字段};
+  \draw[decorate,decoration={brace,amplitude=1.7pt}] (1.0,.89)--(8.0,.89);
+  \node[above] at (4.50,.98) {指出后续字节数 = 2};
+  \draw[decorate,decoration={brace,amplitude=1.7pt}] (8.56,.89)--(25.12,.89);
+  \node[above] at (16.84,.98) {指出 V 字段长度 = 262 字节};
+  \draw[<->] (8.56,-.63)--(25.12,-.63) node[midway,fill=white,inner sep=2.7pt] {后续字节数 = 2};
+\end{tikzpicture}
